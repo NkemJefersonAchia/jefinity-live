@@ -1,7 +1,8 @@
 {
   "name": "anchorcast",
+  "productName": "Jefinity",
   "version": "1.7.0",
-  "description": "AI-powered worship presentation, sermon transcript and Bible casting app for churches",
+  "description": "AI-powered worship presentation, sermon transcript and Bible casting app for churches — Jefinity",
   "main": "src/main.js",
   "author": "AnchorCast",
   "license": "MIT",

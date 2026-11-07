@@ -1,0 +1,13 @@
+# Dependencies and local environments
+node_modules/
+python/
+models/
+
+# Build output (the Mac NDI sender is kept)
+dist/
+ndi-addon/build/*
+!ndi-addon/build/darwin-x64/
+
+.DS_Store
+.env
+*.log
