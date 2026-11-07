@@ -40,15 +40,23 @@ print(f'Python version OK: {v.major}.{v.minor}.{v.micro}')
 "
 
 echo ""
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+VENV_DIR="$SCRIPT_DIR/python"
+
+if [ ! -x "$VENV_DIR/bin/python3" ]; then
+  echo "Creating local Python environment in $VENV_DIR..."
+  "$PYTHON" -m venv "$VENV_DIR"
+fi
+
 echo "Installing faster-whisper..."
-$PYTHON -m pip install --upgrade faster-whisper
+"$VENV_DIR/bin/python3" -m pip install --upgrade pip
+"$VENV_DIR/bin/python3" -m pip install --upgrade faster-whisper
 
 echo ""
 echo "faster-whisper installed successfully."
 echo ""
 
 # Write success flag for Electron to detect
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 touch "$SCRIPT_DIR/whisper_setup_complete.flag"
 
 echo "========================================"
