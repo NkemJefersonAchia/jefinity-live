@@ -1025,12 +1025,16 @@ app.whenReady().then(async ()=>{
     // Model not installed — detect WHY and show the correct banner.
     // Must run after did-finish-load so mainWindow.webContents.send() is not lost.
     _runAfterWindowReady(() => {
-      const setupBatExists = fs.existsSync(resolveRuntimeResource('setup_whisper.bat'));
+      const setupScript = process.platform === 'win32' ? 'setup_whisper.bat' : 'setup_whisper.sh';
+      const setupBatExists = fs.existsSync(resolveRuntimeResource(setupScript));
+      const pyRel = process.platform === 'win32'
+        ? ['python', 'python.exe']
+        : ['python', 'bin', 'python3'];
       const pyPaths = [
-        path.join(process.resourcesPath || '', 'python', 'python.exe'),
-        path.join(app.getAppPath(), 'python', 'python.exe'),
-        path.join(__dirname, '..', 'python', 'python.exe'),
-        path.join(process.cwd(), 'python', 'python.exe'),
+        path.join(process.resourcesPath || '', ...pyRel),
+        path.join(app.getAppPath(), ...pyRel),
+        path.join(__dirname, '..', ...pyRel),
+        path.join(process.cwd(), ...pyRel),
       ];
       const bundledPy = pyPaths.find(p => { try { return fs.existsSync(p); } catch { return false; } }) || '';
       const hasPython = !!bundledPy;
