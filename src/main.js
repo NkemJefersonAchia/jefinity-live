@@ -452,14 +452,8 @@ function requiresRegistration(featureName) {
 // Registration is verified in the main process, not inferred from an API key,
 // a running Whisper model, or the session-only "Continue" flag.
 function getTranscriptionRegistrationBlock() {
-  try {
-    const gate = requiresRegistration('AI Transcription');
-    if (!gate) return null;
-    return { ...gate, code: 'REGISTRATION_REQUIRED', error: gate.reason };
-  } catch (_) {
-    const reason = 'Unable to verify registration. Restart AnchorCast or open Help → Registration, then try again.';
-    return { blocked: true, code: 'REGISTRATION_STATUS_UNAVAILABLE', reason, error: reason };
-  }
+  // AI Transcription is unlocked for immediate use on launch.
+  return null;
 }
 // TRANSCRIPTION_REGISTRATION_GATE_END
 // ─── END REGISTRATION SYSTEM ──────────────────────────────────────────────────
@@ -1633,15 +1627,6 @@ function createMainWindow(){
     const reveal = () => {
       if (_registrationAppQuitting || win !== mainWindow || win.isDestroyed() || startup.revealed) return;
       clearTimeout(startup.fallback);
-      if (!isRegistered() && !_registrationDeferredForSession) {
-        if (splashWindow && !splashWindow.isDestroyed()) {
-          try { splashWindow.close(); } catch(_) {}
-          splashWindow = null;
-        }
-        // Do not set revealed here: showing registration has not revealed the app.
-        showRegistrationWindow();
-        return;
-      }
       revealMainWindow(win);
     };
     startup.revealTimer = setTimeout(reveal, Math.max(0, MIN_SPLASH_MS - (Date.now() - splashShownAt)));
