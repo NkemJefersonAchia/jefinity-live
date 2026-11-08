@@ -1183,7 +1183,7 @@ function _handleProtocolUrl(url) {
 
     // Verify hardware ID matches
     if (hwIdParam && hwIdParam !== hwId) {
-      dialog.showMessageBox({ type:'error', title:'AnchorCast Registration',
+      dialog.showMessageBox({ type:'error', title:'Jefinity Registration',
         message:'This registration link was created for a different device.',
         detail:'Please register again using Help → Register on this device.',
         buttons:['OK'] });
@@ -1204,9 +1204,9 @@ function _handleProtocolUrl(url) {
       if (settingsWindow && !settingsWindow.isDestroyed()) settingsWindow.webContents.send('registration-complete', result);
       dialog.showMessageBox(mainWindow || undefined, {
         type:'info', title:'Registration Complete',
-        message:'🎉 AnchorCast is now registered!',
+        message:'🎉 Jefinity is now registered!',
         detail:`This product is registered to:\n${result.fullName}\n${result.email}`,
-        buttons:['Start Using AnchorCast']
+        buttons:['Start Using Jefinity']
       });
     } else {
       dialog.showMessageBox({ type:'error', title:'Registration Failed',
@@ -1228,7 +1228,7 @@ function showRegistrationWindow() {
   const win = new BrowserWindow({
     icon: APP_ICON,
     width: 520, height: 780,
-    title: 'Register AnchorCast',
+    title: 'Register Jefinity',
     backgroundColor: '#0a0a1a',
     resizable: false,
     show: false,
@@ -1264,7 +1264,7 @@ function showRegistrationWindow() {
 
 function buildRegistrationHtml() {
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>Register AnchorCast</title>
+<title>Register Jefinity</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -1318,9 +1318,9 @@ function buildRegistrationHtml() {
 
   <div class="body" id="formBody">
     <div>
-      <h2>Register AnchorCast</h2>
+      <h2>Register Jefinity</h2>
       <p class="desc" style="margin-top:6px">
-        AnchorCast is <a onclick="openGitHub()">free &amp; open source</a>.
+        Jefinity is <a onclick="openGitHub()">free &amp; open source</a>.
         Registration is free and helps us know our users for support.
       </p>
     </div>
@@ -1330,7 +1330,7 @@ function buildRegistrationHtml() {
       1. Fill in your details below<br>
       2. Click <b>Send Registration Email</b><br>
       3. Check your inbox and click the link<br>
-      4. AnchorCast opens and registers automatically ✅
+      4. Jefinity opens and registers automatically ✅
     </div>
 
     <div class="field">
@@ -1429,9 +1429,9 @@ function buildRegistrationHtml() {
               '<div class="email-box">✉ Email sent to: ' + email + '</div>' +
               '<div class="steps-ok"><b>Next steps:</b><br>' +
                 '1. Open your email inbox<br>' +
-                '2. Find the email from AnchorCast<br>' +
+                '2. Find the email from Jefinity<br>' +
                 '3. Click <b>Complete Registration</b><br>' +
-                '4. AnchorCast opens and registers automatically ✅' +
+                '4. Jefinity opens and registers automatically ✅' +
               '</div>' +
               '<div class="sub">This link is specific to this device.<br>Didn\'t receive it? Check your spam folder.</div>' +
               '<button class="btn-back" onclick="location.reload()">← Back / Resend Email</button>' +
@@ -1605,7 +1605,7 @@ function createMainWindow(){
     icon: APP_ICON,
     width:Math.min(1680,width), height:Math.min(960,height),
     minWidth:1280, minHeight:720,
-    title:'AnchorCast', backgroundColor:'#08101d',
+    title:'Jefinity', backgroundColor:'#08101d',
     show: false,
     opacity: 0,  // start invisible — prevents any white flash at OS level
     webPreferences:{
@@ -1930,7 +1930,7 @@ function createHistoryWindow(){
   historyWindow=new BrowserWindow({
     icon: APP_ICON,
     width:960,height:680,parent:mainWindow,
-    title:'AnchorCast — History',backgroundColor:'#0a0a0f',
+    title:'Jefinity — History',backgroundColor:'#0a0a0f',
     show: false,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
   });
@@ -1956,7 +1956,7 @@ function createSettingsWindow(startSection=''){
     icon: APP_ICON,
     width:680, height:600,
     parent:mainWindow, modal:false,
-    title:'AnchorCast — Settings',
+    title:'Jefinity — Settings',
     backgroundColor:'#0a0a0f',
     show: false,
     resizable:true, minWidth:600, minHeight:520,
@@ -1982,7 +1982,7 @@ function createBibleManagerWindow(){
   const win = new BrowserWindow({
     icon: APP_ICON,
     width: 980, height: 760,
-    title: 'AnchorCast — Bible Manager',
+    title: 'Jefinity — Bible Manager',
     backgroundColor: '#0a0a0f',
     show: false,
     resizable: true, minWidth: 760, minHeight: 600,
@@ -2009,7 +2009,7 @@ function createAdaptiveManagementWindow(){
     icon: APP_ICON,
     width: 1180,
     height: 820,
-    title: 'AnchorCast — Adaptive Management',
+    title: 'Jefinity — Adaptive Management',
     backgroundColor: '#0a0a0f',
     resizable: true,
     minWidth: 980,
@@ -2030,7 +2030,7 @@ function createHelpWindow(){
   const win=new BrowserWindow({
     icon: APP_ICON,
     width:960, height:700,
-    title:'AnchorCast — Help & Documentation',
+    title:'Jefinity — Help & Documentation',
     backgroundColor:'#08080f',
     show: false,
     resizable:true, minWidth:700, minHeight:500,
@@ -2057,7 +2057,7 @@ function createSongManagerWindow(){
   songManagerWindow = new BrowserWindow({
     icon: APP_ICON,
     width:1100, height:720,
-    title:'AnchorCast — Song Manager',
+    title:'Jefinity — Song Manager',
     backgroundColor:'#08080f',
     show: false,
     resizable:true, minWidth:800, minHeight:550,
@@ -2084,7 +2084,7 @@ function createThemeWindow(data){
   themeWindow=new BrowserWindow({
     icon: APP_ICON,
     width:1200,height:780,parent:mainWindow,
-    title:'Theme Designer — AnchorCast',backgroundColor:'#08080f',
+    title:'Theme Designer — Jefinity',backgroundColor:'#08080f',
     show: false,
     minWidth:960,minHeight:640,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -2104,7 +2104,7 @@ function createPresentationEditorWindow(data){
   presEditorWindow = new BrowserWindow({
     icon: APP_ICON,
     width: 1280, height: 800, parent: mainWindow,
-    title: 'Presentation Editor — AnchorCast',
+    title: 'Presentation Editor — Jefinity',
     backgroundColor: '#0d0d1a', minWidth: 960, minHeight: 600,
     show: false,
     webPreferences: { nodeIntegration:false, contextIsolation:true, preload:path.join(__dirname,'preload.js') },
