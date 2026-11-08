@@ -1,13 +1,13 @@
-// AnchorCast — Main Process v2
+// Jefinity — Main Process v2
 // HTTP remote control · NDI hooks · sermon history · theme designer window
 const {app,BrowserWindow,ipcMain,screen,dialog,Menu,shell,protocol,net,clipboard,powerSaveBlocker}=require('electron');
 const path=require('path');
 const os=require('os');
 
-// ── Force userData to use 'AnchorCast' (capital A+C) not 'anchorcast' ────────
+// ── Force userData to use 'Jefinity' (capital A+C) not 'anchorcast' ────────
 // Electron derives userData from package.json "name" which is lowercase.
 // We override it here before any path is read so all data goes to:
-// AppData\Roaming\AnchorCast\ (matching what users expect and what NSIS writes to)
+// AppData\Roaming\Jefinity\ (matching what users expect and what NSIS writes to)
 if (!app.isPackaged || process.platform === 'win32') {
   const _userData = path.join(
     process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'),
@@ -18,7 +18,7 @@ if (!app.isPackaged || process.platform === 'win32') {
 
 // ── Timer standalone mode ─────────────────────────────────────────────────────
 // If launched with --timer flag, load timer-main.js and stop here.
-// This is how the "AnchorCast Timer" shortcut works — same exe, different mode.
+// This is how the "Jefinity Timer" shortcut works — same exe, different mode.
 if (process.argv.includes('--timer')) {
   module.exports = require('./timer-main.js');
 } else {
@@ -200,7 +200,7 @@ function sendSmtpEmail({ to, subject, html, text }) {
     const boundary = 'acbndry' + Date.now().toString(36);
 
     const msgLines = [
-      `From: AnchorCast <${FROM_EMAIL}>`,
+      `From: Jefinity <${FROM_EMAIL}>`,
       `To: ${to}`,
       `Subject: ${subject}`,
       `MIME-Version: 1.0`,
@@ -407,7 +407,7 @@ async function sendRegistrationEmail(fullName, email, churchName) {
   <div style="padding:30px">
     <h2 style="color:#1a1a2e;font-size:18px;margin:0 0 12px">Hi ${safeFullName},</h2>
     <p style="color:#444;font-size:14px;line-height:1.7;margin:0 0 20px">
-      Thank you for registering AnchorCast${churchName ? ' at <strong>' + safeChurchName + '</strong>' : ''}!
+      Thank you for registering Jefinity${churchName ? ' at <strong>' + safeChurchName + '</strong>' : ''}!
       Click the button below to complete your registration and unlock the app.
     </p>
     <div style="text-align:center;margin:28px 0">
@@ -429,7 +429,7 @@ async function sendRegistrationEmail(fullName, email, churchName) {
     <div style="color:#aaa;font-size:11px;text-align:center;line-height:1.6">
       Hardware ID: <strong style="color:#666">${hwId}</strong><br>
       This link is specific to this device and cannot be shared.<br>
-      AnchorCast is free &amp; open source —
+      Jefinity is free &amp; open source —
       <a href="https://github.com/anchorcastapp-team/anchorcastapp" style="color:#c9a84c">
         github.com/anchorcastapp-team/anchorcastapp
       </a>
@@ -438,15 +438,15 @@ async function sendRegistrationEmail(fullName, email, churchName) {
 </div>
 </body></html>`;
 
-  const text = `Hi ${fullName},\n\nThank you for registering AnchorCast${churchName ? ' at ' + churchName : ''}!\n\nClick the link below to complete your registration:\n\n${link}\n\nHardware ID: ${hwId}\n\nAnchorCast is free & open source: https://github.com/anchorcastapp-team/anchorcastapp`;
+  const text = `Hi ${fullName},\n\nThank you for registering Jefinity${churchName ? ' at ' + churchName : ''}!\n\nClick the link below to complete your registration:\n\n${link}\n\nHardware ID: ${hwId}\n\nJefinity is free & open source: https://github.com/anchorcastapp-team/anchorcastapp`;
 
-  await sendSmtpEmail({ to: email, subject: 'Complete your AnchorCast Registration', html, text });
+  await sendSmtpEmail({ to: email, subject: 'Complete your Jefinity Registration', html, text });
   return { success: true, token };
 }
 
 function requiresRegistration(featureName) {
   if (isRegistered()) return null;
-  return { blocked: true, reason: `${featureName} requires registration. Please register AnchorCast to continue.` };
+  return { blocked: true, reason: `${featureName} requires registration. Please register Jefinity to continue.` };
 }
 // TRANSCRIPTION_REGISTRATION_GATE_BEGIN
 // Registration is verified in the main process, not inferred from an API key,
@@ -653,7 +653,7 @@ const SETTINGS_FILE    = path.join(DATA_DIR, 'settings.json');
 const TRANSCRIPTS_FILE = path.join(DATA_DIR, 'transcripts.json');
 // Written periodically WHILE recording is active — a live crash-recovery
 // buffer, separate from TRANSCRIPTS_FILE (which only gets a completed
-// session on clean Stop). If AnchorCast is interrupted mid-service (crash,
+// session on clean Stop). If Jefinity is interrupted mid-service (crash,
 // power loss, force-quit, or any future bug that clears the in-memory
 // transcript), this file lets that session's text survive the interruption.
 const TRANSCRIPT_AUTOSAVE_FILE = path.join(DATA_DIR, 'transcript-autosave.json');
