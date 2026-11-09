@@ -6268,7 +6268,9 @@ ipcMain.handle('download-whisper-model', async (_, modelId) => {
   if (!info) return { ok: false, error: 'Unknown model: ' + modelId };
   if (isModelInstalled(modelId)) return { ok: true, already: true };
 
-  const pythonExe = resolveRuntimeResource('python', 'python.exe');
+  const pythonExe = process.platform === 'win32'
+    ? resolveRuntimeResource('python', 'python.exe')
+    : resolveRuntimeResource('python', 'bin', 'python3');
   if (!fs.existsSync(pythonExe)) return { ok: false, error: 'Python not found' };
 
   try { fs.mkdirSync(WHISPER_MODEL_DIR, { recursive: true }); } catch(_) {}
@@ -6329,10 +6331,12 @@ ipcMain.handle('whisper-diagnostics', () => {
   };
 });
 
-// Trigger setup_whisper.bat from within the app (e.g. when Python not found at startup)
+// Trigger setup_whisper from within the app (e.g. when Python not found at startup)
 ipcMain.handle('run-whisper-setup', async () => {
-  // Check if bundled Python exists — use it directly instead of setup_whisper.bat
-  const bundledPy = resolveRuntimeResource('python', 'python.exe');
+  // Check if bundled/local venv Python exists — use it directly instead of full setup
+  const bundledPy = process.platform === 'win32'
+    ? resolveRuntimeResource('python', 'python.exe')
+    : resolveRuntimeResource('python', 'bin', 'python3');
   const hasBundledPy = fs.existsSync(bundledPy);
 
   if (hasBundledPy) {
@@ -6390,7 +6394,7 @@ ipcMain.handle('run-whisper-setup', async () => {
           startWhisperServer(whisperModel).then(() => {
             mainWindow?.webContents.send('whisper-setup-result', {
               success: true,
-              message: 'Whisper is ready! Restarting AnchorCast...'
+              message: 'Whisper is ready! Restarting Jefinity...'
             });
             setTimeout(() => { app.relaunch(); app.exit(0); }, 1500);
           });
@@ -6407,10 +6411,63 @@ ipcMain.handle('run-whisper-setup', async () => {
     });
   }
 
-  // Fallback: no bundled Python — run setup_whisper.bat
+  // Fallback: no bundled Python — run platform-appropriate setup script
+  if (process.platform !== 'win32') {
+    const setupSh = resolveRuntimeResource('setup_whisper.sh');
+    if (!fs.existsSync(setupSh)) {
+      return { ok: false, error: 'Python not found and setup_whisper.sh missing.' };
+    }
+    const setupDir = path.dirname(setupSh);
+    const successFlag = path.join(setupDir, 'whisper_setup_complete.flag');
+    try { fs.unlinkSync(successFlag); } catch(_) {}
+
+    return new Promise((resolve) => {
+      const proc = spawn('bash', [setupSh], {
+        cwd: setupDir,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      proc.stdout.on('data', d => {
+        const line = String(d).trim();
+        if (line) {
+          mainWindow?.webContents.send('whisper-model-progress', {
+            modelId: whisperModel || 'small.en',
+            line,
+          });
+        }
+      });
+      proc.stderr.on('data', d => {
+        const line = String(d).trim();
+        if (line) {
+          mainWindow?.webContents.send('whisper-model-progress', {
+            modelId: whisperModel || 'small.en',
+            line,
+          });
+        }
+      });
+      proc.on('exit', (code) => {
+        try { fs.unlinkSync(successFlag); } catch(_) {}
+        if (code === 0) {
+          startWhisperServer(whisperModel).then(() => {
+            mainWindow?.webContents.send('whisper-setup-result', {
+              success: true,
+              message: 'Whisper is ready! Restarting Jefinity...'
+            });
+            setTimeout(() => { app.relaunch(); app.exit(0); }, 1500);
+          });
+          resolve({ ok: true });
+        } else {
+          resolve({ ok: false, error: `Whisper setup exited with code ${code}` });
+        }
+      });
+      proc.on('error', e => {
+        resolve({ ok: false, error: e.message });
+      });
+    });
+  }
+
   const setupBat = resolveRuntimeResource('setup_whisper.bat');
   if (!fs.existsSync(setupBat)) {
-    return { ok: false, error: 'Python not found and setup_whisper.bat missing. Please reinstall AnchorCast.' };
+    return { ok: false, error: 'Python not found and setup_whisper.bat missing. Please reinstall Jefinity.' };
   }
 
   const setupDir = path.dirname(setupBat);
@@ -6420,8 +6477,11 @@ ipcMain.handle('run-whisper-setup', async () => {
   try { fs.unlinkSync(restartFlag); } catch(_) {}
 
   try {
-    const proc = spawn('cmd.exe', ['/c', 'start', 'AnchorCast - Whisper Setup', '/wait', 'cmd.exe', '/c', setupBat], {
+    const proc = spawn('cmd.exe', ['/c', 'start', 'Jefinity - Whisper Setup', '/wait', 'cmd.exe', '/c', setupBat], {
       detached: true, shell: false, windowsHide: false,
+    });
+    proc.on('error', e => {
+      console.error('[Whisper] Setup spawn error:', e.message);
     });
 
     // Poll every 2 seconds for flag files written by setup_whisper.bat
@@ -6433,7 +6493,7 @@ ipcMain.handle('run-whisper-setup', async () => {
         startWhisperServer(whisperModel).then(() => {
           mainWindow?.webContents.send('whisper-setup-result', {
             success: true,
-            message: 'Whisper is ready! Restarting AnchorCast...'
+            message: 'Whisper is ready! Restarting Jefinity...'
           });
           // Restart the app after 1.5s so user sees the message
           setTimeout(() => {
@@ -6448,7 +6508,7 @@ ipcMain.handle('run-whisper-setup', async () => {
         mainWindow?.webContents.send('whisper-setup-result', {
           success: false,
           needsWindowsRestart: true,
-          message: 'Visual C++ was installed. Please restart Windows, then AnchorCast will complete setup automatically.'
+          message: 'Visual C++ was installed. Please restart Windows, then Jefinity will complete setup automatically.'
         });
       }
     }, 2000);
@@ -6462,8 +6522,9 @@ ipcMain.handle('run-whisper-setup', async () => {
   }
 });
 
-// On startup: check if a restart-pending flag exists and re-run setup automatically
+// On startup: check if a restart-pending flag exists and re-run setup automatically (Windows only)
 (async () => {
+  if (process.platform !== 'win32') return;
   const setupBat = resolveRuntimeResource('setup_whisper.bat');
   const setupDir = path.dirname(setupBat);
   const restartFlag = path.join(setupDir, 'whisper_restart_pending.flag');
@@ -6471,9 +6532,10 @@ ipcMain.handle('run-whisper-setup', async () => {
     try { fs.unlinkSync(restartFlag); } catch(_) {}
     console.log('[Whisper] Restart-pending flag found — re-running setup after VC++ install...');
     setTimeout(() => {
-      spawn('cmd.exe', ['/c', 'start', 'AnchorCast - Whisper Setup', '/wait', 'cmd.exe', '/c', setupBat], {
+      const proc = spawn('cmd.exe', ['/c', 'start', 'Jefinity - Whisper Setup', '/wait', 'cmd.exe', '/c', setupBat], {
         detached: true, shell: false, windowsHide: false,
       });
+      proc.on('error', e => console.error('[Whisper] Restart setup error:', e.message));
     }, 3000); // wait for app to fully load first
   }
 })();
@@ -6505,10 +6567,10 @@ let pcmQueue        = [];
 // OVERLAP: 0.75s catches boundary words without over-suppressing new content.
 // RMS GATE: 180 = quiet room background noise threshold.
 //   Raise to 300+ if the mic picks up PA system hum.
-const PCM_FLUSH_SECONDS    = 4.5;
-const PCM_OVERLAP_SECONDS  = 0.75;
-const PCM_MIN_RMS          = 180;
-const PCM_MIN_ACTIVE_RATIO = 0.012;
+const PCM_FLUSH_SECONDS    = 2.5;
+const PCM_OVERLAP_SECONDS  = 0.85;
+const PCM_MIN_RMS          = 120;
+const PCM_MIN_ACTIVE_RATIO = 0.008;
 // Drop backlog fast — if CPU falls behind, skip old audio rather than lag further.
 // This helps latency WITHOUT hurting accuracy (it only discards stale queued audio).
 const PCM_MAX_QUEUE_CHUNKS = 2;
