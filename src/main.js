@@ -2224,12 +2224,12 @@ async function checkForUpdatesMac(isManual = false) {
     const [cMaj, cMin, cPat] = parseVer(currentVersion);
     const isNewer = lMaj > cMaj || (lMaj === cMaj && lMin > cMin) || (lMaj === cMaj && lMin === cMin && lPat > cPat);
     if (isNewer) {
-      const dmgName = `AnchorCastUpdate_v${latestVersion}_${arch}.dmg`;
+      const dmgName = `JefinityUpdate_v${latestVersion}_${arch}.dmg`;
       const downloadUrl = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/${dmgName}`;
       mainWindow?.webContents.send('update-available-mac', { version: latestVersion, downloadUrl });
     } else if (isManual) {
       _manualUpdateCheck = false;
-      dialog.showMessageBox(mainWindow, { type:'info', title:'AnchorCast is up to date', message:`You're running the latest version.`, detail:`AnchorCast v${currentVersion} is the latest version available.`, buttons:['OK'] });
+      dialog.showMessageBox(mainWindow, { type:'info', title:'Jefinity is up to date', message:`You're running the latest version.`, detail:`Jefinity v${currentVersion} is the latest version available.`, buttons:['OK'] });
     }
   } catch(err) {
     console.warn('[Updater] Mac check failed:', err.message);
@@ -2244,7 +2244,7 @@ function initWindowsUpdater() {
     autoUpdater.autoInstallOnAppQuit = false;
     autoUpdater.channel = 'latest';
     autoUpdater.on('update-available', (info) => { mainWindow?.webContents.send('update-available', { version: info.version }); });
-    autoUpdater.on('update-not-available', () => { if (_manualUpdateCheck) { _manualUpdateCheck = false; dialog.showMessageBox(mainWindow, { type:'info', title:'AnchorCast is up to date', message:`You're running the latest version.`, detail:`AnchorCast v${app.getVersion()} is the latest version available.`, buttons:['OK'] }); } });
+    autoUpdater.on('update-not-available', () => { if (_manualUpdateCheck) { _manualUpdateCheck = false; dialog.showMessageBox(mainWindow, { type:'info', title:'Jefinity is up to date', message:`You're running the latest version.`, detail:`Jefinity v${app.getVersion()} is the latest version available.`, buttons:['OK'] }); } });
     autoUpdater.on('download-progress', (p) => { mainWindow?.webContents.send('update-download-progress', { percent: Math.round(p.percent) }); });
     autoUpdater.on('update-downloaded', (info) => { mainWindow?.webContents.send('update-downloaded', { version: info.version }); });
     autoUpdater.on('error', (err) => console.warn('[Updater]', err.message));
@@ -2389,7 +2389,7 @@ function buildMenu(){
       {label:'Check for Updates…',click:()=>checkForUpdatesManual()},
       {type:'separator'},
       {label:'Registration',click:()=>createRegistrationStatusWindow()},
-      {label:'About AnchorCast',click:showAbout},
+      {label:'About Jefinity',click:showAbout},
     ]},
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(t));
@@ -2444,7 +2444,7 @@ function networkRegistrationGate(feature) {
     reason = gate.reason;
   } catch (_) {
     code = 'REGISTRATION_UNAVAILABLE';
-    reason = 'Unable to verify registration. Restart AnchorCast or open Help → Registration.';
+    reason = 'Unable to verify registration. Restart Jefinity or open Help → Registration.';
   }
   return { success:false, blocked:true, registrationRequired:true, registered:false,
     code, feature, reason, error:reason, enabled:false, running:false, disabled:true,
@@ -2480,7 +2480,7 @@ function getNdiFeatureStatus() {
     obsUrl:active ? `http://localhost:${NDI_MJPEG_PORT}/stream` : null,
     vmixUrl:active ? `http://${localIp()}:${NDI_MJPEG_PORT}/stream` : null,
     clientCount:mjpegClients.length, addonState:addonSt.state, addonLabel:addonSt.label,
-    sourceName:currentSettings.ndiSourceName || 'AnchorCast' };
+    sourceName:currentSettings.ndiSourceName || 'Jefinity' };
 }
 // NETWORK_REGISTRATION_GATE_END
 
@@ -2585,7 +2585,7 @@ function makeQrFallbackDataUri(text=''){
     }
     const line1 = safe.slice(0, 44);
     const line2 = safe.slice(44, 88);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas}" height="${canvas}" viewBox="0 0 ${canvas} ${canvas}"><rect width="${canvas}" height="${canvas}" rx="18" fill="#ffffff"/><rect x="6" y="6" width="${canvas-12}" height="${canvas-12}" rx="14" fill="#ffffff" stroke="#d4af37" stroke-width="2"/>${rects.join('')}<text x="${canvas/2}" y="${pad + size*cell + 28}" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#111" font-weight="700">AnchorCast role link</text><text x="${canvas/2}" y="${pad + size*cell + 48}" text-anchor="middle" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#444">${line1}</text><text x="${canvas/2}" y="${pad + size*cell + 62}" text-anchor="middle" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#444">${line2}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas}" height="${canvas}" viewBox="0 0 ${canvas} ${canvas}"><rect width="${canvas}" height="${canvas}" rx="18" fill="#ffffff"/><rect x="6" y="6" width="${canvas-12}" height="${canvas-12}" rx="14" fill="#ffffff" stroke="#d4af37" stroke-width="2"/>${rects.join('')}<text x="${canvas/2}" y="${pad + size*cell + 28}" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#111" font-weight="700">Jefinity role link</text><text x="${canvas/2}" y="${pad + size*cell + 48}" text-anchor="middle" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#444">${line1}</text><text x="${canvas/2}" y="${pad + size*cell + 62}" text-anchor="middle" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#444">${line2}</text></svg>`;
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   } catch (_) { return ''; }
 }
@@ -2831,14 +2831,14 @@ function startHttpServer(port){
   }
   // Respect remoteEnabled setting
   if(currentSettings.remoteEnabled === false){
-    console.log('[AnchorCast] Remote control disabled in settings.');
+    console.log('[Jefinity] Remote control disabled in settings.');
     mainWindow?.webContents.send('http-server-started', { port, ip: null, disabled: true });
     return;
   }
   httpServer=http.createServer((req,res)=>{
     res.setHeader('Access-Control-Allow-Origin','*');
     res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers','Content-Type, X-Remote-Pin, X-AnchorCast-Pin, X-Remote-Token, X-Remote-Role');
+    res.setHeader('Access-Control-Allow-Headers','Content-Type, X-Remote-Pin, X-Jefinity-Pin, X-Remote-Token, X-Remote-Role');
     res.setHeader('Cache-Control','no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma','no-cache');
     res.setHeader('Expires','0');
@@ -3017,7 +3017,7 @@ function startHttpServer(port){
         else { try { server.close(); } catch (_) {} }
         return finish(access || { success:false, enabled:false, running:false, error:'Remote start was cancelled.' });
       }
-      console.log(`[AnchorCast] Remote: http://${localIp()}:${port}/remote`);
+      console.log(`[Jefinity] Remote: http://${localIp()}:${port}/remote`);
       const result = { success:true, ...getRemoteFeatureStatus() };
       mainWindow?.webContents.send('http-server-started',result);
       finish(result);
@@ -3214,7 +3214,7 @@ function buildRemoteHTML(port){
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AnchorCast Remote</title>
+<title>Jefinity Remote</title>
 <style>
 :root{
   --gold:#C9A84C;--gold-dim:rgba(201,168,76,.18);--gold-glow:rgba(201,168,76,.07);
@@ -3374,7 +3374,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="hdr">
   <div class="hdr-brand">
     <div class="hdr-cross">✝</div>
-    <div><div class="hdr-title">AnchorCast</div><div class="hdr-sub">Remote</div></div>
+    <div><div class="hdr-title">Jefinity</div><div class="hdr-sub">Remote</div></div>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
     <div class="onair" id="onairBadge"><div class="onair-dot"></div>ON AIR</div>
@@ -3814,7 +3814,7 @@ function bootstrap(){
     }
     if(status===401||status===0){
       if(AUTH_REQUIRED||status===401)show($('authBox'),true);
-      setStatus(status===0?'Cannot reach AnchorCast':'\uD83D\uDD12 PIN Required',
+      setStatus(status===0?'Cannot reach Jefinity':'\uD83D\uDD12 PIN Required',
                 status===0?'Check your Wi-Fi connection':'Enter your PIN to continue',
                 status===0?'\u26A0':'\uD83D\uDD10');
       if(status===401){
