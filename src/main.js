@@ -8345,14 +8345,14 @@ ipcMain.handle('import-smart-song-source', async (_, { mode = 'merge' } = {}) =>
 ipcMain.handle('backup-full-appdata', async () => {
   try {
     const result = await dialog.showSaveDialog(mainWindow, {
-      title: 'Backup AnchorCast Data',
+      title: 'Backup Jefinity Data',
       defaultPath: path.join(app.getPath('documents'), `AnchorCastData-Backup-${new Date().toISOString().slice(0,10)}.zip`),
       filters: [{ name: 'ZIP Backup', extensions: ['zip'] }],
       buttonLabel: 'Create Backup',
     });
     if (result.canceled || !result.filePath) return { success: false, canceled: true };
     const entries = _collectAppDataBackupEntries();
-    if (!entries.length) return { success: false, error: 'No AnchorCast data found to back up.' };
+    if (!entries.length) return { success: false, error: 'No Jefinity data found to back up.' };
     _zipDirectorySync(entries, result.filePath);
     return { success: true, path: result.filePath, count: entries.length };
   } catch (e) {
@@ -8363,7 +8363,7 @@ ipcMain.handle('backup-full-appdata', async () => {
 ipcMain.handle('restore-full-appdata', async () => {
   try {
     const result = await dialog.showOpenDialog(mainWindow, {
-      title: 'Restore AnchorCast Data Backup',
+      title: 'Restore Jefinity Data Backup',
       properties: ['openFile'],
       filters: [{ name: 'ZIP Backup', extensions: ['zip'] }],
       buttonLabel: 'Restore Backup',
@@ -8422,7 +8422,7 @@ ipcMain.handle('genius-search', async (_, { query }) => {
     const url = `https://api.genius.com/search?q=${encodeURIComponent(query.trim())}&per_page=10`;
     const data = await new Promise((resolve, reject) => {
       const req = https.get(url, {
-        headers: { 'Authorization': `Bearer ${GENIUS_API_KEY}`, 'User-Agent': 'AnchorCast/1.0' }
+        headers: { 'Authorization': `Bearer ${GENIUS_API_KEY}`, 'User-Agent': 'Jefinity/1.0' }
       }, (res) => {
         let body = '';
         res.on('data', chunk => body += chunk);
@@ -8503,7 +8503,7 @@ ipcMain.handle('lrclib-search', async (_, { query, artist }) => {
     for (const url of searches) {
       const data = await new Promise((resolve, reject) => {
         const req = https.get(url, {
-          headers: { 'User-Agent': 'AnchorCast/1.0 (https://github.com/anchorcastapp-team/anchorcastapp)', 'Accept': 'application/json' }
+          headers: { 'User-Agent': 'Jefinity/1.0 (https://github.com/anchorcastapp-team/anchorcastapp)', 'Accept': 'application/json' }
         }, (res) => {
           let body = '';
           res.on('data', chunk => body += chunk);
@@ -8545,7 +8545,7 @@ ipcMain.handle('lrclib-fetch-lyrics', async (_, { id }) => {
     const url = `https://lrclib.net/api/get/${id}`;
     const data = await new Promise((resolve, reject) => {
       const req = https.get(url, {
-        headers: { 'User-Agent': 'AnchorCast/1.0 (https://github.com/anchorcastapp-team/anchorcastapp)', 'Accept': 'application/json' }
+        headers: { 'User-Agent': 'Jefinity/1.0 (https://github.com/anchorcastapp-team/anchorcastapp)', 'Accept': 'application/json' }
       }, (res) => {
         let body = '';
         res.on('data', chunk => body += chunk);
@@ -8662,7 +8662,7 @@ ipcMain.handle('export-songs', async (_, { mode = 'easyworship-txt' } = {}) => {
     if (mode === 'json') {
       const result = await dialog.showSaveDialog(mainWindow, {
         title: 'Export Song Library',
-        defaultPath: path.join(app.getPath('documents'), 'AnchorCast Songs.json'),
+        defaultPath: path.join(app.getPath('documents'), 'Jefinity Songs.json'),
         filters: [{ name: 'JSON', extensions: ['json'] }],
       });
       if (result.canceled || !result.filePath) return { success: false, canceled: true };
@@ -8672,7 +8672,7 @@ ipcMain.handle('export-songs', async (_, { mode = 'easyworship-txt' } = {}) => {
 
     const result = await dialog.showOpenDialog(mainWindow, {
       title: 'Choose Export Folder',
-      defaultPath: path.join(app.getPath('documents'), 'AnchorCast Song Export'),
+      defaultPath: path.join(app.getPath('documents'), 'Jefinity Song Export'),
       properties: ['openDirectory', 'createDirectory'],
       buttonLabel: 'Export Here',
     });
@@ -9480,7 +9480,7 @@ ipcMain.handle('save-schedule-as', async (_, { items, currentName }) => {
   const result = await dialog.showSaveDialog(mainWindow, {
     title:       'Save Schedule As',
     defaultPath: path.join(SCHEDULES_DIR, (currentName || 'My Service') + '.acsch'),
-    filters:     [{ name: 'AnchorCast Schedule', extensions: ['acsch','json'] }],
+    filters:     [{ name: 'Jefinity Schedule', extensions: ['acsch','json'] }],
     buttonLabel: 'Save Schedule',
   });
   if (result.canceled || !result.filePath) return { canceled: true };
@@ -9498,7 +9498,7 @@ ipcMain.handle('open-schedule-dialog', async () => {
   const result = await dialog.showOpenDialog(mainWindow, {
     title:       'Open Schedule',
     defaultPath: SCHEDULES_DIR,
-    filters:     [{ name: 'AnchorCast Schedule', extensions: ['acsch','json'] }],
+    filters:     [{ name: 'Jefinity Schedule', extensions: ['acsch','json'] }],
     properties:  ['openFile'],
     buttonLabel: 'Open Schedule',
   });
@@ -9708,7 +9708,7 @@ function registrationEmailFailure(error) {
   if (code === 'SMTP_TIMEOUT' || code === 'ETIMEDOUT') {
     message = 'The registration email service did not respond in time. Check your connection or try another network.';
   } else if (code === 'SMTP_AUTH_FAILED') {
-    message = 'The registration email service could not authenticate. Please contact AnchorCast support; this is not your email password.';
+    message = 'The registration email service could not authenticate. Please contact Jefinity support; this is not your email password.';
   } else if (/CERT|TLS|SSL/.test(code)) {
     message = 'A secure connection to the registration email service could not be established.';
   } else if (['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH', 'SMTP_CONNECTION_CLOSED'].includes(code)) {
@@ -9724,10 +9724,10 @@ ipcMain.handle('skip-registration', (event) => {
     return { success: false, error: 'Please use the registration window to continue.' };
   }
   if (_registrationAppQuitting || !mainWindow || mainWindow.isDestroyed()) {
-    return { success: false, error: 'The main window is unavailable. Please restart AnchorCast.' };
+    return { success: false, error: 'The main window is unavailable. Please restart Jefinity.' };
   }
   _registrationDeferredForSession = true;
-  if (!revealMainWindow()) return { success: false, error: 'Could not show AnchorCast.' };
+  if (!revealMainWindow()) return { success: false, error: 'Could not show Jefinity.' };
   registrationWindow.close();
   return { success: true, registered: isRegistered() };
 });
@@ -9827,10 +9827,10 @@ ipcMain.handle('open-license-window', () => {
 ipcMain.handle('import-license-file', async () => {
   try {
     const { canceled, filePaths } = await dialog.showOpenDialog({
-      title: 'Select AnchorCast license file',
+      title: 'Select Jefinity license file',
       properties: ['openFile'],
       filters: [
-        { name: 'AnchorCast License Files', extensions: ['json', 'license', 'anchorcast-license'] },
+        { name: 'Jefinity License Files', extensions: ['json', 'license', 'anchorcast-license'] },
         { name: 'All Files', extensions: ['*'] }
       ]
     });
@@ -9870,7 +9870,7 @@ ipcMain.handle('save-detection-phrase', (_, payload = {}) => {
     return { success:true, count: phrases.length };
   }catch(e){ return { success:false, error:e.message }; }
 });
-// AnchorCast v1.8.1 — presentation persistence and import fix
+// Jefinity v1.8.1 — presentation persistence and import fix
 require('./presentation-library').install({
   app,
   ipcMain,
