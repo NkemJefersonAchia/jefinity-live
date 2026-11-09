@@ -3895,16 +3895,16 @@ window.addEventListener('load',function(){
 function showNdiInfo(){
   const ip=localIp();
   dialog.showMessageBox(mainWindow,{
-    type:'info',title:'External Output — AnchorCast',
+    type:'info',title:'External Output — Jefinity',
     message:'External Output Setup',
     detail:
-      'AnchorCast supports NDI output via the NDI SDK.\n\n'+
+      'Jefinity supports NDI output via the NDI SDK.\n\n'+
       'Setup steps:\n'+
       '  1. Install the NDI Runtime from ndi.video/download\n'+
       '  2. Build the NDI addon (see README for Windows/macOS instructions)\n'+
       '  3. If the SDK or build tools are missing, the app falls back to MJPEG browser output\n\n'+
-      'When NDI is ready, AnchorCast appears as an NDI source on your network.\n'+
-      'In OBS: Add Source → NDI Source → AnchorCast\n\n'+
+      'When NDI is ready, Jefinity appears as an NDI source on your network.\n'+
+      'In OBS: Add Source → NDI Source → Jefinity\n\n'+
       `Your local IP: ${ip}`,
     buttons:['Open ndi.video','Close'],
   }).then(r=>{if(r.response===0)shell.openExternal('https://ndi.video/download/');});
@@ -3915,7 +3915,7 @@ function showRemoteUrl(){
   if (gate) {
     return dialog.showMessageBox(mainWindow, {
       type:'info', title:'Registration required', message:'Remote Control requires registration.',
-      detail:'Register AnchorCast and complete activation to use this feature. You can continue using the basic features and register later from Help → Registration.',
+      detail:'Register Jefinity and complete activation to use this feature. You can continue using the basic features and register later from Help → Registration.',
       buttons:['Register now','Not now'], defaultId:0, cancelId:1,
     }).then(result => { if (result.response === 0) showRegistrationWindow(); });
   }
@@ -3964,7 +3964,7 @@ function createCountdownWindow() {
     icon: APP_ICON,
     width: 1060,
     height: 820,
-    title: 'AnchorCast — Timer',
+    title: 'Jefinity — Timer',
     backgroundColor: '#0a0a0f',
     autoHideMenuBar: true,
     resizable: true,
@@ -3996,7 +3996,7 @@ function createRegistrationStatusWindow() {
     width: 640, height: reg.registered ? 720 : 820,
     minWidth: 620,
     minHeight: reg.registered ? 680 : 780,
-    title: 'AnchorCast — Registration',
+    title: 'Jefinity — Registration',
     backgroundColor: '#0a0a1a',
     resizable: true, show: false, center: true,
     webPreferences: { nodeIntegration:false, contextIsolation:true, preload:path.join(__dirname,'preload.js') },
@@ -4108,7 +4108,7 @@ function buildRegistrationStatusHtml(reg) {
     <div class="support-card">
       <div class="support-title">❤ Support this Project</div>
       <div class="support-sub">
-        AnchorCast is built with love for churches everywhere.<br>
+        Jefinity is built with love for churches everywhere.<br>
         Donations help keep development going — thank you!
       </div>
       <div class="btn-row">
@@ -4144,7 +4144,7 @@ function showAbout(){
   const win = new BrowserWindow({
     icon: APP_ICON,
     width: 560, height: 980,
-    title: 'About AnchorCast',
+    title: 'About Jefinity',
     backgroundColor: '#0a0a1a',
     resizable: false, show: false, center: true,
     parent: mainWindow, modal: false,
@@ -4184,7 +4184,7 @@ function loadSettings(){
 function saveSettings(s){
   s = restrictNetworkFeatureSettings({ ...defaultSettings(), ...s });
   s.transcriptSource = ['deepgram','local','cloud'].includes(s.transcriptSource) ? s.transcriptSource : 'local';
-  s.ndiSourceName = String(s.ndiSourceName || 'AnchorCast').trim() || 'AnchorCast';
+  s.ndiSourceName = String(s.ndiSourceName || 'Jefinity').trim() || 'Jefinity';
   s.remoteRequireAuth = isRemoteAuthRequired(s.remoteRequireAuth);
   s.remotePin = normalizeRemotePinValue(s.remotePin);
   s.remoteAdminPin = normalizeRemotePinValue(s.remoteAdminPin || s.remotePin);
@@ -4238,7 +4238,7 @@ function defaultSettings(){
     overlayTextOnMediaDim:35,
     hideGetStarted:false,
     geniusApiKey:'',
-    ndiSourceName:'AnchorCast',
+    ndiSourceName:'Jefinity',
     httpPort:8080,remoteEnabled:true,ndiEnabled:false,
     remoteRequireAuth:true,
     remotePin:'', remoteAdminPin:'', remoteScripturePin:'', remoteSongsPin:'', remoteMediaPin:'', remoteMonitorPin:'',
@@ -4319,7 +4319,7 @@ function saveCustomThemes(themes){
 ipcMain.handle('open-projection',(_, id)=>{ createProjectionWindow(id); return{success:true}; });
 ipcMain.handle('close-projection',()=>{ if(projectionWindow)projectionWindow.close(); return{success:true}; });
 // ── NDI Engine ────────────────────────────────────────────────────────────────
-// Priority 1: NDI SDK via ndi-addon (AnchorCast appears as NDI source in OBS/vMix)
+// Priority 1: NDI SDK via ndi-addon (Jefinity appears as NDI source in OBS/vMix)
 // Priority 2: MJPEG HTTP stream (OBS Browser Source / vMix Web Browser)
 let ndiTimer      = null;
 let ndiStatus     = 'disabled';
@@ -4348,7 +4348,7 @@ function ndiAddonStatus(){
   if(!projectFilesPresent) return { state:'missing', label:'NDI addon files not found' };
   if(!built) return { state:'not-built', label:'NDI addon not compiled — run ndi-addon/build-ndi.bat' };
   const addon = tryLoadNdiAddon();
-  if(addon) return { state:'ready', label:'NDI ready — AnchorCast appears as NDI source' };
+  if(addon) return { state:'ready', label:'NDI ready — Jefinity appears as NDI source' };
   return { state:'load-error', label:'NDI addon compiled but failed to load — check NDI Runtime on this PC' };
 }
 
@@ -4385,10 +4385,10 @@ function startMjpegServer(){
     } else {
       const ip = localIp();
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
-      res.end(`<!DOCTYPE html><html><head><title>AnchorCast Stream</title>
+      res.end(`<!DOCTYPE html><html><head><title>Jefinity Stream</title>
 <style>body{background:#000;color:#eee;font-family:sans-serif;padding:20px;margin:0}
 a{color:#4af}img{max-width:100%;border:1px solid #333;margin-top:10px}</style></head>
-<body><h2>&#10022; AnchorCast MJPEG Stream</h2>
+<body><h2>&#10022; Jefinity MJPEG Stream</h2>
 <p><b>OBS Browser Source:</b> <code>http://localhost:${NDI_MJPEG_PORT}/stream</code></p>
 <p><b>vMix Web Browser Input:</b> <code>http://${ip}:${NDI_MJPEG_PORT}/stream</code></p>
 <img src="/stream" alt="Live stream"></body></html>`);
@@ -4441,11 +4441,11 @@ function startNdi(){
         W = b.width  || 1920;
         H = b.height || 1080;
       }
-      addon.createSender(currentSettings.ndiSourceName || 'AnchorCast', W, H, 30000, 1000);
+      addon.createSender(currentSettings.ndiSourceName || 'Jefinity', W, H, 30000, 1000);
       ndiSdkActive = true;
       ndiStatus = 'running';
       ndiFrameCount = 0;
-      console.log(`[NDI] Official NDI SDK active — "${currentSettings.ndiSourceName || 'AnchorCast'}" at ${W}x${H}`);
+      console.log(`[NDI] Official NDI SDK active — "${currentSettings.ndiSourceName || 'Jefinity'}" at ${W}x${H}`);
       notifyNdiStatus();
       startNdiFrameLoop(addon);
       return;
@@ -4507,7 +4507,7 @@ function startNdiFrameLoop(addon){
           ndiSenderW = W; ndiSenderH = H;
           try{
             addon.destroySender();
-            addon.createSender(currentSettings.ndiSourceName || 'AnchorCast', W, H, 30000, 1000);
+            addon.createSender(currentSettings.ndiSourceName || 'Jefinity', W, H, 30000, 1000);
             console.log(`[NDI] Sender created ${W}x${H}`);
           } catch(e){ console.warn('[NDI] Resize failed:', e.message); }
         }
@@ -5680,7 +5680,7 @@ ipcMain.handle('save-bible-version', async (_, translation, data) => {
 
 function _httpsGetBuffer(url, redirectsLeft = 5) {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { 'User-Agent': 'AnchorCast/1.0' } }, (res) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'Jefinity/1.0' } }, (res) => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && redirectsLeft > 0) {
         res.resume();
         const nextUrl = new URL(res.headers.location, url).toString();
@@ -5814,7 +5814,7 @@ const BOLLS_TRANSLATION_BASE = 'https://bolls.life/static/translations';
 
 // Auto-flatten any uploaded Bible JSON before import — handles the same
 // flat-list and nested books→chapters→verses formats as the Download Bible
-// feature. Safe to run on already-flattened AnchorCast-format data too
+// feature. Safe to run on already-flattened Jefinity-format data too
 // (verified idempotent: {b,c,v,t} in produces the same shape back out).
 ipcMain.handle('bible-flatten-json', async (_, data) => {
   try {
@@ -5872,7 +5872,7 @@ ipcMain.handle('bible-download-translation', async (_, { slug, fullName } = {}) 
     if (!jsonEntry) throw new Error('No JSON file was found inside the downloaded translation package.');
     const rawJson = JSON.parse(zip.readAsText(jsonEntry));
 
-    send('Converting to AnchorCast format...');
+    send('Converting to Jefinity format...');
     const flattened = _flattenBibleJson(rawJson, true);
 
     send('Saving...');
