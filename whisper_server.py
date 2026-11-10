@@ -194,7 +194,7 @@ def build_initial_prompt() -> str:
 def _transcribe_params():
     return dict(
         language         = None if IS_EN_MODEL else 'en',
-        beam_size        = 5,
+        beam_size        = 2,
         best_of          = 1,       # irrelevant at temp=0, keep low to save memory
         patience         = 1.0,
         temperature      = 0.0,
@@ -206,9 +206,9 @@ def _transcribe_params():
         vad_parameters   = dict(
             # VAD (Voice Activity Detection) silences non-speech segments.
             # Too aggressive = clipped words. Too permissive = noise transcribed.
-            min_silence_duration_ms = 300,   # 300ms of silence = end of utterance
+            min_silence_duration_ms = 220,   # 220ms of silence = end of utterance
             speech_pad_ms           = 200,   # pad 200ms around speech for context
-            threshold               = 0.25,  # 0.25 = sensitive, catches soft voices
+            threshold               = 0.20,  # 0.20 = sensitive, catches soft voices
         ),
         no_speech_threshold          = 0.45,
         compression_ratio_threshold  = 2.3,
