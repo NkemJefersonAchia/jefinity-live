@@ -1,4 +1,4 @@
-// AnchorCast — Main Application
+// Jefinity — Main Application
 // Renderer process: UI logic, state, event handling
 
 'use strict';
@@ -188,7 +188,7 @@ function _applyImportedLicenseFileData(r) {
 
     if (res) {
       res.style.color = '#2ecc71';
-      res.textContent = 'License file loaded. Review the fields and click Register AnchorCast.';
+      res.textContent = 'License file loaded. Review the fields and click Register Jefinity.';
     }
   } catch (_) {}
 }
@@ -264,7 +264,7 @@ async function init() {
 
   setTimeout(() => maybeShowGetStarted(), 600);
 
-  console.log('[AnchorCast] Ready');
+  console.log('[Jefinity] Ready');
 }
 
 
@@ -323,7 +323,7 @@ function applySettings(s) {
     TranscriptMemory.enabled = s.adaptiveEnabled !== false;
     const btn = document.getElementById('tmToggleBtn');
     if (btn) {
-      btn.textContent  = TranscriptMemory.enabled ? '🧠 ON' : '🧠 OFF';
+      btn.innerHTML = TranscriptMemory.enabled ? acIcon('cpu', 12) + ' ON' : acIcon('cpu', 12) + ' OFF';
       btn.style.color  = TranscriptMemory.enabled ? 'var(--gold)' : 'var(--text-dim)';
     }
   }
@@ -348,7 +348,7 @@ function updateOverlayTextOnMediaUI() {
     btn.classList.toggle('active', on);
     btn.style.background = on ? 'rgba(201,168,76,.22)' : '';
     btn.style.borderColor = on ? 'rgba(201,168,76,.45)' : '';
-    btn.textContent = on ? '🖼＋T On' : '🖼＋T Off';
+    btn.innerHTML = on ? acIcon('image', 13) + ' +T On' : acIcon('image', 13) + ' +T Off';
     btn.title = on ? 'Overlay on media is ON' : 'Overlay on media is OFF';
   }
   const songBtn = document.getElementById('overlaySongToggle');
@@ -391,7 +391,7 @@ function renderLiveBackgroundMedia(container, item) {
   container.__mediaItem = { ...item };
   if (item.type === 'audio') {
     if (!sameItem) {
-      container.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 50%, #1a0a2e 0%, #000 100%);color:#fff"><div style="font-size:42px">🎵</div><div style="font-size:12px;color:#ddd;text-align:center;padding:0 24px">${escapeHtml(item.title || item.name || '')}</div></div>`;
+      container.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 50%, #1a0a2e 0%, #000 100%);color:#fff"><div style="font-size:42px"></div><div style="font-size:12px;color:#ddd;text-align:center;padding:0 24px">${escapeHtml(item.title || item.name || '')}</div></div>`;
     }
     return;
   }
@@ -507,7 +507,7 @@ async function toggleOverlayTextOnMedia() {
     }
   } catch (e) {}
   refreshCanvases();
-  toast(State.programOverlayTextOnMedia ? '🖼 Text overlay on media enabled' : '🖼 Text overlay on media disabled');
+  toast(State.programOverlayTextOnMedia ? 'Text overlay on media enabled' : 'Text overlay on media disabled');
 }
 async function toggleOverlayModule(kind) {
   try {
@@ -518,7 +518,7 @@ async function toggleOverlayModule(kind) {
     State.settings = { ...State.settings, [key]: next };
     updateOverlayTextOnMediaUI();
     refreshCanvases();
-    toast(`${kind === 'song' ? '🎵 Song' : '✝ Scripture'} overlay ${next ? 'enabled' : 'disabled'}`);
+    toast(`${kind === 'song' ? 'Song' : 'Scripture'} overlay ${next ? 'enabled' : 'disabled'}`);
   } catch (e) {}
 }
 
@@ -866,7 +866,7 @@ function bindEvents() {
     renderPresLibStrip(e.target.value);
   });
   const queueCurrentPresentation = () => {
-    if (!State.currentPresId || !State.currentPresSlides?.length) { toast('⚠ Select a presentation first'); return; }
+    if (!State.currentPresId || !State.currentPresSlides?.length) { toast('Select a presentation first'); return; }
     addPresentationToQueue(State.currentPresId);
   };
   document.getElementById('presNewBtn')?.addEventListener('click', newPresentation);
@@ -948,11 +948,11 @@ function bindEvents() {
   // NDI copy buttons
   document.getElementById('ndiCopyObs')?.addEventListener('click', () => {
     const u = document.getElementById('ndiObsUrl')?.textContent;
-    if(u){ navigator.clipboard?.writeText(u); toast('📋 OBS URL copied!'); }
+    if(u){ navigator.clipboard?.writeText(u); toast('OBS URL copied!'); }
   });
   document.getElementById('ndiCopyVmix')?.addEventListener('click', () => {
     const u = document.getElementById('ndiVmixUrl')?.textContent;
-    if(u){ navigator.clipboard?.writeText(u); toast('📋 vMix URL copied!'); }
+    if(u){ navigator.clipboard?.writeText(u); toast('vMix URL copied!'); }
   });
 
   // Projection overlay
