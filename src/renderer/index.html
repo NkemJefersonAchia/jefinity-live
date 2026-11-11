@@ -289,7 +289,7 @@
     <div class="col col--tall" id="col1" style="flex:0 0 220px;min-width:140px">
       <div class="panel panel--tall" id="transcriptPanel">
         <div class="panel-header">
-          <div class="panel-title">🎙 Live Transcript</div>
+          <div class="panel-title"><i data-icon="mic" data-size="14"></i> Live Transcript</div>
           <div class="panel-actions">
             <!-- Transcription source toggle: cycles LIVE → LOCAL → CLOUD -->
             <div id="srcToggleWrap" title="Click to switch transcription source"
@@ -309,7 +309,7 @@
         </div>
         <div class="panel-body" id="transcriptBody">
           <div class="empty-state">
-            <span class="empty-icon">🎤</span>
+            <span class="empty-icon"><i data-icon="mic" data-size="22"></i></span>
             Press <strong>Start Transcript</strong> to begin.<br>
             Speak or play audio — verses will be<br>detected automatically.
           </div>
@@ -317,17 +317,17 @@
         <div class="transcript-footer">
           <button class="btn-record transcript-footer__record" id="recordBtn">▶ Start Transcript</button>
           <div class="transcript-footer__grid">
-            <button class="btn-sm" id="audioUploadBtn" title="Transcribe an audio file">🎵 File</button>
+            <button class="btn-sm" id="audioUploadBtn" title="Transcribe an audio file"><i data-icon="music" data-size="14"></i> File</button>
             <input type="file" id="audioFileInput" accept="audio/*,video/*" style="display:none">
             <button class="btn-sm" id="clearTranscriptBtn" title="Clear transcript">↺</button>
-            <button class="btn-sm" id="reviewTranscriptBtn" title="Review transcript lines">📝</button>
-            <button class="btn-sm" id="clipGeneratorBtn" title="Open clip generator">🎬</button>
-            <button class="btn-sm" id="analyticsDashboardBtn" title="Open analytics dashboard">📊</button>
+            <button class="btn-sm" id="reviewTranscriptBtn" title="Review transcript lines"><i data-icon="file-text" data-size="13"></i></button>
+            <button class="btn-sm" id="clipGeneratorBtn" title="Open clip generator"><i data-icon="film" data-size="13"></i></button>
+            <button class="btn-sm" id="analyticsDashboardBtn" title="Open analytics dashboard"><i data-icon="chart" data-size="13"></i></button>
 
-            <button class="btn-sm" id="sermonIntelligenceBtn" title="Open sermon intelligence engine">🧠</button>
-            <button class="btn-sm" id="liveSmartSuggestionsBtn" title="Open live smart suggestions">💡</button>
-            <button class="btn-sm" id="autoServiceBuilderBtn" title="Open auto service builder">🪄</button>
-            <button class="btn-sm" id="serviceArchiveBtn" title="Open service archive and search center">🗂</button>
+            <button class="btn-sm" id="sermonIntelligenceBtn" title="Open sermon intelligence engine"><i data-icon="cpu" data-size="13"></i></button>
+            <button class="btn-sm" id="liveSmartSuggestionsBtn" title="Open live smart suggestions"><i data-icon="lightbulb" data-size="13"></i></button>
+            <button class="btn-sm" id="autoServiceBuilderBtn" title="Open auto service builder"><i data-icon="sparkles" data-size="13"></i></button>
+            <button class="btn-sm" id="serviceArchiveBtn" title="Open service archive and search center"><i data-icon="layers" data-size="13"></i></button>
             <button class="btn-sm" id="serviceReplayBtn" title="Open service replay timeline">⏯</button>
           </div>
           <button class="btn-sm transcript-footer__export" id="exportTranscriptBtn" title="Export transcript">↓ Export</button>
@@ -338,17 +338,17 @@
             style="flex:1;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:4px;
               color:var(--text-dim);font-size:10px;padding:3px 5px;font-family:inherit;cursor:pointer"
             onchange="if(window.TranscriptMemory) TranscriptMemory.setProfile(this.value)">
-            <option value="">👤 Speaker…</option>
+            <option value="">Speaker…</option>
           </select>
           <button id="tmToggleBtn" title="Toggle adaptive corrections"
             style="padding:3px 7px;background:rgba(201,168,76,.08);border:1px solid var(--border);
               border-radius:4px;color:var(--text-dim);font-size:9px;font-weight:700;cursor:pointer;
               font-family:inherit;white-space:nowrap"
-            onclick="toggleAdaptiveCorrections()">🧠 ON</button>
+            onclick="toggleAdaptiveCorrections()"><i data-icon="cpu" data-size="12"></i> ON</button>
           <button title="View learning suggestions"
             style="padding:3px 7px;background:var(--card);border:1px solid var(--border);
               border-radius:4px;color:var(--text-dim);font-size:9px;cursor:pointer;font-family:inherit"
-            onclick="openAdaptiveSettings()">⚙</button>
+            onclick="openAdaptiveSettings()"><i data-icon="settings" data-size="14"></i></button>
         </div>
         <!-- Manual text input for testing without microphone -->
         <div class="transcript-manual" id="transcriptManual" style="display:none">

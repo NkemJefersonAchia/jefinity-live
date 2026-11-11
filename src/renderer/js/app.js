@@ -986,41 +986,41 @@ function _showWhisperSetupBanner(data) {
   const hasBat = data?.setupBatExists !== false;
 
   // Build human-readable title + detail based on exact failure reason
-  let icon  = '🎙️';
+  let icon  = acIcon('mic', 14);
   let title = 'Local Transcription not installed';
   let detail = 'Configure a transcription key in Settings (Deepgram or OpenAI), or install Local Whisper — free, offline, no API key needed.';
   let btnLabel = 'Set Up Now';
 
   if (reason === 'no_python') {
-    icon     = '🎙️';
+    icon     = acIcon('mic', 14);
     title    = 'Local Whisper not installed';
     detail   = 'Python and the Whisper AI engine are not installed. Click Set Up Now for a one-time setup — installs portable Python 3.12 + Whisper automatically (~200 MB). No system changes are made.';
     btnLabel = 'Set Up Now';
   } else if (reason === 'no_faster_whisper') {
-    icon     = '⚠️';
+    icon     = acIcon('alert', 14);
     title    = 'Whisper engine missing';
     detail   = 'Python is installed but the faster-whisper package is missing. Click Set Up Now to complete the installation.';
     btnLabel = 'Set Up Now';
   } else if (reason.startsWith('wrong_version:')) {
     const ver = reason.split(':')[1] || 'unknown';
-    icon     = '⚠️';
+    icon     = acIcon('alert', 14);
     title    = `Python ${ver} is not supported`;
     detail   = `Local Transcription requires Python 3.8 or newer. Your system has Python ${ver}. Click Set Up Now to install portable Python 3.12 automatically.`;
     btnLabel = 'Set Up Now';
   } else if (reason === 'model_not_found') {
-    icon     = '📥';
+    icon     = acIcon('download', 14);
     title    = 'Whisper model not downloaded';
     detail   = 'Python and faster-whisper are ready, but the speech model file is missing. Click Download Model to get it (~244 MB).';
     btnLabel = 'Download Model';
   } else if (reason === 'missing_vcredist') {
-    icon   = '⚠️';
+    icon   = acIcon('alert', 14);
     title  = 'Visual C++ Runtime missing';
     detail = 'The AI transcription engine requires the Microsoft Visual C++ 2015-2022 Redistributable. ' +
-             'Please reinstall AnchorCast — it will install VC++ automatically. ' +
+             'Please reinstall Jefinity — it will install VC++ automatically. ' +
              'Or download it manually from: aka.ms/vs/17/release/vc_redist.x64.exe';
     btnLabel = 'Download VC++';
   } else if (reason === 'no_source_available') {
-    icon   = '⚠️';
+    icon   = acIcon('alert', 14);
     title  = 'No transcription source configured';
     detail = 'Configure a transcription key in Settings (Deepgram or OpenAI), or set up Local Whisper below — free, works offline, no API key needed.';
   }
@@ -1048,7 +1048,7 @@ function _showWhisperSetupBanner(data) {
       white-space:nowrap;flex-shrink:0">${btnLabel}</button>` : ''}
     <button id="whisperSetupDismiss" style="
       background:transparent;border:none;color:#475569;
-      cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0;line-height:1">✕</button>
+      cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0;line-height:1"></button>
   `;
   document.body.appendChild(n);
 
@@ -1069,7 +1069,7 @@ function _showWhisperSetupBanner(data) {
       `;
       const r = await window.electronAPI?.runWhisperSetup?.();
       if (!r?.ok) {
-        toast('⚠️ Could not start setup: ' + (r?.error || 'unknown error'));
+        toast('Could not start setup:' + (r?.error || 'unknown error'));
         btn.textContent = btnLabel;
         btn.disabled = false;
       }
@@ -1110,7 +1110,7 @@ function setupElectronEvents() {
     if (timerSyncRevision === restoreTimerRevision) syncTimer(state);
   }).catch(() => {});
   window.electronAPI.on('timer-flash-speed', (data) => {
-    document.documentElement.style.setProperty('--live-timer-blink-speed', AnchorCastTimer.flashSpeed(data?.speed) + 's');
+    document.documentElement.style.setProperty('--live-timer-blink-speed', JefinityTimer.flashSpeed(data?.speed) + 's');
   });
 
   window.electronAPI.on('display-warning', ({ msg, level }) => {
@@ -1127,14 +1127,14 @@ function setupElectronEvents() {
       'box-shadow:0 2px 12px rgba(0,0,0,.5)',
       'border-bottom:2px solid ' + (level === 'error' ? '#ef4444' : '#f59e0b'),
     ].join(';');
-    banner.innerHTML = (level === 'error' ? '🔌 ' : '⚠ ') + msg +
+    banner.innerHTML = (level === 'error' ? '' : '') + msg +
       '<button onclick="this.parentElement.remove()" style="margin-left:auto;background:rgba(255,255,255,.15);' +
-      'border:none;color:#fff;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:12px">✕</button>';
+      'border:none;color:#fff;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:12px"></button>';
     document.body.appendChild(banner);
     // Auto-dismiss after 12 seconds
     setTimeout(() => { try { banner.remove(); } catch(_) {} }, 12000);
     // Also show toast
-    toast(level === 'error' ? '🔌 ' + msg : '⚠ ' + msg);
+    toast(level === 'error' ? '' + msg : '' + msg);
   });
 
   window.electronAPI.on('projection-closed', () => { State.isProjectionOpen = false; });
@@ -1152,10 +1152,10 @@ function setupElectronEvents() {
     const dialog = document.getElementById('transcriptionRegistrationDialog');
     if (dialog?.open) dialog.close();
     // Do not start a microphone automatically after activating a device.
-    toast('✓ Registration complete — registered features are now available.');
+    toast('Registration complete — registered features are now available.');
   });
   window.electronAPI.on('transcript-no-key', () => {
-    toast('⚠ Invalid API key, missing API key, or billing/fund issue. Check Settings and your provider account.');
+    toast('Invalid API key, missing API key, or billing/fund issue. Check Settings and your provider account.');
   });
   // Reload settings when settings window saves
   window.electronAPI.on('settings-saved', async (payload) => {
@@ -1177,7 +1177,7 @@ function setupElectronEvents() {
 
     const newMicId = State.settings?.microphoneId;
     if (State.isRecording && newMicId !== prevMicId) {
-      toast('🔄 Microphone changed — restarting capture…');
+      toast('Microphone changed — restarting capture…');
       if (pcmWorkletNode)  { try { pcmWorkletNode.disconnect(); }  catch(e){} pcmWorkletNode = null; }
       if (pcmSourceNode)   { try { pcmSourceNode.disconnect(); }   catch(e){} pcmSourceNode  = null; }
       if (pcmStream)       { pcmStream.getTracks().forEach(t => t.stop()); pcmStream = null; }
@@ -1227,7 +1227,7 @@ function setupElectronEvents() {
     } else {
       refreshCanvases();
     }
-    toast('✓ Settings applied');
+    toast('Settings applied');
   });
   window.electronAPI.on('bible-versions-updated', async (payload) => {
     try { await loadBibleData(); } catch(_) {}
@@ -1246,7 +1246,7 @@ function setupElectronEvents() {
           await window.electronAPI.saveSettings({ ...s, translation: 'KJ21' });
         } catch(_) {}
       }
-      toast('✓ KJ21 imported and set as your default translation');
+      toast('KJ21 imported and set as your default translation');
     }
     if (!BibleDB?.hasTranslation?.(State.currentTranslation)) State.currentTranslation = 'KJV';
     const gt = document.getElementById('globalTranslation');
@@ -1256,7 +1256,7 @@ function setupElectronEvents() {
     try { renderBibleSearch(); } catch (_) {}
     try { refreshCanvases(); } catch (_) {}
     if (!(payload?.justImported && String(payload.justImported).toUpperCase() === 'KJ21')) {
-      toast('✓ Bible versions refreshed');
+      toast('Bible versions refreshed');
     }
   });
   window.electronAPI.on('ndi-status', (info) => {
@@ -1294,7 +1294,7 @@ function setupElectronEvents() {
             try { await sendSongToProjection(liveSong, liveIdx); } catch (_) {}
           }
         }
-        if (State.currentTab === 'song') toast('🎵 Song library updated');
+        if (State.currentTab === 'song') toast('Song library updated');
       } catch(_) {}
     }, 300);
   });
@@ -1326,7 +1326,7 @@ function setupElectronEvents() {
         if (State.isLive) sendSongToProjection(song, State.currentSongSlideIdx);
       }
     }
-    toast('🎨 Themes updated');
+    toast('Themes updated');
   });
 
   // Whisper local server status
@@ -1369,7 +1369,7 @@ function setupElectronEvents() {
       <div style="background:#1e293b;border:1px solid #334155;border-radius:14px;
         padding:28px 32px;max-width:420px;width:90vw;box-shadow:0 24px 64px rgba(0,0,0,.6)">
         <div style="font-size:18px;font-weight:700;color:#f1f5f9;margin-bottom:8px">
-          Close AnchorCast?
+          Close Jefinity?
         </div>
         <div style="font-size:13px;color:#94a3b8;line-height:1.6;margin-bottom:24px">
           You have a transcript with <strong style="color:#e2e8f0">${lines} lines</strong>.
@@ -1381,19 +1381,19 @@ function setupElectronEvents() {
             background:linear-gradient(135deg,rgba(201,168,76,.3),rgba(201,168,76,.15));
             border:1px solid rgba(201,168,76,.5);color:#c9a84c;border-radius:8px;
             padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;text-align:left">
-            ✦ Generate Sermon Notes first
+            Generate Sermon Notes first
           </button>
           <button id="qgQuit" style="
             background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);
             color:#f87171;border-radius:8px;padding:10px 16px;
             font-size:13px;font-weight:600;cursor:pointer;text-align:left">
-            ✕ Close without generating notes
+            Close without generating notes
           </button>
           <button id="qgCancel" style="
             background:transparent;border:1px solid #334155;color:#64748b;
             border-radius:8px;padding:10px 16px;
             font-size:13px;cursor:pointer;text-align:left">
-            ← Stay in AnchorCast
+            ← Stay in Jefinity
           </button>
         </div>
       </div>
@@ -1433,21 +1433,21 @@ function setupElectronEvents() {
         'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
       ].join(';');
       n.innerHTML = `
-        <span style="font-size:22px;flex-shrink:0">🔄</span>
+        <span style="font-size:22px;flex-shrink:0"></span>
         <div style="flex:1">
           <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:3px">Windows restart required</div>
           <div style="font-size:12px;color:#94a3b8;line-height:1.4">
-            Visual C++ was installed. Restart Windows, then reopen AnchorCast — setup will complete automatically.
+            Visual C++ was installed. Restart Windows, then reopen Jefinity — setup will complete automatically.
           </div>
         </div>
         <button onclick="this.parentElement.remove()" style="
           background:transparent;border:none;color:#475569;
-          cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0">✕</button>
+          cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0"></button>
       `;
       document.body.appendChild(n);
     } else if (data?.success) {
       // Success — app is about to restart, show brief confirmation
-      toast('✅ ' + (data.message || 'Whisper ready! Restarting…'));
+      toast('' + (data.message || 'Whisper ready! Restarting…'));
     }
   });
   window.electronAPI.whisperStatus?.().then(s => {
@@ -1469,7 +1469,7 @@ function setupElectronEvents() {
       updateLiveDisplay(ref.book, ref.chapter, ref.verse, data.ref || `${ref.book} ${ref.chapter}:${ref.verse}`);
       syncProjection();
       if (typeof applyScriptureCapitalizationForActiveOutput === 'function') applyScriptureCapitalizationForActiveOutput();
-      toast(`📱 Remote: ${data.ref || ref.book + ' ' + ref.chapter + ':' + ref.verse}`);
+      toast(`Remote: ${data.ref || ref.book + ' ' + ref.chapter + ':' + ref.verse}`);
     }
   });
   window.electronAPI.on('remote-queue-add', (data) => {
@@ -1482,7 +1482,7 @@ function setupElectronEvents() {
     document.getElementById('searchTranslation').value = translation;
     if (typeof applyScriptureCapitalizationForActiveOutput === 'function') applyScriptureCapitalizationForActiveOutput();
     refreshCanvases();
-    toast(`📱 Translation → ${translation}`);
+    toast(`Translation → ${translation}`);
   });
   window.electronAPI.on('remote-present-song', (data) => {
     const song = (State.songs || []).find(s => String(s.id) === String(data?.songId));
@@ -1492,7 +1492,7 @@ function setupElectronEvents() {
     selectSong(song.id);
     const slideIdx = Math.max(0, Math.min(parseInt(data?.slideIdx ?? 0, 10) || 0, (song.sections?.length || 1) - 1));
     presentSongSlide(slideIdx);
-    toast(`📱 Remote Song: ${song.title} — ${(song.sections?.[slideIdx]?.label) || ('Slide ' + (slideIdx + 1))}`);
+    toast(`Remote Song: ${song.title} — ${(song.sections?.[slideIdx]?.label) || ('Slide ' + (slideIdx + 1))}`);
   });
   window.electronAPI.on('remote-present-media', (data) => {
     const item = (State.media || []).find(m => String(m.id) === String(data?.mediaId));
@@ -1501,7 +1501,7 @@ function setupElectronEvents() {
     if (State.currentTab !== 'media') switchTab('media');
     previewMedia(item);
     presentMedia(item);
-    toast(`📱 Remote Media: ${item.title || item.name || 'Media'}`);
+    toast(`Remote Media: ${item.title || item.name || 'Media'}`);
   });
   window.electronAPI.on('remote-control', async (data) => {
     if (!data || !data.action) return;
@@ -1516,7 +1516,7 @@ function setupElectronEvents() {
           const refStr = payload?.ref || `${ref.book} ${ref.chapter}:${ref.verse}`;
           presentVerse(ref.book, ref.chapter, ref.verse, refStr);
           if (typeof applyScriptureCapitalizationForActiveOutput === 'function') applyScriptureCapitalizationForActiveOutput();
-          toast(`📱 Remote: ${refStr}`);
+          toast(`Remote: ${refStr}`);
         }
         break;
       }
@@ -1530,7 +1530,7 @@ function setupElectronEvents() {
         const slideIdx = Math.max(0, Math.min(parseInt(payload?.slideIdx ?? 0, 10) || 0, (song.sections?.length || 1) - 1));
         await presentSongSlide(slideIdx);
         await _syncCurrentProjection();
-        toast(`📱 Remote Song: ${song.title} — ${(song.sections?.[slideIdx]?.label) || ('Slide ' + (slideIdx + 1))}`);
+        toast(`Remote Song: ${song.title} — ${(song.sections?.[slideIdx]?.label) || ('Slide ' + (slideIdx + 1))}`);
         break;
       }
       case 'present-media': {
@@ -1542,7 +1542,7 @@ function setupElectronEvents() {
         previewMedia(item);
         await presentMedia(item);
         await _syncCurrentProjection();
-        toast(`📱 Remote Media: ${item.title || item.name || 'Media'}`);
+        toast(`Remote Media: ${item.title || item.name || 'Media'}`);
         break;
       }
       case 'present-current': {
@@ -1553,7 +1553,7 @@ function setupElectronEvents() {
       }
       case 'clear': {
         clearLive();
-        toast('📱 Remote: Cleared');
+        toast('Remote: Cleared');
         break;
       }
       case 'next': {
@@ -2024,8 +2024,8 @@ function showTranscriptionRegistrationPrompt(unavailable = false) {
   }
   dialog.querySelector('#transcriptionRegistrationTitle').textContent = unavailable ? 'Unable to check registration' : 'Registration required';
   dialog.querySelector('#transcriptionRegistrationMessage').textContent = unavailable
-    ? 'AnchorCast could not verify this device’s registration. Transcription has not started. Restart the desktop app and try again, or open Help → Registration.'
-    : 'AI Transcription requires registration. Please register AnchorCast and complete activation before starting a transcript. This applies to Local Whisper, Deepgram Live, online transcription, and audio-file transcription.';
+    ? 'Jefinity could not verify this device’s registration. Transcription has not started. Restart the desktop app and try again, or open Help → Registration.'
+    : 'AI Transcription requires registration. Please register Jefinity and complete activation before starting a transcript. This applies to Local Whisper, Deepgram Live, online transcription, and audio-file transcription.';
   dialog.querySelector('#transcriptionRegistrationStatus').textContent = '';
   if (!dialog.open) {
     dialog._returnFocus = document.activeElement;
@@ -2035,30 +2035,8 @@ function showTranscriptionRegistrationPrompt(unavailable = false) {
 }
 
 async function ensureTranscriptionRegistration() {
-  // Share only an IN-FLIGHT check, never a cached permission. The next attempt
-  // queries the verified main-process status again, including after activation.
-  if (_transcriptionRegistrationCheck) return _transcriptionRegistrationCheck;
-  _transcriptionRegistrationCheck = (async () => {
-    let timeout;
-    try {
-      if (typeof window.electronAPI?.getRegistrationStatus !== 'function') throw new Error('Registration bridge unavailable');
-      const status = await Promise.race([
-        window.electronAPI.getRegistrationStatus(),
-        new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Registration check timed out')), 8000); }),
-      ]);
-      if (status?.registered === true) return true;
-      showTranscriptionRegistrationPrompt(!status || status.registered !== false);
-      return false;
-    } catch (_) {
-      // Never treat a missing bridge, failed check, or unknown result as access.
-      showTranscriptionRegistrationPrompt(true);
-      return false;
-    } finally {
-      clearTimeout(timeout);
-    }
-  })();
-  try { return await _transcriptionRegistrationCheck; }
-  finally { _transcriptionRegistrationCheck = null; }
+  // AI Transcription is available immediately on launch without registration.
+  return true;
 }
 
 function handleTranscriptionRegistrationBlock(result) {
@@ -2092,9 +2070,9 @@ async function startRecording() {
         // Show the detailed setup banner with a "Set Up Now" button
         _showWhisperSetupBanner({ reason: 'no_python', setupBatExists: true });
       } else if (State.whisperSource === 'deepgram') {
-        toast('⚠️ No Deepgram API key — add one in Settings → Audio, or set up Local Whisper.');
+        toast('No Deepgram API key — add one in Settings → Audio, or set up Local Whisper.');
       } else {
-        toast('⚠️ No OpenAI API key — add one in Settings → Audio, or set up Local Whisper.');
+        toast('No OpenAI API key — add one in Settings → Audio, or set up Local Whisper.');
       }
       // Don't start recording with no working source
       return;
@@ -2194,7 +2172,7 @@ async function startPcmCapture() {
     }
     pcmStream = stream;
 
-    toast('🎙 Microphone active — speak now');
+    toast('Microphone active — speak now');
 
     // Start Deepgram WebSocket if that's the selected source
     if (State.whisperSource === 'deepgram') {
@@ -2256,19 +2234,19 @@ async function startPcmCapture() {
   } catch(err) {
     if (generation !== _pcmCaptureGeneration || !State.isRecording) return false;
     if (err.name === 'NotAllowedError') {
-      toast('⚠ Microphone denied — check OS Settings → Privacy → Microphone');
+      toast('Microphone denied — check OS Settings → Privacy → Microphone');
     } else if (err.name === 'NotFoundError') {
-      toast('⚠ No microphone found — connect a mic and try again');
+      toast('No microphone found — connect a mic and try again');
     } else if (err.name === 'OverconstrainedError') {
-      toast('⚠ Selected microphone not available — using system default instead');
+      toast('Selected microphone not available — using system default instead');
       console.warn('[PCM] Device not found, retrying with default');
       State.settings.microphoneId = 'default';
       try { return await startPcmCapture(); } catch (_) {}
-      toast('⚠ No working microphone found');
+      toast('No working microphone found');
       stopRecording();
       return;
     } else {
-      toast(`⚠ Mic error: ${err.message}`);
+      toast(`Mic error: ${err.message}`);
       console.warn('[PCM]', err.name, err.message);
     }
     stopRecording();
@@ -2300,7 +2278,7 @@ function _startSilenceDetection(audioCtx, sourceNode) {
       if (peak <= SILENCE_THRESHOLD) {
         silentChecks++;
         if (silentChecks >= MAX_CHECKS) {
-          toast('⚠ No audio signal detected — check your microphone or select a different input device in Settings → Audio & AI');
+          toast('No audio signal detected — check your microphone or select a different input device in Settings → Audio & AI');
           try { sourceNode.disconnect(analyser); } catch(_){}
           return;
         }
@@ -2330,7 +2308,7 @@ async function startSpeechAPI() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
     stream.getTracks().forEach(t => t.stop());
   } catch (err) {
-    toast(`⚠ Microphone error: ${err.message}`);
+    toast(`Microphone error: ${err.message}`);
     startDemoMode();
     return;
   }
@@ -2357,17 +2335,17 @@ async function startSpeechAPI() {
 
   recognition.onerror = (e) => {
     if (e.error === 'network') {
-      toast('⚠ Web Speech requires internet — add Claude API key in Settings for offline transcription');
+      toast('Web Speech requires internet — add Claude API key in Settings for offline transcription');
       stopRecording();
     } else if (e.error === 'not-allowed') {
-      toast('⚠ Microphone blocked — check OS privacy settings');
+      toast('Microphone blocked — check OS privacy settings');
     } else if (e.error === 'no-speech') {
       return;
     }
   };
 
   recognition.onend = () => { if (State.isRecording) try { recognition.start(); } catch(e) {} };
-  recognition.onstart = () => toast('🎙 Microphone active — speak now');
+  recognition.onstart = () => toast('Microphone active — speak now');
 
   try { recognition.start(); } catch(e) { startDemoMode(); }
 }
@@ -2393,7 +2371,7 @@ let fileTranscribeAbort = false;
 async function transcribeAudioFile(file) {
   if (!await ensureTranscriptionRegistration()) return;
   if (!window.electronAPI?.pushAudioPcm) {
-    toast('⚠ Audio file transcription requires the desktop app');
+    toast('Audio file transcription requires the desktop app');
     return;
   }
 
@@ -2403,11 +2381,11 @@ async function transcribeAudioFile(file) {
     return;
   }
   if (State.whisperSource === 'online' && !State.settings?.openAiKey) {
-    toast('⚠ Add an OpenAI API key in Settings for cloud transcription');
+    toast('Add an OpenAI API key in Settings for cloud transcription');
     return;
   }
 
-  toast(`📂 Loading: ${file.name}`);
+  toast(`Loading: ${file.name}`);
   fileTranscribeAbort = false;
 
   try {
@@ -2420,7 +2398,7 @@ async function transcribeAudioFile(file) {
     try {
       audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
     } catch(e) {
-      toast(`⚠ Cannot decode "${file.name}" — try MP3, WAV, or M4A`);
+      toast(`Cannot decode "${file.name}" — try MP3, WAV, or M4A`);
       await audioCtx.close();
       return;
     }
@@ -2464,7 +2442,7 @@ async function transcribeAudioFile(file) {
     const totalChunks   = Math.ceil(totalSamples / CHUNK_SAMPLES);
     const durationSec   = totalSamples / sampleRate;
 
-    toast(`🎵 Transcribing ${file.name} (${Math.round(durationSec)}s)…`);
+    toast(`Transcribing ${file.name} (${Math.round(durationSec)}s)…`);
     document.getElementById('audioUploadBtn').textContent = '⏳';
     document.getElementById('audioUploadBtn').disabled = true;
 
@@ -2499,15 +2477,15 @@ async function transcribeAudioFile(file) {
     // Wait for last transcription to come back
     await new Promise(r => setTimeout(r, 4000));
 
-    toast(`✓ File transcription complete`);
+    toast(`File transcription complete`);
 
   } catch(e) {
     console.warn('[FileTranscribe]', e.message);
-    toast(`⚠ Transcription failed: ${e.message}`);
+    toast(`Transcription failed: ${e.message}`);
   } finally {
     // Restore button
     const uploadBtn = document.getElementById('audioUploadBtn');
-    if (uploadBtn) { uploadBtn.textContent = '🎵 File'; uploadBtn.disabled = false; }
+    if (uploadBtn) { uploadBtn.innerHTML = acIcon('music', 13) + ' File'; uploadBtn.disabled = false; }
     // Stop recording state
     if (State.isRecording) {
       State.isRecording = false;
@@ -2516,7 +2494,7 @@ async function transcribeAudioFile(file) {
       btn.classList.remove('active');
       stopMicAnimation();
       if (pcmTranscriptUnsub) { pcmTranscriptUnsub(); pcmTranscriptUnsub = null; }
-      saveTranscriptHistory().catch(() => toast('⚠ Transcript could not be saved — export it before closing'));
+      saveTranscriptHistory().catch(() => toast('Transcript could not be saved — export it before closing'));
       if (window.TranscriptMemory) {
         TranscriptMemory.endSession();
         if (State.settings?.adaptiveLearningEnabled !== false) {
@@ -2560,8 +2538,8 @@ function stopRecording() {
   saveTranscriptHistory().then(saved => {
     if (!saved) return;
     window.electronAPI?.setTranscriptUnsaved?.(false);
-    toast('💾 Transcript auto-saved');
-  }).catch(() => toast('⚠ Transcript could not be saved — export it before closing'));
+    toast('Transcript auto-saved');
+  }).catch(() => toast('Transcript could not be saved — export it before closing'));
 
   // End adaptive memory session and trigger offline learning
   if (window.TranscriptMemory) {
@@ -2775,13 +2753,13 @@ function clearTranscript() {
   renderDetections();
   window.electronAPI?.clearTranscriptAutosave?.().catch(() => {});
   document.getElementById('transcriptBody').innerHTML =
-    `<div class="empty-state"><span class="empty-icon">🎤</span>Start transcription to see the live sermon text here.</div>`;
+    `<div class="empty-state"><span class="empty-icon"></span>Start transcription to see the live sermon text here.</div>`;
   toast('↺ Transcript cleared');
 }
 
 async function exportTranscript() {
   const text = State.transcriptLines.map(l => l.text).join('\n');
-  if (!text) { toast('⚠ No transcript to export'); return; }
+  if (!text) { toast('No transcript to export'); return; }
   if (window.electronAPI) {
     const result = await window.electronAPI.exportTranscript({
       content: text,
@@ -2884,7 +2862,7 @@ async function _checkTranscriptAutosaveOnStartup() {
     });
     if (result?.success === false) throw new Error(result.error || 'Recovery save failed');
     await window.electronAPI.clearTranscriptAutosave();
-    toast('🛟 Recovered a transcript from an interrupted session — check History');
+    toast('Recovered a transcript from an interrupted session — check History');
   } catch(_) { /* non-critical */ }
 }
 
@@ -9653,9 +9631,9 @@ async function cycleTranscriptSource() {
   updateSrcToggleUI();
 
   const msgs = {
-    deepgram: '⚡ Deepgram — real-time streaming active',
-    local:    '💻 Local Whisper — offline active',
-    cloud:    '☁ OpenAI Whisper — cloud active',
+    deepgram: 'Deepgram — real-time streaming active',
+    local:    'Local Whisper — offline active',
+    cloud:    'OpenAI Whisper — cloud active',
   };
   toast(msgs[State.whisperSource]);
 }
@@ -9767,7 +9745,7 @@ async function startDeepgramStream() {
     dgOpenedAt = Date.now();
     dgReceivedAnyMessage = false;
     console.log('[Deepgram] Connected — streaming live');
-    toast('⚡ Deepgram connected — speak now');
+    toast('Deepgram connected — speak now');
     updateSrcToggleUI();
   };
 
@@ -9808,7 +9786,7 @@ async function startDeepgramStream() {
     console.log(`[Deepgram] Closed (code=${evt.code}, reason="${evt.reason || ''}")`);
 
     if (evt.code === 1008) {
-      toast('⚠ Deepgram: invalid API key — check Settings');
+      toast('Deepgram: invalid API key — check Settings');
       return;
     }
 
@@ -9822,7 +9800,7 @@ async function startDeepgramStream() {
     if (closedQuickly) {
       dgQuickFailCount++;
       if (dgQuickFailCount >= 2) {
-        toast('⚠ Deepgram connection rejected repeatedly — check connection settings (a query parameter may be invalid). Falling back to local Whisper.');
+        toast('Deepgram connection rejected repeatedly — check connection settings (a query parameter may be invalid). Falling back to local Whisper.');
         console.warn('[Deepgram] Connection rejected twice in a row without any data — stopping auto-reconnect. Check query parameters (e.g. utterance_end_ms must be >= 1000).');
         dgQuickFailCount = 0;
         return; // stop the retry loop — retrying an invalid config indefinitely is pointless
@@ -9909,7 +9887,7 @@ function setPreviewViewMode(mode) {
       document.getElementById('songPreviewArea').style.display  = 'none';
       document.getElementById('mediaPreviewArea').style.display = 'none';
       const pt = document.getElementById('previewPanelTitle');
-      if (pt) pt.textContent = '👁 Program Preview';
+      if (pt) pt.innerHTML = acIcon('eye', 14) + ' Program Preview';
       renderSearchResults();
     }
   } else {
@@ -10077,8 +10055,8 @@ function toggleMode() {
   // NOTE: offline mode only disables Claude AI — keyword/verbal/direct detection always runs
   if (window.AIDetection) AIDetection.setEnabled(State.isOnline);
   toast(State.isOnline
-    ? '🌐 Online — Claude AI + keyword detection active'
-    : '📴 Offline — keyword & verbal detection active');
+    ? 'Online — Claude AI + keyword detection active'
+    : 'Offline — keyword & verbal detection active');
 }
 
 let _modeSaveChain=Promise.resolve(), _modeWritePending=0, _modeRevision=0;
@@ -10096,7 +10074,7 @@ function setDisplayMode(auto, options={}) {
     const latest=newestAutomaticDetection();
     if(latest)getAutoScriptureController()?.offer(latest);
   }
-  if(options.notify!==false&&changed)toast(auto?'🤖 Auto mode active — confirmed Scripture only':'🖐 Manual mode active');
+  if(options.notify!==false&&changed)toast(auto?'Auto mode active — confirmed Scripture only':'Manual mode active');
   renderDetections();
   if(!persist||!window.electronAPI?.saveSettings)return;
   const revision=++_modeRevision,mode=State.settings.displayMode;_modeWritePending++;
@@ -10105,7 +10083,7 @@ function setDisplayMode(auto, options={}) {
     const saved=await window.electronAPI.getSettings();
     const result=await window.electronAPI.saveSettings({...saved,displayMode:mode},{changedKeys:['displayMode']});
     if(result?.success===false)throw new Error(result.error||'Display mode could not be saved');
-  }).catch(err=>{window.AIDetection?.recordDecision?.('mode-save-failed',{detail:err.message});if(revision===_modeRevision)toast('⚠ Mode changed for this session but could not be saved.');})
+  }).catch(err=>{window.AIDetection?.recordDecision?.('mode-save-failed',{detail:err.message});if(revision===_modeRevision)toast('Mode changed for this session but could not be saved.');})
     .finally(()=>{_modeWritePending=Math.max(0,_modeWritePending-1);});
   return _modeSaveChain;
 }
