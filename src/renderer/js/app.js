@@ -1815,8 +1815,8 @@ async function openRemotePopover() {
 
   pop.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div style="font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold-bright);letter-spacing:1px">📱 Remote Control</div>
-      <button id="remotePopClose" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;line-height:1;padding:2px 4px">✕</button>
+      <div style="font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold-bright);letter-spacing:1px">Remote Control</div>
+      <button id="remotePopClose" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;line-height:1;padding:2px 4px"></button>
     </div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;background:var(--card);border-radius:7px;border:1px solid var(--border)">
@@ -1836,7 +1836,7 @@ async function openRemotePopover() {
         <button id="remoteCopyBtn" title="Copy URL" style="padding:4px 8px;background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:4px;color:var(--gold);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0">Copy</button>
       </div>
       <button id="remoteShareBtn" title="Copy shareable message for WhatsApp / SMS" style="width:100%;padding:7px 10px;background:var(--card);border:1px solid var(--border-lit);border-radius:6px;color:var(--text);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;transition:background .15s">
-        📋 Copy Link to Share via WhatsApp / SMS
+        Copy Link to Share via WhatsApp / SMS
       </button>
       <div style="font-size:10px;color:var(--text-dim);line-height:1.6">
         Port: <strong style="color:var(--text)">${data.port}</strong>
@@ -1857,7 +1857,7 @@ async function openRemotePopover() {
     </div>
 
     <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:10px;color:var(--text-dim)">
-      Change port in <a href="#" id="remoteOpenSettings" style="color:var(--gold);text-decoration:none">⚙ Settings → Audio tab</a>
+      Change port in <a href="#" id="remoteOpenSettings" style="color:var(--gold);text-decoration:none">Settings → Audio tab</a>
     </div>
   `;
 
@@ -1891,7 +1891,7 @@ async function openRemotePopover() {
       urlSection.style.display = on ? 'block' : 'none';
       offSection.style.display = on ? 'none' : 'block';
       updateRemoteBtn(result);
-      toast(on ? '📱 Remote control enabled' : '📵 Remote control disabled');
+      toast(on ? 'Remote control enabled' : 'Remote control disabled');
     } catch (error) { toast(error?.message || 'Could not change Remote Control.'); }
     finally { remoteToggleBusy=false; toggle.removeAttribute('aria-busy'); }
   });
@@ -1909,7 +1909,7 @@ async function openRemotePopover() {
       if (hint) hint.textContent = `IP: ${result.ip} — URL updated above`;
       State.remoteInfo = { ...State.remoteInfo, ip: result.ip };
       updateRemoteBtn({ ip: result.ip, port: data.port, disabled: false });
-      toast(`📶 Remote IP updated: ${result.ip}`);
+      toast(`Remote IP updated: ${result.ip}`);
     }
   });
 
@@ -1917,7 +1917,7 @@ async function openRemotePopover() {
   pop.querySelector('#remoteCopyBtn')?.addEventListener('click', () => {
     const currentUrl = pop.querySelector('#remoteUrlText')?.textContent || url;
     if (currentUrl && currentUrl !== '—') {
-      _copyToClipboardAnyContext(currentUrl, '📋 URL copied!');
+      _copyToClipboardAnyContext(currentUrl, 'URL copied!');
     }
   });
 
@@ -1925,10 +1925,10 @@ async function openRemotePopover() {
   pop.querySelector('#remoteShareBtn')?.addEventListener('click', () => {
     const currentUrl = pop.querySelector('#remoteUrlText')?.textContent || url;
     if (!currentUrl || currentUrl === '—') return;
-    const msg = `📱 AnchorCast Remote Control\n\nOpen this link on your phone or tablet to control the worship presentation:\n\n${currentUrl}\n\n(Make sure you're connected to the same WiFi network)`;
-    _copyToClipboardAnyContext(msg, '📋 Shareable message copied!', () => {
+    const msg = `Jefinity Remote Control\n\nOpen this link on your phone or tablet to control the worship presentation:\n\n${currentUrl}\n\n(Make sure you're connected to the same WiFi network)`;
+    _copyToClipboardAnyContext(msg, 'Shareable message copied!', () => {
       const btn = pop.querySelector('#remoteShareBtn');
-      if (btn) { btn.textContent = '✓ Copied! Paste in WhatsApp or SMS'; setTimeout(() => { btn.innerHTML = '📋 Copy Link to Share via WhatsApp / SMS'; }, 2000); }
+      if (btn) { btn.textContent = 'Copied! Paste in WhatsApp or SMS'; setTimeout(() => { btn.innerHTML = 'Copy Link to Share via WhatsApp / SMS'; }, 2000); }
     });
   });
 
