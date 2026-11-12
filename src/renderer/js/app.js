@@ -5137,7 +5137,7 @@ function toggleGoLive() {
     else if (State.currentTab === 'media' && State.currentMediaId != null) sendPreviewToLive();
     else if (State.currentTab === 'pres' && State.currentPresSlides?.length) sendPreviewToLive();
     else if (State.previewVerse) sendPreviewToLive();
-    toast('🔴 Now broadcasting LIVE');
+    toast('Now broadcasting LIVE');
   } else {
     // Going offline: blank the projection screen and Live Display
     State.liveVerse       = null;
@@ -5162,7 +5162,7 @@ function addToQueue(book, chapter, verse, ref) {
   }
   State.queue.push({ type: 'verse', book, chapter, verse, ref: safeRef });
   renderQueue();
-  toast(`📋 Added: ${safeRef}`);
+  toast(`Added: ${safeRef}`);
 }
 
 function addSongToQueue(songId, sectionIdx) {
@@ -5175,26 +5175,26 @@ function addSongToQueue(songId, sectionIdx) {
       toast(`"${song.title}" already in schedule`); return;
     }
     State.queue.push({ type: 'song', songId: song.id, songTitle: song.title, author: song.author || '' });
-    toast(`🎵 Added: ${song.title}`);
+    toast(`Added: ${song.title}`);
   } else {
     // Add a single slide — also one item
     const sec = song.sections?.[sectionIdx];
     if (!sec) return;
     State.queue.push({ type: 'song-slide', songId: song.id, sectionIdx, songTitle: song.title, sectionLabel: sec.label });
-    toast(`🎵 Added: ${song.title} — ${sec.label}`);
+    toast(`Added: ${song.title} — ${sec.label}`);
   }
   renderQueue();
 }
 
 function addPresentationToQueue(presId) {
   const pres = (State.presentations || []).find(p => String(p.id) === String(presId));
-  if (!pres) { toast('⚠ Presentation not found'); return; }
+  if (!pres) { toast('Presentation not found'); return; }
   if (State.queue.find(q => q.type === 'presentation' && String(q.presId) === String(presId))) {
     toast(`Already in schedule: ${pres.name}`); return;
   }
   State.queue.push({ type: 'presentation', presId: pres.id, name: pres.name, slideCount: pres.slideCount || (State.currentPresSlides?.length || 0) });
   renderQueue();
-  toast(`📋 Added: ${pres.name}`);
+  toast(`Added: ${pres.name}`);
 }
 
 function renderQueue() {
@@ -5238,7 +5238,7 @@ function renderQueue() {
           class="queue-section-input"
           onclick="event.stopPropagation()"
           onchange="updateSectionLabel(${i}, this.value)">
-        <button class="queue-section-remove" onclick="removeFromQueue(${i})" title="Remove section">✕</button>`;
+        <button class="queue-section-remove" onclick="removeFromQueue(${i})" title="Remove section"></button>`;
       _makeQueueItemDraggable(sec, i);
       _makeQueueDropTarget(sec, i);
       body.appendChild(sec);
@@ -5250,26 +5250,26 @@ function renderQueue() {
     let iconHtml, refText, previewText, typeLabel, typeClass;
 
     if (item.type === 'song') {
-      iconHtml   = '🎵'; typeLabel = 'Song'; typeClass = 'song';
+      iconHtml   = acIcon('music', 13); typeLabel = 'Song'; typeClass = 'song';
       refText    = item.songTitle || 'Song';
       previewText = item.author || '';
     } else if (item.type === 'song-slide') {
-      iconHtml   = '🎵'; typeLabel = 'Slide'; typeClass = 'song';
+      iconHtml   = acIcon('music', 13); typeLabel = 'Slide'; typeClass = 'song';
       refText    = item.songTitle || 'Song';
       previewText = item.sectionLabel || `Slide ${(item.sectionIdx||0)+1}`;
     } else if (item.type === 'media') {
-      iconHtml   = item.mediaType === 'video' ? '🎬' : (item.mediaType === 'audio' ? '🎵' : '🖼');
+      iconHtml   = item.mediaType === 'video' ? acIcon('film', 13) : (item.mediaType === 'audio' ? acIcon('music', 13) : acIcon('image', 13));
       typeLabel  = item.mediaType === 'video' ? 'Video' : (item.mediaType === 'audio' ? 'Audio' : 'Image');
       typeClass  = 'media';
       refText    = item.name || 'Media';
       previewText = '';
     } else if (item.type === 'presentation') {
-      iconHtml   = '📑'; typeLabel = 'Presentation'; typeClass = 'media';
+      iconHtml   = acIcon('file-text', 13); typeLabel = 'Presentation'; typeClass = 'media';
       refText    = item.name || 'Presentation';
       previewText = `${item.slideCount || 0} slides`;
     } else {
       // Bible verse
-      iconHtml   = '📖'; typeLabel = 'Verse'; typeClass = 'verse';
+      iconHtml   = acIcon('book-open', 13); typeLabel = 'Verse'; typeClass = 'verse';
       refText    = item.ref || '';
       const text = getVerseText(item.book, item.chapter, item.verse);
       previewText = (text || '').slice(0, 50) + (text?.length > 50 ? '…' : '');
@@ -5288,7 +5288,7 @@ function renderQueue() {
       </div>
       <div class="queue-actions">
         <button class="icon-btn play" style="width:20px;height:20px;font-size:9px" title="Present">▶</button>
-        <button class="icon-btn remove" style="width:20px;height:20px;font-size:9px" title="Remove">✕</button>
+        <button class="icon-btn remove" style="width:20px;height:20px;font-size:9px" title="Remove"></button>
       </div>`;
 
     div.querySelector('.icon-btn.play').addEventListener('click', (e) => {
@@ -5397,7 +5397,7 @@ function _makeQueueDropTarget(el, idx) {
     State.queue.splice(insertAt, 0, newItem);
     if (State.currentQueueIdx !== null && State.currentQueueIdx >= insertAt) State.currentQueueIdx++;
     renderQueue();
-    toast(`📋 Dropped: ${newItem.ref || newItem.songTitle || newItem.name}`);
+    toast(`Dropped: ${newItem.ref || newItem.songTitle || newItem.name}`);
   });
 }
 
@@ -5436,7 +5436,7 @@ function _makeQueueBodyDropTarget() {
     } else { return; }
     State.queue.push(newItem);
     renderQueue();
-    toast(`📋 Added: ${newItem.ref || newItem.songTitle || newItem.name}`);
+    toast(`Added: ${newItem.ref || newItem.songTitle || newItem.name}`);
   });
 }
 
@@ -5519,7 +5519,7 @@ function clearQueue() {
   renderQueue();
   State.scheduleName = null;
   updateScheduleNameBar();
-  toast('🗑 Schedule cleared');
+  toast('Schedule cleared');
 }
 
 
@@ -5554,8 +5554,8 @@ function _stepPreviewSlide(dir) {
     if (!song?.sections?.length) { toast('ℹ No song slides loaded'); return; }
     const current = State.currentSongSlideIdx ?? 0;
     const next = current + dir;
-    if (next < 0)                    { toast('🎵 First slide'); return; }
-    if (next >= song.sections.length){ toast('🎵 Last slide');  return; }
+    if (next < 0)                    { toast('First slide'); return; }
+    if (next >= song.sections.length){ toast('Last slide');  return; }
     navigateSongSlide(dir);
     return;
   }
@@ -5563,8 +5563,8 @@ function _stepPreviewSlide(dir) {
   if (State.currentTab === 'pres' && State.currentPresSlides?.length) {
     const current = State.currentPresSlideIdx ?? 0;
     const next = current + dir;
-    if (next < 0)                            { toast('📑 First slide'); return; }
-    if (next >= State.currentPresSlides.length){ toast('📑 Last slide');  return; }
+    if (next < 0)                            { toast('First slide'); return; }
+    if (next >= State.currentPresSlides.length){ toast('Last slide');  return; }
     navigatePresSlide(dir);
     return;
   }
@@ -5587,8 +5587,8 @@ function _stepPreviewSlide(dir) {
     }
 
     const next = idx + dir;
-    if (next < 0) { toast('📖 First slide'); return; }
-    if (next >= cards.length) { toast('📖 Last slide'); return; }
+    if (next < 0) { toast('First slide'); return; }
+    if (next >= cards.length) { toast('Last slide'); return; }
 
     const target = cards[next];
     if (!target) return;
@@ -5613,13 +5613,13 @@ function _stepPreviewSlide(dir) {
 
     presentVerse(State.currentBook, State.currentChapter, verse, ref, { parts, partIdx, silent: true });
     if (State.isLive) sendPreviewToLive();
-    toast(`📖 ${ref}${parts.length > 1 ? ` · ${partIdx + 1}/${parts.length}` : ''}`);
+    toast(`${ref}${parts.length > 1 ?` · ${partIdx + 1}/${parts.length}` : ''}`);
     return;
   }
   // --- MEDIA TAB: step to adjacent media item ---
   if (State.currentTab === 'media') {
     if (!moveMediaSelection(dir)) {
-      toast(dir > 0 ? '🎬 Last item' : '🎬 First item');
+      toast(dir > 0 ? 'Last item' : 'First item');
     }
   }
 }
@@ -5674,7 +5674,7 @@ function nextQueueItem() {
 
   const curPos  = realIdxs.indexOf(State.currentQueueIdx ?? -1);
   const nextPos = curPos + 1;
-  if (nextPos >= realIdxs.length) { toast('⚠ End of schedule'); return; }
+  if (nextPos >= realIdxs.length) { toast('End of schedule'); return; }
 
   const nextIdx = realIdxs[nextPos];
   presentQueueItem(State.queue[nextIdx], nextIdx);
@@ -5690,7 +5690,7 @@ function prevQueueItem() {
 
   const curPos  = realIdxs.indexOf(State.currentQueueIdx ?? -1);
   const prevPos = curPos <= 0 ? 0 : curPos - 1;
-  if (curPos <= 0 && State.currentQueueIdx !== null) { toast('⚠ Already at start'); return; }
+  if (curPos <= 0 && State.currentQueueIdx !== null) { toast('Already at start'); return; }
 
   // If nothing is active yet, start at first item
   const targetPos = curPos === -1 ? 0 : prevPos;
@@ -5705,7 +5705,7 @@ function updateScheduleNameBar() {
   const bar = document.getElementById('scheduleNameBar');
   if (!bar) return;
   if (State.scheduleName) {
-    bar.textContent = `📋 ${State.scheduleName}`;
+    bar.innerHTML = acIcon('clipboard', 13) + ' ' + esc(State.scheduleName);
     bar.style.display = '';
   } else {
     bar.style.display = 'none';
@@ -5717,7 +5717,7 @@ function updateScheduleNameBar() {
 // ── Save (Ctrl+S) — save to existing name, or prompt Save As if new ───────────
 async function saveSchedule() {
   if (!State.queue.filter(q => q.type !== 'section').length) {
-    toast('⚠ Schedule is empty'); return;
+    toast('Schedule is empty'); return;
   }
   if (State.scheduleName) {
     // Already has a name — overwrite silently
@@ -5725,11 +5725,11 @@ async function saveSchedule() {
       name: State.scheduleName, items: State.queue
     });
     if (result?.success) {
-      toast(`💾 Saved: "${State.scheduleName}"`);
+      toast(` Saved: "${State.scheduleName}"`);
       updateScheduleNameBar();
       console.log('[Schedule] Saved to', result.path || State.scheduleName);
     } else {
-      toast('⚠ Save failed — try Save As');
+      toast('Save failed — try Save As');
     }
   } else {
     saveScheduleAs();
@@ -5739,7 +5739,7 @@ async function saveSchedule() {
 // ── Save As — native Save dialog ──────────────────────────────────────────────
 async function saveScheduleAs() {
   if (!State.queue.filter(q => q.type !== 'section').length) {
-    toast('⚠ Schedule is empty'); return;
+    toast('Schedule is empty'); return;
   }
   if (!window.electronAPI?.saveScheduleAs) {
     // Browser fallback
@@ -5750,7 +5750,7 @@ async function saveScheduleAs() {
       download: `${name}.json`
     });
     a.click();
-    toast(`💾 Exported: "${name}.json"`);
+    toast(` Exported: "${name}.json"`);
     return;
   }
   const result = await window.electronAPI.saveScheduleAs({
@@ -5761,10 +5761,10 @@ async function saveScheduleAs() {
   if (result?.success) {
     State.scheduleName = result.name;
     updateScheduleNameBar();
-    toast(`💾 Saved: "${result.name}"`);
+    toast(` Saved: "${result.name}"`);
     console.log('[Schedule] Saved to', result.path || result.name);
   } else {
-    toast('⚠ Save failed: ' + (result?.error || 'unknown error'));
+    toast('Save failed:' + (result?.error || 'unknown error'));
   }
 }
 
@@ -5787,7 +5787,7 @@ function _doNewSchedule() {
   State.currentQueueIdx = null;
   renderQueue();
   updateScheduleNameBar();
-  toast('📋 New schedule');
+  toast('New schedule');
 }
 
 // Reusable lightweight confirm modal (avoids native confirm() which is blocked in Electron)
@@ -5831,7 +5831,7 @@ async function openSchedule() {
   if (result?.success) {
     _applyLoadedSchedule(result.schedule);
   } else {
-    toast('⚠ Could not open file: ' + (result?.error || 'unknown'));
+    toast('Could not open file:' + (result?.error || 'unknown'));
   }
 }
 
@@ -5853,9 +5853,9 @@ async function openLoadScheduleModal() {
   // Header
   const header = document.createElement('div');
   header.style.cssText = 'padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0';
-  header.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--text)">📂 Open Schedule</div>';
+  header.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--text)"> Open Schedule</div>';
   const closeX = document.createElement('button');
-  closeX.textContent = '✕';
+  closeX.innerHTML = acIcon('x', 13);
   closeX.style.cssText = 'background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;padding:2px 6px';
   closeX.onclick = () => modal.remove();
   header.appendChild(closeX);
@@ -5883,7 +5883,7 @@ async function openLoadScheduleModal() {
         <div style="font-size:10px;color:var(--text-dim);margin-top:2px">${itemCount} items${dateStr ? ' · ' + dateStr : ''}</div>`;
 
       const del = document.createElement('button');
-      del.textContent = '🗑';
+      del.innerHTML = acIcon('trash', 13);
       del.title = 'Delete this schedule';
       del.style.cssText = 'background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:4px;flex-shrink:0';
       del.onmouseenter = () => { del.style.color = 'var(--live)'; };
@@ -5905,7 +5905,7 @@ async function openLoadScheduleModal() {
   const foot = document.createElement('div');
   foot.style.cssText = 'padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0';
   const browseBtn = document.createElement('button');
-  browseBtn.textContent = '📂 Browse Files…';
+  browseBtn.innerHTML = acIcon('folder', 13) + ' Browse Files…';
   browseBtn.style.cssText = 'padding:6px 14px;background:rgba(201,168,76,.15);border:1px solid var(--gold-dim);border-radius:5px;color:var(--gold);font-size:11px;cursor:pointer;font-family:inherit';
   browseBtn.onclick = () => { openSchedule(); modal.remove(); };
   const cancelBtn = document.createElement('button');
@@ -5930,7 +5930,7 @@ function _scheduleModalSelectIdx(schedules, idx) {
 
 function loadScheduleObj(scheduleObj) {
   document.getElementById('scheduleModal')?.remove();
-  if (!scheduleObj?.items?.length) { toast('⚠ Empty schedule'); return; }
+  if (!scheduleObj?.items?.length) { toast('Empty schedule'); return; }
   if (State.queue.length > 0) {
     _confirmModal(
       `Replace current schedule with "${scheduleObj.name}"?`,
@@ -5951,7 +5951,7 @@ function _applyLoadedSchedule(scheduleObj) {
   renderQueue();
   updateScheduleNameBar();
   const count = State.queue.filter(q=>q.type!=='section').length;
-  toast(`📂 Loaded: "${scheduleObj.name}" — ${count} items`);
+  toast(` Loaded: "${scheduleObj.name}" — ${count} items`);
 }
 
 async function deleteScheduleFile(filename) {
@@ -5990,7 +5990,7 @@ function _wireMenuEvents() {
   window.electronAPI.on('menu-schedule-load-file', async (file) => {
     const result = await window.electronAPI.loadScheduleFile(file);
     if (result?.success) _applyLoadedSchedule(result.schedule);
-    else toast('⚠ Could not load: ' + (result?.error || file));
+    else toast('Could not load:' + (result?.error || file));
   });
 
   // ── Auto-updater events ──────────────────────────────────────────────────
