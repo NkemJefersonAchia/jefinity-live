@@ -1742,7 +1742,7 @@ function navigateSearchVerses(direction) {
 
     presentVerse(State.currentBook, State.currentChapter, verse, ref, { parts, partIdx });
     if (State.isLive) sendPreviewToLive();
-    toast(`👁 ${ref}${parts.length > 1 ? ` · ${partIdx+1}/${parts.length}` : ''}`);
+    toast(`${ref}${parts.length > 1 ?` · ${partIdx+1}/${parts.length}` : ''}`);
     return true;
 
   } else {
@@ -3121,7 +3121,7 @@ function clearDetections() {
   window.AIDetection?.clearPending?.();
   // Persist the independent log, not the emptied display list.
   if (State.isRecording) void _writeTranscriptAutosave();
-  toast('🗑 Panel cleared — transcript and detected-verse history preserved');
+  toast('Panel cleared — transcript and detected-verse history preserved');
 }
 
 function getTranscriptDetectionEvents() {
@@ -3143,7 +3143,7 @@ function getTranscriptDetectionEvents() {
 
 async function exportDetectionDiagnostics() {
   const report = window.AIDetection?.getDiagnostics?.();
-  if (!report) return toast('⚠ Detection diagnostics unavailable — apply the complete detection patch');
+  if (!report) return toast('Detection diagnostics unavailable — apply the complete detection patch');
   report.interfaceRevision = 'detection-global-order-v1.8.1-r2';
   report.panelOrdering = 'global-latest-accepted-activity-first';
   report.panelLayout = 'unified-timeline';
@@ -3160,7 +3160,7 @@ async function exportDetectionDiagnostics() {
   report.transcriptDetectionCount = (State.detectionHistory || []).length;
   report.detectionEvents = getTranscriptDetectionEvents();
   const content = JSON.stringify(report,null,2);
-  const defaultName = `AnchorCast-detection-diagnostics-${new Date().toISOString().slice(0,10)}.json`;
+  const defaultName = `Jefinity-detection-diagnostics-${new Date().toISOString().slice(0,10)}.json`;
   if (window.electronAPI?.exportFile) {
     const result = await window.electronAPI.exportFile({content,defaultName,filters:[{name:'JSON',extensions:['json']}]});
     if (result?.success) toast('↓ Detection diagnostics exported — review transcript excerpts before sharing');
@@ -3203,7 +3203,7 @@ function renderDetectionReviewList() {
   list.innerHTML = '';
   if (count) count.textContent = `${items.length} recorded matches`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon">🔮</span>No detections to review.</div>`;
+    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"></span>No detections to review.</div>`;
     return;
   }
   items.forEach(det => {
@@ -3261,7 +3261,7 @@ async function approveDetectionReview() {
   renderDetections();
   await persistDetectionFeedback(det, 'approve', true);
   selectDetectionReview(det.id);
-  toast('✓ Detection approved');
+  toast('Detection approved');
 }
 
 async function rejectDetectionReview() {
@@ -3287,7 +3287,7 @@ async function replaceDetectionReview() {
   if (!det) return;
   const nextRef = (document.getElementById('detectionReplaceRef')?.value || '').trim();
   const parsed = window.BibleDB?.parseReference ? window.BibleDB.parseReference(nextRef) : null;
-  if (!parsed) return toast('⚠ Enter a valid Bible reference');
+  if (!parsed) return toast('Enter a valid Bible reference');
   const verseText = window.BibleDB?.getVerse(parsed.book, parsed.chapter, parsed.verse || 1, State.currentTranslation) || window.BibleDB?.getVerse(parsed.book, parsed.chapter, parsed.verse || 1);
   det.book = parsed.book;
   det.chapter = parsed.chapter;
@@ -3301,14 +3301,14 @@ async function replaceDetectionReview() {
   await persistDetectionFeedback(det, 'replace', true);
   selectDetectionReview(det.id);
   renderDetections();
-  toast('✓ Detection replaced');
+  toast('Detection replaced');
 }
 
 async function teachDetectionPhrase() {
   const det = getDetectionReviewItem();
   if (!det) return;
   const phrase = (document.getElementById('detectionReviewSource')?.value || det.sourceText || '').trim();
-  if (!phrase) return toast('⚠ Add a source phrase first');
+  if (!phrase) return toast('Add a source phrase first');
   const res = await window.electronAPI?.saveDetectionPhrase?.({ phrase, ref: det.ref, type: det.type || 'learned', createdBy: 'user' });
   if (res?.success) {
     det.status = 'taught';
@@ -3316,9 +3316,9 @@ async function teachDetectionPhrase() {
     await persistDetectionFeedback(det, 'teach-phrase', true);
     await window.AIDetection?.reloadLearnedPhrases?.();
     selectDetectionReview(det.id);
-    toast('🧠 Phrase taught for offline detection');
+    toast('Phrase taught for offline detection');
   } else {
-    toast('⚠ Could not teach this phrase');
+    toast('Could not teach this phrase');
   }
 }
 
@@ -3421,7 +3421,7 @@ function buildVerseRangeHTML(book, chapter, startVerse, endVerse, ref) {
 function presentVerseRange(book, chapter, startVerse, endVerse, ref, options = {}) {
   if(options.origin!=='auto')cancelAutomaticScripture('operator-scripture-selection');
   const html = buildVerseRangeHTML(book, chapter, startVerse, endVerse, ref);
-  if (!html) { toast(`⚠ Verses not found: ${ref}`); return; }
+  if (!html) { toast(`Verses not found: ${ref}`); return; }
 
   const verses = buildVerseRangeText(book, chapter, startVerse, endVerse);
   const combinedText = verses.map(v => v.text).join('  ');
@@ -3450,7 +3450,7 @@ function presentVerseRange(book, chapter, startVerse, endVerse, ref, options = {
     if (State.isLive) _syncProjectionRange(book, chapter, startVerse, endVerse, ref, verses);
   }
 
-  if (!options.silent) toast(`👁 Preview: ${ref}`);
+  if (!options.silent) toast(`Preview: ${ref}`);
   try { _updatePreviewNavArrows(); } catch (_) {}
   if (State.isLive) setTimeout(_syncRemoteLiveState, 200);
 }
@@ -3710,13 +3710,13 @@ function _syncProjectionRange(book, chapter, startVerse, endVerse, ref, verses) 
 function presentVerse(book, chapter, verse, ref, options = {}) {
   if(options.origin!=='auto')cancelAutomaticScripture('operator-scripture-selection');
   const html = buildVerseHTML(book, chapter, verse, ref);
-  if (!html) { toast(`⚠ Verse not found: ${ref}`); return; }
+  if (!html) { toast(`Verse not found: ${ref}`); return; }
 
   State.previewVerse = { book, chapter, verse, ref };
 
   // Check if verse needs splitting for the current theme's text box
   const parts = (options.parts || _splitVerseForTheme(book, chapter, verse, ref)).filter(Boolean);
-  if (!parts.length) { toast(`⚠ Could not load verse text: ${ref}`); return; }  // FIX: guard empty parts
+  if (!parts.length) { toast(`Could not load verse text: ${ref}`); return; }  // FIX: guard empty parts
   const partIdx = Math.max(0, Math.min(options.partIdx || 0, Math.max(0, parts.length - 1)));
   State.versePartIdx  = partIdx;
   State.verseParts    = parts;
@@ -3740,7 +3740,7 @@ function presentVerse(book, chapter, verse, ref, options = {}) {
     if (State.isLive) syncProjection();
   }
 
-  if (!options.silent) toast(`👁 Preview: ${ref}${parts.length > 1 ? ` (${partIdx + 1}/${parts.length})` : ''}`);
+  if (!options.silent) toast(`Preview: ${ref}${parts.length > 1 ?` (${partIdx + 1}/${parts.length})` : ''}`);
   // Update Program Preview PREV/NEXT overlay arrow state
   try { _updatePreviewNavArrows(); } catch (_) {}
   if (State.isLive) setTimeout(_syncRemoteLiveState, 200);
@@ -3854,7 +3854,7 @@ function stepVersePart(delta, { syncLive = false } = {}) {
     updateLiveDisplay(State.liveVerse.book, State.liveVerse.chapter, State.liveVerse.verse, State.liveVerse.ref);
     if (State.isLive) syncProjection();
   }
-  toast(`📖 Part ${nextIdx + 1}/${parts.length}`);
+  toast(`Part ${nextIdx + 1}/${parts.length}`);
   return true;
 }
 
@@ -4681,7 +4681,7 @@ function sendPreviewToLive() {
     presentCurrentPresSlide();
     return;
   }
-  if (!State.previewVerse) { toast('⚠ Select a verse in Preview first'); return; }
+  if (!State.previewVerse) { toast('Select a verse in Preview first'); return; }
   if (!State.isLive) _setLiveOn();
   const { book, chapter, verse, ref, endVerse } = State.previewVerse;
   const canRange = endVerse && (State.settings || {}).scriptureShowCompletePassage;
@@ -4693,7 +4693,7 @@ function sendPreviewToLive() {
     updateLiveDisplay(book, chapter, verse, ref);
     syncProjection();
   }
-  toast(`📺 Live: ${ref}`);
+  toast(`Live: ${ref}`);
 }
 
 // Helper: turn live on and update UI — idempotent, single source of truth.
@@ -4798,7 +4798,7 @@ function clearLive() {
 
   if (window.electronAPI) window.electronAPI.clearProjection();
   else if (State.isProjectionOpen) _webPostRenderState('clear', null);
-  toast('✕ Live display cleared');
+  toast('Live display cleared');
   _syncRemoteLiveState();
 }
 
@@ -5051,7 +5051,7 @@ function remoteStepScripture(dir) {
       const ref = `${book} ${prevCh}:${v}`;
       _remotePresentVerse(book, prevCh, v, ref);
     } else {
-      toast(dir > 0 ? '📖 Last verse of the Bible book' : '📖 First verse');
+      toast(dir > 0 ? 'Last verse of the Bible book' : 'First verse');
     }
     return;
   }
@@ -5068,7 +5068,7 @@ function _remotePresentVerse(book, chapter, verse, ref) {
   State.currentChapter = chapter;
   updateLiveDisplay(book, chapter, verse, ref);
   if (State.isLive) syncProjection();
-  toast(`📖 ${ref}`);
+  toast(`${ref}`);
 }
 // ─────────────────────────────────────────────────────────────────────────────
 

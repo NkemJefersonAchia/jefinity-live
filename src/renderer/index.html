@@ -401,21 +401,21 @@
     <div class="col" id="col3" style="flex:1 1 0;min-width:200px">
       <div class="panel panel--top" id="previewPanel">
         <div class="panel-header">
-          <div class="panel-title" id="previewPanelTitle">👁 Program Preview</div>
+          <div class="panel-title" id="previewPanelTitle"><i data-icon="eye" data-size="14"></i> Program Preview</div>
           <div class="panel-actions">
             <!-- View mode toggle: List ⟷ Slides -->
             <div id="slideViewToggle" style="display:flex;border:1px solid var(--border-lit);border-radius:4px;overflow:hidden">
               <button id="viewListBtn" title="List view" onclick="setPreviewViewMode('list')"
-                style="padding:3px 6px;font-size:10px;background:var(--gold);color:#000;border:none;cursor:pointer;font-weight:700">☰</button>
+                style="padding:3px 6px;font-size:10px;background:var(--gold);color:#000;border:none;cursor:pointer;font-weight:700"><i data-icon="menu" data-size="13"></i></button>
               <button id="viewSlideBtn" title="Slide view" onclick="setPreviewViewMode('slides')"
                 style="padding:3px 6px;font-size:10px;background:transparent;color:var(--text-dim);border:none;cursor:pointer">⊞</button>
             </div>
             <button class="icon-btn gold" id="presentToLiveBtn" title="Send to Live (Enter)">▶</button>
-            <button class="icon-btn" id="overlayTextOnMediaToggle" title="Overlay scripture / songs on current media">🖼＋T Off</button>
-            <button class="icon-btn" id="overlaySongToggle" title="Song overlay on media">🎵+</button>
-            <button class="icon-btn" id="overlayScriptureToggle" title="Scripture overlay on media">✝+</button>
+            <button class="icon-btn" id="overlayTextOnMediaToggle" title="Overlay scripture / songs on current media"><i data-icon="image" data-size="13"></i> +T Off</button>
+            <button class="icon-btn" id="overlaySongToggle" title="Song overlay on media"><i data-icon="music" data-size="13"></i>+</button>
+            <button class="icon-btn" id="overlayScriptureToggle" title="Scripture overlay on media"><i data-icon="cross" data-size="13"></i>+</button>
             <button class="icon-btn" id="overlayLowerThirdToggle" title="Lower third overlay mode">▁T</button>
-            <button class="icon-btn" id="openPreviewFullBtn" title="Preview fullscreen">⛶</button>
+            <button class="icon-btn" id="openPreviewFullBtn" title="Preview fullscreen"><i data-icon="maximize" data-size="14"></i></button>
           </div>
         </div>
 
@@ -424,7 +424,7 @@
           <div class="verse-canvas" id="previewCanvas" data-theme="sanctuary">
             <div class="verse-bg"></div>
             <div class="verse-canvas-empty" id="previewEmpty">
-              <div class="cross">✝</div>
+              <div class="cross"><i data-icon="cross" data-size="28"></i></div>
               <div>No verse selected</div>
             </div>
             <div class="verse-display" id="previewDisplay" style="display:none"></div>
