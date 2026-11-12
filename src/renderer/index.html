@@ -741,17 +741,17 @@
     <div class="col" id="col4" style="flex:1 1 0;min-width:200px">
       <div class="panel panel--top" id="livePanel">
         <div class="panel-header">
-          <div class="panel-title">📺 Live Display</div>
+          <div class="panel-title"><i data-icon="tv" data-size="14"></i> Live Display</div>
           <div class="panel-actions">
             <!-- Timer controls -->
             <button class="icon-btn" id="timerBtn" title="Countdown timer" onclick="toggleTimerPopup()" style="font-size:11px;opacity:0.7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3l2 2"/><path d="M19 3l-2 2"/><line x1="12" y1="1" x2="12" y2="3"/></svg></button>
             <!-- Alerts -->
-            <button class="icon-btn" id="alertsBtn" title="Alerts" onclick="toggleAlertsPopup()" style="font-size:11px">🔔</button>
-            <button class="icon-btn" id="presetBtn" title="Presets" onclick="togglePresetPopup()" style="font-size:10px;font-weight:700;letter-spacing:.3px;opacity:0.7">☆</button>
+            <button class="icon-btn" id="alertsBtn" title="Alerts" onclick="toggleAlertsPopup()" style="font-size:11px"><i data-icon="bell" data-size="13"></i></button>
+            <button class="icon-btn" id="presetBtn" title="Presets" onclick="togglePresetPopup()" style="font-size:10px;font-weight:700;letter-spacing:.3px;opacity:0.7"><i data-icon="star" data-size="13"></i></button>
             <button class="icon-btn" id="logoOverlayBtn" title="Logo overlay" onclick="toggleLogoOverlayPopup()" style="font-size:10px;font-weight:700;letter-spacing:.3px">LOGO</button>
             <button class="icon-btn" id="bgLogoBtn" title="Show background" onclick="toggleBgLogo()" style="font-size:10px;font-weight:700;letter-spacing:.3px">BG</button>
-            <button class="icon-btn remove" id="clearLiveBtn" title="Blank screen (stays live — next content pushes instantly)">✕</button>
-            <button class="icon-btn" id="openLiveFullBtn" title="Fullscreen projection">⛶</button>
+            <button class="icon-btn remove" id="clearLiveBtn" title="Blank screen (stays live — next content pushes instantly)"><i data-icon="x" data-size="13"></i></button>
+            <button class="icon-btn" id="openLiveFullBtn" title="Fullscreen projection"><i data-icon="maximize" data-size="14"></i></button>
           </div>
         </div>
 
@@ -879,15 +879,15 @@
 
       <div class="panel panel--bot" id="detectionsPanel">
         <div class="panel-header">
-          <div class="panel-title">🤖 AI Detections</div>
+          <div class="panel-title"><i data-icon="sparkles" data-size="14"></i> AI Detections</div>
           <div class="panel-actions">
-            <button class="link-btn" id="reviewDetectionsBtn">📝 Review</button>
-            <button class="link-btn" id="clearDetectionsBtn">✕ Clear all</button>
+            <button class="link-btn" id="reviewDetectionsBtn"><i data-icon="history" data-size="14"></i> Review</button>
+            <button class="link-btn" id="clearDetectionsBtn"><i data-icon="x" data-size="12"></i> Clear all</button>
           </div>
         </div>
         <div class="panel-body" id="detectionsBody">
           <div class="empty-state" id="detectionsEmpty">
-            <span class="empty-icon">🔮</span>
+            <span class="empty-icon"><i data-icon="sparkles" data-size="22"></i></span>
             Detected verses appear here<br>automatically as the sermon<br>is transcribed.
           </div>
         </div>
@@ -931,8 +931,8 @@
 <div class="modal-overlay" id="timerOverlay">
   <div class="modal" style="max-width:480px">
     <div class="modal-header">
-      <div class="modal-title">⏱ Countdown Timer</div>
-      <button class="icon-btn remove" id="timerModalClose" onclick="closeModal('timerOverlay')">✕</button>
+      <div class="modal-title"><i data-icon="timer" data-size="14"></i> Countdown Timer</div>
+      <button class="icon-btn remove" id="timerModalClose" onclick="closeModal('timerOverlay')"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:18px 22px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
@@ -1406,8 +1406,8 @@
 <div class="modal-overlay" id="alertsOverlay">
   <div class="modal" style="width:480px">
     <div class="modal-header">
-      <div class="modal-title">🔔 Alerts</div>
-      <button class="icon-btn remove" onclick="closeModal('alertsOverlay')">✕</button>
+      <div class="modal-title"><i data-icon="bell" data-size="14"></i> Alerts</div>
+      <button class="icon-btn remove" onclick="closeModal('alertsOverlay')"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:16px 20px;display:flex;flex-direction:column;gap:16px">
       <div>
@@ -1439,6 +1439,7 @@
   </div>
 </div>
 
+<script src="js/icons.js"></script>
 <script src="js/feature-registration.js"></script>
 <script src="js/app.js"></script>
 <!-- ── CONTEXT MENU (right-click on presentation library) ─────────────── -->

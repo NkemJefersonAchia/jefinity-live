@@ -6950,14 +6950,14 @@ function _syncLiveTimerVisibility(state) {
     return;
   }
   _liveTimerStateRevision++;
-  _liveTimerProjectionVisible = AnchorCastTimer.projectionIsVisible(state);
+  _liveTimerProjectionVisible = JefinityTimer.projectionIsVisible(state);
   _updateTimerProjectionControls();
 }
 
 async function toggleProjectionTimerVisibility() {
   if (!_liveTimerRunning || _liveTimerVisibilityPending) return;
   if (!window.electronAPI?.setTimerProjectionVisible) {
-    toast('⚠ Timer visibility is unavailable. Apply both preloads and restart AnchorCast.');
+    toast('Timer visibility is unavailable. Apply both preloads and restart Jefinity.');
     return;
   }
   _liveTimerVisibilityPending = true;
@@ -6968,9 +6968,9 @@ async function toggleProjectionTimerVisibility() {
       visible: !_liveTimerProjectionVisible, expectedStartedAt: _liveTimerStartedAt
     });
     if (requestRevision === _liveTimerStateRevision && result?.state) _syncLiveTimerVisibility(result.state);
-    if (!result?.success) toast('⚠ ' + (result?.error || 'Could not change timer visibility.'));
+    if (!result?.success) toast('' + (result?.error || 'Could not change timer visibility.'));
   } catch (error) {
-    toast('⚠ Could not change timer visibility. Please try again.');
+    toast('Could not change timer visibility. Please try again.');
   } finally {
     _liveTimerVisibilityPending = false;
     _updateTimerProjectionControls();
@@ -6979,14 +6979,14 @@ async function toggleProjectionTimerVisibility() {
 
 function _startLiveTimerDisplay(seconds, mode, label, state = null) {
   _stopLiveTimerDisplay();
-  _liveTimerMode = AnchorCastTimer.normalizeMode(mode);
+  _liveTimerMode = JefinityTimer.normalizeMode(mode);
   _liveTimerRunning = true;
-  _liveTimerProjectionVisible = AnchorCastTimer.projectionIsVisible(state);
+  _liveTimerProjectionVisible = JefinityTimer.projectionIsVisible(state);
   _liveTimerStartedAt = state?.startedAt ?? null;
-  _liveTimerWarnSecs = AnchorCastTimer.warningSeconds(seconds);
-  _liveTimerEnd = AnchorCastTimer.baseline(state || { seconds, mode: _liveTimerMode });
+  _liveTimerWarnSecs = JefinityTimer.warningSeconds(seconds);
+  _liveTimerEnd = JefinityTimer.baseline(state || { seconds, mode: _liveTimerMode });
   if (state?.position) _timerPosition = state.position;
-  const speed = AnchorCastTimer.flashSpeed(state?.data?.flashSpeed ?? state?.flashSpeed);
+  const speed = JefinityTimer.flashSpeed(state?.data?.flashSpeed ?? state?.flashSpeed);
   document.documentElement.style.setProperty('--live-timer-blink-speed', speed + 's');
 
   // Use the permanent liveTimerLayer overlay — mirrors projection's timerLayer
@@ -7045,7 +7045,7 @@ function _startLiveTimerDisplay(seconds, mode, label, state = null) {
   }
 
   function tick() {
-    const frame = AnchorCastTimer.frame(_liveTimerEnd, _liveTimerMode, _liveTimerWarnSecs);
+    const frame = JefinityTimer.frame(_liveTimerEnd, _liveTimerMode, _liveTimerWarnSecs);
     const disp = document.getElementById('_ltimerDisp');
     if (!disp) { clearInterval(_liveTimerInterval); return; }
     disp.textContent = frame.text;
@@ -7102,19 +7102,19 @@ async function startProjectionTimer() {
   const label   = document.getElementById(inlineOpen ? 'timerInlineLabel' : 'timerLabelInput')?.value || '';
   const seconds = minutes * 60;
   if (!window.electronAPI?.showTimer) {
-    toast('⚠ Timer service is unavailable.');
+    toast('Timer service is unavailable.');
     return;
   }
   try {
     const result = await window.electronAPI.showTimer({ mode, seconds, label, scale: _timerScale, position: _timerPosition });
     if (result?.error || result?.success === false || result?.projected === false) {
-      toast('⚠ ' + (result.error || 'Open Projection first, then start the timer.'));
+      toast('' + (result.error || 'Open Projection first, then start the timer.'));
       return;
     }
     _startLiveTimerDisplay(seconds, mode, label, result?.state);
     toast(`⏱ Timer started: ${minutes}min ${mode}`);
   } catch (error) {
-    toast('⚠ Could not start timer: ' + (error?.message || 'Please try again.'));
+    toast('Could not start timer:' + (error?.message || 'Please try again.'));
   }
 }
 
@@ -7193,7 +7193,7 @@ async function sendNurseryAlert(source) {
     if (_nurseryAlertTimer) { clearTimeout(_nurseryAlertTimer); _nurseryAlertTimer = null; }
     const payload = { type: 'nursery', text, ...cfg.nursery };
     if (window.electronAPI) await window.electronAPI.showAlert(payload);
-    toast(`🔔 Nursery: "${text.slice(0,30)}"`);
+    toast(` Nursery: "${text.slice(0,30)}"`);
     if (cfg.nursery.autoRemove) {
       _nurseryAlertTimer = setTimeout(() => { clearNurseryAlert(); }, cfg.nursery.autoRemoveTime * 1000);
     }
