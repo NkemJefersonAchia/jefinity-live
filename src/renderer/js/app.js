@@ -5994,7 +5994,7 @@ function _wireMenuEvents() {
   });
 
   // ── Auto-updater events ──────────────────────────────────────────────────
-  window.electronAPI.on('update-checking', () => toast('🔍 Checking for updates…'));
+  window.electronAPI.on('update-checking', () => toast('Checking for updates…'));
   window.electronAPI.on('update-available-mac', (info) => _showMacUpdateBanner(info.version, info.downloadUrl));
   window.electronAPI.on('update-available', (info) => _showUpdateBanner(info.version));
   window.electronAPI.on('update-downloaded', (info) => _showUpdateReadyBanner(info.version));
@@ -6012,7 +6012,7 @@ function _showMacUpdateBanner(version, downloadUrl) {
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
   banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #d4af37;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:500px;`;
-  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Click Download to get the latest version.</div></div><button onclick="window.electronAPI?.openExternal?.('${downloadUrl}')" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px">✕</button>`;
+  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Click Download to get the latest version.</div></div><button onclick="window.electronAPI?.openExternal?.('${downloadUrl}')" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6022,7 +6022,7 @@ function _showUpdateBanner(version) {
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
   banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #d4af37;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:520px;`;
-  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div id="updateProgressLabel" style="font-size:11px;color:#9aa4c7;margin-top:2px">A new version of AnchorCast is ready.</div><div style="background:#0d1422;border-radius:4px;height:4px;margin-top:6px;overflow:hidden;display:none" id="updateProgressWrap"><div id="updateProgressBar" style="height:100%;background:#d4af37;width:0%;transition:width .3s"></div></div></div><button id="updateDownloadBtn" onclick="_startUpdateDownload()" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px">✕</button>`;
+  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div id="updateProgressLabel" style="font-size:11px;color:#9aa4c7;margin-top:2px">A new version of Jefinity is ready.</div><div style="background:#0d1422;border-radius:4px;height:4px;margin-top:6px;overflow:hidden;display:none" id="updateProgressWrap"><div id="updateProgressBar" style="height:100%;background:#d4af37;width:0%;transition:width .3s"></div></div></div><button id="updateDownloadBtn" onclick="_startUpdateDownload()" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6042,7 +6042,7 @@ function _showUpdateReadyBanner(version) {
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
   banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #2ecc71;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:500px;`;
-  banner.innerHTML = `<div style="font-size:20px">✅</div><div style="flex:1"><div style="font-weight:700;color:#2ecc71;font-size:13px">v${version} Ready to Install</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Restart AnchorCast to apply the update.</div></div><button onclick="window.electronAPI?.updaterInstallNow?.()" style="background:#2ecc71;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">Restart & Install</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px">✕</button>`;
+  banner.innerHTML = `<div style="font-size:20px"></div><div style="flex:1"><div style="font-weight:700;color:#2ecc71;font-size:13px">v${version} Ready to Install</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Restart Jefinity to apply the update.</div></div><button onclick="window.electronAPI?.updaterInstallNow?.()" style="background:#2ecc71;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">Restart & Install</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6061,9 +6061,9 @@ async function _checkPendingScheduleLaunch(retries = 8) {
     const result = await window.electronAPI.loadScheduleFile(file);
     if (result?.success) {
       _applyLoadedSchedule(result.schedule);
-      toast(`📂 Loaded schedule: ${result.schedule?.name || ''}`.trim());
+      toast(` Loaded schedule: ${result.schedule?.name || ''}`.trim());
     } else {
-      toast('⚠ Could not load startup schedule: ' + (result?.error || file));
+      toast('Could not load startup schedule:' + (result?.error || file));
     }
   } catch (_) {
     if (retries > 0) setTimeout(() => _checkPendingScheduleLaunch(retries - 1), 250);
@@ -6262,7 +6262,7 @@ function switchTab(tab) {
     input.value = '';
     if (tab === 'book') renderSearchResults();
     else document.getElementById('searchResults').innerHTML =
-      `<div class="empty-state"><span class="empty-icon">🔍</span>Type a topic or phrase and press Enter.<br>e.g. "God's love", "strength", "salvation"</div>`;
+      `<div class="empty-state"><span class="empty-icon"></span>Type a topic or phrase and press Enter.<br>e.g. "God's love", "strength", "salvation"</div>`;
     refreshThemeSwatches();
   } else if (isSong) {
     loadSongs();
@@ -6351,7 +6351,7 @@ function _clearPreviewPanel(tab) {
   }
   // Update panel title
   const pt = document.getElementById('previewPanelTitle');
-  if (pt) pt.textContent = tab === 'theme' ? '🎨 Theme Preview' : '👁 Program Preview';
+  if (pt) pt.innerHTML = tab === 'theme' ? acIcon('palette', 14) + ' Theme Preview' : acIcon('eye', 14) + ' Program Preview';
 }
 
 // ─── SONGS ENGINE ─────────────────────────────────────────────────────────────
@@ -6407,8 +6407,8 @@ function renderSongList(filter = '') {
     if (empty) {
       empty.style.display = '';
       empty.innerHTML = filter
-        ? `<span class="empty-icon">🔍</span>No songs match "<strong>${escapeHtml(filter)}</strong>"`
-        : `<span class="empty-icon">🎵</span>No songs yet.<br>Click <strong>+ New</strong> or open<br><strong>🎵 Songs</strong> in the toolbar.`;
+        ? `<span class="empty-icon"></span>No songs match "<strong>${escapeHtml(filter)}</strong>"`
+        : `<span class="empty-icon"></span>No songs yet.<br>Click <strong>+ New</strong> or open<br><strong>Songs</strong> in the toolbar.`;
     }
     return;
   }
@@ -6423,9 +6423,9 @@ function renderSongList(filter = '') {
         <div class="song-item-meta">${escapeHtml(s.author || '')}${s.author ? ' · ' : ''}${slides} slide${slides !== 1 ? 's' : ''}</div>
       </div>
       <div class="song-item-actions">
-        <button class="song-item-btn" data-action="schedule" title="Add all slides to Schedule">+📋</button>
-        <button class="song-item-btn" data-action="edit" title="Edit song">✏</button>
-        <button class="song-item-btn" data-action="delete" title="Delete song" style="color:var(--live);border-color:rgba(224,82,82,.3)">🗑</button>
+        <button class="song-item-btn" data-action="schedule" title="Add all slides to Schedule">+</button>
+        <button class="song-item-btn" data-action="edit" title="Edit song"></button>
+        <button class="song-item-btn" data-action="delete" title="Delete song" style="color:var(--live);border-color:rgba(224,82,82,.3)"></button>
       </div>
     </div>`;
   }).join('');
@@ -6478,14 +6478,14 @@ function _songListContextHandler(e) {
   `;
 
   const menuItems = [
-    { icon: '✏', label: 'Edit song', action: () => {
+    { icon: acIcon('edit', 13), label: 'Edit song', action: () => {
         if (window.electronAPI) window.electronAPI.openSongManager({ songId: song.id });
         else selectSong(song.id);
       }
     },
-    { icon: '+📋', label: 'Add all slides to Schedule', action: () => addSongToQueue(song.id) },
+    { icon: acIcon('clipboard', 13), label: 'Add all slides to Schedule', action: () => addSongToQueue(song.id) },
     { separator: true },
-    { icon: '🗑', label: 'Delete song', danger: true, action: () => deleteSong(song.id) },
+    { icon: acIcon('trash', 13), label: 'Delete song', danger: true, action: () => deleteSong(song.id) },
   ];
 
   for (const mi of menuItems) {
@@ -6534,7 +6534,7 @@ function deleteSong(songId) {
     if (window.electronAPI?.saveSongs) await window.electronAPI.saveSongs(State.songs);
     renderSongList();
     renderQueue();
-    toast(`🗑 Deleted: "${song.title}"`);
+    toast(` Deleted: "${song.title}"`);
   });
 }
 
@@ -6563,7 +6563,7 @@ function selectSong(id) {
 
   // Update panel title
   const pt = document.getElementById('previewPanelTitle');
-  if (pt) pt.textContent = '🎵 Song Slides';
+  if (pt) pt.innerHTML = acIcon('music', 14) + ' Song Slides';
 
   renderSongSlides();
 }
@@ -6579,7 +6579,7 @@ function backToVersePreview() {
   const vpa = document.getElementById('versePreviewArea');
   if (vpa) { vpa.style.display = 'flex'; vpa.style.flex = '1'; vpa.style.minHeight = '0'; }
   const pt = document.getElementById('previewPanelTitle');
-  if (pt) pt.textContent = '👁 Program Preview';
+  if (pt) pt.innerHTML = acIcon('eye', 14) + ' Program Preview';
   renderSongList(document.getElementById('songSearchInput')?.value || '');
 }
 
@@ -6599,7 +6599,7 @@ function renderSongSlides() {
   const song = (State.songs || []).find(s => String(s.id) === String(State.currentSongId));
   if (!song || !song.sections?.length) {
     body.innerHTML = `<div class="empty-state" style="font-size:11px">
-      No slides yet.<br>Click <strong>✏ Edit</strong> to add lyrics.
+      No slides yet.<br>Click <strong> Edit</strong> to add lyrics.
     </div>`;
     return;
   }
@@ -6624,7 +6624,7 @@ function renderSongSlides() {
       </div>
       <div class="song-slide-actions">
         <button class="slide-action-btn live" data-action="live" title="Send Live">▶</button>
-        <button class="slide-action-btn sched" data-action="sched" title="Add to Schedule">+📋</button>
+        <button class="slide-action-btn sched" data-action="sched" title="Add to Schedule">+</button>
       </div>
     </div>`;
   }).join('');
@@ -6698,10 +6698,10 @@ async function presentSongSlide(idx) {
 
   if (State.isLive) {
     await sendSongToProjection(song, idx);
-    toast(`🎵 ${song.title} — ${sec.label || 'Slide ' + (idx + 1)}`);
+    toast(`${song.title} — ${sec.label || 'Slide ' + (idx + 1)}`);
   } else {
     if (window.electronAPI?.clearProjection) window.electronAPI.clearProjection();
-    toast(`🎵 Preview only — ${song.title} — ${sec.label || 'Slide ' + (idx + 1)}`);
+    toast(`Preview only — ${song.title} — ${sec.label || 'Slide ' + (idx + 1)}`);
   }
   setTimeout(_syncRemoteLiveState, 200);
 }

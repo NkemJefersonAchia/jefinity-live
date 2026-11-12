@@ -470,9 +470,9 @@
               <div id="songPreviewMeta" style="font-size:10px;color:var(--text-dim)"></div>
             </div>
             <button class="btn-sm" style="font-size:10px;padding:3px 8px" title="Add all slides to Schedule"
-              onclick="addSongToQueue(State.currentSongId)">+📋 Schedule</button>
+              onclick="addSongToQueue(State.currentSongId)">+<i data-icon="clipboard" data-size="14"></i> Schedule</button>
             <button class="btn-sm" style="font-size:10px;padding:3px 8px" title="Edit in Song Manager"
-              onclick="if(window.electronAPI)window.electronAPI.openSongManager({songId:State.currentSongId});else openSongManager()">✏ Edit</button>
+              onclick="if(window.electronAPI)window.electronAPI.openSongManager({songId:State.currentSongId});else openSongManager()"><i data-icon="edit" data-size="12"></i> Edit</button>
           </div>
           <!-- Numbered slide rows — click = preview, double-click = go live -->
           <div id="songSlidesList" style="flex:1;height:0;overflow-y:scroll;padding:0">
@@ -582,8 +582,8 @@
           </div>
           <div class="panel-body" id="songListBody" style="flex:1;height:0;overflow-y:scroll;padding:0">
             <div class="empty-state" id="songListEmpty">
-              <span class="empty-icon">🎵</span>
-              No songs yet.<br>Click <strong>+ New</strong> or <strong>🎵 Songs</strong><br>in the toolbar to add songs.
+              <span class="empty-icon"><i data-icon="music" data-size="22"></i></span>
+              No songs yet.<br>Click <strong>+ New</strong> or <strong><i data-icon="music" data-size="14"></i> Songs</strong><br>in the toolbar to add songs.
             </div>
           </div>
         </div>
@@ -622,13 +622,13 @@
                 <span class="media-cat-icon">⊞</span><span class="media-cat-label">All</span>
               </div>
               <div class="media-cat" data-cat="video"  onclick="setMediaCategory('video')">
-                <span class="media-cat-icon">🎬</span><span class="media-cat-label">Videos</span>
+                <span class="media-cat-icon"><i data-icon="film" data-size="13"></i></span><span class="media-cat-label">Videos</span>
               </div>
               <div class="media-cat" data-cat="image"  onclick="setMediaCategory('image')">
-                <span class="media-cat-icon">🖼</span><span class="media-cat-label">Images</span>
+                <span class="media-cat-icon"><i data-icon="image" data-size="16"></i></span><span class="media-cat-label">Images</span>
               </div>
               <div class="media-cat" data-cat="audio"  onclick="setMediaCategory('audio')">
-                <span class="media-cat-icon">🎵</span><span class="media-cat-label">Audio</span>
+                <span class="media-cat-icon"><i data-icon="music" data-size="16"></i></span><span class="media-cat-label">Audio</span>
               </div>
             </div>
 
@@ -646,7 +646,7 @@
               <!-- Scrollable list -->
               <div id="mediaList" style="flex:1;overflow-y:auto">
                 <div class="empty-state" id="mediaEmpty">
-                  <span class="empty-icon">🖼</span>
+                  <span class="empty-icon"><i data-icon="image" data-size="22"></i></span>
                   No media yet.<br>Click <strong>+ Import</strong> to add<br>images or videos.
                 </div>
               </div>
