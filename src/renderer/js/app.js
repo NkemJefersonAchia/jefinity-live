@@ -8463,7 +8463,7 @@ async function loadPresentations() {
     if(State.currentPresId!=null && State.presentations.some(p=>p.id===String(State.currentPresId))) {
       await selectPresentation(State.currentPresId);
     }
-  } catch(e) {toast('⚠ Could not load presentations: '+e.message);}
+  } catch(e) {toast('Could not load presentations:'+e.message);}
 }
 
 function renderPresLibStrip(filter = '') {
@@ -8517,9 +8517,9 @@ function renderPresLibStrip(filter = '') {
       </div>
       <div style="display:flex;gap:3px;flex-shrink:0">
         <button class="btn-sm" data-pres-action="edit"
-          style="font-size:9px;padding:2px 5px" title="Edit">✏</button>
+          style="font-size:9px;padding:2px 5px" title="Edit"></button>
         <button class="btn-sm" data-pres-action="delete"
-          style="font-size:9px;padding:2px 5px;color:var(--live);border-color:rgba(224,82,82,.3)" title="Delete">🗑</button>
+          style="font-size:9px;padding:2px 5px;color:var(--live);border-color:rgba(224,82,82,.3)" title="Delete"></button>
       </div>`;
 
     row.querySelector('[data-pres-action=edit]')?.addEventListener('click',e=>{e.stopPropagation();_editPres(pres.id);});
@@ -8576,12 +8576,12 @@ async function selectPresentation(id) {
     // Make the target visible BEFORE measuring/rendering custom slide objects.
     if(slides.length)previewPresSlide(0);
     renderPresLibStrip(document.getElementById('presSearchInput')?.value||'');
-    if(PresentationData.hasTemporaryImages(pres))toast('⚠ This older deck contains temporary images. Re-select those images in the editor; text and other slides are preserved.');
+    if(PresentationData.hasTemporaryImages(pres))toast('This older deck contains temporary images. Re-select those images in the editor; text and other slides are preserved.');
   } catch(e) {
     if(token!==_presentationSelectionToken)return;
     State.currentPresSlides=[];
     _showPresPreviewArea({...pres,_loadError:e.message});
-    toast('⚠ '+e.message);
+    toast(''+e.message);
   }
 }
 
@@ -8898,7 +8898,7 @@ async function presentPresSlide(idx, { silent = false } = {}) {
       _webPostRenderState('created-slide', { slide: slide.slide || {} });
     }
   }
-  if (!silent) toast(`📑 Slide ${idx + 1} of ${(State.currentPresSlides || []).length}`);
+  if (!silent) toast(`Slide ${idx + 1} of ${(State.currentPresSlides || []).length}`);
 }
 
 function presentCurrentPresSlide() {
@@ -8974,8 +8974,8 @@ function _wirePresEditorSaved() {
       if(idx>=0)State.presentations[idx]=pres;else State.presentations.unshift(pres);
       State.currentPresId=pres.id;
       if(document.getElementById('presLibContent')?.style.display!=='none')await selectPresentation(pres.id);
-      renderPresLibStrip();toast('💾 Saved: "'+pres.name+'"');
-    }catch(e){toast('⚠ Presentation save failed: '+e.message);}
+      renderPresLibStrip();toast(' Saved: "'+pres.name+'"');
+    }catch(e){toast('Presentation save failed:'+e.message);}
   });
 }
 
@@ -9033,7 +9033,7 @@ async function importPresentation(pptxOnly = false) {
     overlay.innerHTML = `
       <div style="text-align:center;padding:30px 40px;background:var(--panel);border-radius:10px;
         border:1px solid var(--border-lit);min-width:280px">
-        <div style="font-size:28px;margin-bottom:12px">📑</div>
+        <div style="font-size:28px;margin-bottom:12px"></div>
         <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">
           Importing ${escapeHtml(filePath.split(/[/\\]/).pop())}</div>
         <div style="font-size:11px;color:var(--text-dim);margin-bottom:16px">
@@ -9041,7 +9041,7 @@ async function importPresentation(pptxOnly = false) {
         <div style="background:var(--border);border-radius:2px;overflow:hidden;height:4px">
           <div class="pres-progress-bar"></div></div>
         <div style="font-size:10px;color:var(--text-dim);margin-top:10px">
-          Large files take longer; keep AnchorCast open until import finishes</div>
+          Large files take longer; keep Jefinity open until import finishes</div>
       </div>`;
   }
 
@@ -9056,11 +9056,11 @@ async function importPresentation(pptxOnly = false) {
     State.presentations.unshift(pres);
     renderPresLibStrip();
     await selectPresentation(result.id);
-    toast(`📑 Imported "${result.name}" — ${result.slideCount} slides`);
+    toast(`Imported "${result.name}" — ${result.slideCount} slides`);
     if(result.warning)_showPresentationImportError(result.warning,'Imported with limitations');
   } catch(e) {
     if (overlay) overlay.style.display = 'none';
-    toast(`⚠ Import error: ${e.message}`);
+    toast(`Import error: ${e.message}`);
   }
 }
 
@@ -9085,7 +9085,7 @@ async function deleteCurrentPresentation() {
       if(window.electronAPI && !window.electronAPI.isWeb) {
         const result=await window.electronAPI.deletePresentation({id:pres.id,type:pres.type});
         if(result?.success!==true)throw Error(result?.error||'Deletion was not saved.');
-        if(result.warning)toast('⚠ '+result.warning);
+        if(result.warning)toast(''+result.warning);
       }else if(pres.type==='created')await _deleteLocalPresentation(pres.id);
       else {
         const result=await window.electronAPI?.deletePresentation({id:pres.id});
@@ -9099,17 +9099,17 @@ async function deleteCurrentPresentation() {
         ++_presentationSelectionToken;State.currentPresId=null;State.currentPresSlides=[];State.currentPresSlideIdx=0;
         const pa=document.getElementById('presPreviewArea');if(pa)pa.style.display='none';
         const vpa=document.getElementById('versePreviewArea');if(vpa)vpa.style.display='flex';
-        const pt=document.getElementById('previewPanelTitle');if(pt)pt.textContent='👁 Program Preview';
+        const pt=document.getElementById('previewPanelTitle');if(pt)pt.innerHTML=acIcon('eye',14)+' Program Preview';
       }
       renderPresLibStrip(document.getElementById('presSearchInput')?.value||'');
-      toast('🗑 Deleted: "'+pres.name+'"');
-    }catch(e){toast('⚠ Could not delete presentation: '+e.message);}
+      toast(' Deleted: "'+pres.name+'"');
+    }catch(e){toast('Could not delete presentation:'+e.message);}
   });
 }
 
 function runContextSearch(query) {
   if (!query.trim()) return;
-  toast('🤖 Searching…');
+  toast('Searching…');
 
   // If API key available, use Claude
   const apiKey = State.settings.apiKey;
@@ -9177,7 +9177,7 @@ function renderContextResults(results, query) {
   body.appendChild(header);
 
   if (!results.length) {
-    body.innerHTML += '<div class="empty-state"><span class="empty-icon">🔍</span>No matching verses found.</div>';
+    body.innerHTML += '<div class="empty-state"><span class="empty-icon"></span>No matching verses found.</div>';
     return;
   }
 
@@ -9219,7 +9219,7 @@ function renderSearchResults() {
 
   if (!verses.length) {
     body.innerHTML =
-      '<div class="empty-state"><span class="empty-icon">📖</span>' +
+      '<div class="empty-state"><span class="empty-icon"></span>' +
       'No verses found for this chapter.<br>Try a different book or chapter.</div>';
     return;
   }
@@ -9251,7 +9251,7 @@ function renderSearchResults() {
     document.getElementById('mediaPreviewArea').style.display  = 'none';
     document.getElementById('bibleSlideArea').style.display    = 'flex';
     const pt = document.getElementById('previewPanelTitle');
-    if (pt) pt.textContent = `📖 ${State.currentBook} ${State.currentChapter}`;
+    if (pt) pt.innerHTML = `${acIcon('book-open', 14)} ${State.currentBook} ${State.currentChapter}`;
     return;
   }
 
@@ -9261,10 +9261,10 @@ function renderSearchResults() {
     const banner = document.createElement('div');
     banner.style.cssText = 'padding:10px 14px;background:rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.2);display:flex;align-items:center;gap:10px;flex-shrink:0;';
     banner.innerHTML = `
-      <span style="font-size:16px">📥</span>
+      <span style="font-size:16px"></span>
       <div style="flex:1;font-size:11px;color:var(--gold);line-height:1.5">
         <strong>Full Bible text not loaded.</strong><br>
-        <span style="color:var(--text-sub)">Go to <strong>⚙ Settings → 📖 Bible Versions</strong> and upload kjv.json to unlock all 31,102 verses.</span>
+        <span style="color:var(--text-sub)">Go to <strong>Settings → Bible Versions</strong> and upload kjv.json to unlock all 31,102 verses.</span>
       </div>
       <button onclick="window.electronAPI?.openSettings()" style="padding:5px 10px;background:rgba(201,168,76,.15);border:1px solid var(--gold-dim);border-radius:5px;color:var(--gold);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px">Open Settings</button>
     `;
