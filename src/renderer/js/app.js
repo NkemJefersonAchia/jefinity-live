@@ -8140,7 +8140,7 @@ function pickLogoOverlayFile() {
       toast(`Logo: ${f.name} loaded`);
       if (State._logoOverlay.visible) _sendLogoOverlay();
     };
-    reader.onerror = () => toast('⚠ Could not read logo file');
+    reader.onerror = () => toast('Could not read logo file');
     reader.readAsDataURL(f);
   };
   inp.click();
@@ -8189,7 +8189,7 @@ function updateLogoOverlay() {
 
 function toggleLogoOverlayVisibility() {
   if (!State._logoOverlay.src) {
-    toast('⚠ Choose a logo file first');
+    toast('Choose a logo file first');
     return;
   }
   State._logoOverlay.visible = !State._logoOverlay.visible;
@@ -8409,7 +8409,7 @@ async function openCurrentMediaFileLocation() {
   const item = (State.media || []).find(m => String(m.id) === String(id));
   hideMediaContextMenu();
   if (item) await openMediaFileLocation(item);
-  else toast('⚠ No media selected');
+  else toast('No media selected');
 }
 
 
@@ -8423,7 +8423,7 @@ async function removeMedia(id) {
     if (window.electronAPI) await window.electronAPI.saveMedia(State.media);
     renderMediaList();
     renderQueue();
-    toast(`🗑 Deleted: "${name}"`);
+    toast(` Deleted: "${name}"`);
   });
 }
 
@@ -8433,7 +8433,7 @@ function addMediaToQueue(item) {
   }
   State.queue.push({ type:'media', mediaId:item.id, name:item.name, mediaType:item.type });
   renderQueue();
-  toast(`📋 Added: ${item.name}`);
+  toast(`Added: ${item.name}`);
 }
 
 // ─── PRESENTATIONS ENGINE ──────────────────────────────────────────────────────
@@ -13427,7 +13427,7 @@ async function loadPreset(preset) {
     }
   }
 
-  toast('✓ Preset loaded: ' + (loaded.length ? loaded.join(', ') : preset.name));
+  toast('Preset loaded:' + (loaded.length ? loaded.join(', ') : preset.name));
 }
 
 async function openManagePresets() {
