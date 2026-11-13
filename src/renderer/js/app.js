@@ -7309,8 +7309,8 @@ function renderMediaList(filter = '') {
     if (empty) {
       empty.style.display = '';
       empty.innerHTML = filter
-        ? `<span class="empty-icon">🔍</span>No results for "<strong>${escapeHtml(filter)}</strong>"`
-        : `<span class="empty-icon">🖼</span>No ${mediaCategory === 'all' ? '' : mediaCategory + ' '}media yet.<br>Click <strong>+ Import</strong> to add files.`;
+        ? `<span class="empty-icon"></span>No results for "<strong>${escapeHtml(filter)}</strong>"`
+        : `<span class="empty-icon"></span>No ${mediaCategory === 'all' ? '' : mediaCategory + ' '}media yet.<br>Click <strong>+ Import</strong> to add files.`;
     }
     return;
   }
@@ -7329,7 +7329,7 @@ function renderMediaList(filter = '') {
     const useStaticVideoThumb = isVideo && mediaCategory === 'all';
     const thumbHtml = isVideo
       ? (useStaticVideoThumb
-          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#101522,#05070d);color:#d6c08a;font-size:18px">🎬</div>
+          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#101522,#05070d);color:#d6c08a;font-size:18px"></div>
              <div class="media-row-thumb-play"></div>
              ${item.duration ? `<span class="media-dur">${item.duration}</span>` : ''}`
           : `<video src="${toMediaUrl(item.path)}" preload="metadata" muted style="pointer-events:none"
@@ -7345,12 +7345,12 @@ function renderMediaList(filter = '') {
         <div class="media-row-title">${escapeHtml(item.title || item.name)}</div>
         <div class="media-row-meta">${escapeHtml(item.ext?.toUpperCase() || '')}${item.size ? ' · ' + formatSize(item.size) : ''}</div>
       </div>
-      <div class="media-row-type">${item.type === 'video' ? '🎬 Video' : item.type === 'audio' ? '🎵 Audio' : '🖼 Image'}</div>
+      <div class="media-row-type">${item.type === 'video' ? 'Video' : item.type === 'audio' ? 'Audio' : 'Image'}</div>
       <div class="media-row-actions">
         <button class="media-row-btn live" data-action="live" title="Send to projection">▶</button>
         <button class="media-row-btn" data-action="sched" title="Add to schedule">+</button>
-        <button class="media-row-btn" data-action="open" title="Open file location">📂</button>
-        <button class="media-row-btn" data-action="del" title="Delete from library" style="color:var(--live);border-color:rgba(224,82,82,.3)">🗑</button>
+        <button class="media-row-btn" data-action="open" title="Open file location"></button>
+        <button class="media-row-btn" data-action="del" title="Delete from library" style="color:var(--live);border-color:rgba(224,82,82,.3)"></button>
       </div>`;
 
     row.draggable = true;
@@ -7437,7 +7437,7 @@ function previewMedia(item) {
       const wrapper = document.createElement('div');
       wrapper.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:20px';
       wrapper.innerHTML = `
-        <div style="font-size:40px">🎵</div>
+        <div style="font-size:40px"></div>
         <div style="font-size:13px;font-weight:600;color:#ddd;text-align:center">${escapeHtml(item.title || item.name)}</div>
         <div style="font-size:10px;color:#888">${ext.toUpperCase()}</div>`;
       const aud = document.createElement('audio');
@@ -7463,7 +7463,7 @@ function previewMedia(item) {
           canvas.innerHTML = `
             <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;
               height:100%;color:#888;text-align:center;padding:20px;gap:8px">
-              <div style="font-size:20px">⚠</div>
+              <div style="font-size:20px"></div>
               <div style="font-size:11px">Cannot preview this format</div>
               <div style="font-size:10px;color:#666">File will still play on projection</div>
             </div>`;
@@ -7485,7 +7485,7 @@ function previewMedia(item) {
       img.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
       img.src = toMediaUrl(item.path);
       img.onerror = () => {
-        canvas.innerHTML = `<div style="color:#888;font-size:11px;text-align:center;padding:20px">⚠ Cannot load image</div>`;
+        canvas.innerHTML = `<div style="color:#888;font-size:11px;text-align:center;padding:20px">Cannot load image</div>`;
       };
       canvas.appendChild(img);
     }
@@ -7496,9 +7496,9 @@ function previewMedia(item) {
   document.getElementById('songPreviewArea').style.display  = 'none';
   document.getElementById('mediaPreviewArea').style.display = 'flex';
 
-  const icons = { video: '🎬', audio: '🎵', image: '🖼' };
+  const icons = { video: acIcon('film', 14), audio: acIcon('music', 14), image: acIcon('image', 14) };
   const pt = document.getElementById('previewPanelTitle');
-  if (pt) pt.textContent = `${icons[item.type] || '🖼'} ${item.type === 'video' ? 'Video' : item.type === 'audio' ? 'Audio' : 'Image'} Preview`;
+  if (pt) pt.textContent = `${icons[item.type] || ''} ${item.type === 'video' ? 'Video' : item.type === 'audio' ? 'Audio' : 'Image'} Preview`;
 }
 
 function _mediaObjectFit(item) {
@@ -7532,7 +7532,7 @@ async function presentMedia(item) {
       liveDisplay.innerHTML = `
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;
           height:100%;gap:10px;padding:16px;text-align:center">
-          <div style="font-size:32px">🎵</div>
+          <div style="font-size:32px"></div>
           <div style="font-size:11px;font-weight:600;color:#ddd">${escapeHtml(item.title || item.name)}</div>
         </div>`;
       const aud = document.createElement('audio');
@@ -7584,8 +7584,8 @@ async function presentMedia(item) {
   };
   if (window.electronAPI) await window.electronAPI.projectMedia(mediaPayload);
   else if (State.isProjectionOpen) _webPostRenderState('media', mediaPayload);
-  const icons = { video:'🎬', audio:'🎵', image:'🖼' };
-  toast(`${icons[item.type] || '🖼'} ${item.name}`);
+  const icons = { video: acIcon('film', 14), audio: acIcon('music', 14), image: acIcon('image', 14) };
+  toast(`${icons[item.type] || ''} ${item.name}`);
 }
 
 // ── Helper: present currently previewed media ─────────────────────────────────
@@ -7692,7 +7692,7 @@ async function addMediaFiles(files) {
 
   if (rejected.length > 0) {
     const lines = rejected.map(r => {
-      if (r.noPath) return `• ${r.name}\n  ↳ AnchorCast could not read the source file path for this item.`;
+      if (r.noPath) return `• ${r.name}\n  ↳ Jefinity could not read the source file path for this item.`;
       const suggest = FORMAT_SUGGESTIONS[r.ext] || 'MP4 or MP3';
       return `• ${r.name}\n  ↳ ${r.ext.toUpperCase()} is not supported. Please convert to ${suggest} first.`;
     }).join('\n\n');
@@ -7706,7 +7706,7 @@ async function addMediaFiles(files) {
     } else {
       rejected.forEach(r => {
         const suggest = FORMAT_SUGGESTIONS[r.ext] || 'MP4 or MP3';
-        toast(`❌ ${r.name} — ${r.ext ? r.ext.toUpperCase() : 'UNKNOWN'} not supported. Convert to ${suggest} first.`);
+        toast(`${r.name} — ${r.ext ? r.ext.toUpperCase() : 'UNKNOWN'} not supported. Convert to ${suggest} first.`);
       });
     }
   }
@@ -7728,7 +7728,7 @@ async function addMediaFiles(files) {
 
   if (!result?.success) {
     _hideMediaProgress(false);
-    toast('⚠ Media import failed: ' + (result?.error || 'unknown error'));
+    toast('Media import failed:' + (result?.error || 'unknown error'));
     return;
   }
 
@@ -7740,7 +7740,7 @@ async function addMediaFiles(files) {
 
   if (!imported.length) {
     _hideMediaProgress(false);
-    toast('⚠ No media files were imported');
+    toast('No media files were imported');
     return;
   }
 
@@ -7754,7 +7754,7 @@ async function addMediaFiles(files) {
   renderMediaList(document.getElementById('mediaSearchInput')?.value || '');
 
   _hideMediaProgress(true);
-  toast(`🖼 Imported ${imported.length} item${imported.length !== 1 ? 's' : ''}`);
+  toast(`Imported ${imported.length} item${imported.length !== 1 ? 's' : ''}`);
   return imported;
 } finally {
   State._mediaImporting = false;
@@ -7763,16 +7763,16 @@ async function addMediaFiles(files) {
 
 async function openMediaFileLocation(item) {
   if (!item?.path) {
-    toast('⚠ No file path available for this media');
+    toast('No file path available for this media');
     return;
   }
   if (!window.electronAPI?.openFileLocation || window.electronAPI?.isWeb) {
-    toast(`📂 ${item.path}`);
+    toast(`${item.path}`);
     return;
   }
   const result = await window.electronAPI.openFileLocation({ filePath: item.path });
   if (!result?.success) {
-    toast('⚠ Could not open file location: ' + (result?.error || 'unknown error'));
+    toast('Could not open file location:' + (result?.error || 'unknown error'));
   }
 }
 
@@ -7816,7 +7816,7 @@ async function editCurrentMediaProperties() {
   const stretchEl = document.getElementById('mediaPropStretch');
 
   if (!overlay || !nameEl) {
-    toast('⚠ Media properties dialog is unavailable');
+    toast('Media properties dialog is unavailable');
     return;
   }
 
@@ -7835,15 +7835,15 @@ async function editCurrentMediaProperties() {
 
   const safePath = String(item.path || '').split('\\').join('/');
   if (item.type === 'image') {
-    previewInner.innerHTML = item.path ? `<img src="file://${safePath}" alt="preview">` : '<div><span class="media-icon">🖼</span>No preview</div>';
+    previewInner.innerHTML = item.path ? `<img src="file://${safePath}" alt="preview">` : '<div><span class="media-icon"></span>No preview</div>';
   } else if (item.type === 'video') {
-    previewInner.innerHTML = item.path ? `<video src="file://${safePath}" muted playsinline></video>` : '<div><span class="media-icon">🎬</span>No preview</div>';
+    previewInner.innerHTML = item.path ? `<video src="file://${safePath}" muted playsinline></video>` : '<div><span class="media-icon"></span>No preview</div>';
     const v = previewInner.querySelector('video');
     if (v) { v.currentTime = 0; v.play().catch(()=>{}); }
   } else if (item.type === 'audio') {
-    previewInner.innerHTML = `<div style="padding:18px;width:100%;text-align:center"><span class="media-icon">🎵</span><div style="margin-bottom:10px">${escapeHtml(item.name || item.title || 'Audio file')}</div>${item.path ? `<audio controls src="file://${safePath}"></audio>` : ''}</div>`;
+    previewInner.innerHTML = `<div style="padding:18px;width:100%;text-align:center"><span class="media-icon"></span><div style="margin-bottom:10px">${escapeHtml(item.name || item.title || 'Audio file')}</div>${item.path ? `<audio controls src="file://${safePath}"></audio>` : ''}</div>`;
   } else {
-    previewInner.innerHTML = `<div><span class="media-icon">📄</span>${escapeHtml(item.name || 'Media item')}</div>`;
+    previewInner.innerHTML = `<div><span class="media-icon"></span>${escapeHtml(item.name || 'Media item')}</div>`;
   }
 
   const hasAudio = item.type === 'video' || item.type === 'audio';
@@ -7890,7 +7890,7 @@ async function saveMediaPropertiesDialog() {
   const isCurrentMedia = String(State.currentMediaId) === String(item.id);
   if (isCurrentMedia) previewMedia(item);
   if (isCurrentMedia && State.liveContentType === 'media') presentMedia(item);
-  toast('✓ Media properties saved');
+  toast('Media properties saved');
 }
 
 function previewCurrentMediaFromDialog() {
@@ -7902,7 +7902,7 @@ function previewCurrentMediaFromDialog() {
 
 function importReplacementForCurrentMedia() {
   const item = (State.media || []).find(m => String(m.id) === String(State._editingMediaId));
-  if (!item) { toast('⚠ No media selected'); return; }
+  if (!item) { toast('No media selected'); return; }
   const input = document.getElementById('mediaQuickImportInput');
   if (!input) return;
   const acceptMap = {
@@ -7918,7 +7918,7 @@ function importReplacementForCurrentMedia() {
     const imported = await addMediaFiles(files);
     if (imported && imported.length > 0) {
       closeMediaPropertiesDialog();
-      toast(`📥 Imported ${imported.length} file(s) to library`);
+      toast(`Imported ${imported.length} file(s) to library`);
     }
   };
   input.click();
@@ -7926,17 +7926,17 @@ function importReplacementForCurrentMedia() {
 
 function copyCurrentMediaToTheme() {
   const item = (State.media || []).find(m => String(m.id) === String(State._editingMediaId));
-  if (!item) { toast('⚠ No media selected'); return; }
+  if (!item) { toast('No media selected'); return; }
   if (item.type !== 'image' && item.type !== 'video') {
-    toast('⚠ Only images and videos can be used as theme backgrounds');
+    toast('Only images and videos can be used as theme backgrounds');
     return;
   }
   const category = item.type === 'image' || item.type === 'video' ? 'song' : 'presentation';
   if (window.electronAPI?.openThemeDesigner) {
     window.electronAPI.openThemeDesigner({ category, backgroundMedia: item.path || item.name || '' });
-    toast('🎨 Opened Theme Designer with media as background');
+    toast('Opened Theme Designer with media as background');
   } else {
-    toast('⚠ Theme Designer is not available');
+    toast('Theme Designer is not available');
   }
 }
 
@@ -7969,7 +7969,7 @@ async function removeCurrentMedia() {
   hideMediaContextMenu();
   if (!id) return;
   await removeMedia(id);
-  toast('🗑 Media removed from library');
+  toast('Media removed from library');
 }
 
 function showMediaContextMenu(e, item) {
@@ -7993,14 +7993,14 @@ async function setCurrentMediaAsBgLogo() {
   const id = document.getElementById('mediaContextMenu')?.dataset.mediaid || State.currentMediaId;
   hideMediaContextMenu();
   const item = (State.media || []).find(m => String(m.id) === String(id));
-  if (!item) { toast('⚠ No media selected'); return; }
+  if (!item) { toast('No media selected'); return; }
   if (item.type !== 'image' && item.type !== 'video') {
-    toast('⚠ Only images and videos can be used as a background');
+    toast('Only images and videos can be used as a background');
     return;
   }
   State.settings.logoMediaId = String(item.id);
   if (window.electronAPI) await window.electronAPI.saveSettings(State.settings, { themeOnly: true });
-  toast(`🏷 "${item.title || item.name}" set as background`);
+  toast(` "${item.title || item.name}" set as background`);
 }
 function setCurrentMediaAsLogo() { return setCurrentMediaAsBgLogo(); }
 
@@ -8033,7 +8033,7 @@ async function toggleBgLogo() {
   }
   const item = _getLogoMediaItem();
   if (!item) {
-    toast('⚠ No background set — right-click a media item in the Media tab and choose "Set as Background"');
+    toast('No background set — right-click a media item in the Media tab and choose "Set as Background"');
     return;
   }
   State._logoActive = true;
@@ -8082,7 +8082,7 @@ async function toggleBgLogo() {
   else if (State.isProjectionOpen) _webPostRenderState('media', mediaPayload);
 
   _updateBgLogoBtnState();
-  toast(`🏷 Background: ${item.title || item.name}`);
+  toast(`Background: ${item.title || item.name}`);
 }
 function toggleLogo() { return toggleBgLogo(); }
 
@@ -11746,7 +11746,7 @@ async function refreshMediaIntegrityPanel() {
   const body = document.getElementById('mediaIntegrityBody');
   const summary = document.getElementById('mediaIntegritySummary');
   if (!body || !summary) return;
-  body.innerHTML = '<div class="empty-state"><span class="empty-icon">🧪</span>Checking media library…</div>';
+  body.innerHTML = '<div class="empty-state"><span class="empty-icon"></span>Checking media library…</div>';
   if (!window.electronAPI?.getMediaIntegrity) {
     summary.textContent = 'Media integrity tools are unavailable in this build.';
     return;
@@ -11754,13 +11754,13 @@ async function refreshMediaIntegrityPanel() {
   const res = await window.electronAPI.getMediaIntegrity();
   if (!res?.success) {
     summary.textContent = 'Could not inspect media library.';
-    body.innerHTML = `<div class="empty-state"><span class="empty-icon">⚠</span>${escapeHtml(res?.error || 'Unknown error')}</div>`;
+    body.innerHTML = `<div class="empty-state"><span class="empty-icon"></span>${escapeHtml(res?.error || 'Unknown error')}</div>`;
     return;
   }
   const items = res.items || [];
   summary.textContent = `${res.summary?.healthy || 0} healthy, ${res.summary?.broken || 0} broken, ${res.summary?.total || items.length} total`;
   if (!items.length) {
-    body.innerHTML = '<div class="empty-state"><span class="empty-icon">🗂</span>No media items found.</div>';
+    body.innerHTML = '<div class="empty-state"><span class="empty-icon"></span>No media items found.</div>';
     return;
   }
   body.innerHTML = `
@@ -11789,20 +11789,20 @@ async function repairMediaIntegrity() {
   if (!window.electronAPI?.repairMediaLinks) return;
   const res = await window.electronAPI.repairMediaLinks();
   if (res?.success) {
-    toast(`✓ Media repair complete: ${res.repaired || 0} repaired, ${res.unresolved || 0} unresolved`);
+    toast(`Media repair complete: ${res.repaired || 0} repaired, ${res.unresolved || 0} unresolved`);
     await loadMedia();
     await refreshMediaIntegrityPanel();
   } else {
-    toast('⚠ Media repair failed: ' + (res?.error || 'unknown error'));
+    toast('Media repair failed:' + (res?.error || 'unknown error'));
   }
 }
 async function clearMediaCacheAction() {
   if (!window.electronAPI?.clearMediaCache) return;
   const res = await window.electronAPI.clearMediaCache();
   if (res?.success) {
-    toast(`✓ Cache cleared: ${res.removedFiles || 0} files removed`);
+    toast(`Cache cleared: ${res.removedFiles || 0} files removed`);
   } else {
-    toast('⚠ Could not clear cache: ' + (res?.error || 'unknown error'));
+    toast('Could not clear cache:' + (res?.error || 'unknown error'));
   }
 }
 window.showMediaIntegrityPanel = showMediaIntegrityPanel;
