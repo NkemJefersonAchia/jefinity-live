@@ -10749,19 +10749,19 @@ let _gsStep = 0;
 const _GS_STEPS = [
   {
     title: 'Welcome',
-    icon: '✝', iconColor: '#c9a84c',
-    heading: 'Welcome to AnchorCast',
-    body: `AnchorCast listens to your preacher in real-time, automatically detects Bible references, and displays them on your projection screen.<br><br>
+    icon: '', iconColor: '#c9a84c',
+    heading: 'Welcome to Jefinity',
+    body: `Jefinity listens to your preacher in real-time, automatically detects Bible references, and displays them on your projection screen.<br><br>
       Use this guide to get set up in a few minutes. You can revisit it anytime from <strong>Help → Get Started / Welcome</strong>.`,
-    tip: 'AnchorCast works offline with local Whisper, or online with Deepgram for best accuracy.',
+    tip: 'Jefinity works offline with local Whisper, or online with Deepgram for best accuracy.',
     buttons: [
-      { id: '_gsBtnGuide', label: '📖 Get Started — Step by Step Guide', style: 'primary', action: 'next' },
-      { id: '_gsBtnDocs',  label: '📄 Open Full Documentation',          style: 'secondary', action: 'docs' },
+      { id: '_gsBtnGuide', label: 'Get Started — Step by Step Guide', style: 'primary', action: 'next' },
+      { id: '_gsBtnDocs',  label: 'Open Full Documentation',          style: 'secondary', action: 'docs' },
     ],
   },
   {
     title: 'Software Layout',
-    icon: '🖥', iconColor: '#4a9ee8',
+    icon: '', iconColor: '#4a9ee8',
     heading: 'Understanding the Interface',
     body: `<strong style="color:#e0e0e0">Schedule (left)</strong> — Drag songs, verses, media, and presentations for the service into order.<br><br>
       <strong style="color:#e0e0e0">Program Preview (centre)</strong> — See what the operator is previewing before sending it live.<br><br>
@@ -10771,20 +10771,20 @@ const _GS_STEPS = [
   },
   {
     title: 'Bible Setup',
-    icon: '📖', iconColor: '#c9a84c',
+    icon: '', iconColor: '#c9a84c',
     heading: 'Install Bible Translations',
     body: `KJV is bundled by default. To add more translations:<br><br>
       1. Open <strong>Settings → Bible Versions</strong><br>
       2. Paste or import a JSON Bible file<br>
       3. The translation appears instantly in the search bar<br><br>
       Switch translations at any time using the <strong>KJV</strong> dropdown in the top-right toolbar.`,
-    tip: 'Supported formats: OSIS JSON, AnchorCast Bible JSON.',
+    tip: 'Supported formats: OSIS JSON, Jefinity Bible JSON.',
   },
   {
     title: 'Audio & Transcription',
-    icon: '🎤', iconColor: '#e74c3c',
+    icon: '', iconColor: '#e74c3c',
     heading: 'Set Up Live Transcription',
-    body: `AnchorCast transcribes the preacher's voice in real-time to auto-detect Bible verses.<br><br>
+    body: `Jefinity transcribes the preacher's voice in real-time to auto-detect Bible verses.<br><br>
       1. Go to <strong>Settings → Audio & Transcription</strong><br>
       2. Select your microphone or audio interface<br>
       3. Choose <strong>Online</strong> (Deepgram — best) or <strong>Offline</strong> (local Whisper)<br>
@@ -10794,7 +10794,7 @@ const _GS_STEPS = [
   },
   {
     title: 'Multi-Monitor Setup',
-    icon: '📺', iconColor: '#27ae60',
+    icon: '', iconColor: '#27ae60',
     heading: 'Open the Projection Window',
     body: `Connect your second screen (projector or TV), then:<br><br>
       1. Press <kbd style="background:#333;padding:2px 7px;border-radius:4px;font-size:12px">Ctrl+P</kbd> or go to <strong>Display → Open Projection</strong><br>
@@ -10805,7 +10805,7 @@ const _GS_STEPS = [
   },
   {
     title: 'Build a Schedule',
-    icon: '📋', iconColor: '#9b59b6',
+    icon: '', iconColor: '#9b59b6',
     heading: 'Plan Your Service',
     body: `Add items to the schedule before the service starts:<br><br>
       • <strong>Songs</strong> — Search the Songs tab, click <strong>+Schedule</strong><br>
@@ -10817,7 +10817,7 @@ const _GS_STEPS = [
   },
   {
     title: 'Go Live',
-    icon: '🔴', iconColor: '#e74c3c',
+    icon: '', iconColor: '#e74c3c',
     heading: 'Present to Your Congregation',
     body: `When you're ready to display content on screen:<br><br>
       1. Click any verse, song slide, or media item to <strong>preview</strong> it<br>
@@ -10855,8 +10855,8 @@ function _gsShowSimple() {
     <div style="background:#1a1a2e;border:1px solid #2a2a42;border-radius:14px;padding:36px 40px;
       max-width:500px;width:92%;color:#e0e0e0;font-family:inherit;text-align:center;
       box-shadow:0 8px 48px rgba(0,0,0,.65);">
-      <div style="font-size:36px;margin-bottom:8px;color:#c9a84c">✝</div>
-      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700">Welcome to AnchorCast</h2>
+      <div style="font-size:36px;margin-bottom:8px;color:#c9a84c"></div>
+      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700">Welcome to Jefinity</h2>
       <div style="font-size:12px;color:#666;margin-bottom:22px;letter-spacing:.04em">AI-powered worship presentation for churches</div>
       <div style="text-align:left;margin-bottom:22px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;align-items:flex-start;gap:10px">
@@ -10982,10 +10982,10 @@ function _gsRender() {
     </style>
     <div id="_gsW">
       <div id="_gsS">
-        <div id="_gsSL">✝ AnchorCast</div>
+        <div id="_gsSL"> Jefinity</div>
         ${_GS_STEPS.map((s,i) => `
           <div class="_gi ${i===_gsStep?'active':i<_gsStep?'done':''}" data-i="${i}">
-            <span class="_gm">${i<_gsStep?'✓':i===_gsStep?'›':''}</span>
+            <span class="_gm">${i<_gsStep?'':i===_gsStep?'›':''}</span>
             ${s.title}
           </div>`).join('')}
       </div>
@@ -11013,7 +11013,7 @@ function _gsRender() {
               ">${b.label}</button>
             `).join('')}
           </div>` : ''}
-          ${step.tip?`<div id="_gTp">💡 ${step.tip}</div>`:''}
+          ${step.tip?`<div id="_gTp"> ${step.tip}</div>`:''}
         </div>
         <div id="_gD">
           ${_GS_STEPS.map((_,i)=>`<button class="_gd${i===_gsStep?' on':''}" data-d="${i}" aria-label="Step ${i+1}"></button>`).join('')}
@@ -11023,7 +11023,7 @@ function _gsRender() {
           <div style="display:flex;gap:8px">
             <button class="_gb" id="_gBP" ${_gsStep===0?'disabled':''}>‹ Prev</button>
             <button class="_gb" id="_gBN">
-              ${isLast ? 'Finish ✓' : 'Next: '+_GS_STEPS[_gsStep+1].title+' ›'}
+              ${isLast ? 'Finish ' : 'Next: '+_GS_STEPS[_gsStep+1].title+' ›'}
             </button>
           </div>
         </div>
