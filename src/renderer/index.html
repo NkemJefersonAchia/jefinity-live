@@ -920,9 +920,9 @@
 
 <!-- ── PROJECTION PREVIEW OVERLAY ───────────────────────────────────── -->
 <div class="proj-overlay" id="projOverlay">
-  <div class="proj-close" id="projClose">✕ Click to close &nbsp;<span class="kbd">Esc</span></div>
+  <div class="proj-close" id="projClose"><i data-icon="x" data-size="12"></i> Click to close &nbsp;<span class="kbd">Esc</span></div>
   <div class="proj-inner" id="projInner">
-    <div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif">✝</div>
+    <div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif"><i data-icon="cross" data-size="56"></i></div>
     <div style="color:#555;font-size:18px;margin-top:20px">No verse selected</div>
   </div>
 </div>
@@ -1204,8 +1204,8 @@
 <div class="modal-overlay" id="ndiOverlay">
   <div class="modal" style="width:480px">
     <div class="modal-header">
-      <div class="modal-title">📡 External Output</div>
-      <button class="icon-btn remove" id="ndiClose">✕</button>
+      <div class="modal-title"><i data-icon="radio" data-size="14"></i> External Output</div>
+      <button class="icon-btn remove" id="ndiClose"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body">
 
@@ -1224,7 +1224,7 @@
       <!-- Active state info -->
       <div id="ndiGrandioseOk" style="display:none">
         <div style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#2ecc71">
-          ✓ <strong>Live stream active</strong> — connect OBS or vMix using the URLs below.
+          <i data-icon="check" data-size="13"></i> <strong>Live stream active</strong> — connect OBS or vMix using the URLs below.
         </div>
       </div>
 
@@ -1233,7 +1233,7 @@
         <div style="font-size:10px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Connect your software</div>
 
         <div style="margin-bottom:10px">
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">🎬 <strong style="color:var(--text)">OBS</strong> → Add Source → Browser Source:</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px"><i data-icon="film" data-size="13"></i> <strong style="color:var(--text)">OBS</strong> → Add Source → Browser Source:</div>
           <div style="display:flex;gap:6px;align-items:center">
             <div style="font-family:'Courier New',monospace;font-size:11px;color:var(--gold-bright);background:var(--void);border:1px solid var(--border-lit);border-radius:5px;padding:7px 10px;flex:1" id="ndiObsUrl">http://localhost:49876/stream</div>
             <button class="btn-sm" id="ndiCopyObs" style="flex-shrink:0">Copy</button>
@@ -1241,7 +1241,7 @@
         </div>
 
         <div style="margin-bottom:10px">
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">🎥 <strong style="color:var(--text)">vMix</strong> → Add Input → Web Browser:</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px"><i data-icon="video" data-size="13"></i> <strong style="color:var(--text)">vMix</strong> → Add Input → Web Browser:</div>
           <div style="display:flex;gap:6px;align-items:center">
             <div style="font-family:'Courier New',monospace;font-size:11px;color:var(--gold-bright);background:var(--void);border:1px solid var(--border-lit);border-radius:5px;padding:7px 10px;flex:1" id="ndiVmixUrl">http://[ip]:49876/stream</div>
             <button class="btn-sm" id="ndiCopyVmix" style="flex-shrink:0">Copy</button>
@@ -1249,14 +1249,14 @@
         </div>
 
         <div style="font-size:10.5px;color:var(--text-dim);background:var(--card);border-radius:5px;padding:8px 10px;line-height:1.7">
-          📺 Set the browser source size to match your projection resolution (e.g. 1920×1080)<br>
-          🔄 Enable <strong style="color:var(--text)">Auto-Refresh</strong> in OBS browser source settings
+          <i data-icon="tv" data-size="14"></i> Set the browser source size to match your projection resolution (e.g. 1920×1080)<br>
+          <i data-icon="refresh" data-size="13"></i> Enable <strong style="color:var(--text)">Auto-Refresh</strong> in OBS browser source settings
         </div>
       </div>
 
       <!-- Offline info (shown when not active) -->
       <div id="ndiOffInfo" style="font-size:12px;color:var(--text-dim);line-height:1.8;padding:4px 0">
-        AnchorCast broadcasts your projection screen as a live video stream at 25fps.<br>
+        Jefinity broadcasts your projection screen as a live video stream at 25fps.<br>
         Any software that supports a web/browser input can receive it — OBS, vMix, Wirecast, and more.
         <br><br>
         <strong style="color:var(--text)">Make sure the Projection window is open</strong> before starting —
@@ -1276,18 +1276,18 @@
   background:var(--panel);border:1px solid var(--border-lit);border-radius:6px;
   box-shadow:0 12px 32px rgba(0,0,0,.7);min-width:220px;padding:4px 0;font-size:12px;
   overflow:visible;visibility:visible">
-  <div class="ctx-item" onclick="importReplacementMediaForType(((State.media||[]).find(m=>String(m.id)===String(document.getElementById('mediaContextMenu').dataset.mediaid))||{}).type || 'image');hideMediaContextMenu()">📥 Import New Media File…</div>
-  <div class="ctx-item" onclick="editCurrentMediaProperties()">✏ Edit Media Properties…</div>
+  <div class="ctx-item" onclick="importReplacementMediaForType(((State.media||[]).find(m=>String(m.id)===String(document.getElementById('mediaContextMenu').dataset.mediaid))||{}).type || 'image');hideMediaContextMenu()"><i data-icon="download" data-size="13"></i> Import New Media File…</div>
+  <div class="ctx-item" onclick="editCurrentMediaProperties()"><i data-icon="edit" data-size="12"></i> Edit Media Properties…</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-item" onclick="setCurrentMediaLoop(true)">🔁 Repeating: Loop</div>
+  <div class="ctx-item" onclick="setCurrentMediaLoop(true)"><i data-icon="repeat" data-size="13"></i> Repeating: Loop</div>
   <div class="ctx-item" onclick="setCurrentMediaLoop(false)">⏭ Repeating: Auto / Play Once</div>
-  <div class="ctx-item" onclick="setCurrentMediaMute(true)">🔇 Audio: Mute</div>
-  <div class="ctx-item" onclick="setCurrentMediaMute(false)">🔊 Audio: On</div>
+  <div class="ctx-item" onclick="setCurrentMediaMute(true)"><i data-icon="volume-x" data-size="13"></i> Audio: Mute</div>
+  <div class="ctx-item" onclick="setCurrentMediaMute(false)"><i data-icon="volume-2" data-size="13"></i> Audio: On</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-item" onclick="openCurrentMediaFileLocation()">📂 Open File Location</div>
+  <div class="ctx-item" onclick="openCurrentMediaFileLocation()"><i data-icon="folder" data-size="13"></i> Open File Location</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-item" onclick="setCurrentMediaAsBgLogo()">🏷 Set as Background</div>
-  <div class="ctx-item danger" onclick="removeCurrentMedia()">🗑 Delete</div>
+  <div class="ctx-item" onclick="setCurrentMediaAsBgLogo()"><i data-icon="tag" data-size="13"></i> Set as Background</div>
+  <div class="ctx-item danger" onclick="removeCurrentMedia()"><i data-icon="trash" data-size="13"></i> Delete</div>
 </div>
 
 

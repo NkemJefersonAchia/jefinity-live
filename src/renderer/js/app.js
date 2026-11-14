@@ -10094,12 +10094,12 @@ async function openProjection() {
     const displays = await window.electronAPI.getDisplays();
     const secondDisplay = displays.find(d => !d.isPrimary);
     await window.electronAPI.openProjection(secondDisplay?.id || displays[0].id);
-    toast('⛶ Projection window opened');
+    toast('Projection window opened');
     setTimeout(() => _syncCurrentProjection(), 500);
   } else {
     window.open('/projection.html', 'anchorcast-projection', 'width=1280,height=720,menubar=no,toolbar=no,location=no,status=no');
     State.isProjectionOpen = true;
-    toast('⛶ Projection window opened');
+    toast('Projection window opened');
     setTimeout(() => _syncCurrentProjection(), 500);
   }
 }
@@ -10119,7 +10119,7 @@ function openFullscreenPreview() {
       `;
     }
   } else {
-    inner.innerHTML = `<div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif">✝</div><div style="color:#555;font-size:18px;margin-top:20px">No verse selected</div>`;
+    inner.innerHTML = `<div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif"></div><div style="color:#555;font-size:18px;margin-top:20px">No verse selected</div>`;
   }
 
   overlay.classList.add('show');
@@ -10622,9 +10622,9 @@ function updateNdiPanel(info) {
   if (!info) return;
   if (info.blocked || info.registrationRequired) {
     const label=document.getElementById('ndiStatusLabel');
-    if(label) label.textContent='🔒 Registration required';
+    if(label) label.textContent='Registration required';
     const method=document.getElementById('ndiMethodLabel');
-    if(method) method.textContent='Register AnchorCast and complete activation to use External Output.';
+    if(method) method.textContent='Register Jefinity and complete activation to use External Output.';
     ['ndiGrandioseOk','ndiStreamUrls','ndiStopBtn'].forEach(id=>{
       const el=document.getElementById(id);if(el)el.style.display='none';
     });
@@ -10649,18 +10649,18 @@ function updateNdiPanel(info) {
 
   if (isActive) {
     if (ndiSdkActive) {
-      statusLabel.textContent = '🟢 NDI Output Running';
-      methodLabel.textContent = 'In OBS/vMix: look for "AnchorCast" in NDI Sources';
+      statusLabel.textContent = 'NDI Output Running';
+      methodLabel.textContent = 'In OBS/vMix: look for "Jefinity" in NDI Sources';
       if (activeInfo) {
         activeInfo.querySelector('div').innerHTML =
-          '✓ <strong>NDI active</strong> — AnchorCast appears as an NDI source in OBS, vMix, Wirecast etc.';
+          '<strong>NDI active</strong> — Jefinity appears as an NDI source in OBS, vMix, Wirecast etc.';
       }
     } else {
-      statusLabel.textContent = `🟡 Live Stream Running — MJPEG (${clientCount || 0} receiver(s))`;
+      statusLabel.textContent = `Live Stream Running — MJPEG (${clientCount || 0} receiver(s))`;
       methodLabel.textContent = 'Add as Browser Source in OBS, or Web Browser input in vMix';
       if (activeInfo) {
         activeInfo.querySelector('div').innerHTML =
-          '✓ <strong>MJPEG stream active</strong> — connect OBS or vMix using the URLs below. ' +
+          '<strong>MJPEG stream active</strong> — connect OBS or vMix using the URLs below. ' +
           '<span style="color:var(--text-dim)">Build ndi-addon for NDI output instead.</span>';
       }
     }
@@ -10692,7 +10692,7 @@ function showAboutModal() {
   overlay.innerHTML = `
     <div style="background:#1a1a2e;border:1px solid #333;border-radius:14px;padding:36px 40px;max-width:440px;width:90%;color:#e0e0e0;font-family:inherit;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.6);position:relative;">
       <div style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px;">&#10022;</div>
-      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700;">AnchorCast</h2>
+      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700;">Jefinity</h2>
       <div style="font-size:13px;color:#888;margin-bottom:18px;">v1.8.2</div>
       <p style="font-size:14px;line-height:1.7;color:#bbb;margin:0 0 18px;">
         AI-powered worship presentation, live sermon transcription &amp; Bible verse display for churches.
@@ -10714,7 +10714,7 @@ function showAboutModal() {
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
           <a href="https://www.anchorcastapp.com" target="_blank" rel="noopener"
              style="display:inline-flex;align-items:center;gap:6px;color:#c9a84c;font-size:13px;text-decoration:none;">
-            🌐 anchorcastapp.com
+            anchorcastapp.com
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp" target="_blank" rel="noopener"
              style="display:inline-flex;align-items:center;gap:6px;color:#7aa2f7;font-size:13px;text-decoration:none;">
@@ -10723,15 +10723,15 @@ function showAboutModal() {
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp/wiki" target="_blank" rel="noopener"
              style="display:inline-flex;align-items:center;gap:6px;color:#7aa2f7;font-size:13px;text-decoration:none;">
-            📚 Documentation Wiki
+            Documentation Wiki
           </a>
           <a href="mailto:info@kaitamtech.com"
              style="display:inline-flex;align-items:center;gap:6px;color:#888;font-size:13px;text-decoration:none;">
-            ✉ info@kaitamtech.com
+            info@kaitamtech.com
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp/issues" target="_blank" rel="noopener"
              style="display:inline-flex;align-items:center;gap:6px;color:#888;font-size:13px;text-decoration:none;">
-            🐛 Report an Issue
+            Report an Issue
           </a>
         </div>
       </div>
