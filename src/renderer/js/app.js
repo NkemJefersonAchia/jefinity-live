@@ -10164,7 +10164,7 @@ async function _loadSavedTranscripts() {
       <button data-del="${t.id}" style="
         background:transparent;border:none;color:var(--text-dim);
         cursor:pointer;font-size:14px;padding:0 2px;flex-shrink:0;
-        line-height:1;opacity:.6" title="Delete">🗑</button>
+        line-height:1;opacity:.6" title="Delete"></button>
     `;
     // Select transcript
     item.addEventListener('click', (e) => {
@@ -10194,7 +10194,7 @@ async function _loadSavedTranscripts() {
         State._selectedSavedTranscriptText = null;
       }
       _loadSavedTranscripts(); // refresh list
-      toast('🗑 Transcript deleted');
+      toast('Transcript deleted');
     });
     list.appendChild(item);
   });
@@ -10210,11 +10210,11 @@ async function generateSermonNotes() {
     transcriptText = State.transcriptLines.map(l => l.text).join('\n');
   }
   if (!transcriptText) {
-    output.textContent = '⚠ No transcript selected. Pick a saved transcript or start a live transcription.';
+    output.textContent = 'No transcript selected. Pick a saved transcript or start a live transcription.';
     return;
   }
   if (!State.settings.apiKey) {
-    output.textContent = '⚠ Claude API key required. Add it in Settings.';
+    output.textContent = 'Claude API key required. Add it in Settings.';
     return;
   }
 
@@ -10249,22 +10249,22 @@ async function generateSermonNotes() {
     if (notes.closingThought) formatted += `\nCLOSING THOUGHT:\n${notes.closingThought}\n`;
 
     output.textContent = formatted || JSON.stringify(notes, null, 2);
-    toast('✦ Sermon notes generated');
+    toast('Sermon notes generated');
   } catch (e) {
     console.error('[SermonNotes]', e);
     const msg = e.message || 'Unknown error';
     if (msg.includes('API key') || msg.includes('401') || msg.includes('invalid_api_key')) {
-      output.textContent = '⚠ Invalid or missing Claude API key. Go to Settings → AI & Transcription and check your API key.';
+      output.textContent = 'Invalid or missing Claude API key. Go to Settings → AI & Transcription and check your API key.';
     } else if (msg.includes('403') || msg.includes('permission')) {
-      output.textContent = '⚠ Claude API key does not have permission. Check your API key at console.anthropic.com.';
+      output.textContent = 'Claude API key does not have permission. Check your API key at console.anthropic.com.';
     } else if (msg.includes('429') || msg.includes('rate')) {
-      output.textContent = '⚠ Claude API rate limit reached. Please wait a moment and try again.';
+      output.textContent = 'Claude API rate limit reached. Please wait a moment and try again.';
     } else if (msg.includes('529') || msg.includes('overloaded')) {
-      output.textContent = '⚠ Claude API is temporarily overloaded. Please try again in a moment.';
+      output.textContent = 'Claude API is temporarily overloaded. Please try again in a moment.';
     } else if (msg.includes('model') || msg.includes('not_found') || msg.includes('404')) {
-      output.textContent = '⚠ The AI model is unavailable on your API plan. This usually means the model was updated — please update AnchorCast to the latest version.';
+      output.textContent = 'The AI model is unavailable on your API plan. This usually means the model was updated — please update Jefinity to the latest version.';
     } else {
-      output.textContent = `⚠ Error generating notes: ${msg}`;
+      output.textContent = `Error generating notes: ${msg}`;
     }
   }
 }
@@ -10300,16 +10300,16 @@ function _execCommandCopy(text, successMsg, onSuccess) {
     const ok = document.execCommand('copy');
     ta.remove();
     if (ok) { if (successMsg) toast(successMsg); if (onSuccess) onSuccess(); }
-    else toast('⚠ Could not copy — please copy the URL manually');
-  } catch(_) { toast('⚠ Could not copy — please copy the URL manually'); }
+    else toast('Could not copy — please copy the URL manually');
+  } catch(_) { toast('Could not copy — please copy the URL manually'); }
 }
 
 async function copyNotesToClipboard() {
   const content = document.getElementById('notesOutput').textContent;
-  if (!content || content.startsWith('Notes will')) { toast('⚠ Generate notes first'); return; }
+  if (!content || content.startsWith('Notes will')) { toast('Generate notes first'); return; }
   try {
     await navigator.clipboard.writeText(content);
-    toast('📋 Notes copied to clipboard');
+    toast('Notes copied to clipboard');
   } catch (e) {
     const ta = document.createElement('textarea');
     ta.value = content;
@@ -10318,13 +10318,13 @@ async function copyNotesToClipboard() {
     ta.select();
     document.execCommand('copy');
     ta.remove();
-    toast('📋 Notes copied to clipboard');
+    toast('Notes copied to clipboard');
   }
 }
 
 async function exportNotes() {
   const content = document.getElementById('notesOutput').textContent;
-  if (!content || content.startsWith('Notes will')) { toast('⚠ Generate notes first'); return; }
+  if (!content || content.startsWith('Notes will')) { toast('Generate notes first'); return; }
   if (window.electronAPI?.exportTranscript) {
     const title = State.generatedNotes?.title
       ? State.generatedNotes.title.replace(/[^a-z0-9]/gi, '-').toLowerCase()
@@ -10349,7 +10349,7 @@ async function exportNotes() {
 async function generatePresFromNotes() {
   const notes = State.generatedNotes;
   if (!notes || typeof notes !== 'object') {
-    toast('⚠ Generate or import notes first'); return;
+    toast('Generate or import notes first'); return;
   }
 
   const DARK_BG = '#0a0a1e';
@@ -10407,7 +10407,7 @@ async function generatePresFromNotes() {
         { fontSize: 22, align: 'left', color: WHITE }));
     }
     if (point.scriptures?.length) {
-      s.objects.push(txt('📖 ' + point.scriptures.join('  •  '), 120, 640, 1680, 50,
+      s.objects.push(txt('' + point.scriptures.join('  •  '), 120, 640, 1680, 50,
         { fontSize: 18, color: SUBTEXT, align: 'left' }));
     }
     slides.push(s);
@@ -10444,7 +10444,7 @@ async function generatePresFromNotes() {
     slides.push(s);
   }
 
-  if (!slides.length) { toast('⚠ No content to generate slides from'); return; }
+  if (!slides.length) { toast('No content to generate slides from'); return; }
 
   const presName = notes.title ? `${notes.title} — Sermon` : 'Sermon Presentation';
   const pres = {
@@ -10466,7 +10466,7 @@ async function generatePresFromNotes() {
   switchTab('pres');
   renderPresLibStrip();
   await selectPresentation(pres.id);
-  toast(`📑 "${presName}" — ${slides.length} slides added to library`);
+  toast(`"${presName}" — ${slides.length} slides added to library`);
 }
 
 async function importNotesFromFile() {
@@ -10531,7 +10531,7 @@ async function importNotesFromFile() {
     toast('↑ Notes imported');
 
   } catch (e) {
-    toast('⚠ Import failed: ' + (e.message || 'unknown error'));
+    toast('Import failed:' + (e.message || 'unknown error'));
   }
 }
 
