@@ -9550,7 +9550,7 @@ function refreshThemeSwatches() {
       if (isSongTab) {
         State.currentSongTheme = t.id;
         refreshThemeSwatches();
-        toast(`🎵 Song theme: ${t.name}`);
+        toast(`Song theme: ${t.name}`);
       } else {
         setTheme(t.id);
       }
@@ -11337,7 +11337,7 @@ function renderThemeGrid() {
     } else if (t.bgType === 'image' && t.bgImage) {
       const ib = document.createElement('div');
       ib.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;background:rgba(0,0,0,.7);color:#afc;padding:1px 5px;border-radius:3px;z-index:2';
-      ib.textContent = '🖼 Image';
+      ib.innerHTML = acIcon('image', 13) + ' Image';
       canvas.appendChild(ib);
     }
 
@@ -11710,7 +11710,7 @@ function setThemeAsAltDefault() {
       window.electronAPI.saveSettings({ ...s, ...update });
     });
   }
-  toast(`☆ "${t.name}" set as alternate default`);
+  toast(` "${t.name}" set as alternate default`);
 }
 
 async function deleteThemeFromGrid() {
@@ -11724,7 +11724,7 @@ async function deleteThemeFromGrid() {
     State.themes = (State.themes || []).filter(x => x.id !== id);
     if (window.electronAPI) await window.electronAPI.saveThemes(State.themes);
     renderThemeGrid();
-    toast(`🗑 Deleted: "${t.name}"`);
+    toast(` Deleted: "${t.name}"`);
   });
 }
 

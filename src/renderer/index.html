@@ -721,14 +721,14 @@
         <!-- Theme context menu -->
         <div id="themeContextMenu" style="display:none;position:fixed;z-index:800;min-width:200px;background:var(--card);border:1px solid var(--border-lit);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px 0">
           <div class="ctx-item" onclick="openThemeEditorFor(null)">+ New <span id="themeCtxLabel">Song</span> Theme…</div>
-          <div class="ctx-item" id="themeCtxEdit" onclick="openThemeEditorFor(State.currentThemeCtxId)">✏ Edit Theme…</div>
+          <div class="ctx-item" id="themeCtxEdit" onclick="openThemeEditorFor(State.currentThemeCtxId)"><i data-icon="edit" data-size="12"></i> Edit Theme…</div>
           <div class="ctx-sep"></div>
           <div class="ctx-item" onclick="setThemeAsDefault()">⭐ Set As Default</div>
-          <div class="ctx-item" onclick="setThemeAsAltDefault()">☆ Set As Alt Default</div>
+          <div class="ctx-item" onclick="setThemeAsAltDefault()"><i data-icon="star" data-size="13"></i> Set As Alt Default</div>
           <div class="ctx-sep"></div>
-          <div class="ctx-item danger" onclick="deleteThemeFromGrid()">🗑 Delete</div>
+          <div class="ctx-item danger" onclick="deleteThemeFromGrid()"><i data-icon="trash" data-size="13"></i> Delete</div>
           <div class="ctx-sep"></div>
-          <div class="ctx-item" onclick="openThemeEditorFor(State.currentThemeCtxId)">🎨 Open Full Designer…</div>
+          <div class="ctx-item" onclick="openThemeEditorFor(State.currentThemeCtxId)"><i data-icon="palette" data-size="14"></i> Open Full Designer…</div>
           <div class="ctx-item" onclick="loadThemeGrid()">↺ Refresh</div>
         </div>
 
