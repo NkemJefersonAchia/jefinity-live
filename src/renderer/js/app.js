@@ -11819,7 +11819,7 @@ function refreshSpeakerSelect() {
   if (!sel || !window.TranscriptMemory) return;
   const profiles = TranscriptMemory.getProfiles();
   const current  = sel.value;
-  sel.innerHTML  = '<option value="">👤 Speaker…</option>';
+  sel.innerHTML  = '<option value=""> Speaker…</option>';
   profiles.forEach(p => {
     const opt = document.createElement('option');
     opt.value       = p.id;
@@ -11836,7 +11836,7 @@ async function toggleAdaptiveCorrections() {
   TranscriptMemory.enabled = !TranscriptMemory.enabled;
   const btn = document.getElementById('tmToggleBtn');
   if (btn) {
-    btn.textContent = TranscriptMemory.enabled ? '🧠 ON' : '🧠 OFF';
+    btn.innerHTML = TranscriptMemory.enabled ? acIcon('cpu', 12) + ' ON' : acIcon('cpu', 12) + ' OFF';
     btn.style.color = TranscriptMemory.enabled ? 'var(--gold)' : 'var(--text-dim)';
     btn.style.borderColor = TranscriptMemory.enabled ? 'var(--gold-d)' : 'var(--border)';
   }
@@ -11846,7 +11846,7 @@ async function toggleAdaptiveCorrections() {
       await window.electronAPI.saveSettings({ ...existing, adaptiveEnabled: !!TranscriptMemory.enabled });
     }
   } catch(_) {}
-  toast(TranscriptMemory.enabled ? '🧠 Adaptive corrections ON' : '🧠 Adaptive corrections OFF');
+  toast(TranscriptMemory.enabled ? 'Adaptive corrections ON' : 'Adaptive corrections OFF');
 }
 
 /** Open the adaptive settings panel in the settings window. */
@@ -11888,7 +11888,7 @@ function renderTranscriptReviewList() {
   list.innerHTML = '';
   if (count) count.textContent = `${items.length} lines`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon">📝</span>No transcript lines to review.</div>`;
+    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"></span>No transcript lines to review.</div>`;
     return;
   }
   items.forEach(line => {
@@ -11931,7 +11931,7 @@ async function approveTranscriptReview() {
       try { TranscriptMemory.recordCorrectionFeedback(line.chunkId, ruleId, true); } catch(_) {}
     });
   }
-  toast('✓ Transcript correction approved');
+  toast('Transcript correction approved');
 }
 
 async function rejectTranscriptReview() {
@@ -11980,7 +11980,7 @@ async function applyTranscriptEditedText() {
     try { TranscriptMemory.recordUserCorrection(line.chunkId, before, edited); } catch(_) {}
   }
   selectTranscriptReviewLine(line.id);
-  toast('✓ Edited transcript line applied');
+  toast('Edited transcript line applied');
 }
 
 async function saveTranscriptReviewAsRule() {
@@ -11988,7 +11988,7 @@ async function saveTranscriptReviewAsRule() {
   const target = (document.getElementById('transcriptRuleTarget')?.value || '').trim();
   const scope = document.getElementById('transcriptRuleScope')?.value || 'global';
   const ruleType = document.getElementById('transcriptRuleType')?.value || 'phrase';
-  if (!source || !target) return toast('⚠ Enter both wrong text and correct text');
+  if (!source || !target) return toast('Enter both wrong text and correct text');
   if (!window.TranscriptMemory) return;
   try {
     const speakerSel = document.getElementById('tmSpeakerSelect');
@@ -12003,9 +12003,9 @@ async function saveTranscriptReviewAsRule() {
     if (line?.chunkId) {
       try { TranscriptMemory.recordUserCorrection(line.chunkId, source, target); } catch(_) {}
     }
-    toast('✓ Correction rule saved');
+    toast('Correction rule saved');
   } catch (e) {
-    toast('⚠ Could not save correction rule');
+    toast('Could not save correction rule');
   }
 }
 
