@@ -12551,10 +12551,10 @@ function closeAutoServiceBuilder() {
 async function runAutoServiceBuilder() {
   const speaker = (document.getElementById('autoServiceSpeakerInput')?.value || '').trim();
   const res = await window.electronAPI?.getAutoServiceSuggestions?.({ speaker, limit: 12 });
-  if (!res?.success) return toast('⚠ Could not generate auto service suggestions');
+  if (!res?.success) return toast('Could not generate auto service suggestions');
   State.autoServiceSuggestions = res;
   renderAutoServiceBuilder();
-  toast('🪄 Auto service suggestions ready');
+  toast('Auto service suggestions ready');
 }
 
 function renderAutoServiceBuilder() {
@@ -12586,7 +12586,7 @@ async function buildAutoServiceSchedule() {
   const speaker = (document.getElementById('autoServiceSpeakerInput')?.value || '').trim();
   const title = `Auto Service ${new Date().toLocaleDateString()}`;
   const res = await window.electronAPI?.buildAutoServiceSchedule?.({ speaker, title, limit: 12 });
-  if (!res?.success || !res?.schedule) return toast('⚠ Could not build auto service schedule');
+  if (!res?.success || !res?.schedule) return toast('Could not build auto service schedule');
 
   const sched = res.schedule;
   if (window.State) {
@@ -12603,7 +12603,7 @@ async function buildAutoServiceSchedule() {
   closeAutoServiceBuilder();
   try { if (typeof renderQueue === 'function') renderQueue(); } catch (_) {}
   try { if (typeof renderSchedule === 'function') renderSchedule(); } catch (_) {}
-  toast('🪄 Auto-built service schedule loaded');
+  toast('Auto-built service schedule loaded');
 }
 
 document.addEventListener('click', (e) => {
@@ -12680,12 +12680,12 @@ function closeLiveSmartSuggestions() {
 function applyLiveSmartScripture(ref) {
   try {
     const parsed = window.BibleDB?.parseReference ? window.BibleDB.parseReference(ref) : null;
-    if (!parsed) return toast('⚠ Could not parse suggested scripture');
+    if (!parsed) return toast('Could not parse suggested scripture');
     navigateBibleSearch(parsed.book, parsed.chapter, parsed.verse || 1);
     presentVerse(parsed.book, parsed.chapter, parsed.verse || 1, ref);
-    toast('💡 Suggested scripture applied');
+    toast('Suggested scripture applied');
   } catch (_) {
-    toast('⚠ Could not apply suggested scripture');
+    toast('Could not apply suggested scripture');
   }
 }
 
@@ -12703,12 +12703,12 @@ async function refreshSermonIntelligence() {
       detections: State.detections || [],
       useArchive: true
     });
-    if (!res?.success) return toast('⚠ Could not generate sermon intelligence');
+    if (!res?.success) return toast('Could not generate sermon intelligence');
     State.sermonIntelligence = res;
     renderSermonIntelligence();
-    toast('🧠 Sermon intelligence generated');
+    toast('Sermon intelligence generated');
   } catch (_) {
-    toast('⚠ Could not generate sermon intelligence');
+    toast('Could not generate sermon intelligence');
   }
 }
 
@@ -12777,12 +12777,12 @@ document.addEventListener('click', (e) => {
 async function refreshAnalyticsDashboard() {
   try {
     const res = await window.electronAPI?.getAnalyticsDashboard?.({ limit: 120 });
-    if (!res?.success) return toast('⚠ Could not load analytics dashboard');
+    if (!res?.success) return toast('Could not load analytics dashboard');
     State.analyticsDashboard = res;
     renderAnalyticsDashboard();
-    toast('📊 Analytics refreshed');
+    toast('Analytics refreshed');
   } catch (_) {
-    toast('⚠ Could not load analytics dashboard');
+    toast('Could not load analytics dashboard');
   }
 }
 
@@ -12945,7 +12945,7 @@ function refreshClipGenerator() {
   const titleInput = document.getElementById('clipTitleInput');
   if (titleInput) titleInput.value = State.clipSelected?.title || '';
   renderClipGenerator();
-  toast('🎬 Clip candidates generated');
+  toast('Clip candidates generated');
 }
 
 function openClipGenerator() {
@@ -12961,7 +12961,7 @@ function closeClipGenerator() {
 
 async function saveSelectedClipPackage() {
   const selected = State.clipSelected;
-  if (!selected) return toast('⚠ Select a clip first');
+  if (!selected) return toast('Select a clip first');
   const title = (document.getElementById('clipTitleInput')?.value || selected.title || '').trim() || 'Clip Package';
   const res = await window.electronAPI?.saveClipPackage?.({
     title,
@@ -12971,9 +12971,9 @@ async function saveSelectedClipPackage() {
     source: 'clip-generator'
   });
   if (res?.success) {
-    toast('🎬 Clip package saved');
+    toast('Clip package saved');
   } else {
-    toast('⚠ Could not save clip package');
+    toast('Could not save clip package');
   }
 }
 
