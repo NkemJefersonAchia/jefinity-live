@@ -12148,13 +12148,13 @@ async function ccGoLive(){
       else if (State.previewVerse) sendPreviewToLive();
       else if (State.liveVerse) syncProjection();
 
-      toast('🔴 Projection live');
+      toast('Projection live');
     } else {
       if (State.liveContentType === 'song' && State.currentSongSlideIdx != null) presentSongSlide(State.currentSongSlideIdx);
       else if (State.liveContentType === 'media' && State.currentMediaId != null) presentCurrentMedia();
       else if (State.liveContentType === 'scripture' && State.liveVerse) syncProjection();
       else if (State.currentTab === 'pres' && State.currentPresSlides?.length) presentCurrentPresSlide();
-      toast('🔴 Projection refreshed');
+      toast('Projection refreshed');
     }
     updateCommandCenter();
   } catch(_) {}
@@ -12178,7 +12178,7 @@ function ccStopLive(){
 function ccClear(){
   try{
     clearLive();
-    toast('✕ Display cleared');
+    toast('Display cleared');
     updateCommandCenter();
   }catch(_){}
 }
@@ -12405,13 +12405,13 @@ async function saveCurrentServiceToArchive() {
       };
       const res = await window.electronAPI?.saveServiceArchive?.(payload);
       if (res?.success) {
-        toast('🗂 Service archived');
+        toast('Service archived');
         await loadServiceArchiveIndex();
       } else {
-        toast('⚠ Could not save service archive');
+        toast('Could not save service archive');
       }
     } catch (_) {
-      toast('⚠ Could not save service archive');
+      toast('Could not save service archive');
     }
   });
 }
@@ -12487,7 +12487,7 @@ function renderServiceArchiveList() {
 
 async function loadServiceArchivePreview(archiveId) {
   const res = await window.electronAPI?.loadServiceArchiveItem?.(archiveId);
-  if (!res?.success || !res.item) return toast('⚠ Could not load archived service');
+  if (!res?.success || !res.item) return toast('Could not load archived service');
   State.serviceArchiveSelected = res.item;
   renderServiceArchiveList();
   const meta = document.getElementById('serviceArchivePreviewMeta');
@@ -12516,7 +12516,7 @@ function runServiceArchiveSearch() {
 
 function loadArchivedServiceIntoReplay() {
   const item = State.serviceArchiveSelected;
-  if (!item) return toast('⚠ Select an archived service first');
+  if (!item) return toast('Select an archived service first');
   State.replayTimeline = Array.isArray(item.replayTimeline) ? item.replayTimeline : [];
   State.replayIndex = 0;
   closeServiceArchiveCenter();
