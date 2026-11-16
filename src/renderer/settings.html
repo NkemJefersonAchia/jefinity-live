@@ -7,7 +7,7 @@
              script-src 'self' 'unsafe-inline';
              style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
              img-src 'self' data: blob: https:;">
-  <title>AnchorCast Options</title>
+  <title>Jefinity Options</title>
   <script src="js/electron-shim.js"></script>
   <script src="js/feature-registration.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -166,12 +166,12 @@
 
 <!-- Window header -->
 <div class="win-header">
-  <span style="font-size:14px;color:var(--gold)">⚙</span>
+  <span style="font-size:14px;color:var(--gold)"><i data-icon="settings" data-size="13"></i></span>
   <span class="win-title">Options</span>
   <span class="win-sub" id="winSub">— General</span>
   <div class="win-sp"></div>
-  <button class="btn-save" onclick="saveSettings()">✓ Save</button>
-  <button class="btn-cancel" onclick="closeSettings()">✕</button>
+  <button class="btn-save" onclick="saveSettings()"><i data-icon="check" data-size="13"></i> Save</button>
+  <button class="btn-cancel" onclick="closeSettings()"><i data-icon="x" data-size="13"></i></button>
 </div>
 
 <div class="layout">
@@ -181,34 +181,34 @@
     <div class="sidebar-section">
       <div class="sidebar-hdr">Output</div>
       <div class="sidebar-item active" data-section="main" onclick="setSection(this,'main')">
-        <span class="sidebar-icon">📺</span> Main Output
+        <span class="sidebar-icon"><i data-icon="tv" data-size="13"></i></span> Main Output
       </div>
     </div>
     <div class="sidebar-section">
       <div class="sidebar-hdr">Modules</div>
       <div class="sidebar-item" data-section="song" onclick="setSection(this,'song')">
-        <span class="sidebar-icon">🎵</span> Songs
+        <span class="sidebar-icon"><i data-icon="music" data-size="13"></i></span> Songs
       </div>
       <div class="sidebar-item" data-section="scripture" onclick="setSection(this,'scripture')">
-        <span class="sidebar-icon">📖</span> Scripture
+        <span class="sidebar-icon"><i data-icon="book-open" data-size="13"></i></span> Scripture
       </div>
       <div class="sidebar-item" data-section="pres" onclick="setSection(this,'pres')">
-        <span class="sidebar-icon">📑</span> Presentations
+        <span class="sidebar-icon"><i data-icon="file-text" data-size="13"></i></span> Presentations
       </div>
     </div>
     <div class="sidebar-section">
       <div class="sidebar-hdr">System</div>
       <div class="sidebar-item" data-section="audio" onclick="setSection(this,'audio')">
-        <span class="sidebar-icon">🎙</span> Audio & AI
+        <span class="sidebar-icon"><i data-icon="mic" data-size="13"></i></span> Audio & AI
       </div>
       <div class="sidebar-item" data-section="network" onclick="setSection(this,'network')">
-        <span class="sidebar-icon">🌐</span> Network
+        <span class="sidebar-icon"><i data-icon="globe" data-size="13"></i></span> Network
       </div>
       <div class="sidebar-item" data-section="bible" onclick="setSection(this,'bible')">
-        <span class="sidebar-icon">📚</span> Bible Versions
+        <span class="sidebar-icon"><i data-icon="book-open" data-size="13"></i></span> Bible Versions
       </div>
       <div class="sidebar-item" data-section="alerts" onclick="setSection(this,'alerts')">
-        <span class="sidebar-icon">🔔</span> Alerts
+        <span class="sidebar-icon"></span> Alerts
       </div>
     </div>
     <!-- Preview thumbnail -->
@@ -216,7 +216,7 @@
       <div class="preview-thumb" id="sidebarPreview">
         <div style="font-size:9px;color:var(--dim);text-align:center;padding:8px">Live preview</div>
       </div>
-      <div class="preview-label" id="versionInfo">AnchorCast v1.2.0</div>
+      <div class="preview-label" id="versionInfo">Jefinity v1.2.0</div>
     </div>
   </div>
 
@@ -270,7 +270,7 @@
             <div class="toggle-knob" id="ndiSettKnob"></div>
           </div>
         </div>
-        <div class="registration-feature-note" data-registration-note="ndi" hidden>🔒 Registration required. <button type="button" data-registration-prompt="ndi">Register to use External Output</button>.</div>
+        <div class="registration-feature-note" data-registration-note="ndi" hidden><i data-icon="lock" data-size="13"></i> Registration required. <button type="button" data-registration-prompt="ndi">Register to use External Output</button>.</div>
         <div class="form-hint">Use <strong>Tools → External Output</strong> for OBS frame path and full NDI setup.</div>
 
         <div class="section-title">Overlay on Media</div>
@@ -330,15 +330,15 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Export Library</label>
-            <button class="btn-save" type="button" id="btnExportJson" style="width:100%;padding:10px 14px" onclick="exportSongsLibrary('json')">Export AnchorCast JSON</button>
+            <button class="btn-save" type="button" id="btnExportJson" style="width:100%;padding:10px 14px" onclick="exportSongsLibrary('json')">Export Jefinity JSON</button>
             <div class="form-hint">Use this to move your full song library to another computer.</div>
           </div>
           <div class="form-group">
             <label class="form-label">Import Library</label>
             <button class="btn-save" type="button" id="btnImportOther" style="width:100%;padding:10px 14px" onclick="importSmartSongs('merge')">Import From other app</button>
-            <button class="btn-cancel" type="button" id="btnImportGeneric" style="width:100%;margin-top:8px" onclick="importSongsLibrary('merge')">Import AnchorCast / Generic Files</button>
+            <button class="btn-cancel" type="button" id="btnImportGeneric" style="width:100%;margin-top:8px" onclick="importSongsLibrary('merge')">Import Jefinity / Generic Files</button>
             <button class="btn-cancel" type="button" id="btnImportReplace" style="width:100%;margin-top:8px" onclick="importSongsLibrary('replace')">Replace Entire Library</button>
-            <div class="form-hint" style="margin-top:10px">Click import, then choose a file or folder. AnchorCast will auto-detect the source and import songs only.</div>
+            <div class="form-hint" style="margin-top:10px">Click import, then choose a file or folder. Jefinity will auto-detect the source and import songs only.</div>
           </div>
         </div>
         <div class="form-row">
@@ -353,21 +353,21 @@
               <input type="checkbox" id="songAutoBackupSunday">
               <div>
                 <div class="check-label">Auto backup every Sunday service</div>
-                <div class="check-sub">Creates one song-library backup on Sundays when AnchorCast starts.</div>
+                <div class="check-sub">Creates one song-library backup on Sundays when Jefinity starts.</div>
               </div>
             </label>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Full AnchorCast Backup</label>
+            <label class="form-label">Full Jefinity Backup</label>
             <button class="btn-save" type="button" id="btnFullBackup" style="width:100%;padding:10px 14px" onclick="backupFullAppData()">Backup Entire AppData Package</button>
             <div class="form-hint">Backs up songs, settings, themes, schedules, Bible versions, presentations, transcripts, and related app data into one ZIP package.</div>
           </div>
           <div class="form-group">
             <label class="form-label">Restore Backup</label>
             <button class="btn-cancel" type="button" id="btnFullRestore" style="width:100%;padding:10px 14px" onclick="restoreFullAppData()">Restore Entire AppData Package</button>
-            <div class="form-hint">Restores a full AnchorCast backup ZIP. Restart AnchorCast after restore so every module reloads cleanly.</div>
+            <div class="form-hint">Restores a full Jefinity backup ZIP. Restart Jefinity after restore so every module reloads cleanly.</div>
           </div>
         </div>
         <div id="songLibraryInfo" class="form-hint" style="margin-bottom:14px">Loading song library details…</div>
@@ -3107,12 +3107,12 @@ async function importSmartSongs(mode = 'merge') {
   if (res?.canceled) return;
   if (res?.success) {
     const detected = res.detected ? ` · ${res.detected}` : '';
-    _songOpsResult(true, `✓ ${Number(res.imported||0).toLocaleString()} songs imported`, detected.trim());
+    _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, detected.trim());
     await loadSongLibraryInfo();
     const source = res.source ? `\nSource: ${res.source}` : '';
     alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}${detected}${source}`);
   } else {
-    _songOpsResult(false, '✕ Import failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Import failed', res?.error || 'Unknown error');
     alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
@@ -3125,11 +3125,11 @@ async function importEasyWorshipData() {
   const res = await window.electronAPI.importEasyworshipDataFolder({ mode: 'merge' });
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, `✓ ${Number(res.imported||0).toLocaleString()} songs imported`, 'EasyWorship');
+    _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, 'EasyWorship');
     await loadSongLibraryInfo();
     alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s) from EasyWorship.\n\nScanned: ${Number(res.scanned || 0).toLocaleString()}\nLibrary total: ${Number(res.total || 0).toLocaleString()}`);
   } else {
-    _songOpsResult(false, '✕ Import failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Import failed', res?.error || 'Unknown error');
     alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
@@ -3143,11 +3143,11 @@ async function importSongsLibrary(mode) {
   const res = await window.electronAPI.importSongsFile({ mode });
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, `✓ ${Number(res.imported||0).toLocaleString()} songs imported`, '');
+    _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, '');
     alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}`);
     await loadSongLibraryInfo();
   } else {
-    _songOpsResult(false, '✕ Import failed', res?.error || '');
+    _songOpsResult(false, 'Import failed', res?.error || '');
     alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
@@ -3158,25 +3158,25 @@ async function backupFullAppData() {
   const res = await window.electronAPI.backupFullAppData();
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, '✓ Backup created', (res.path||'').split(/[\\/]/).pop());
+    _songOpsResult(true, 'Backup created', (res.path||'').split(/[\\/]/).pop());
     await loadSongLibraryInfo();
   } else {
-    _songOpsResult(false, '✕ Backup failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Backup failed', res?.error || 'Unknown error');
     alert('Backup failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
 async function restoreFullAppData() {
   if (!window.electronAPI?.restoreFullAppData) return;
-  const ok = confirm('This will restore a full AnchorCast backup package over the current app data. Continue?');
+  const ok = confirm('This will restore a full Jefinity backup package over the current app data. Continue?');
   if (!ok) return;
   const res = await window.electronAPI.restoreFullAppData();
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, '✓ Restore complete', 'Please restart AnchorCast');
-    alert(`Backup restored successfully.\n\nSource: ${res.restoredFrom}\n\nPlease close and reopen AnchorCast now.`);
+    _songOpsResult(true, 'Restore complete', 'Please restart Jefinity');
+    alert(`Backup restored successfully.\n\nSource: ${res.restoredFrom}\n\nPlease close and reopen Jefinity now.`);
   } else {
-    _songOpsResult(false, '✕ Restore failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Restore failed', res?.error || 'Unknown error');
     alert('Restore failed: ' + (res?.error || 'Unknown error'));
   }
 }
@@ -3186,10 +3186,10 @@ async function backupSongsLibrary() {
   const res = await window.electronAPI.backupSongLibrary({ reason: 'manual' });
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, '✓ Song backup created', (res.path||'').split(/[\/\\]/).pop());
+    _songOpsResult(true, 'Song backup created', (res.path||'').split(/[\/\\]/).pop());
     await loadSongLibraryInfo();
   } else {
-    _songOpsResult(false, '✕ Backup failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Backup failed', res?.error || 'Unknown error');
     alert('Backup failed: ' + (res?.error || 'Unknown error'));
   }
 }
