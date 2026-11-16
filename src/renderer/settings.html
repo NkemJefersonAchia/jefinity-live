@@ -1363,13 +1363,13 @@ YOUR</textarea>
         <div class="toggle-row">
           <div class="toggle-info">
             <div class="toggle-name" id="remoteStatusLabel">Loading…</div>
-            <div class="toggle-sub" id="remoteUrlLabel">Allow phones/tablets on same WiFi to control AnchorCast</div>
+            <div class="toggle-sub" id="remoteUrlLabel">Allow phones/tablets on same WiFi to control Jefinity</div>
           </div>
           <div class="toggle" id="settRemoteToggle" data-registration-feature="remote" role="switch" aria-label="Remote Control" aria-checked="false" tabindex="0" onclick="toggleRemoteServer()">
             <div class="toggle-knob" id="settRemoteKnob"></div>
           </div>
         </div>
-        <div class="registration-feature-note" data-registration-note="remote" hidden>🔒 Registration required. <button type="button" data-registration-prompt="remote">Register to use Remote Control</button>.</div>
+        <div class="registration-feature-note" data-registration-note="remote" hidden><i data-icon="lock" data-size="13"></i> Registration required. <button type="button" data-registration-prompt="remote">Register to use Remote Control</button>.</div>
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Remote Control Port</label>
@@ -1438,9 +1438,9 @@ YOUR</textarea>
 
         <div class="section-title">Upload New Translation</div>
         <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-          <div class="uz-icon">📂</div>
+          <div class="uz-icon"><i data-icon="folder" data-size="13"></i></div>
           <div class="uz-title">Click or drag a Bible translation file here</div>
-          <div class="uz-sub">Supported: .json (AnchorCast format) · KJV included built-in</div>
+          <div class="uz-sub">Supported: .json (Jefinity format) · KJV included built-in</div>
         </div>
         <input type="file" id="fileInput" accept=".json" onchange="processFile(this.files[0])">
         <div id="uploadStatus"></div>
@@ -1468,7 +1468,7 @@ YOUR</textarea>
         <div class="status-msg msg-info" style="margin:-4px 0 14px;line-height:1.6">
           <strong>Copyright Notice</strong><br>
           Bible translations are owned by their respective copyright holders.
-          AnchorCast only provides access to publicly available resources and does not claim ownership of any translation.
+          Jefinity only provides access to publicly available resources and does not claim ownership of any translation.
           Users are responsible for complying with the applicable license terms for any Bible translation they download or import.
         </div>
         <input class="form-input" id="dlBibleSearch" placeholder="Search translations (e.g. NIV, Young's Literal...)"
@@ -1484,10 +1484,10 @@ YOUR</textarea>
         background:rgba(0,0,0,.6);align-items:center;justify-content:center">
         <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;
           max-width:420px;width:90%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.5)">
-          <div style="font-size:13px;font-weight:700;color:#f39c12;margin-bottom:10px">🟡 This translation is copyrighted.</div>
+          <div style="font-size:13px;font-weight:700;color:#f39c12;margin-bottom:10px"> This translation is copyrighted.</div>
           <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:6px">This translation is copyrighted.</div>
           <div style="font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:18px">
-            Please obtain it from the copyright holder or an authorized source before importing into AnchorCast.
+            Please obtain it from the copyright holder or an authorized source before importing into Jefinity.
           </div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
             <button class="bvm-btn" style="padding:8px 14px" onclick="closeBibleLicenseModal()">Cancel</button>
@@ -1652,7 +1652,7 @@ YOUR</textarea>
 
 <!-- Bottom bar -->
 <div class="bottom-bar">
-  <div class="version" id="versionInfo">AnchorCast v1.2.0</div>
+  <div class="version" id="versionInfo">Jefinity v1.2.0</div>
   <div class="bottom-sp"></div>
   <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
   <button class="btn-save" onclick="saveSettings()">Save Settings</button>
@@ -1839,8 +1839,8 @@ function renderGrid() {
       <div class="bvm-info">
         <div class="bvm-name">${meta?.name || id}</div>
         <div class="bvm-sub">${meta ? meta.year + ' · ' + (meta.publisher || 'Unknown Publisher') : 'Custom'}</div>
-        <div class="bvm-license">${meta ? (meta.pd ? '📖 Public Domain' : '© Licensed — ' + (meta.license || meta.publisher || '')) : ''}</div>
-        ${isIn ? `<div class="bvm-count">✓ ${installed[id].toLocaleString()} verses</div>` : ''}
+        <div class="bvm-license">${meta ? (meta.pd ? 'Public Domain' : '© Licensed — ' + (meta.license || meta.publisher || '')) : ''}</div>
+        ${isIn ? `<div class="bvm-count">${installed[id].toLocaleString()} verses</div>` : ''}
       </div>
       ${isIn && id !== 'KJV' ? `<button class="bvm-btn bvm-del" onclick="deleteTrans('${id}')">Remove</button>` : ''}
       ${!isIn ? `<button class="bvm-btn bvm-up" onclick="promptUpload('${id}')">Upload</button>` : ''}`;
@@ -1900,12 +1900,12 @@ async function processFile(file) {
     if (window.electronAPI?.importTranslation) {
       const r = await window.electronAPI.importTranslation({ abbrev, data });
       if (r?.success) {
-        status.innerHTML = `<div class="status-msg msg-ok">✓ ${abbrev} imported (${r.verseCount?.toLocaleString()} verses)</div>`;
+        status.innerHTML = `<div class="status-msg msg-ok">${abbrev} imported (${r.verseCount?.toLocaleString()} verses)</div>`;
         await loadBvmGrid();
       } else throw new Error(r?.error || 'Import failed');
     }
   } catch(e) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${e.message}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${e.message}</div>`;
   }
 }
 
@@ -1913,8 +1913,8 @@ async function importCustom() {
   const abbrev = document.getElementById('customAbbrev')?.value.trim().toUpperCase();
   const raw    = document.getElementById('customJson')?.value.trim();
   const status = document.getElementById('customStatus');
-  if (!abbrev) { status.innerHTML = '<div class="status-msg msg-err">⚠ Enter an abbreviation first</div>'; return; }
-  if (!raw)    { status.innerHTML = '<div class="status-msg msg-err">⚠ Paste JSON data first</div>'; return; }
+  if (!abbrev) { status.innerHTML = '<div class="status-msg msg-err">Enter an abbreviation first</div>'; return; }
+  if (!raw)    { status.innerHTML = '<div class="status-msg msg-err">Paste JSON data first</div>'; return; }
   try {
     let data = JSON.parse(raw);
     if (window.electronAPI?.flattenBibleJson) {
@@ -1925,12 +1925,12 @@ async function importCustom() {
     if (window.electronAPI?.importTranslation) {
       const r = await window.electronAPI.importTranslation({ abbrev, data });
       if (r?.success) {
-        status.innerHTML = `<div class="status-msg msg-ok">✓ ${abbrev} imported (${r.verseCount?.toLocaleString()} verses)</div>`;
+        status.innerHTML = `<div class="status-msg msg-ok">${abbrev} imported (${r.verseCount?.toLocaleString()} verses)</div>`;
         await loadBvmGrid();
       } else throw new Error(r?.error || 'Import failed');
     }
   } catch(e) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${e.message}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${e.message}</div>`;
   }
 }
 
@@ -2003,7 +2003,7 @@ function renderDlBibleList() {
   // overwrite any load error with a generic "no matches" message, hiding the
   // real problem entirely.
   if (dlBibleLoadError && status) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${dlBibleLoadError}
+    status.innerHTML = `<div class="status-msg msg-err">${dlBibleLoadError}
       <br><button class="bvm-btn" style="margin-top:6px" onclick="dlBibleCatalogLoaded=false;loadDlBibleCatalog()">Retry</button></div>`;
   }
   // NOTE: deliberately do NOT clear dlBibleStatus when there's no load error —
@@ -2033,20 +2033,20 @@ function renderDlBibleList() {
     if (active) {
       rightSide = `<div style="font-size:10px;color:var(--gold);white-space:nowrap">${active}</div>`;
     } else if (isInstalled) {
-      rightSide = `<div class="bvm-btn" style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);color:#2ecc71;cursor:default">✓ Installed</div>`;
+      rightSide = `<div class="bvm-btn" style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);color:#2ecc71;cursor:default">Installed</div>`;
     } else {
       const licStatus = bibleLicenseStatus(t.slug);
       const safeSlug = t.slug.replace(/'/g,"\\'");
       const safeName = t.fullName.replace(/'/g,"\\'");
       if (licStatus === 'public_domain') {
         rightSide = `<button class="bvm-btn" style="background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.35);color:#2ecc71"
-          onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">🟢 Download (Public Domain)</button>`;
+          onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Public Domain)</button>`;
       } else if (licStatus === 'free_license') {
         rightSide = `<button class="bvm-btn" style="background:rgba(52,152,219,.12);border:1px solid rgba(52,152,219,.35);color:#3498db"
-          onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">🔵 Download (Free License)</button>`;
+          onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Free License)</button>`;
       } else {
         rightSide = `<button class="bvm-btn" style="background:rgba(243,156,18,.12);border:1px solid rgba(243,156,18,.35);color:#f39c12"
-          onclick="showBibleLicenseModal('${safeSlug}','${safeName}')">🟡 LICENSE REQUIRED</button>`;
+          onclick="showBibleLicenseModal('${safeSlug}','${safeName}')">LICENSE REQUIRED</button>`;
       }
     }
     return `
@@ -2064,12 +2064,12 @@ function _handleBibleDownloadResult({ slug, success, error, blocked, verseCount,
   delete dlBibleActive[slug];
   const status = document.getElementById('dlBibleStatus');
   if (success) {
-    status.innerHTML = `<div class="status-msg msg-ok">✓ ${(slug||'').toUpperCase()} downloaded and imported (${(verseCount||0).toLocaleString()} verses)</div>`;
+    status.innerHTML = `<div class="status-msg msg-ok">${(slug||'').toUpperCase()} downloaded and imported (${(verseCount||0).toLocaleString()} verses)</div>`;
     loadBvmGrid(); // refresh Installed Translations + dropdown
   } else if (blocked) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${error}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${error}</div>`;
   } else {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${(slug||'').toUpperCase()}: ${error || 'Download failed'}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${(slug||'').toUpperCase()}: ${error || 'Download failed'}</div>`;
   }
   renderDlBibleList();
 }
@@ -2167,7 +2167,7 @@ async function copyRemoteUrl(role) {
     console.warn('copyRemoteUrl failed', e);
   }
   try { window.prompt(copied ? 'URL copied. You can also copy from here:' : 'Copy this URL:', url); } catch(_) {}
-  if (typeof toast === 'function' && copied) toast('📋 URL copied!');
+  if (typeof toast === 'function' && copied) toast('URL copied!');
 }
 async function copyAllRemoteUrls() {
   const s = await getRemoteInfoForLinks();
@@ -2188,7 +2188,7 @@ async function copyAllRemoteUrls() {
     console.warn('copyAllRemoteUrls failed', e);
   }
   try { window.prompt(copied ? 'All remote URLs copied. You can also copy from here:' : 'Copy all remote URLs:', joined); } catch(_) {}
-  if (typeof toast === 'function' && copied) toast('📋 All remote URLs copied!');
+  if (typeof toast === 'function' && copied) toast('All remote URLs copied!');
 }
 
 async function openRemoteUrl(role) {
@@ -2208,9 +2208,9 @@ async function loadRemoteStatus() {
     if (!window.RegistrationAccess || !await window.RegistrationAccess.refresh()) {
       updateNdiSettUI(false);
       const label=document.getElementById('remoteStatusLabel');
-      if(label) label.textContent='🔒 Remote Control — registration required';
+      if(label) label.textContent='Remote Control — registration required';
       const url=document.getElementById('remoteUrlLabel');
-      if(url) url.textContent='Register AnchorCast and complete activation to use this feature.';
+      if(url) url.textContent='Register Jefinity and complete activation to use this feature.';
       const qr=document.getElementById('remoteCodeArea');if(qr)qr.innerHTML='';
       const tog=document.getElementById('settRemoteToggle');if(tog)tog.setAttribute('aria-checked','false');
       return;
@@ -2225,7 +2225,7 @@ async function loadRemoteStatus() {
     if (s?.blocked) return;
     if (tog) tog.setAttribute('aria-checked',String(s?.running === true));
     if (s?.running === true) {
-      label.textContent = '🟢 Remote control running';
+      label.textContent = 'Remote control running';
       if (url) url.textContent = s.url || (s.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
       if (tog) tog.style.background = '#27ae60';
       if (knob) knob.style.left = '21px';
@@ -2241,7 +2241,7 @@ async function loadRemoteStatus() {
         });
       }
     } else {
-      label.textContent = s?.enabled ? (s?.running ? '🟢 Remote control running' : '🟡 Remote enabled') : 'Remote control off';
+      label.textContent = s?.enabled ? (s?.running ? 'Remote control running' : 'Remote enabled') : 'Remote control off';
       if (url) url.textContent = s?.url || (s?.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
       if (tog) tog.style.background = s?.enabled ? '#27ae60' : 'var(--border-lit)';
       if (knob) knob.style.left = s?.enabled ? '21px' : '3px';
@@ -2292,7 +2292,7 @@ function updateNdiSettUI(enabled) {
   toggle.style.background = enabled ? '#27ae60' : 'var(--border-lit)';
   if (knob) knob.style.left = enabled ? '21px' : '3px';
   toggle.setAttribute('aria-checked',String(enabled));
-  if (label) label.textContent = locked ? '🔒 External Output — registration required' : enabled ? '🟢 Running' : 'NDI / Web Output — Off';
+  if (label) label.textContent = locked ? 'External Output — registration required' : enabled ? 'Running' : 'NDI / Web Output — Off';
   window.RegistrationAccess?.apply();
 }
 
@@ -3363,7 +3363,7 @@ async function init() {
 
   const info = await window.electronAPI.getAppInfo();
   const vEls = document.querySelectorAll('#versionInfo');
-  vEls.forEach(el => { el.textContent = `AnchorCast v${info.version} · ${info.platform}`; });
+  vEls.forEach(el => { el.textContent = `Jefinity v${info.version} · ${info.platform}`; });
 
   loadRemoteStatus();
   setInterval(loadRemoteStatus, 2500);
@@ -3550,5 +3550,6 @@ function resetSongFontDefaults() {
 
 init();
 </script>
+<script src="js/icons.js"></script>
 </body>
 </html>
