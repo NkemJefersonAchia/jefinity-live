@@ -1256,11 +1256,11 @@ YOUR</textarea>
           <div class="form-group" style="flex:1">
             <label class="form-label">Local Whisper Model</label>
             <select class="form-select" id="whisperModel">
-              <option value="small.en" selected>Small English (~244 MB) — Accurate ✓</option>
+              <option value="small.en" selected>Small English (~244 MB) — Accurate <i data-icon="check" data-size="13"></i></option>
             </select>
             <div id="whisperModelManager" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div>
             <div class="form-hint" style="margin-top:6px">
-              ✓ = installed &nbsp;|&nbsp; Click <strong>Download</strong> to add more models
+              <i data-icon="check" data-size="13"></i> = installed &nbsp;|&nbsp; Click <strong>Download</strong> to add more models
             </div>
           </div>
           <div class="form-group">
@@ -1308,7 +1308,7 @@ YOUR</textarea>
             <option value="">— Select profile —</option>
           </select>
           <button type="button" class="secondary-btn" onclick="newProfile()">+ New</button>
-          <button type="button" class="secondary-btn danger-btn" id="deleteProfileBtn" onclick="deleteProfile()" style="display:none">🗑</button>
+          <button type="button" class="secondary-btn danger-btn" id="deleteProfileBtn" onclick="deleteProfile()" style="display:none"><i data-icon="trash" data-size="13"></i></button>
         </div>
         <div id="profileEditor" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px">
           <div class="form-group">
@@ -1324,13 +1324,13 @@ YOUR</textarea>
             <div><div class="check-label">Set as default profile</div></div>
           </label>
           <div style="display:flex;gap:8px">
-            <button type="button" class="secondary-btn" onclick="saveProfile()">✓ Save</button>
+            <button type="button" class="secondary-btn" onclick="saveProfile()"><i data-icon="check" data-size="13"></i> Save</button>
             <button type="button" class="secondary-btn" onclick="cancelProfileEdit()">Cancel</button>
           </div>
         </div>
 
         <div class="section-title">Custom Vocabulary</div>
-        <div class="form-hint" style="margin-bottom:8px">Teach AnchorCast church names, pastor names, ministries, and local terms it should always recognize correctly.</div>
+        <div class="form-hint" style="margin-bottom:8px">Teach Jefinity church names, pastor names, ministries, and local terms it should always recognize correctly.</div>
         <div style="display:flex;gap:6px;margin-bottom:8px">
           <input class="form-input" id="vocabTerm" placeholder="Canonical term (e.g. Mount Zion Assembly)" style="flex:1">
           <input class="form-input" id="vocabAliases" placeholder="Aliases, comma-separated" style="flex:1">
@@ -2353,7 +2353,7 @@ function renderProfilesList() {
   (_tmData.profiles || []).forEach(p => {
     const opt = document.createElement('option');
     opt.value = p.id;
-    opt.textContent = p.name + (p.isDefault ? ' ★' : '');
+    opt.textContent = p.name + (p.isDefault ? ' ' : '');
     if (p.id === current) opt.selected = true;
     sel.appendChild(opt);
   });
@@ -2447,7 +2447,7 @@ function renderVocabList() {
         ${v.aliases?.length ? `<span style="color:var(--text-dim)"> ← ${escapeHtml(v.aliases.join(', '))}</span>` : ''}
       </div>
       <span style="font-size:9px;color:var(--text-dim);flex-shrink:0">${v.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeVocabTerm('${v.id}')">✕</button>`;
+      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeVocabTerm('${v.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2495,7 +2495,7 @@ function renderRulesList() {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:11px';
     const hits = r.hitCount ? `<span style="font-size:9px;color:var(--text-dim)"> (${r.hitCount}×)</span>` : '';
-    const src  = r.createdBy === 'system' ? '🤖' : r.createdBy === 'user_approved' ? '✅' : '👤';
+    const src  = r.createdBy === 'system' ? '' : r.createdBy === 'user_approved' ? '' : '';
     row.innerHTML = `
       <span style="flex-shrink:0;font-size:12px">${src}</span>
       <div style="flex:1;min-width:0">
@@ -2504,7 +2504,7 @@ function renderRulesList() {
         <span style="color:var(--gold)">${escapeHtml(r.targetText)}</span>${hits}
       </div>
       <span style="font-size:9px;color:var(--text-dim);flex-shrink:0">${r.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeCorrectionRule('${r.id}')">✕</button>`;
+      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeCorrectionRule('${r.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2566,12 +2566,12 @@ function renderLearningQueue() {
         <button type="button" onclick="approveSuggestion('${s.id}')"
           style="padding:4px 10px;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);
           border-radius:4px;color:#2ecc71;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">
-          ✓ Approve
+          Approve
         </button>
         <button type="button" onclick="rejectSuggestion('${s.id}')"
           style="padding:4px 10px;background:transparent;border:1px solid var(--border);
           border-radius:4px;color:var(--text-dim);font-size:10px;cursor:pointer;font-family:inherit">
-          ✕ Reject
+          Reject
         </button>
       </div>`;
     el.appendChild(card);
@@ -2810,12 +2810,12 @@ async function _loadWhisperModelManager() {
           <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
             background:${tagCol}22;color:${tagCol};border:1px solid ${tagCol}44">${m.tag}</span>
           <span style="font-size:10px;color:var(--text-dim)">${m.size}</span>
-          ${m.installed ? '<span style="font-size:10px;color:#22c55e;font-weight:700">✓ Installed</span>' : ''}
+          ${m.installed ? '<span style="font-size:10px;color:#22c55e;font-weight:700">Installed</span>' : ''}
         </div>
         <div id="wm-progress-${m.id}" style="font-size:10px;color:var(--text-dim);margin-top:2px;display:none"></div>
       </div>
       ${m.installed
-        ? `<span style="font-size:18px;color:#22c55e">✓</span>`
+        ? `<span style="font-size:18px;color:#22c55e"></span>`
         : `<button id="wm-btn-${m.id}" style="
             background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);
             color:#60a5fa;border-radius:6px;padding:4px 10px;font-size:11px;
@@ -3006,10 +3006,10 @@ async function saveSettings() {
         await window.electronAPI.startWhisper(resolved);
       }
     } catch (_) {}
-    _showSaveToast('✓ Settings saved successfully', 'green');
+    _showSaveToast('Settings saved successfully', 'green');
   } catch (err) {
     console.error('Save settings error:', err);
-    _showSaveToast('✕ Failed to save settings', 'red');
+    _showSaveToast('Failed to save settings', 'red');
   }
 }
 
@@ -3030,10 +3030,10 @@ async function exportSongsLibrary(mode) {
   const res = await window.electronAPI.exportSongs({ mode });
   if (res?.canceled) return;
   if (res?.success) {
-    _songOpsResult(true, '✓ Library exported', (res.path||'').split(/[\\/]/).pop());
+    _songOpsResult(true, 'Library exported', (res.path||'').split(/[\\/]/).pop());
     await loadSongLibraryInfo();
   } else {
-    _songOpsResult(false, '✕ Export failed', res?.error || 'Unknown error');
+    _songOpsResult(false, 'Export failed', res?.error || 'Unknown error');
     alert('Export failed: ' + (res?.error || 'Unknown error'));
   }
 }
