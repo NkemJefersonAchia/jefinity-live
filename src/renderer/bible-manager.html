@@ -8,7 +8,7 @@
              script-src 'self' 'unsafe-inline';
              style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
              connect-src 'self';">
-  <title>AnchorCast Bible Manager</title>
+  <title>Jefinity Bible Manager</title>
   <script src="js/electron-shim.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
@@ -171,12 +171,12 @@
 <!-- Window header -->
 <div class="win-header">
   <button class="btn-cancel" onclick="closeManager()" style="padding:4px 10px;margin-right:6px;font-size:11px" title="Back to app">← Back</button>
-  <span style="font-size:14px;color:var(--gold)">⚙</span>
+  <span style="font-size:14px;color:var(--gold)"><i data-icon="settings" data-size="13"></i></span>
   <span class="win-title" id="winTitle">Bible Manager</span>
   <span class="win-sub" id="winSub">— Manage Bible Versions</span>
   <div class="win-sp"></div>
   <button class="btn-save" onclick="closeManager()">Done</button>
-  <button class="btn-cancel" onclick="closeManager()">✕</button>
+  <button class="btn-cancel" onclick="closeManager()"><i data-icon="x" data-size="13"></i></button>
 </div>
 
 <div class="layout">
@@ -186,31 +186,31 @@
     <div class="sidebar-section non-bible">
       <div class="sidebar-hdr">Output</div>
       <div class="sidebar-item active" data-section="main" onclick="setSection(this,'main')">
-        <span class="sidebar-icon">📺</span> Main Output
+        <span class="sidebar-icon"><i data-icon="tv" data-size="13"></i></span> Main Output
       </div>
     </div>
     <div class="sidebar-section non-bible">
       <div class="sidebar-hdr">Modules</div>
       <div class="sidebar-item" data-section="song" onclick="setSection(this,'song')">
-        <span class="sidebar-icon">🎵</span> Songs
+        <span class="sidebar-icon"><i data-icon="music" data-size="13"></i></span> Songs
       </div>
       <div class="sidebar-item" data-section="scripture" onclick="setSection(this,'scripture')">
-        <span class="sidebar-icon">📖</span> Scripture
+        <span class="sidebar-icon"><i data-icon="book-open" data-size="13"></i></span> Scripture
       </div>
       <div class="sidebar-item" data-section="pres" onclick="setSection(this,'pres')">
-        <span class="sidebar-icon">📑</span> Presentations
+        <span class="sidebar-icon"><i data-icon="file-text" data-size="13"></i></span> Presentations
       </div>
     </div>
     <div class="sidebar-section bible-only">
       <div class="sidebar-hdr">Bible</div>
       <div class="sidebar-item" data-section="audio" onclick="setSection(this,'audio')">
-        <span class="sidebar-icon">🎙</span> Audio & AI
+        <span class="sidebar-icon"><i data-icon="mic" data-size="13"></i></span> Audio & AI
       </div>
       <div class="sidebar-item" data-section="network" onclick="setSection(this,'network')">
-        <span class="sidebar-icon">🌐</span> Network
+        <span class="sidebar-icon"><i data-icon="globe" data-size="13"></i></span> Network
       </div>
       <div class="sidebar-item" data-section="bible" onclick="setSection(this,'bible')">
-        <span class="sidebar-icon">📚</span> Bible Versions
+        <span class="sidebar-icon"><i data-icon="book-open" data-size="13"></i></span> Bible Versions
       </div>
     </div>
     <!-- Preview thumbnail -->
@@ -218,7 +218,7 @@
       <div class="preview-thumb" id="sidebarPreview">
         <div style="font-size:9px;color:var(--dim);text-align:center;padding:8px">Live preview</div>
       </div>
-      <div class="preview-label" id="versionInfo">AnchorCast v1.2.0</div>
+      <div class="preview-label" id="versionInfo">Jefinity v1.2.0</div>
     </div>
   </div>
 
@@ -500,7 +500,7 @@
         <div class="toggle-row">
           <div class="toggle-info">
             <div class="toggle-name" id="remoteStatusLabel">Loading…</div>
-            <div class="toggle-sub" id="remoteUrlLabel">Allow phones/tablets on same WiFi to control AnchorCast</div>
+            <div class="toggle-sub" id="remoteUrlLabel">Allow phones/tablets on same WiFi to control Jefinity</div>
           </div>
           <div class="toggle" id="settRemoteToggle" onclick="toggleRemoteServer()">
             <div class="toggle-knob" id="settRemoteKnob"></div>
@@ -574,9 +574,9 @@
 
         <div class="section-title">Upload New Translation</div>
         <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-          <div class="uz-icon">📂</div>
+          <div class="uz-icon"><i data-icon="folder" data-size="13"></i></div>
           <div class="uz-title">Click or drag a Bible translation file here</div>
-          <div class="uz-sub">Supported: .json (AnchorCast format) · KJV included built-in</div>
+          <div class="uz-sub">Supported: .json (Jefinity format) · KJV included built-in</div>
         </div>
         <input type="file" id="fileInput" accept=".json" onchange="processFile(this.files[0])">
         <div id="uploadStatus"></div>
@@ -605,7 +605,7 @@
 
 <!-- Bottom bar -->
 <div class="bottom-bar">
-  <div class="version" id="versionInfo">AnchorCast v1.2.0</div>
+  <div class="version" id="versionInfo">Jefinity v1.2.0</div>
   <div class="bottom-sp"></div>
   <button class="btn-cancel" onclick="closeManager()">Cancel</button>
   <button class="btn-save" onclick="closeManager()">Done</button>
@@ -761,7 +761,7 @@ function renderGrid() {
       <div class="bvm-info">
         <div class="bvm-name">${meta?.name || id}</div>
         <div class="bvm-sub">${meta ? meta.year + (meta.pd?' · Public Domain':' · Licensed') : 'Custom'}</div>
-        ${isIn ? `<div class="bvm-count">✓ ${installed[id].toLocaleString()} verses</div>` : ''}
+        ${isIn ? `<div class="bvm-count">${installed[id].toLocaleString()} verses</div>` : ''}
       </div>
       ${isIn && id !== 'KJV' ? `<button class="bvm-btn bvm-del" onclick="deleteTrans('${id}')">Remove</button>` : ''}
       ${!isIn ? `<button class="bvm-btn bvm-up" onclick="promptUpload('${id}')">Upload</button>` : ''}`;
@@ -789,12 +789,12 @@ async function processFile(file) {
     if (window.electronAPI?.importTranslation) {
       const r = await window.electronAPI.importTranslation({ abbrev, data });
       if (r?.ok || r?.success) {
-        status.innerHTML = `<div class="status-msg msg-ok">✓ ${abbrev} imported successfully</div>`;
+        status.innerHTML = `<div class="status-msg msg-ok">${abbrev} imported successfully</div>`;
         await loadBvmGrid();
       } else throw new Error(r?.error || 'Import failed');
     }
   } catch(e) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${e.message}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${e.message}</div>`;
   }
 }
 
@@ -802,19 +802,19 @@ async function importCustom() {
   const abbrev = document.getElementById('customAbbrev')?.value.trim().toUpperCase();
   const raw    = document.getElementById('customJson')?.value.trim();
   const status = document.getElementById('customStatus');
-  if (!abbrev) { status.innerHTML = '<div class="status-msg msg-err">⚠ Enter an abbreviation first</div>'; return; }
-  if (!raw)    { status.innerHTML = '<div class="status-msg msg-err">⚠ Paste JSON data first</div>'; return; }
+  if (!abbrev) { status.innerHTML = '<div class="status-msg msg-err">Enter an abbreviation first</div>'; return; }
+  if (!raw)    { status.innerHTML = '<div class="status-msg msg-err">Paste JSON data first</div>'; return; }
   try {
     const data = JSON.parse(raw);
     if (window.electronAPI?.importTranslation) {
       const r = await window.electronAPI.importTranslation({ abbrev, data });
       if (r?.ok || r?.success) {
-        status.innerHTML = `<div class="status-msg msg-ok">✓ ${abbrev} imported successfully</div>`;
+        status.innerHTML = `<div class="status-msg msg-ok">${abbrev} imported successfully</div>`;
         await loadBvmGrid();
       } else throw new Error(r?.error || 'Import failed');
     }
   } catch(e) {
-    status.innerHTML = `<div class="status-msg msg-err">⚠ ${e.message}</div>`;
+    status.innerHTML = `<div class="status-msg msg-err">${e.message}</div>`;
   }
 }
 
@@ -892,7 +892,7 @@ async function copyRemoteUrl(role) {
     console.warn('copyRemoteUrl failed', e);
   }
   try { window.prompt(copied ? 'URL copied. You can also copy from here:' : 'Copy this URL:', url); } catch(_) {}
-  if (typeof toast === 'function' && copied) toast('📋 URL copied!');
+  if (typeof toast === 'function' && copied) toast('URL copied!');
 }
 async function copyAllRemoteUrls() {
   const s = await getRemoteInfoForLinks();
@@ -913,7 +913,7 @@ async function copyAllRemoteUrls() {
     console.warn('copyAllRemoteUrls failed', e);
   }
   try { window.prompt(copied ? 'All remote URLs copied. You can also copy from here:' : 'Copy all remote URLs:', joined); } catch(_) {}
-  if (typeof toast === 'function' && copied) toast('📋 All remote URLs copied!');
+  if (typeof toast === 'function' && copied) toast('All remote URLs copied!');
 }
 
 async function openRemoteUrl(role) {
@@ -938,7 +938,7 @@ async function loadRemoteStatus() {
     if (!label) return;
     const qrArea = document.getElementById('remoteCodeArea');
     if (s?.running || s?.enabled) {
-      label.textContent = '🟢 Remote control running';
+      label.textContent = 'Remote control running';
       if (url) url.textContent = s.url || (s.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
       if (tog) tog.style.background = '#27ae60';
       if (knob) knob.style.left = '21px';
@@ -954,7 +954,7 @@ async function loadRemoteStatus() {
         });
       }
     } else {
-      label.textContent = s?.enabled ? (s?.running ? '🟢 Remote control running' : '🟡 Remote enabled') : 'Remote control off';
+      label.textContent = s?.enabled ? (s?.running ? 'Remote control running' : 'Remote enabled') : 'Remote control off';
       if (url) url.textContent = s?.url || (s?.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
       if (tog) tog.style.background = s?.enabled ? '#27ae60' : 'var(--border-lit)';
       if (knob) knob.style.left = s?.enabled ? '21px' : '3px';
@@ -999,7 +999,7 @@ function updateNdiSettUI(enabled) {
   if (!toggle) return;
   toggle.style.background = enabled ? '#27ae60' : 'var(--border-lit)';
   if (knob) knob.style.left = enabled ? '21px' : '3px';
-  if (label) label.textContent = enabled ? '🟢 Running' : 'NDI / Web Output — Off';
+  if (label) label.textContent = enabled ? 'Running' : 'NDI / Web Output — Off';
 }
 
 async function toggleNdiSetting() {
@@ -1058,7 +1058,7 @@ async function saveAndClose() {
     showVerseNumbers:     document.getElementById('showVerseNumbers')?.checked ?? true,
     autoFlowScripture:    document.getElementById('autoFlowScripture')?.checked ?? true,
   });
-  toast('✓ Settings saved');
+  toast('Settings saved');
   setTimeout(() => closeManager(), 500);
 }
 
@@ -1116,7 +1116,7 @@ async function init() {
 
   const info = await window.electronAPI.getAppInfo();
   const vEls = document.querySelectorAll('#versionInfo');
-  vEls.forEach(el => { el.textContent = `AnchorCast v${info.version} · ${info.platform}`; });
+  vEls.forEach(el => { el.textContent = `Jefinity v${info.version} · ${info.platform}`; });
 
   loadRemoteStatus();
   setInterval(loadRemoteStatus, 2500);
@@ -1184,5 +1184,6 @@ init();
   });
 })();
 </script>
+<script src="js/icons.js"></script>
 </body>
 </html>
