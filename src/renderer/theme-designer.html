@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self'; img-src 'self' data: blob: file: https:; media-src 'self' blob: data: file:;">
-<title>Theme Editor — AnchorCast</title>
+<title>Theme Editor — Jefinity</title>
 <script src="js/electron-shim.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -126,19 +126,19 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
 <!-- Title bar -->
 <div id="titleBar">
   <button class="hbtn hbtn-ghost" onclick="closeManager()" style="padding:2px 8px;margin-right:4px;font-size:11px" title="Back to app">← Back</button>
-  <span style="font-size:12px;color:var(--gold)">🎨</span>
+  <span style="font-size:12px;color:var(--gold)"><i data-icon="palette" data-size="13"></i></span>
   <span style="font-size:12px;font-weight:700;color:var(--gold-b)">Theme Editor</span>
   <span id="themeTitle" style="font-size:11px;color:var(--sub)">— Untitled</span>
   <div class="sp"></div>
   <select id="categorySelect" class="ii" style="width:130px;padding:3px 6px;font-size:11px" onchange="setCategory(this.value)">
-    <option value="song">🎵 Song Theme</option>
-    <option value="scripture">📖 Scripture Theme</option>
-    <option value="presentation">📑 Presentation Theme</option>
+    <option value="song"><i data-icon="music" data-size="13"></i> Song Theme</option>
+    <option value="scripture"><i data-icon="book-open" data-size="13"></i> Scripture Theme</option>
+    <option value="presentation"><i data-icon="file-text" data-size="13"></i> Presentation Theme</option>
   </select>
   <div class="tsep"></div>
   <button class="hbtn hbtn-ghost" onclick="newTheme()">+ New</button>
-  <button class="hbtn hbtn-gold" onclick="saveAll()">✓ Save</button>
-  <button class="hbtn hbtn-ghost" onclick="closeManager()">✕</button>
+  <button class="hbtn hbtn-gold" onclick="saveAll()"><i data-icon="check" data-size="13"></i> Save</button>
+  <button class="hbtn hbtn-ghost" onclick="closeManager()"><i data-icon="x" data-size="13"></i></button>
 </div>
 
 <!-- Toolbar -->
@@ -147,11 +147,11 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
   <button class="tbtn" onclick="addTextBox('main')">T Text</button>
   <div class="tsep"></div>
   <span class="tlabel">BG:</span>
-  <button class="tbtn" onclick="pickBgImage()">🖼 Image</button>
+  <button class="tbtn" onclick="pickBgImage()"><i data-icon="image" data-size="13"></i> Image</button>
   <button class="tbtn" onclick="pickBgVideo()">▶ Video</button>
-  <button class="tbtn" onclick="clearBg()">✕ Clear</button>
+  <button class="tbtn" onclick="clearBg()"><i data-icon="x" data-size="13"></i> Clear</button>
   <div class="tsep"></div>
-  <button class="tbtn" onclick="deleteSelected()" id="btnDel" disabled>🗑 Delete</button>
+  <button class="tbtn" onclick="deleteSelected()" id="btnDel" disabled><i data-icon="trash" data-size="13"></i> Delete</button>
   <button class="tbtn" onclick="bringForward()" id="btnFwd" disabled>↑ Fwd</button>
   <button class="tbtn" onclick="sendBackward()" id="btnBwd" disabled>↓ Back</button>
   <div class="tsep"></div>
@@ -227,16 +227,16 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
 <div id="ctxMenu">
   <div class="ctx-i" onclick="addTextBox('main')">+ Add Text</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-i" onclick="pickBgImage()">🖼 Set Background Image…</div>
+  <div class="ctx-i" onclick="pickBgImage()"><i data-icon="image" data-size="13"></i> Set Background Image…</div>
   <div class="ctx-i" onclick="pickBgVideo()">▶ Set Background Video…</div>
-  <div class="ctx-i" onclick="clearBg()">✕ Clear Background</div>
+  <div class="ctx-i" onclick="clearBg()"><i data-icon="x" data-size="13"></i> Clear Background</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-i" onclick="deleteSelected()" id="ctxDel" style="display:none" class="red">🗑 Delete Selected Box</div>
+  <div class="ctx-i" onclick="deleteSelected()" id="ctxDel" style="display:none" class="red"><i data-icon="trash" data-size="13"></i> Delete Selected Box</div>
   <div class="ctx-sep" id="ctxDelSep" style="display:none"></div>
   <div class="ctx-i" onclick="autoSplitSlide()">⊞ Auto-Split Long Text</div>
   <div class="ctx-sep"></div>
   <div class="ctx-i" onclick="newTheme()">+ New Theme</div>
-  <div class="ctx-i" onclick="saveAll()">✓ Save Themes</div>
+  <div class="ctx-i" onclick="saveAll()"><i data-icon="check" data-size="13"></i> Save Themes</div>
 </div>
 
 <div id="toast"></div>
@@ -433,7 +433,7 @@ function populateThemeSelect() {
   sel.innerHTML = '';
   themes.filter(t => t.category === activeCategory).forEach(t => {
     const opt = document.createElement('option');
-    opt.value = t.id; opt.textContent = t.name + (t.builtIn ? ' ✦' : '');
+    opt.value = t.id; opt.textContent = t.name + (t.builtIn ? ' ' : '');
     if (t.id === activeId) opt.selected = true;
     sel.appendChild(opt);
   });
@@ -507,7 +507,7 @@ function renderSlideList() {
       mini.style.background = `url('${_toMediaUrl(t.bgImage)}') center/cover no-repeat`;
       const badge = document.createElement('div');
       badge.style.cssText = 'position:absolute;top:3px;right:4px;font-size:9px;background:rgba(0,0,0,.55);color:#afc;padding:1px 4px;border-radius:2px;z-index:1;backdrop-filter:blur(2px)';
-      badge.textContent = '🖼';
+      badge.textContent = '';
       mini.appendChild(badge);
     }
     // Mini text preview
@@ -578,7 +578,7 @@ function drawCanvas() {
     bgLayer.style.cssText = `position:absolute;inset:0;pointer-events:none;background:url('${imgSrc}') center/cover no-repeat`;
     bgVideo.style.display = 'none';
     bgVideo.src = '';
-    mediaLabel.textContent = '🖼 Image BG';
+    mediaLabel.textContent = 'Image BG';
   } else {
     // Solid / gradient
     bgLayer.style.cssText = `position:absolute;inset:0;pointer-events:none;background:${_bgCss(t)}`;
@@ -1001,7 +1001,7 @@ async function loadBgVideo(input) {
   // removed it from File objects) — webUtils.getPathForFile() is the
   // correct replacement.
   const rawPath = file.path || (window.electronAPI?.getPathForFile ? window.electronAPI.getPathForFile(file) : '');
-  // IMPORTANT: media:// is only served for files under AnchorCast's own data
+  // IMPORTANT: media:// is only served for files under Jefinity's own data
   // folder (a security restriction) — pointing it at the original path
   // (e.g. Downloads/Desktop) gets silently 403'd, so the background never
   // displays even here in the Theme Editor. Import the file into the
@@ -1011,8 +1011,8 @@ async function loadBgVideo(input) {
     try {
       const r = await window.electronAPI.importThemeBgFile(rawPath);
       if (r?.filePath) importedPath = r.filePath;
-      else if (r?.error) toast('⚠ ' + r.error);
-    } catch (e) { toast('⚠ Could not import video: ' + e.message); }
+      else if (r?.error) toast('' + r.error);
+    } catch (e) { toast('Could not import video: ' + e.message); }
   }
   if (importedPath) {
     const vPath = importedPath.replace(/\\/g, '/'); t.bgType = 'video'; t.bgVideo = 'media:///' + (vPath.startsWith('/') ? vPath.slice(1) : vPath);
@@ -1048,7 +1048,7 @@ async function handleDrop(e) {
     reader.readAsDataURL(file);
   } else if (file.type.startsWith('video/')) {
     // Same fix as loadBgVideo: import into the allowed ThemeBackgrounds
-    // folder first — media:// 403s any path outside AnchorCast's own data
+    // folder first — media:// 403s any path outside Jefinity's own data
     // folder, which is why dropped videos never displayed even in this
     // Theme Editor window.
     const rawPath = file.path || (window.electronAPI?.getPathForFile ? window.electronAPI.getPathForFile(file) : '');
@@ -1057,8 +1057,8 @@ async function handleDrop(e) {
       try {
         const r = await window.electronAPI.importThemeBgFile(rawPath);
         if (r?.filePath) importedPath = r.filePath;
-        else if (r?.error) toast('⚠ ' + r.error);
-      } catch (e2) { toast('⚠ Could not import video: ' + e2.message); }
+        else if (r?.error) toast('' + r.error);
+      } catch (e2) { toast('Could not import video: ' + e2.message); }
     }
     if (importedPath) {
       const vPath = importedPath.replace(/\\/g, '/');
@@ -1069,7 +1069,7 @@ async function handleDrop(e) {
     t.bgType='video'; t.bgImage=null;
     refresh();
   }
-  toast('📂 Background set from drop');
+  toast('Background set from drop');
 }
 
 // ─── EDIT OPS ─────────────────────────────────────────────────────────────────
@@ -1167,7 +1167,7 @@ function renderBoxInspector(el, t, box) {
     <div class="ig"><label class="il">Fill Opacity — <span id="vBO">${b.bgOpacity||0}</span>%</label>
       <input type="range" class="range" min="0" max="100" value="${b.bgOpacity||0}"
         oninput="updBox('bgOpacity',+this.value);document.getElementById('vBO').textContent=this.value"></div>
-    <button class="ibtn ibtn-red" onclick="deleteSelected()">🗑 Delete This Box</button>`;
+    <button class="ibtn ibtn-red" onclick="deleteSelected()">Delete This Box</button>`;
 }
 
 function renderTextInspector(el, t, box) {
@@ -1264,12 +1264,12 @@ function renderBgInspectorEl() {
           style="width:100%;height:80px;border-radius:var(--r);border:1px dashed var(--border-lit);cursor:pointer;
           display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);
           ${t.bgImage?`background:url('${t.bgImage}') center/cover no-repeat`:'background:var(--card)'}">
-          ${t.bgImage?'':(t.bgType==='video'?'▶ Click to load video':'📷 Click to load image')}
+          ${t.bgImage?'':(t.bgType==='video'?'▶ Click to load video':'Click to load image')}
         </div>
         <button class="ibtn" style="margin-top:6px" onclick="${t.bgType==='image'?'pickBgImage()':'pickBgVideo()'}">
-          ${t.bgType==='video'?'▶ Set Video…':'🖼 Set Image…'}
+          ${t.bgType==='video'?'▶ Set Video…':'Set Image…'}
         </button>
-        <button class="ibtn ibtn-red" onclick="clearBg()" style="margin-top:4px">✕ Remove</button>
+        <button class="ibtn ibtn-red" onclick="clearBg()" style="margin-top:4px">Remove</button>
       </div>
       <div class="ig"><label class="il">Overlay Darkness — <span id="vOV">${t.bgOverlay||0}</span>%</label>
         <input type="range" class="range" min="0" max="90" value="${t.bgOverlay||0}"
@@ -1314,7 +1314,7 @@ function renderInfoInspector(el, t) {
     <div class="idivider"></div>
     <button class="ibtn" onclick="applyToLive()">⭐ Set as Default</button>
     <button class="ibtn" onclick="cloneTheme()" style="margin-top:6px">⊕ Duplicate Theme</button>
-    ${!t.builtIn?`<button class="ibtn ibtn-red" onclick="deleteTheme()" style="margin-top:6px">🗑 Delete Theme</button>`:''}
+    ${!t.builtIn?`<button class="ibtn ibtn-red" onclick="deleteTheme()" style="margin-top:6px">Delete Theme</button>`:''}
     <div class="idivider"></div>
     <div class="hint">${t.boxes?.length||0} text box(es) · Background: ${t.bgType}</div>`;
 }
@@ -1442,7 +1442,7 @@ function deleteTheme() {
   const list = themes.filter(x => x.category === activeCategory);
   activeId = list.length ? list[0].id : null;
   selIdx = null; refresh();
-  saveAll(); toast('🗑 Deleted');
+  saveAll(); toast('Deleted');
 }
 
 async function applyToLive() {
@@ -1462,7 +1462,7 @@ async function saveAll() {
     await window.electronAPI.saveThemes(themes);
   }
   refresh();
-  toast('✓ Themes saved');
+  toast('Themes saved');
 }
 
 // ─── AUTO-SPLIT ─────────────────────────────────────────────────────────────
@@ -1508,7 +1508,7 @@ function autoSplitSlide() {
   if (currentLine) allLines.push(currentLine);
 
   if (allLines.length <= maxLines) {
-    toast('✓ Text fits — no split needed');
+    toast('Text fits — no split needed');
     return;
   }
 
@@ -1518,7 +1518,7 @@ function autoSplitSlide() {
     chunks.push(allLines.slice(i, i + maxLines).join('\n'));
   }
 
-  if (chunks.length < 2) { toast('✓ Text fits — no split needed'); return; }
+  if (chunks.length < 2) { toast('Text fits — no split needed'); return; }
 
   snap();
   // Update current slide with first chunk
@@ -1572,5 +1572,6 @@ function toast(msg) {
   clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 2400);
 }
 </script>
+<script src="js/icons.js"></script>
 </body>
 </html>
