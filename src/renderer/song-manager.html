@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self'; img-src 'self' data: blob:;">
-<title>AnchorCast — Song Manager</title>
+<title>Jefinity — Song Manager</title>
 <script src="js/electron-shim.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
@@ -126,12 +126,12 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
 
 <div class="hdr">
   <button class="btn-sm" onclick="if(window.electronAPI?.isWeb){if(window.opener)window.close();else window.location.href='/';}else window.close();" style="padding:5px 10px;margin-right:4px" title="Back to app">← Back</button>
-  <div class="hdr-title">🎵 Song Manager</div>
-  <button class="btn-sm" onclick="openGeniusSearch()" style="border-color:rgba(201,168,76,.4);color:var(--gold)">🔍 Search Lyrics</button>
+  <div class="hdr-title"><i data-icon="music" data-size="13"></i> Song Manager</div>
+  <button class="btn-sm" onclick="openGeniusSearch()" style="border-color:rgba(201,168,76,.4);color:var(--gold)"><i data-icon="search" data-size="13"></i> Search Lyrics</button>
   <button class="btn-sm" onclick="openImport()">↑ Paste / Import</button>
   <button class="btn-sm" onclick="importSongsFile()">⇪ Import Files</button>
   <button class="btn-sm" onclick="exportSongsJson()">⇩ Export JSON</button>
-  <button class="btn-save" onclick="saveSongs()" style="padding:5px 14px">✓ Save All</button>
+  <button class="btn-save" onclick="saveSongs()" style="padding:5px 14px"><i data-icon="check" data-size="13"></i> Save All</button>
 </div>
 
 <div class="shell">
@@ -152,7 +152,7 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
 
     <!-- No song selected -->
     <div class="no-song" id="noSong">
-      <div class="no-song-icon">🎵</div>
+      <div class="no-song-icon"><i data-icon="music" data-size="13"></i></div>
       <div style="font-size:13px;color:var(--text-dim)">Select a song or create a new one</div>
       <button class="btn-save" onclick="newSong()" style="padding:7px 18px;margin-top:4px">+ New Song</button>
     </div>
@@ -186,7 +186,7 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
         </div>
         <button class="btn-sm" onclick="deleteSong()"
           style="margin-left:auto;color:var(--live);border-color:rgba(192,57,43,.4);padding:5px 10px">
-          🗑 Delete
+          <i data-icon="trash" data-size="13"></i> Delete
         </button>
       </div>
 
@@ -250,8 +250,8 @@ You can paste directly from Notepad — spacing between paragraphs is detected a
 <div class="imp-overlay" id="importOverlay">
   <div class="imp-box">
     <div class="imp-hdr">
-      <span style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold-bright)">📋 Paste Song Lyrics</span>
-      <button onclick="closeImport()" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer">✕</button>
+      <span style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold-bright)"><i data-icon="clipboard" data-size="13"></i> Paste Song Lyrics</span>
+      <button onclick="closeImport()" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="imp-body">
       <div style="font-size:11px;color:var(--text-dim);line-height:1.7">
@@ -297,8 +297,8 @@ Oh my soul"></textarea>
 <div class="genius-overlay" id="geniusOverlay">
   <div class="genius-box">
     <div class="genius-hdr">
-      <div class="genius-title">🔍 Search Song Lyrics <span style="font-size:9px;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0">Genius &amp; LRCLIB</span></div>
-      <button onclick="closeGeniusSearch()" style="background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;line-height:1">✕</button>
+      <div class="genius-title"><i data-icon="search" data-size="13"></i> Search Song Lyrics <span style="font-size:9px;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0">Genius &amp; LRCLIB</span></div>
+      <button onclick="closeGeniusSearch()" style="background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;line-height:1"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="genius-body">
       <!-- Left: search box + results list -->
@@ -327,7 +327,7 @@ Oh my soul"></textarea>
           <div class="genius-credit">Lyrics sourced from <a href="https://genius.com" target="_blank">Genius.com</a></div>
           <button class="btn-cancel" onclick="closeGeniusSearch()">Cancel</button>
           <button class="btn-save" id="geniusAddBtn" onclick="geniusAddToLibrary()" disabled
-            style="padding:6px 18px;opacity:.4">✚ Add to Library</button>
+            style="padding:6px 18px;opacity:.4"><i data-icon="plus" data-size="13"></i> Add to Library</button>
         </div>
       </div>
     </div>
@@ -579,7 +579,7 @@ function renderSlides() {
           <button class="sab present" onclick="event.stopPropagation();presentSlide(${i})" title="Present">▶</button>
           <button class="sab" onclick="event.stopPropagation();moveSlide(${i},-1)" title="Move up" ${i===0?'disabled':''}>↑</button>
           <button class="sab" onclick="event.stopPropagation();moveSlide(${i},1)" title="Move down" ${i===song.sections.length-1?'disabled':''}>↓</button>
-          <button class="sab del" onclick="event.stopPropagation();deleteSlide(${i})" title="Delete slide">✕</button>
+          <button class="sab del" onclick="event.stopPropagation();deleteSlide(${i})" title="Delete slide"></button>
         </div>
       </div>
       <div class="slide-lines" style="text-transform:${sec.textTransform && sec.textTransform !== 'inherit' ? sec.textTransform : 'none'}">${escHtml(preview)}</div>
@@ -741,7 +741,7 @@ function deleteSongById(id) {
     renderSongList();
     renderEditor();
     saveSongs();
-    showToast(`🗑 Deleted`);
+    showToast(`Deleted`);
   });
 }
 
@@ -781,7 +781,7 @@ function songContextMenu(e, id) {
     <div onclick="deleteSongById(${id});document.getElementById('songCtxMenu')?.remove()"
       style="padding:8px 14px;font-size:12px;color:var(--live);cursor:pointer"
       onmouseover="this.style.background='var(--card)'" onmouseout="this.style.background=''">
-      🗑 Delete "${escHtml(song.title.slice(0,22))}"
+      Delete "${escHtml(song.title.slice(0,22))}"
     </div>`;
   document.body.appendChild(menu);
   const close = () => { menu.remove(); document.removeEventListener('click', close); };
@@ -793,12 +793,12 @@ function saveSongs() {
     window.electronAPI.saveSongs(songs.map(s => ensureSongSchema(s))).then(r => {
       if (r?.ok || r?.success) {
         const count = songs.length;
-        showToast(`✓ Saved ${count} song${count === 1 ? '' : 's'}`, 'success');
+        showToast(`Saved ${count} song${count === 1 ? '' : 's'}`, 'success');
       } else {
-        showToast('⚠ Save failed', 'error');
+        showToast('Save failed', 'error');
       }
     }).catch(e => {
-      showToast('⚠ Save failed: ' + (e.message || 'unknown error'), 'error');
+      showToast('Save failed: ' + (e.message || 'unknown error'), 'error');
     });
   }
 }
@@ -842,23 +842,23 @@ async function importSongsFile() {
           const imported = JSON.parse(text);
           const list = Array.isArray(imported) ? imported : [imported];
           list.forEach(s => { s.id = s.id || Date.now() + Math.random(); ensureSongSchema(s); songs.unshift(s); });
-          showToast(`✓ Imported ${list.length} song(s) from JSON`);
+          showToast(`Imported ${list.length} song(s) from JSON`);
         } else {
           const song = ensureSongSchema(parseLyrics(text, '', ''));
           songs.unshift(song);
-          showToast(`✓ Imported "${song.title}"`);
+          showToast(`Imported "${song.title}"`);
         }
         currentSongId = songs[0]?.id || null;
         renderSongList();
         renderEditor();
       } catch (e) {
-        showToast('⚠ Failed to parse file');
+        showToast('Failed to parse file');
       }
     };
     input.click();
     return;
   }
-  if (!window.electronAPI?.importSongsFile) { showToast('⚠ File import not available'); return; }
+  if (!window.electronAPI?.importSongsFile) { showToast('File import not available'); return; }
   const res = await window.electronAPI.importSongsFile();
   if (res?.success) {
     const loaded = await window.electronAPI.getSongs();
@@ -866,9 +866,9 @@ async function importSongsFile() {
     currentSongId = songs[0]?.id || null;
     renderSongList();
     renderEditor();
-    showToast(`✓ Imported ${res.imported || 0} song(s)`);
+    showToast(`Imported ${res.imported || 0} song(s)`);
   } else if (!res?.canceled) {
-    showToast(`⚠ ${res?.error || 'Import failed'}`);
+    showToast(`${res?.error || 'Import failed'}`);
   }
 }
 
@@ -881,27 +881,27 @@ async function exportSongsJson() {
     a.download = 'anchorcast-songs.json';
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast(`✓ Exported ${songs.length} song(s)`);
+    showToast(`Exported ${songs.length} song(s)`);
     return;
   }
-  if (!window.electronAPI?.exportSongs) { showToast('⚠ Export not available'); return; }
+  if (!window.electronAPI?.exportSongs) { showToast('Export not available'); return; }
   const res = await window.electronAPI.exportSongs({ mode: 'json' });
-  if (res?.success) showToast(`✓ Exported ${res.count || 0} song(s)`);
-  else if (!res?.canceled) showToast(`⚠ ${res?.error || 'Export failed'}`);
+  if (res?.success) showToast(`Exported ${res.count || 0} song(s)`);
+  else if (!res?.canceled) showToast(`${res?.error || 'Export failed'}`);
 }
 
 function doImport() {
   const raw    = document.getElementById('importText').value.trim();
   const title  = document.getElementById('importTitle').value.trim();
   const author = document.getElementById('importAuthor').value.trim();
-  if (!raw) { showToast('⚠ Nothing to import'); return; }
+  if (!raw) { showToast('Nothing to import'); return; }
   const song = ensureSongSchema(parseLyrics(raw, title, author));
   songs.unshift(song);
   currentSongId = song.id;
   closeImport();
   renderSongList();
   renderEditor();
-  showToast(`✓ Imported "${song.title}" · ${song.sections.length} slides`);
+  showToast(`Imported "${song.title}" · ${song.sections.length} slides`);
 }
 
 // ── Parse lyrics from text ──────────────────────────────────────────────────────
@@ -1097,7 +1097,7 @@ document.getElementById('lyricsEditor')?.addEventListener('paste', () => {
         song.author = parsed.author;
       }
       renderSongList(document.getElementById('searchInput').value);
-      showToast(`✓ Title: "${autoTitle}"`);
+      showToast(`Title: "${autoTitle}"`);
     }
     onLyricsChange();
   }, 50);
@@ -1151,7 +1151,7 @@ async function geniusSearch() {
 
   try {
     // ── Step 1: LRCLIB first (free, instant, no API key) ─────────────────────
-    resultsEl.innerHTML = '<div class="genius-status">🔍 Searching LRCLIB…</div>';
+    resultsEl.innerHTML = '<div class="genius-status">Searching LRCLIB…</div>';
     const lresp = await window.electronAPI.lrclibSearch({ query: q }).catch(() => ({ results: [] }));
     const lrclibResults = lresp.results || [];
 
@@ -1164,7 +1164,7 @@ async function geniusSearch() {
     // ── Step 2: Genius fallback ───────────────────────────────────────────────
     resultsEl.innerHTML =
       '<div class="genius-status" style="color:var(--text-dim);font-size:11px">' +
-      '🔍 Not on LRCLIB — trying Genius…</div>';
+      'Not on LRCLIB — trying Genius…</div>';
     await new Promise(r => setTimeout(r, 250));
 
     const resp = await window.electronAPI.geniusSearch({ query: q }).catch(() => ({ error: 'network', results: [] }));
@@ -1196,7 +1196,7 @@ async function geniusSearch() {
     }
   } catch (e) {
     resultsEl.innerHTML =
-      `<div class="genius-status" style="color:var(--live)">⚠ Search failed: ${escHtml(e.message||'unknown')}</div>`;
+      `<div class="genius-status" style="color:var(--live)">Search failed: ${escHtml(e.message||'unknown')}</div>`;
   } finally {
     _geniusSearching = false;
     btn.disabled = false;
@@ -1210,7 +1210,7 @@ function _showSourceBadge(source, count) {
   badge.style.cssText = 'font-size:10px;color:var(--text-dim);padding:4px 10px 2px;' +
     'display:flex;align-items:center;gap:6px;';
   const dot = source === 'genius'
-    ? '<span style="color:#c9a84c;font-weight:700">✦ Genius</span>'
+    ? '<span style="color:#c9a84c;font-weight:700">Genius</span>'
     : '<span style="color:#4a9eff;font-weight:700">◈ LRCLIB</span>';
   badge.innerHTML = dot + ` — ${count} result${count === 1 ? '' : 's'}`;
   resultsEl.insertBefore(badge, resultsEl.firstChild);
@@ -1236,7 +1236,7 @@ function _geniusSetResults(results) {
 
     const thumb = r.thumbnail
       ? `<img class="genius-thumb" src="${escHtml(r.thumbnail)}" alt="" onerror="this.style.display='none'">`
-      : `<div class="genius-thumb-placeholder">🎵</div>`;
+      : `<div class="genius-thumb-placeholder"></div>`;
 
     div.innerHTML = `
       ${thumb}
@@ -1348,7 +1348,7 @@ function _geniusResetPreview() {
 
 function geniusAddToLibrary() {
   if (!_geniusLyrics.trim() || !_geniusSelected) {
-    showToast('⚠ No lyrics to add');
+    showToast('No lyrics to add');
     return;
   }
 
@@ -1366,7 +1366,7 @@ function geniusAddToLibrary() {
   saveSongs();
 
   closeGeniusSearch();
-  showToast(`✓ Added "${song.title}" · ${song.sections.length} slides`);
+  showToast(`Added "${song.title}" · ${song.sections.length} slides`);
 }
 
 init();
@@ -1379,5 +1379,6 @@ if (window.electronAPI?.on) {
   });
 }
 </script>
+<script src="js/icons.js"></script>
 </body>
 </html>
