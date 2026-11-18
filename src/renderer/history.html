@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;">
-<title>Sermon History — AnchorCast</title>
+<title>Sermon History — Jefinity</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -84,8 +84,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--text);d
 </head>
 <body style="background:#08101d" style="background:#08101d">
 <div class="hdr">
-  <div class="hdr-title">📝 Sermon History</div>
-  <button class="hbtn hbtn-ghost" onclick="window.close()">✕ Close</button>
+  <div class="hdr-title"><i data-icon="file-text" data-size="13"></i> Sermon History</div>
+  <button class="hbtn hbtn-ghost" onclick="window.close()"><i data-icon="x" data-size="13"></i> Close</button>
 </div>
 <div class="layout">
   <!-- Sidebar -->
@@ -102,7 +102,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--text);d
   <!-- Detail -->
   <div class="detail" id="detailPane">
     <div class="detail-empty">
-      <div class="detail-icon">📜</div>
+      <div class="detail-icon"><i data-icon="file-text" data-size="13"></i></div>
       <div style="font-size:13px">Select a session to review its transcript</div>
     </div>
   </div>
@@ -134,7 +134,7 @@ function renderList(){
   const el=document.getElementById('sList');
   document.getElementById('sbCount').textContent=filtered.length;
   if(!filtered.length){
-    el.innerHTML='<div class="empty-list">📭<br>No sessions found.<br>Start transcribing to build history.</div>';
+    el.innerHTML='<div class="empty-list"><br>No sessions found.<br>Start transcribing to build history.</div>';
     return;
   }
   el.innerHTML='';
@@ -212,7 +212,7 @@ function renderDetail(s){
       <button class="act-btn act-gold" onclick="exportS('${s.id}')">↓ Export</button>
       <button class="act-btn act-ghost" onclick="copyS('${s.id}')">⎘ Copy</button>
       <div style="flex:1"></div>
-      <button class="act-btn act-red" onclick="delS('${s.id}')">🗑 Delete</button>
+      <button class="act-btn act-red" onclick="delS('${s.id}')">Delete</button>
     </div>
   `;
 }
@@ -229,7 +229,7 @@ async function copyS(id){
   if (!s) return;
 
   const content = s.text || '';
-  if (!content) { toast('⚠ Nothing to copy'); return; }
+  if (!content) { toast('Nothing to copy'); return; }
 
   // Method 1: Electron IPC — most reliable in Electron windows
   if (window.electronAPI?.copyToClipboard) {
@@ -262,7 +262,7 @@ async function copyS(id){
     if (ok) { toast('⎘ Transcript copied to clipboard'); return; }
   } catch(e) {}
 
-  toast('⚠ Could not copy — try selecting the text manually');
+  toast('Could not copy — try selecting the text manually');
 }
 
 async function delS(id){
@@ -270,8 +270,8 @@ async function delS(id){
   if(window.electronAPI) await window.electronAPI.deleteTranscript(id);
   all=all.filter(x=>x.id!==id); filtered=filtered.filter(x=>x.id!==id);
   activeId=null; renderList();
-  document.getElementById('detailPane').innerHTML='<div class="detail-empty"><div class="detail-icon">📜</div><div style="font-size:13px">Select a session to review its transcript</div></div>';
-  toast('🗑 Session deleted');
+  document.getElementById('detailPane').innerHTML='<div class="detail-empty"><div class="detail-icon"></div><div style="font-size:13px">Select a session to review its transcript</div></div>';
+  toast('Session deleted');
 }
 
 function fmtDur(s){ if(!s)return'—'; const m=Math.floor(s/60),sec=s%60; return m?`${m}m ${sec}s`:`${sec}s`; }
@@ -286,4 +286,5 @@ function toast(msg){
 
 init();
 </script>
+<script src="js/icons.js"></script>
 </body></html>
