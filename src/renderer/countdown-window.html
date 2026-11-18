@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>AnchorCast — Timer</title>
+<title>Jefinity — Timer</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -460,7 +460,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <div class="section">
       <div class="clock-section">
         <div class="clock-toggle-row">
-          <span class="clock-toggle-label">🕐 Clock &amp; Date Display</span>
+          <span class="clock-toggle-label"><i data-icon="clock" data-size="13"></i> Clock &amp; Date Display</span>
           <label class="clock-switch">
             <input type="checkbox" id="clockToggle">
             <span class="clock-switch-slider"></span>
@@ -500,7 +500,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <div class="action-row">
         <button class="btn-start" id="startBtn">▶ &nbsp;Start</button>
         <button class="btn-stop" id="stopBtn">■ &nbsp;Stop</button>
-        <button class="btn-flash" id="flashBtn" title="Hold to flash faster">⚡ Flash Faster</button>
+        <button class="btn-flash" id="flashBtn" title="Hold to flash faster"><i data-icon="zap" data-size="13"></i> Flash Faster</button>
       </div>
       <div class="hint" style="margin-top:10px">
         Reset returns to <strong>Edge</strong> position and <strong>100%</strong> font size.<br>
@@ -515,7 +515,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <div class="preview-label">Live Preview</div>
 
     <div class="preview-card" id="previewBox">
-      <div class="warn-badge" id="warnBadge">⚠ Warning</div>
+      <div class="warn-badge" id="warnBadge"><i data-icon="alert" data-size="13"></i> Warning</div>
       <div class="preview-stage">
         <div class="p-title" id="previewTitle">THE SERVICE IS ABOUT TO START</div>
         <div class="p-time" id="previewTime">30:00</div>
@@ -606,7 +606,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
         background:rgba(0,0,0,.55);border-radius:10px;align-items:center;
         justify-content:center;font-size:11px;color:var(--sub);text-align:center;
         padding:8px;pointer-events:all;z-index:10">
-        🔒 Background control available<br>in Standalone Timer only
+        <i data-icon="lock" data-size="13"></i> Background control available<br>in Standalone Timer only
       </div>
     </div>
 
@@ -779,7 +779,7 @@ function tickPreview() {
     pt.style.color = (isWarn || isOver) ? '#e74c3c' : userColor;
     if (wb) {
       wb.classList.toggle('show', isWarn || isOver);
-      wb.textContent = isOver ? '⏰ Time Up!' : '⚠ Warning';
+      wb.textContent = isOver ? '⏰ Time Up!' : 'Warning';
     }
     if (isOver && !_previewEnded) {
       _previewEnded = true;
@@ -818,7 +818,7 @@ async function startTimer() {
   _ignoreNextSync = true; // ignore the echo-back sync from main
 
   if (!window.electronAPI?.showTimer) {
-    _showCountdownToast('⚠ electronAPI not available', 'error');
+    _showCountdownToast('electronAPI not available', 'error');
     _ignoreNextSync = false;
     return;
   }
@@ -829,14 +829,14 @@ async function startTimer() {
   });
 
   if (result?.error) {
-    _showCountdownToast('⚠ ' + result.error, 'error');
+    _showCountdownToast('' + result.error, 'error');
     _ignoreNextSync = false;
     return; // Stop — do not start preview or mark as live
   }
 
   if (result && result.projected === false) {
     // Still blocked — informational fallback (shouldn't reach here anymore)
-    _showCountdownToast('⚠ Open Projection first, then start the timer.', 'error');
+    _showCountdownToast('Open Projection first, then start the timer.', 'error');
     _ignoreNextSync = false;
     return;
   }
@@ -1220,4 +1220,5 @@ const _ro = new ResizeObserver(() => fitPreviewFont());
 const _previewCard = document.getElementById('previewBox');
 if (_previewCard) _ro.observe(_previewCard);
 </script>
+<script src="js/icons.js"></script>
 </body></html>
