@@ -1,4 +1,4 @@
-// AnchorCast — Bible Database Engine
+// Jefinity — Bible Database Engine
 // Loads complete KJV (and other translations) from JSON files in /data/
 // Falls back to built-in 223 key verses if JSON not yet installed.
 // JSON format: [{"b":1,"c":1,"v":1,"t":"verse text"}, ...]  (b=book 1-66)

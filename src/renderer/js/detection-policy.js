@@ -2,7 +2,7 @@
  * scores, not calibrated probabilities. Completeness is a separate requirement. */
 (function(root){
   'use strict';
-  const DEFAULT_THRESHOLD=.75;
+  const DEFAULT_THRESHOLD=.55;
   const STOP=new Set('the and of to in a is that for it with was on are be this have from or had by but not you all can his one our out they we were which will an do how if my no he me us so up him has may who did get let say says said been come into made than them then what when your also just more some only i shall unto thy thee thou thine ye upon hath doth art am as at nor right know bible scripture amen hallelujah both god lord jesus christ holy spirit power therefore because even very'.split(' '));
   function threshold(settings={}){const n=settings.confidenceThreshold==null||settings.confidenceThreshold===''?NaN:Number(settings.confidenceThreshold);return Number.isFinite(n)&&n>=0&&n<=1?n:DEFAULT_THRESHOLD;}
   function words(text,db){return (db?.normalizeForSearch?.(String(text||''))||String(text||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()).split(/\s+/).filter(Boolean);}
@@ -15,8 +15,8 @@
     const qa=a.filter(w=>w.length>2&&!STOP.has(w)),vb=new Set(b.filter(w=>w.length>2&&!STOP.has(w)));
     const shared=[...new Set(qa)].filter(w=>vb.has(w)).length;
     let ordered=0,j=0;for(const w of qa){const at=b.indexOf(w,j);if(at>=0){ordered++;j=at+1;}}
-    // Modest variation is allowed only with several distinctive ordered words.
-    const supported=(longest>=5&&bestDistinct>=2)||(longest>=4&&shared>=4&&ordered>=4)||(longest>=5&&bestDistinct>=1&&longest/Math.max(1,b.length)>=.5);
+    // Allow shorter spoken quotes and partial paraphrases to register cleanly.
+    const supported=(longest>=3&&bestDistinct>=2)||(longest>=3&&shared>=3&&ordered>=3)||(longest>=4&&bestDistinct>=1&&longest/Math.max(1,b.length)>=.4);
     return {supported,longest,distinctive:shared,ordered};
   }
   function eligible(det,settings={},now=Date.now()){

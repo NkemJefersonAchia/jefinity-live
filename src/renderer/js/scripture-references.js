@@ -1,4 +1,4 @@
-/* AnchorCast 1.7.2 — reference grammar. No model calls, transcript rewriting,
+/* Jefinity 1.7.2 — reference grammar. No model calls, transcript rewriting,
  * verse-1 defaults, or corrections based on a preferred Bible passage.
  * Marked numbers can be dictated digit-by-digit; informal pairs stay pairs.
  */

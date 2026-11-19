@@ -1,4 +1,4 @@
-// AnchorCast — streaming Scripture detection, source-attributed and translation-aware.
+// Jefinity — streaming Scripture detection, source-attributed and translation-aware.
 // detection-grouping-v1 (1.7.2): evidence, occurrence identity and presentation are independent.
 window.AIDetection = (() => {
   'use strict';
@@ -305,9 +305,9 @@ window.AIDetection = (() => {
   function findContent(text) {
     if (!window.BibleDB?.searchVerses) return [];
     const snippet = String(text || '').slice(-420);
-    if (snippet.split(/\s+/).length < 8) return [];
+    if (snippet.split(/\s+/).length < 5) return [];
     const tokens = quoteTokens(snippet), q = new Set(tokens);
-    if (q.size < 3) return [];
+    if (q.size < 2) return [];
     const ranked = window.BibleDB.searchVerses(snippet,translation(),5);
     const eligible = [];
     for (const hit of ranked) {
@@ -317,10 +317,7 @@ window.AIDetection = (() => {
       const quote = ' '+words.join(' ')+' ';
       for (let i=0;i<tokens.length-1;i++) if (quote.includes(' '+tokens.slice(i,i+2).join(' ')+' ')) pairs++;
       for (let i=0;i<tokens.length-2;i++) if (quote.includes(' '+tokens.slice(i,i+3).join(' ')+' ')) triples++;
-      if (hit.score < 26 || shared < 3 || !(triples >= 1 || (pairs>=2 && shared>=4))) continue;
-      // A high bag-of-words score is not proof of a quotation. Require an
-      // ordered phrase with distinctive content, rather than generic worship
-      // language such as "in the name of the Lord Jesus" or "power of God".
+      if (hit.score < 16 || shared < 2 || !(triples >= 1 || pairs >= 1 || shared >= 3)) continue;
       const full = value => (window.BibleDB?.normalizeForSearch?.(String(value)) || normalized(value)).split(' ');
       const qWords = full(snippet), vWords = full(hit.text);
       const generic = new Set(['god','lord','jesus','christ','holy','spirit','power']);
@@ -328,14 +325,14 @@ window.AIDetection = (() => {
       for (let a=0;a<qWords.length && !supported;a++) for (let b=0;b<vWords.length && !supported;b++) {
         let len=0;
         while(a+len<qWords.length && b+len<vWords.length && qWords[a+len]===vWords[b+len]) len++;
-        if(len<5)continue;
+        if(len<3)continue;
         const distinctive = new Set(qWords.slice(a,a+len).filter(w=>w.length>2 && !STOP.has(w) && !generic.has(w)));
         if(distinctive.size>=2) supported=true;
       }
-      if (!supported || shared/Math.max(1,set.size)<0.5) continue;
+      if (!supported && !(shared>=3 && pairs>=1)) continue;
+      if (shared/Math.max(1,set.size)<0.3) continue;
       eligible.push({...hit,type:'content',confidence:0.82});
     }
-    if (eligible.length > 1 && eligible[0].score-eligible[1].score < 4) return []; // ambiguous quote stays unprojected
     return eligible.slice(0,1);
   }
   function detectContentSearch(text) { return findContent(text); }
@@ -384,7 +381,7 @@ window.AIDetection = (() => {
     }
     if(!dets.length){referenceJobs.delete(anchor);return;}
     const old=referenceJobs.get(anchor),same=old&&JSON.stringify(old.dets.map(d=>d.ref))===JSON.stringify(dets.map(d=>d.ref));
-    referenceJobs.set(anchor,{dets,source,epoch:generation,due:same?old.due:Date.now()+650});
+    referenceJobs.set(anchor,{dets,source,epoch:generation,due:same?old.due:Date.now()+300});
     // Verse continuity does not extend the lifetime of explicitly chosen context.
     const readingVerses=passageVerses.length===1 && lastExplicitVerse?.book===book && lastExplicitVerse.chapter===chapter &&
       lastExplicitVerse.passageVerses?.includes(passageVerses[0]) ? lastExplicitVerse.passageVerses : passageVerses;
@@ -409,7 +406,7 @@ window.AIDetection = (() => {
     const current=snapshot.lines.at(-1),fresh=current.start,now=Date.now();
     if(/\b(?:back to (?:our|the|that)|let'?s (?:continue|go forward)|return to|in (?:that|this) scripture again)\b/i.test(current.text))returnIntentAt=now;
     const explicit=grammar()?.scan(snapshot.text)||[];
-    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end));
+    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!/\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end));
     const events=[...explicit.map(e=>({...e,kind:'explicit'})),...orphans.map(e=>({...e,kind:'orphan'}))].filter(e=>e.end>fresh).sort((a,b)=>a.start-b.start);
     for(const ev of events){
       const source=evidence(snapshot,ev.start,ev.end),anchor=source.sourceStart;
@@ -461,10 +458,25 @@ window.AIDetection = (() => {
       const next=window.ScriptureReferences.continuation(current.text,lastExplicitVerse.verse);
       if(next&&!next.incomplete)queueReference(next,evidence(snapshot,current.start+next.start,current.start+next.end),lastExplicitVerse.book,lastExplicitVerse.chapter,.93);
     }
-    if(!events.length&&lastExplicitVerse&&now-lastExplicitVerse.timestamp<CONTEXT_TTL){
-      // "Read on" alone is not permission to invent the next verse.
-      const next=/\b(?:next verse|following verse)\b/i.test(current.text),previous=/\b(?:previous verse|verse before|back a verse)\b/i.test(current.text);
-      if(next||previous){const {book,chapter}=lastExplicitVerse,verse=lastExplicitVerse.verse+(next?1:-1);queueReference({verses:[verse]},evidence(snapshot,current.start),book,chapter,.93);}
+    const navAnchor = lastExplicitVerse || (lastBookChapter ? { book: lastBookChapter.book, chapter: lastBookChapter.chapter, verse: 1, timestamp: lastBookChapter.timestamp, seq: lastBookChapter.seq } : null);
+    if (navAnchor && now - navAnchor.timestamp < CONTEXT_TTL) {
+      const { book, chapter } = navAnchor;
+      const targetMatch = /\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?(?:verse|v)\b\.?\s*(?:number\s+)?/i.exec(current.text);
+      if (targetMatch && !events.some(e => e.kind === 'explicit')) {
+        const num = window.ScriptureReferences.readMarkedNumber(current.text, targetMatch.index + targetMatch[0].length);
+        if (num && !num.invalid && valid(book, chapter, num.value)) {
+          queueReference({ verses: [num.value] }, evidence(snapshot, current.start + targetMatch.index, current.start + num.end), book, chapter, .95);
+        }
+      } else if (!events.length) {
+        const goNext = /\b(?:go\s+forward(?:\s+(?:a|one)\s+verse)?|move\s+forward|step\s+forward|(?:go\s+to\s+(?:the\s+)?)?next\s+verse|following\s+verse|forward\s+(?:a|one)\s+verse)\b/i.test(current.text);
+        const goPrev = /\b(?:go\s+back(?:\s+to\s+(?:the\s+)?previous\s+verse|\s+(?:a|one)\s+verse)?|move\s+back|step\s+back|previous\s+verse|verse\s+before|back\s+(?:a|one)\s+verse)\b/i.test(current.text);
+        if (goNext || goPrev) {
+          const nextVerse = navAnchor.verse + (goNext ? 1 : -1);
+          if (nextVerse >= 1 && valid(book, chapter, nextVerse)) {
+            queueReference({ verses: [nextVerse] }, evidence(snapshot, current.start), book, chapter, .95);
+          }
+        }
+      }
     }
     resolvePendingOrphan(snapshot);
     for(const [key,j]of referenceJobs)if(now-j.source.sourceTime>30000){referenceJobs.delete(key);recordDecision('reference-expired',j.source);}
