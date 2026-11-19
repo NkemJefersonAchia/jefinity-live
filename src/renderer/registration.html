@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Register AnchorCast</title>
+<html lang="en"><head><meta charset="utf-8"><title>Register Jefinity</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -79,9 +79,9 @@
 <!-- FORM VIEW -->
 <div class="body" id="formView">
   <div>
-    <h2>Register AnchorCast</h2>
+    <h2>Register Jefinity</h2>
     <p class="desc" style="margin-top:5px">
-      AnchorCast is <a onclick="openGitHub()">free &amp; open source</a>.
+      Jefinity is <a onclick="openGitHub()">free &amp; open source</a>.
       Registration is free and helps us know our users for support.
     </p>
   </div>
@@ -90,7 +90,7 @@
     1. Fill in your details below<br>
     2. Click <b>Send Registration Email</b><br>
     3. Check your inbox and click the link<br>
-    4. AnchorCast opens and registers automatically ✅
+    4. Jefinity opens and registers automatically ✅
   </div>
   <div class="field">
     <label for="nameInput">Full Name *</label>
@@ -124,9 +124,9 @@
   <div class="s-steps">
     <b>Next steps:</b><br>
     1. Open your email inbox<br>
-    2. Find the email from AnchorCast<br>
+    2. Find the email from Jefinity<br>
     3. Click <b>Complete Registration</b><br>
-    4. AnchorCast opens and registers automatically ✅
+    4. Jefinity opens and registers automatically ✅
   </div>
   <div class="s-spam">
     📬 <b>Don't see the email?</b><br>
@@ -196,13 +196,13 @@
     const status = document.getElementById('skipStatus');
     if (button.disabled) return;
     button.disabled = true;
-    status.textContent = 'Opening AnchorCast…';
+    status.textContent = 'Opening Jefinity…';
     try {
       if (!window.electronAPI?.skipRegistration) {
-        throw new Error('The registration update is incomplete. Apply both preload files and src/main.js, then restart AnchorCast.');
+        throw new Error('The registration update is incomplete. Apply both preload files and src/main.js, then restart Jefinity.');
       }
       const result = await window.electronAPI.skipRegistration();
-      if (!result?.success) throw new Error(result?.error || 'Could not open AnchorCast.');
+      if (!result?.success) throw new Error(result?.error || 'Could not open Jefinity.');
     } catch (error) {
       status.style.color = '#e74c3c';
       status.textContent = error.message;

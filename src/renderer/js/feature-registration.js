@@ -137,8 +137,8 @@
     }
     dialog.querySelector('#featureRegistrationTitle').textContent=unavailable ? 'Unable to check registration' : 'Registration required';
     dialog.querySelector('#featureRegistrationMessage').textContent=unavailable
-      ? `AnchorCast could not verify this device’s registration. ${name} remains off. Restart the desktop app and try again, or register from Help → Registration.`
-      : `${name} requires registration. Please register AnchorCast and complete activation before using this feature.`;
+      ? `Jefinity could not verify this device’s registration. ${name} remains off. Restart the desktop app and try again, or register from Help → Registration.`
+      : `${name} requires registration. Please register Jefinity and complete activation before using this feature.`;
     dialog.querySelector('#featureRegistrationStatus').textContent='';
     if(!dialog.open) {
       dialog._returnFocus=document.activeElement;

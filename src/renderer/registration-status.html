@@ -127,7 +127,7 @@
         <div class="support-card">
           <div class="support-title">❤ Support this Project</div>
           <div class="support-sub">
-            AnchorCast is built with love for churches everywhere.<br>
+            Jefinity is built with love for churches everywhere.<br>
             Donations help keep development going — thank you!
           </div>
           <div class="btn-row">
@@ -153,7 +153,7 @@
             <div style="font-size:40px;margin-bottom:10px">🔑</div>
             <div style="font-size:18px;font-weight:700;color:#fff">Registration Required</div>
             <div style="font-size:12px;color:#666;line-height:1.7;max-width:420px;margin:10px auto 0">
-              AnchorCast is free &amp; open source. You can register from the main app or import an existing registration file to unlock this device immediately.
+              Jefinity is free &amp; open source. You can register from the main app or import an existing registration file to unlock this device immediately.
             </div>
             <div class="hw-box" id="hwidBox">${hwId}</div>
             <div class="muted">Hardware ID for manual activation or support requests.</div>
@@ -173,7 +173,7 @@
         const status = document.getElementById('regStatus');
         button.disabled = true;
         try {
-          if (!window.electronAPI?.openRegistrationWindow) throw new Error('Apply the registration patch and restart AnchorCast.');
+          if (!window.electronAPI?.openRegistrationWindow) throw new Error('Apply the registration patch and restart Jefinity.');
           const result = await window.electronAPI.openRegistrationWindow();
           if (!result?.success) throw new Error(result?.error || 'Could not open registration.');
           window.close();
