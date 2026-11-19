@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>About AnchorCast</title>
+<html><head><meta charset="utf-8"><title>About Jefinity</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
@@ -84,7 +84,7 @@
 </head><body>
 
 <div class="header">
-  <div class="anchor">⚓</div>
+  <div class="anchor"><i data-icon="anchor" data-size="13"></i></div>
   <div class="logo">ANCHORCAST</div>
   <div class="logo-sub">LIVE SERMON DISPLAY</div>
 </div>
@@ -127,11 +127,11 @@
       <span class="info-lbl">Documentation</span>
       <div style="display:flex;gap:8px;width:100%">
         <button class="doc-btn doc-btn-primary" onclick="openHelp(event)">
-          📖 Built-in Docs
+          <i data-icon="book-open" data-size="13"></i> Built-in Docs
         </button>
         <button class="doc-btn doc-btn-secondary"
           onclick="openUrl('https://github.com/anchorcastapp-team/anchorcastapp/wiki')">
-          🌐 Online Docs / Wiki
+          <i data-icon="globe" data-size="13"></i> Online Docs / Wiki
         </button>
       </div>
     </div>
@@ -169,15 +169,15 @@
 
   <!-- Support section -->
   <div class="support-card">
-    <div class="support-title">❤ Support this Project</div>
+    <div class="support-title"> Support this Project</div>
     <div class="support-sub">
-      AnchorCast is built with love for churches everywhere.<br>
+      Jefinity is built with love for churches everywhere.<br>
       Donations help keep development going — thank you!
     </div>
     <div class="btn-row">
       <button class="btn-paypal"
         onclick="openUrl('https://paypal.me/nkofodile')">
-        <span>💳</span> Donate via PayPal
+        <span><i data-icon="tag" data-size="13"></i></span> Donate via PayPal
       </button>
       <button class="btn-star"
         onclick="openUrl('https://github.com/anchorcastapp-team/anchorcastapp')">
@@ -225,7 +225,7 @@
           : '';
         card.className = 'reg-card registered';
         card.innerHTML =
-          '<div class="reg-badge" style="color:#2ecc71">✅ Registered</div>' +
+          '<div class="reg-badge" style="color:#2ecc71">Registered</div>' +
           '<div class="reg-name">' + (reg.fullName||'') + '</div>' +
           '<div class="reg-email">' + (reg.email||'') + '</div>' +
           (reg.churchName ? '<div class="reg-church">' + reg.churchName + '</div>' : '') +
@@ -233,7 +233,7 @@
       } else {
         card.className = 'reg-card unregistered';
         card.innerHTML =
-          '<div class="reg-badge" style="color:#f0a030">⚠ Not Registered</div>' +
+          '<div class="reg-badge" style="color:#f0a030">Not Registered</div>' +
           '<div style="font-size:12px;color:#9090b0;margin:6px 0 12px;line-height:1.6">' +
             'Register for free to unlock all features and support development.</div>' +
           '<button class="btn-register" onclick="window.close()">Register Now →</button>';
@@ -263,4 +263,5 @@
   });
 })();
 </script>
+<script src="js/icons.js"></script>
 </body></html>
