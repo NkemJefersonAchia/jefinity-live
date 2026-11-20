@@ -13,7 +13,7 @@
     function allowed(d){const s=options.getState();if(!s.auto)return 'manual-mode';if(!s.live)return 'not-live';if((d.sourceTime||0)<=manualCutoff)return 'operator-override';if(d.announcedPassage && Number(d.verse)!==d.passageVerses?.[0])return 'range-member-awaiting-reading';if(shown.has(presentationKey(d)))return 'already-presented';if(Number.isFinite(d.sourceStart)&&d.sourceStart<lastSourceStart)return 'older-than-current-output';const v=verdict(d);return v.ok?'':v.reason;}
     function schedule(){
       clear(timer);timer=null;if(!pending.size||inFlight)return;
-      const wait=Math.max(0,lastPresented+1800-now(),Math.min(...[...pending.values()].map(d=>d._readyAt))-now());
+      const wait=Math.max(0,lastPresented+([...pending.values()].some(d=>d.type==='direct')?600:1800)-now(),Math.min(...[...pending.values()].map(d=>d._readyAt))-now());
       timer=set(()=>{timer=null;void drain();},wait);
     }
     async function drain(){
@@ -38,9 +38,10 @@
       }catch(e){log('auto-present-failed',d,e.message);}finally{inFlight=false;schedule();}
     }
     function offer(d){
+      // Direct references already settled in detection; do not make them wait twice.
       const reason=allowed(d);if(reason){log('auto-held',d,reason);return false;}
       const queueKey=presentationKey(d);
-      const old=pending.get(queueKey);pending.set(queueKey,{...d,_readyAt:old?old._readyAt:now()+650});
+      const old=pending.get(queueKey);pending.set(queueKey,{...d,_readyAt:old?old._readyAt:now()+(d.type==='direct'?100:650)});
       if(pending.size>8){const oldest=[...pending.values()].sort((a,b)=>(a.sourceStart||0)-(b.sourceStart||0))[0];pending.delete(presentationKey(oldest));log('auto-held',oldest,'queue-capacity');}
       log('auto-queued',d);schedule();return true;
     }
