@@ -1,4 +1,4 @@
-/* AnchorCast 1.8.1 — presentation records shared by library and editor. */
+/* Jefinity 1.8.1 — presentation records shared by library and editor. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;

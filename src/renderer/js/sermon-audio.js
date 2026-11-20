@@ -13,7 +13,7 @@
       this.startPromise=this._start().finally(()=>{this.startPromise=null;});return this.startPromise;
     }
     async _start(){try{
-      if(!this.bridge?.begin)throw Error('Audio recorder bridge is missing. Apply the setup script and fully restart AnchorCast.');
+      if(!this.bridge?.begin)throw Error('Audio recorder bridge is missing. Apply the setup script and fully restart Jefinity.');
       const info=await this.call('info');if(!info.available)throw Error(info.error||'MP3 encoder is unavailable.');
       await this.call('permission');if(this.cancelStart)throw Error('Recording cancelled.');
       if(!this.mediaDevices?.getUserMedia)throw Error('Microphone recording is unavailable in this window.');
@@ -44,7 +44,7 @@
       if(this.session){await this.call('finish',{id:this.session.id,interrupted:true}).catch(()=>{});this.session=null;}
       await this.cleanup();this.state=this.cancelStart?'idle':'error';this.message=this.cancelStart?'Recording cancelled.':this.friendlyError(e);this.emit();
     }}
-    friendlyError(e){return ({NotAllowedError:'Microphone access denied. Allow AnchorCast microphone access in your operating system settings.',NotFoundError:'No microphone was found. Connect an input device and try again.',OverconstrainedError:'The selected microphone is unavailable. Choose another input in Settings → Audio & AI.',NotReadableError:'The microphone is in use or unavailable. Check the audio device and try again.'})[e.name]||e.message||String(e);}
+    friendlyError(e){return ({NotAllowedError:'Microphone access denied. Allow Jefinity microphone access in your operating system settings.',NotFoundError:'No microphone was found. Connect an input device and try again.',OverconstrainedError:'The selected microphone is unavailable. Choose another input in Settings → Audio & AI.',NotReadableError:'The microphone is in use or unavailable. Check the audio device and try again.'})[e.name]||e.message||String(e);}
     pause(){if(!['recording','paused'].includes(this.state))return;const paused=this.state==='recording';this.node.port.postMessage({type:'pause',value:paused});this.state=paused?'paused':'recording';this.peak=0;this.message=paused?'Paused — audio is not added to the file':'Recording locally to MP3';this.emit();}
     stop(reason=''){
       if(this.state==='starting'){this.cancelStart=true;this.message='Cancelling microphone startup…';this.emit();return this.startPromise||Promise.resolve();}

@@ -8,7 +8,7 @@
   let original = null, activeRequest = null, activeTask = null, selectionTimer = null, selectionPlaying = false;
   const requestId = () => 'finish-' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
   async function call(method, data) {
-    if (typeof api()?.[method] !== 'function') throw Error('Apply the recording trim patch, run node scripts/install-recording-trim.cjs, and restart AnchorCast.');
+    if (typeof api()?.[method] !== 'function') throw Error('Apply the recording trim patch, run node scripts/install-recording-trim.cjs, and restart Jefinity.');
     const result = await api()[method](data);
     if (!result?.success) throw Error(result?.error || 'The audio operation failed.');
     return result;
@@ -107,7 +107,7 @@
       // Wait for the compose/inspection response as well, not just the cancel IPC.
       // This closes cleanly even when a successful export races the Cancel click.
       await task?.catch(() => {}); working = false; loading = false; complete();
-    } catch (e) { cancelling = false; flow(); status('Could not cancel: ' + e.message + ' Keep AnchorCast open until the operation finishes.', true); }
+    } catch (e) { cancelling = false; flow(); status('Could not cancel: ' + e.message + ' Keep Jefinity open until the operation finishes.', true); }
   }
   async function refresh() {
     const epoch = generation, s = await call('get');

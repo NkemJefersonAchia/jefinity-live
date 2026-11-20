@@ -1,10 +1,10 @@
-/* AnchorCast timer timing and formatting — shared by Electron and renderer windows.
+/* Jefinity timer timing and formatting — shared by Electron and renderer windows.
  * A countdown remains running after its deadline until the operator stops it.
  * No intervals mutate the counter: each display derives its value from a baseline.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.AnchorCastTimer = factory();
+  else root.JefinityTimer = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 

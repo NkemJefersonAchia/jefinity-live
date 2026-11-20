@@ -92,7 +92,7 @@
     }
     async function refresh() {
       if (!bridge) {
-        status('Recorder bridge not installed. Run the setup script and fully restart AnchorCast.', true);
+        status('Recorder bridge not installed. Run the setup script and fully restart Jefinity.', true);
         byId('sermonAudioStart').disabled = true;
         return;
       }
