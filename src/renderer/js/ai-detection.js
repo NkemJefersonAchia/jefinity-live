@@ -14,7 +14,24 @@ window.AIDetection = (() => {
   const diagnostics = [], counters = Object.create(null);
   const CONTEXT_TTL = 480000, BOUNDARY_TTL = 30000, CONTINUATION_TTL = 15000;
   const WINDOW_SIZE = 8, CONTENT_INTERVAL = 2000;
+  // Live words: Deepgram revises a sentence several times before finishing it.
+  // One provisional line is re-read on each revision from the same starting
+  // context, so a half-heard number never becomes remembered sermon context.
+  let live = null, quiet = false, pendingBook = null;
+  const revisions = new Map(), storyShown = new Map();
+  const LIVE_CODES = new Set(['accepted','evidence-updated','reference-superseded']);
+  const SETTLE = { followed:120, tail:500, chapterFollowed:350, chapterTail:700, final:150, chapterFinal:400 };
+  // Offline speech knows whether the speaker is mid-phrase or has just paused.
+  const OFFLINE_TAIL = { paused:{tail:100,chapterTail:450}, speaking:{tail:250,chapterTail:1400} };
+  const STORY_COOLDOWN = 300000;
+  function saveContext(){return {passages:new Map(passages),lastBookChapter,lastExplicitVerse,pendingOrphan,primaryPassage,quoteContext,returnIntentAt,pendingBook};}
+  function restoreContext(c){
+    passages.clear();for(const [k,v]of c.passages)passages.set(k,v);
+    ({lastBookChapter,lastExplicitVerse,pendingOrphan,primaryPassage,quoteContext,returnIntentAt,pendingBook}=c);
+  }
+  function endLive(){if(!live)return;absoluteOffset=live.line.offset+live.line.text.length+1;live=null;}
   function recordDecision(code, data = {}) {
+    if (quiet && !LIVE_CODES.has(code)) return;
     counters[code] = (counters[code] || 0) + 1;
     // Deliberately no settings, API tokens, email, or credentials in diagnostics.
     diagnostics.push({ at:Date.now(), code, ref:data.ref || null,
@@ -85,7 +102,7 @@ window.AIDetection = (() => {
     const item={book,chapter,timestamp:source.sourceTime||Date.now(),seq:source.lastSeq,kind,count:(old?.count||0)+1};
     passages.set(key,item);if(passages.size>12)passages.delete(passages.keys().next().value);
     if(!primaryPassage && kind==='explicit') primaryPassage={...item};
-    lastBookChapter={...item};
+    lastBookChapter={...item};if(kind==='explicit')pendingBook=null;
     if(kind==='quotation')quoteContext={...item};
     return item;
   }
@@ -126,7 +143,8 @@ window.AIDetection = (() => {
     det=confirmCandidate(det,source,details);
     if(det.confirmation==='pending'){recordDecision('candidate-held',{...det,...source,detail:det.holdReason});return;}
     const direct=det.type==='direct';
-    let key=direct?`ref:${det.ref}:${source.sourceStart}`:`${det.type}:${det.ref}:${source.sourceStart}:${source.sourceEnd}`;
+    const base=`ref:${det.ref}:${source.sourceStart}`,revision=revisions.get(base);
+    let key=direct?base+(revision?`:r${revision}`:''):`${det.type}:${det.ref}:${source.sourceStart}:${source.sourceEnd}`;
     const latest=recentContent.get(det.ref);
     const previous=acceptedEvents.get(key)||latest;
     const overlaps=previous && source.firstSeq<=previous.source.lastSeq && source.lastSeq>=previous.source.firstSeq && source.sourceStart<previous.source.sourceEnd && source.sourceEnd>previous.source.sourceStart;
@@ -161,6 +179,11 @@ window.AIDetection = (() => {
     if(enriched.confirmation==='quotation' && passages.has(passageKey(det.book,det.chapter)) && source.sourceTime>=(lastBookChapter?.timestamp||0)) {
       // Only an installed-text-supported quotation in a known passage can
       // reconcile context. A thematic model suggestion cannot change chapters.
+      if(live){ // keep quotation context when the unfinished line is re-read
+        const now=saveContext();restoreContext(live.context);
+        rememberPassage(det.book,det.chapter,source,'quotation');
+        live.context=saveContext();restoreContext(now);
+      }
       rememberPassage(det.book,det.chapter,source,'quotation');resolvePendingOrphan();
       if(lastExplicitVerse?.book===det.book && lastExplicitVerse.chapter===det.chapter &&
          lastExplicitVerse.passageVerses?.includes(det.verse) && source.lastSeq>lastExplicitVerse.seq)
@@ -177,7 +200,6 @@ window.AIDetection = (() => {
     }
     return results;
   }
-  // Do not turn a chapter-only mention into an invented verse 1.
   function detectVerbal(text) { return detectDirect(text); }
   function normalized(text) { return String(text||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
   function detectLearnedPhrases(text) {
@@ -353,39 +375,57 @@ window.AIDetection = (() => {
     if(!ready.length)return;
     referenceTimer=setTimeout(commitReferences,Math.max(0,Math.min(...ready.map(j=>j.due))-Date.now()));
   }
+  // A withdrawn reference may be spoken again, so it must not stay "already seen".
+  function withdraw(old){
+    onDetection?.({...old,action:'supersede',status:'superseded',autoEligible:false});
+    recordDecision('reference-superseded',old);
+    eventKeys.delete(old.eventKey);acceptedEvents.delete(old.eventKey);
+    if(recentContent.get(old.ref)?.det.eventKey===old.eventKey)recentContent.delete(old.ref);
+    const base=`ref:${old.ref}:${old.sourceStart}`;revisions.set(base,(revisions.get(base)||0)+1);
+    if(revisions.size>1000)revisions.delete(revisions.keys().next().value);
+  }
+  function settleTime(snapshot,end,chapterOpen){
+    const tail=!/[a-z0-9]/i.test(snapshot.text.slice(end));
+    if(!live||live.finishing)return chapterOpen&&tail?SETTLE.chapterFinal:SETTLE.final;
+    const wait=OFFLINE_TAIL[live.tail]||SETTLE;
+    if(chapterOpen)return tail?wait.chapterTail:SETTLE.chapterFollowed;
+    // "verse twenty..." is often the start of "twenty eight": give it a moment.
+    const round=tail&&/\b(?:[2-9]0|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[^a-z0-9]*$/i.test(snapshot.text.slice(0,end));
+    return tail?wait.tail+(round?450:0):SETTLE.followed;
+  }
   function commitReferences(force=false){
     referenceTimer=null;
     for(const [anchor,job]of referenceJobs){
       if(!job.dets.length || (!force && job.due>Date.now()))continue;
       referenceJobs.delete(anchor);if(job.epoch!==generation)continue;
       const rec=referenceRecords.get(anchor),next=new Set(job.dets.map(d=>d.ref));
-      for(const old of rec?.emitted||[])if(!next.has(old.ref)) {
-        onDetection?.({...old,action:'supersede',status:'superseded',autoEligible:false});
-        recordDecision('reference-superseded',old);
-      }
+      for(const old of rec?.emitted||[])if(!next.has(old.ref))withdraw(old);
       const emitted=[];
       for(const d of job.dets){emit(d,job.source,job.epoch);const existing=recentContent.get(d.ref)?.det;if(existing)emitted.push(existing);}
       if(rec)rec.emitted=emitted;
     }
     referenceStatus();armReferenceTimer();
   }
-  function queueReference(ev,source,book,chapter,confidence=.97){
+  function queueReference(ev,source,book,chapter,confidence=.97,options={}){
     const anchor=source.sourceStart,dets=[];
     const passageVerses=[...new Set(ev.verses)].filter(v=>valid(book,chapter,v)).sort((a,b)=>a-b);
     const passageId=passageVerses.length>1?`passage:${book}:${chapter}:${anchor}`:null;
     for(const verse of ev.verses){
-      const d={book,chapter,verse,ref:`${book} ${chapter}:${verse}`,type:'direct',confidence,confirmation:'reference',autoEligible:true,
+      const d={book,chapter,verse,ref:`${book} ${chapter}:${verse}`,type:'direct',confidence,confirmation:options.suggest?'suggestion':'reference',autoEligible:!options.suggest,
+        ...(options.suggest?{holdReason:'chapter-mentioned'}:{}),...(options.chapterOpen?{chapterOpen:true}:{}),
         rangeStart:Math.min(...ev.verses),rangeEnd:Math.max(...ev.verses),
         ...(passageId?{passageId,passageVerses,announcedPassage:true}:{})};
       if(valid(book,chapter,verse))dets.push(d);else recordDecision('invalid-reference',{...d,...source});
     }
     if(!dets.length){referenceJobs.delete(anchor);return;}
     const old=referenceJobs.get(anchor),same=old&&JSON.stringify(old.dets.map(d=>d.ref))===JSON.stringify(dets.map(d=>d.ref));
-    referenceJobs.set(anchor,{dets,source,epoch:generation,due:same?old.due:Date.now()+300});
+    const due=Date.now()+(options.settle??SETTLE.final);
+    referenceJobs.set(anchor,{dets,source,epoch:generation,due:same?Math.min(old.due,due):due});
     // Verse continuity does not extend the lifetime of explicitly chosen context.
     const readingVerses=passageVerses.length===1 && lastExplicitVerse?.book===book && lastExplicitVerse.chapter===chapter &&
       lastExplicitVerse.passageVerses?.includes(passageVerses[0]) ? lastExplicitVerse.passageVerses : passageVerses;
-    lastExplicitVerse={book,chapter,verse:passageVerses[0],timestamp:source.sourceTime,seq:source.lastSeq,passageVerses:readingVerses};
+    if(options.chapterOpen)lastExplicitVerse=null;
+    else lastExplicitVerse={book,chapter,verse:passageVerses[0],timestamp:source.sourceTime,seq:source.lastSeq,passageVerses:readingVerses};
     referenceStatus();armReferenceTimer();
   }
   function resolvePendingOrphan(snapshot=makeSnapshot()){
@@ -402,14 +442,40 @@ window.AIDetection = (() => {
       recordDecision('context-resolved',{ref:passageKey(c.book,c.chapter),...source,detail:'Verse number corroborated by installed Bible text'});
     }
   }
+  // Keep an occurrence's identity while earlier words in its line are revised
+  // ("chapter three" becoming "3"), otherwise the same verse is shown twice.
+  function stableAnchor(snapshot,ev,counts){
+    const line=snapshot.lines.find(l=>l.end>ev.start)||snapshot.lines.at(-1),n=counts.get(line.seq)||0;
+    counts.set(line.seq,n+1);
+    const original=recentLines.find(l=>l.seq===line.seq),anchors=original.anchors||=[];
+    if(anchors[n]===undefined){const at=snapshot.offset+ev.start;anchors[n]=n&&at<=anchors[n-1]?anchors[n-1]+1:at;}
+    return anchors[n];
+  }
+  const CHAPTER_ASIDE=/\b(?:(?:as|like|what|when|where)\s+(?:we|i|you)\s+(?:saw|read|said|learned|studied|looked|talked|mentioned|discussed)|remember|last\s+(?:week|sunday|time|month)|yesterday)\b[^.!?]{0,50}$/i;
+  const CHAPTER_CUE=/\b(?:open|turn|go|look|read|reading|see|flip)\b[^.!?]{0,40}$/i;
+  function openChapter(ev,source,book,chapter,snapshot,settle){
+    // Name the chapter -> show its first verse. Passing mentions stay suggestions.
+    const before=snapshot.text.slice(0,ev.start),psalm=book==='Psalms';
+    const clear=(ev.explicitChapter||psalm||CHAPTER_CUE.test(before))&&!CHAPTER_ASIDE.test(before);
+    queueReference({verses:[1]},source,book,chapter,clear?.95:.8,{settle,chapterOpen:true,suggest:!clear});
+  }
   function processReferences(snapshot){
+    const touched=new Set();
     const current=snapshot.lines.at(-1),fresh=current.start,now=Date.now();
     if(/\b(?:back to (?:our|the|that)|let'?s (?:continue|go forward)|return to|in (?:that|this) scripture again)\b/i.test(current.text))returnIntentAt=now;
     const explicit=grammar()?.scan(snapshot.text)||[];
-    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!/\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end));
-    const events=[...explicit.map(e=>({...e,kind:'explicit'})),...orphans.map(e=>({...e,kind:'orphan'}))].filter(e=>e.end>fresh).sort((a,b)=>a.start-b.start);
+    const chapters=window.ScriptureReferences.orphanChapters(snapshot.text).filter(c=>!explicit.some(e=>c.start<e.end&&c.end>e.start));
+    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!/\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end)&&!chapters.some(c=>o.start>=c.start&&o.start<c.end));
+    const spokenBooks=(grammar()?.books(snapshot.text)||[]).filter(b=>!explicit.some(e=>b.start<e.end&&b.end>e.start));
+    const events=[...chapters.map(e=>({...e,kind:'chapter',explicitChapter:true})),...explicit.map(e=>({...e,kind:'explicit'})),...orphans.map(e=>({...e,kind:'orphan'}))].sort((a,b)=>a.start-b.start);
+    const counts=new Map();for(const ev of events)ev.anchor=stableAnchor(snapshot,ev,counts);
+    events.splice(0,events.length,...events.filter(e=>e.end>fresh));
+    const noteBooks=limit=>{while(spokenBooks.length&&spokenBooks[0].start<limit){const b=spokenBooks.shift();if(b.end>fresh)pendingBook={book:b.book,timestamp:current.time};}};
     for(const ev of events){
-      const source=evidence(snapshot,ev.start,ev.end),anchor=source.sourceStart;
+      noteBooks(ev.start);
+      const source=evidence(snapshot,ev.start,ev.end),anchor=source.sourceStart=ev.anchor;
+      touched.add(anchor);
+      const settle=settleTime(snapshot,ev.end,!!ev.chapterOnly);
       if(!referenceRecords.has(anchor)){referenceRecords.set(anchor,{before:lastBookChapter?{...lastBookChapter}:null,emitted:[]});if(referenceRecords.size>500)referenceRecords.delete(referenceRecords.keys().next().value);}
       const rec=referenceRecords.get(anchor);
       if(ev.kind==='explicit'){
@@ -420,7 +486,8 @@ window.AIDetection = (() => {
           // but it is never published as a verse candidate.
           if(ev.chapter&&valid(ev.book,ev.chapter))rememberPassage(ev.book,ev.chapter,source);
           else{lastBookChapter=null;lastExplicitVerse=null;}
-          referenceJobs.set(anchor,{dets:[],source,epoch:generation,due:Infinity});
+          // "John 3:16 and..." — an unfinished list must not hold back verse 16.
+          if(ev.pendingReason||!referenceJobs.get(anchor)?.dets.length)referenceJobs.set(anchor,{dets:[],source,epoch:generation,due:Infinity});
           status('Waiting for the complete Scripture reference…');recordDecision('reference-pending',{...source,detail:ev.pendingReason||'incomplete'});continue;
         }
         let book=ev.book,chapter=ev.chapter;
@@ -434,8 +501,18 @@ window.AIDetection = (() => {
         if(!valid(book,chapter)){recordDecision('invalid-reference',{ref:passageKey(book,chapter),...source});lastBookChapter=null;lastExplicitVerse=null;referenceJobs.delete(anchor);continue;}
         rememberPassage(book,chapter,source);
         pendingOrphan=null;
-        if(ev.chapterOnly){referenceJobs.delete(anchor);lastExplicitVerse=null;recordDecision('chapter-context',{ref:passageKey(book,chapter),...source});referenceStatus();continue;}
-        queueReference(ev,source,book,chapter);
+        if(ev.chapterOnly){recordDecision('chapter-context',{ref:passageKey(book,chapter),...source});openChapter(ev,source,book,chapter,snapshot,settle);continue;}
+        queueReference(ev,source,book,chapter,.97,{settle});
+      }else if(ev.kind==='chapter'){
+        // "...no, maybe chapter 6": same book, new chapter.
+        const book=pendingBook&&now-pendingBook.timestamp<60000?pendingBook.book:
+          lastBookChapter&&now-lastBookChapter.timestamp<CONTEXT_TTL?lastBookChapter.book:null;
+        if(!book){recordDecision('missing-reference-context',source);continue;}
+        if(!valid(book,ev.chapter)){recordDecision('invalid-reference',{ref:passageKey(book,ev.chapter),...source});referenceJobs.delete(anchor);continue;}
+        rememberPassage(book,ev.chapter,source);pendingOrphan=null;
+        if(ev.incomplete){status('Waiting for the verse number…');continue;}
+        if(ev.chapterOnly)openChapter(ev,source,book,ev.chapter,snapshot,settle);
+        else queueReference(ev,source,book,ev.chapter,.95,{settle});
       }else{
         if(ev.incomplete){status('Waiting for the verse number…');continue;}
         const active=lastBookChapter;
@@ -446,7 +523,7 @@ window.AIDetection = (() => {
         const quoteCurrent=quoteContext&&quoteContext.book===active.book&&quoteContext.chapter===active.chapter&&now-quoteContext.timestamp<90000;
         const resumedPrimary=primaryPassage && active.book===primaryPassage.book && active.chapter===primaryPassage.chapter && active.kind==='explicit';
         if(choices.length<=1 || resumedPrimary || (immediate && returnIntentAt<active.timestamp) || (quoteCurrent && returnIntentAt<quoteContext.timestamp)){
-          queueReference(ev,source,active.book,active.chapter,.93);
+          queueReference(ev,source,active.book,active.chapter,.93,{settle});
         }else{
           pendingOrphan={ev,source,choices,epoch:generation};referenceJobs.delete(anchor);referenceStatus();
           recordDecision('context-ambiguous',{...source,detail:choices.map(c=>passageKey(c.book,c.chapter)).join(' / ')});
@@ -454,9 +531,12 @@ window.AIDetection = (() => {
         }
       }
     }
+    noteBooks(Infinity);
+    // Follow-on speech ("and 17", "next verse") has no reference of its own.
+    const follow=(ev,source,book,chapter,confidence)=>{touched.add(source.sourceStart);queueReference(ev,source,book,chapter,confidence,{settle:live&&!live.finishing?SETTLE.tail:SETTLE.final});};
     if(!events.length&&lastExplicitVerse&&now-lastExplicitVerse.timestamp<CONTINUATION_TTL&&current.seq-lastExplicitVerse.seq<=3){
       const next=window.ScriptureReferences.continuation(current.text,lastExplicitVerse.verse);
-      if(next&&!next.incomplete)queueReference(next,evidence(snapshot,current.start+next.start,current.start+next.end),lastExplicitVerse.book,lastExplicitVerse.chapter,.93);
+      if(next&&!next.incomplete)follow(next,evidence(snapshot,current.start+next.start,current.start+next.end),lastExplicitVerse.book,lastExplicitVerse.chapter,.93);
     }
     const navAnchor = lastExplicitVerse || (lastBookChapter ? { book: lastBookChapter.book, chapter: lastBookChapter.chapter, verse: 1, timestamp: lastBookChapter.timestamp, seq: lastBookChapter.seq } : null);
     if (navAnchor && now - navAnchor.timestamp < CONTEXT_TTL) {
@@ -465,7 +545,7 @@ window.AIDetection = (() => {
       if (targetMatch && !events.some(e => e.kind === 'explicit')) {
         const num = window.ScriptureReferences.readMarkedNumber(current.text, targetMatch.index + targetMatch[0].length);
         if (num && !num.invalid && valid(book, chapter, num.value)) {
-          queueReference({ verses: [num.value] }, evidence(snapshot, current.start + targetMatch.index, current.start + num.end), book, chapter, .95);
+          follow({ verses: [num.value] }, evidence(snapshot, current.start + targetMatch.index, current.start + num.end), book, chapter, .95);
         }
       } else if (!events.length) {
         const goNext = /\b(?:go\s+forward(?:\s+(?:a|one)\s+verse)?|move\s+forward|step\s+forward|(?:go\s+to\s+(?:the\s+)?)?next\s+verse|following\s+verse|forward\s+(?:a|one)\s+verse)\b/i.test(current.text);
@@ -473,13 +553,43 @@ window.AIDetection = (() => {
         if (goNext || goPrev) {
           const nextVerse = navAnchor.verse + (goNext ? 1 : -1);
           if (nextVerse >= 1 && valid(book, chapter, nextVerse)) {
-            queueReference({ verses: [nextVerse] }, evidence(snapshot, current.start), book, chapter, .95);
+            follow({ verses: [nextVerse] }, evidence(snapshot, current.start), book, chapter, .95);
           }
         }
       }
     }
     resolvePendingOrphan(snapshot);
+    settleTouched(touched);
     for(const [key,j]of referenceJobs)if(now-j.source.sourceTime>30000){referenceJobs.delete(key);recordDecision('reference-expired',j.source);}
+  }
+  // Words that disappeared from the unfinished line take their verses with them.
+  function settleTouched(touched){
+    if(live){
+      for(const anchor of live.touched)if(!touched.has(anchor)){
+        referenceJobs.delete(anchor);
+        const rec=referenceRecords.get(anchor);
+        if(rec){for(const old of rec.emitted)withdraw(old);rec.emitted=[];}
+      }
+      live.touched=touched;armReferenceTimer();
+    }
+  }
+  function detectStories(text) {
+    const results=[];
+    for(const hit of window.BibleStories?.match(text)||[]){
+      if(!valid(hit.book,hit.chapter,hit.verse))continue;
+      results.push({book:hit.book,chapter:hit.chapter,verse:hit.verse,ref:`${hit.book} ${hit.chapter}:${hit.verse}`,
+        type:'story',storyId:hit.id,storyTitle:hit.title,storyRange:hit.range,confidence:hit.confidence,
+        confirmation:'suggestion',autoEligible:false,holdReason:'story-suggestion',_matchStart:hit.start,_matchEnd:hit.end});
+    }
+    return results;
+  }
+  function emitStories(snapshot){
+    const now=Date.now(),fresh=snapshot.lines.at(-1).start;
+    for(const d of detectStories(snapshot.text)){
+      if(d._matchEnd<=fresh||now-(storyShown.get(d.storyId)||-Infinity)<STORY_COOLDOWN)continue;
+      if(lastBookChapter?.book===d.book&&lastBookChapter.chapter===d.chapter&&now-lastBookChapter.timestamp<CONTEXT_TTL)continue;
+      storyShown.set(d.storyId,now);emit(d,evidence(snapshot,d._matchStart,d._matchEnd));
+    }
   }
   function runLocal(snapshot) {
     if (!snapshot || snapshot.epoch!==generation) return;
@@ -539,15 +649,18 @@ window.AIDetection = (() => {
     if (!grammar()) {recordDecision('parser-unavailable',{detail:'Apply scripture-references.js and index.html together.'});return;}
     const id=meta.id || `det-line-${++serial}`;
     if(ingestedLines.has(id)){recordDecision('same-finalized-line',{sourceLineId:id});return;}
+    if(live&&live.line.id!==id)endLive();
+    if(meta.live)return processLive(clean,id,meta);
     ingestedLines.add(id);
     if(ingestedLines.size>4000)ingestedLines.delete(ingestedLines.values().next().value);
-    const line={id,text:clean,seq:++serial,time:Number(meta.time)||Date.now(),offset:absoluteOffset};
-    absoluteOffset+=clean.length+1;
-    recentLines.push(line);
-    while(recentLines.length>WINDOW_SIZE || (recentLines.length>1 && line.time-recentLines[0].time>BOUNDARY_TTL))recentLines.shift();
-    const snapshot=makeSnapshot();
+    const line=reviseLine(clean,id,meta);
+    const snapshot=makeSnapshot(),liveTouched=live?.touched;
+    live=null;absoluteOffset=line.offset+clean.length+1;
+    if(liveTouched)live={line,touched:liveTouched,context:saveContext(),finishing:true};
     recordDecision('line-received',{sourceLineId:id,sourceText:clean});
     processReferences(snapshot);
+    live=null;
+    emitStories(snapshot);
     // Local rules stay on in both Online and Offline detection modes.
     for (const d of detectKeyword(snapshot.text)) emit(d,evidence(snapshot,d._matchStart,d._matchEnd));
     for (const d of detectLearnedPhrases(snapshot.text)) emit(d,evidence(snapshot,d._matchStart,d._matchEnd));
@@ -558,15 +671,42 @@ window.AIDetection = (() => {
     else contentTimer=setTimeout(()=>{runLocal(pendingSnapshot);pendingSnapshot=null;contentTimer=null;},Math.min(750,CONTENT_INTERVAL-since));
     if(isOnline!==false && aiEnabled && apiKey)void runAI(snapshot);
   }
+  // First words of a line create it; later revisions and the final text reuse it.
+  function reviseLine(text,id,meta){
+    const time=Number(meta.time)||Date.now();
+    let line=live?.line;
+    if(line){line.text=text;line.time=time;restoreContext(live.context);}
+    else{
+      line={id,text,seq:++serial,time,offset:absoluteOffset};recentLines.push(line);
+      while(recentLines.length>WINDOW_SIZE || (recentLines.length>1 && line.time-recentLines[0].time>BOUNDARY_TTL))recentLines.shift();
+    }
+    return line;
+  }
+  function processLive(text,id,meta){
+    if(live&&live.line.text===text&&live.tail===meta.tail)return;
+    const line=reviseLine(text,id,meta);
+    if(!live)live={line,touched:new Set(),context:null};
+    live.tail=meta.tail;
+    live.context=saveContext();
+    const snapshot=makeSnapshot();
+    quiet=true;
+    try{
+      processReferences(snapshot);
+      for (const d of detectKeyword(snapshot.text)) if(d._matchEnd>snapshot.lines.at(-1).start)emit(d,evidence(snapshot,d._matchStart,d._matchEnd));
+      for (const d of detectLearnedPhrases(snapshot.text)) if(d._matchEnd>snapshot.lines.at(-1).start)emit(d,evidence(snapshot,d._matchStart,d._matchEnd));
+      emitStories(snapshot);
+    }finally{quiet=false;}
+  }
   // Dismissing the UI panel cancels pending asynchronous work, NOT passage context.
   function clearPending() {
+    endLive();
     generation++;clearTimeout(contentTimer);contentTimer=null;pendingSnapshot=null;
     clearTimeout(referenceTimer);referenceTimer=null;referenceJobs.clear();pendingOrphan=null;status('');
     aiController?.abort();aiFlight=null;aiController=null;
     recordDecision('panel-cleared',{detail:'Recorded detection history and explicit passage context retained.'});
   }
   async function flushPending() {
-    clearTimeout(contentTimer);contentTimer=null;
+    endLive();clearTimeout(contentTimer);contentTimer=null;
     clearTimeout(referenceTimer);commitReferences(true);
     if(pendingSnapshot){runLocal(pendingSnapshot);pendingSnapshot=null;}
     // Save can wait briefly for an already-running optional request, never indefinitely.
@@ -576,6 +716,7 @@ window.AIDetection = (() => {
   }
   function clearCache() {
     clearPending(); recentLines=[];lastBookChapter=null;lastExplicitVerse=null;
+    pendingBook=null;revisions.clear();storyShown.clear();
     eventKeys.clear();acceptedEvents.clear();ingestedLines.clear();recentContent.clear();referenceRecords.clear();passages.clear();primaryPassage=null;quoteContext=null;returnIntentAt=0;serial=0;absoluteOffset=0;
     lastContentFire=0;lastAIFire=0;aiRetryAt=0;
     diagnostics.length=0;for(const k of Object.keys(counters))delete counters[k];
@@ -667,7 +808,7 @@ window.AIDetection = (() => {
   return {
     init, setEnabled, processText, clearCache, clearPending, flushPending,
     generateSermonNotes, detectDirect, detectKeyword, detectVerbal,
-    detectContentSearch, detectLearnedPhrases, reloadLearnedPhrases,
+    detectContentSearch, detectLearnedPhrases, detectStories, reloadLearnedPhrases,
     getDiagnostics, recordDecision,
   };
 })();
