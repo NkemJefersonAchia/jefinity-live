@@ -4,6 +4,12 @@
 
 It is a desktop app for church services. It follows live speech, recognises Bible references and stories, and shows verses, songs, slides and media on a projector or in a live stream.
 
+## Following the preacher
+
+- **Spoken references:** "John three sixteen", "Psalm twenty-three verse one" and references given in pieces.
+- **Changes of mind:** "John 3:16... no, sorry, Romans 8:28" moves to the corrected verse.
+- **Bible stories:** more than 100 well-known stories, recognised by name ("the prodigal son") or from several of their details. Stories are only suggested; the operator approves them.
+
 ## Getting started
 
 You need [Node.js](https://nodejs.org) 18 or newer.
