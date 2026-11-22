@@ -86,7 +86,13 @@ try:
         model_kwargs['download_root'] = args.model_cache_dir
         print(f'[Whisper] Model cache: {args.model_cache_dir}', flush=True)
 
-    model = WhisperModel(args.model, **model_kwargs)
+    # Physical cores only (hyper-threads do not help), leaving some for projection.
+    if device == 'cpu':
+        model_kwargs['cpu_threads'] = max(4, min(6, (os.cpu_count() or 8) // 2))
+    try:      # already downloaded: load it without asking the internet first
+        model = WhisperModel(args.model, local_files_only=True, **model_kwargs)
+    except Exception:
+        model = WhisperModel(args.model, **model_kwargs)
     print(f'[Whisper] Model ready — {args.model} on {device} ({compute})', flush=True)
 except ImportError:
     print('[Whisper] ERROR: faster-whisper not installed.', flush=True)
@@ -155,8 +161,10 @@ _BASE_PROMPT = (
     'Abraham Isaac Jacob Moses David Solomon Elijah Elisha '
     'Paul Barnabas Silas Nicodemus Lazarus Pilate. '
     # Unique theological terms Whisper commonly mishears
-    'propitiation atonement sanctification justification '
-    'hallelujah amen.'
+    'propitiation atonement sanctification justification. '
+    # End on plain speech: Whisper tends to repeat the last words of this text when it
+    # is unsure, so nothing here may look like something that was said.
+    'The pastor is preaching in English with an African accent.'
 )
 
 def build_initial_prompt() -> str:
@@ -734,6 +742,99 @@ def process_transcript(raw: str) -> str:
 # ── Transcription lock ─────────────────────────────────────────────────────────
 _lock = threading.Lock()
 
+# ── Quick recognition for live words ───────────────────────────────────────────
+# Whisper normally pads every clip to 30 seconds and processes all of it. For a
+# few seconds of speech most of that work is silence, so /live only processes the
+# clip plus a short margin. Same model, several times faster.
+import numpy as np
+
+SAMPLE_RATE = 16000
+
+def _has_speech(audio) -> bool:
+    try:
+        from faster_whisper.vad import get_speech_timestamps, VadOptions
+        return bool(get_speech_timestamps(audio, VadOptions(
+            threshold=0.35, min_speech_duration_ms=150, min_silence_duration_ms=220, speech_pad_ms=200)))
+    except Exception:
+        return True   # detector unavailable — let Whisper decide
+
+def _compression_ratio(text: str) -> float:
+    import zlib
+    data = text.encode('utf-8')
+    return len(data) / len(zlib.compress(data)) if data else 0.0
+
+_PROMPT_IDS = None
+
+def _quick_recognize(audio, final: bool):
+    """Returns (text, trustworthy)."""
+    global _PROMPT_IDS
+    from faster_whisper.transcribe import get_ctranslate2_storage
+    tok = model.hf_tokenizer
+    if _PROMPT_IDS is None:
+        ids = tok.encode(' ' + _BASE_PROMPT, add_special_tokens=False).ids[-220:]
+        _PROMPT_IDS = [tok.token_to_id('<|startofprev|>')] + ids
+    feats  = model.feature_extractor(audio)
+    frames = min(feats.shape[1], len(audio) // 160)
+    size   = min(3000, frames + (300 if final else 100))   # margin: 3 s / 1 s
+    size  += size % 2
+    window = np.zeros((1, feats.shape[0], size), dtype=np.float32)
+    used   = min(frames, size)
+    window[0, :, :used] = feats[:, :used]
+    if used < size and feats.shape[1] > used:
+        window[0, :, used:] = feats[:, used:].min()        # silence, not zeros
+    prompt = _PROMPT_IDS + [tok.token_to_id('<|startoftranscript|>')]
+    if not IS_EN_MODEL:
+        prompt += [tok.token_to_id('<|en|>'), tok.token_to_id('<|transcribe|>')]
+    prompt.append(tok.token_to_id('<|notimestamps|>'))
+    seconds = len(audio) / SAMPLE_RATE
+    result = model.model.generate(
+        model.model.encode(get_ctranslate2_storage(window), to_cpu=False), [prompt],
+        beam_size=2 if final else 1, repetition_penalty=1.1, no_repeat_ngram_size=5,
+        max_length=min(448, len(prompt) + int(seconds * 8) + 12),
+        return_scores=True, return_no_speech_prob=True)[0]
+    text = tok.decode(result.sequences_ids[0]).strip()
+    if result.no_speech_prob > 0.6 and result.scores[0] < -0.6:
+        return '', True
+    if _GHOSTS.match(re.sub(r"[^a-z' ]", '', text.lower()).strip()) and \
+            (result.scores[0] < -0.35 or result.no_speech_prob > 0.3):
+        return '', True
+    return text, result.scores[0] >= -1.0 and _compression_ratio(text) <= 2.3 and not _looks_looped(text)
+
+# Whisper invents these when it hears breathing, chairs or distant voices.
+_GHOSTS = re.compile(
+    r"^(?:thank you(?: very much| so much| for watching)?|thanks(?: for watching)?|you|bye(?: bye)?|okay|"
+    r"please subscribe|hallelujah|amen|the pastor is preaching.*)$", re.I)
+
+def _looks_looped(text: str) -> bool:
+    """True for 'Ture verse 1. Hallelujah. Ture verse 2. Hallelujah. Ture verse 3...'"""
+    w = [re.sub(r'\d+', '#', x)[:6] for x in re.findall(r"[a-z0-9']+", text.lower())]
+    if len(w) >= 4 and max(w.count(x) for x in set(w) if x != '#' ) >= max(4, 0.6 * len(w)):
+        return True
+    grams = [tuple(w[i:i + 3]) for i in range(len(w) - 2)]
+    return any(grams.count(g) >= 3 for g in set(grams))
+
+def recognize_live(pcm: bytes, final: bool) -> str:
+    audio = np.frombuffer(pcm[:len(pcm) // 2 * 2], dtype=np.int16).astype(np.float32) / 32768.0
+    audio = audio[:SAMPLE_RATE * 29]
+    if len(audio) < SAMPLE_RATE // 5 or not _has_speech(audio):
+        return ''
+    try:
+        text, ok = _quick_recognize(audio, final)
+    except Exception as e:     # e.g. a different faster-whisper version
+        print(f'[Whisper] Quick recognition unavailable: {e}', flush=True)
+        text, ok = '', False
+        final = True
+    if not ok:
+        if not final:
+            return ''
+        print('[Whisper] Unsure — reading the sentence again', flush=True)
+        # Unsure about the finished sentence: read it again the slow, full way.
+        segments, _ = model.transcribe(audio, **_transcribe_params())
+        text = ' '.join(s.text.strip() for s in segments if _good_segment(s))
+        if _looks_looped(text):
+            return ''
+    return process_transcript(text)
+
 # ── HTTP server ────────────────────────────────────────────────────────────────
 class WhisperHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *a): pass  # suppress request logs
@@ -778,6 +879,28 @@ class WhisperHandler(BaseHTTPRequestHandler):
             self._json(400, {'error': 'invalid body'})
             return
 
+        # /live — raw 16 kHz mono 16-bit audio of the sentence so far
+        if self.path in ('/live', '/live?final=1'):
+            length = int(self.headers.get('Content-Length', 0))
+            if not length:
+                self._json(400, {'error': 'no audio data'}); return
+            if length > MAX_AUDIO_BYTES:
+                self._json(413, {'error': 'audio too large'}); return
+            pcm   = self.rfile.read(length)
+            final = self.path.endswith('final=1')
+            try:
+                with _lock:
+                    text = recognize_live(pcm, final)
+                if final and len(text) > 8:
+                    add_to_context(text)
+                self._json(200, {'text': text})
+            except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+                pass
+            except Exception as e:
+                print(f'[Whisper] Live error: {e}', flush=True)
+                self._json(500, {'error': str(e)})
+            return
+
         if self.path != '/transcribe':
             self._json(404, {'error': 'not found'}); return
 
@@ -792,7 +915,8 @@ class WhisperHandler(BaseHTTPRequestHandler):
         audio_data = self.rfile.read(length)
         transcript  = ''
 
-        # [SEC-F9] Lock already acquired with timeout above — run transcription
+        # One recognition at a time
+        _lock.acquire()
         try:
             buf  = io.BytesIO(audio_data)
             params = _transcribe_params()
@@ -815,13 +939,11 @@ class WhisperHandler(BaseHTTPRequestHandler):
         except Exception as e:
             print(f'[Whisper] Transcription error: {e}', flush=True)
             try:
-                _lock.release()
                 self._json(500, {'error': str(e)}); return
             except OSError:
                 return
         finally:
-            try: _lock.release()
-            except RuntimeError: pass  # already released in except block
+            _lock.release()
 
         if transcript:
             print(f'[Whisper] "{transcript[:100]}"', flush=True)
@@ -851,6 +973,13 @@ class ThreadedServer(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
 # ── Start ──────────────────────────────────────────────────────────────────────
+try:   # the first recognition is slow; get it over with before anyone speaks
+    _has_speech(np.zeros(SAMPLE_RATE, dtype=np.float32))
+    for _final in (False, True):
+        _quick_recognize(np.random.default_rng(0).normal(0, .01, SAMPLE_RATE * 3).astype(np.float32), _final)
+except Exception as e:
+    print(f'[Whisper] Warm-up skipped: {e}', flush=True)
+
 server = ThreadedServer(('127.0.0.1', args.port), WhisperHandler)
 print(f'[Whisper] Server listening on http://127.0.0.1:{args.port}', flush=True)
 server.serve_forever()
