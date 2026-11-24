@@ -5994,7 +5994,66 @@ function _runAfterWindowReady(fn, extraDelay = 0) {
   }
 }
 
-async function startWhisperServer(model = 'small.en') {
+// "Getting ready" state, so the window can say so instead of looking broken.
+let whisperStarting = false;
+function setWhisperStarting(starting) {
+  whisperStarting = starting;
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('whisper-status', { ready: whisperReady || macSpeechReady, starting });
+}
+// Setup messages can come before the page is listening; hold them until it is.
+function sendWhisperSetupNeeded(data) {
+  _runAfterWindowReady(() => mainWindow?.webContents.send('whisper-setup-needed', data));
+}
+
+// macOS 26+ has its own live speech engine: faster and far lighter than Whisper, and
+// also offline. Whisper is loaded only when that engine is missing or stops working.
+let macSpeech = null, macSpeechReady = false, macSpeechTries = 0, macSpeechErrors = 0;
+const MAC_SPEECH_APP = resolveRuntimeResource('native', 'macos-speech', 'Jefinity Speech.app');
+function startMacSpeech() {
+  if (macSpeechReady) return Promise.resolve(true);
+  if (process.platform !== 'darwin' || parseInt(require('os').release(), 10) < 25 || // Darwin 25 = macOS 26 (which tells older apps it is 16)
+      process.env.JEFINITY_WHISPER || macSpeechTries >= 3 || !fs.existsSync(MAC_SPEECH_APP)) return Promise.resolve(false);
+  macSpeechTries++; macSpeechErrors = 0;
+  return new Promise(resolve => {
+    let settled = false;
+    const done = ok => { if (settled) return; settled = true; clearTimeout(timer); if (!ok) helper.stop(); resolve(ok); };
+    const timer = setTimeout(() => { console.warn('[Speech] Mac speech engine did not answer — using Whisper'); done(false); }, 6000);
+    const helper = require('./native-speech').launch({
+      app: MAC_SPEECH_APP,
+      log: m => console.warn('[Speech]', m),
+      onStatus(s) {
+        if (settled) return;
+        if (s.ready) { macSpeech = helper; macSpeechReady = true; console.log(`[Speech] Mac speech engine ready ✓ (${s.locale}, offline)`); }
+        else console.log('[Speech] No offline voice data on this Mac — using Whisper');
+        done(!!s.ready);
+      },
+      onEvent(e) {
+        if (e.event === 'error') {
+          console.warn('[Speech]', e.message);
+          macWords.text({ id: e.id, text: '', final: true });
+          if (++macSpeechErrors >= 3) { helper.stop(); helperGone(); }
+        } else { if (e.text) macSpeechErrors = 0; macWords.text(e); }
+      },
+      onGone() { done(false); helperGone(); },
+    });
+    function helperGone() {
+      if (macSpeech !== helper) return;
+      macSpeech = null; macSpeechReady = false; macWords.reset();
+      console.warn('[Speech] Mac speech engine stopped — restarting');
+      if (!appIsQuitting) startWhisperServer(whisperModel);
+    }
+  });
+}
+let appIsQuitting = false;
+app.on('will-quit', () => { appIsQuitting = true; macSpeech?.stop(); });
+
+async function startWhisperServer(model = 'small.en', willRetry = false) {
+  setWhisperStarting(true);
+  try { return (await startMacSpeech()) || await launchWhisperServer(model); }
+  finally { setWhisperStarting(willRetry && !whisperReady && !macSpeechReady); }
+}
+
+async function launchWhisperServer(model) {
   // Already running?
   if (await checkWhisperRunning()) {
     whisperReady = true;
@@ -6028,16 +6087,20 @@ async function startWhisperServer(model = 'small.en') {
   ].filter((v, i, a) => a.indexOf(v) === i); // deduplicate
 
   const { execFileSync } = require('child_process');
+  const runPython = require('util').promisify(require('child_process').execFile);
 
-  let pythonExe = null;
-  for (const candidate of candidates) {
+  // The path that worked last time is used directly; if it fails to start, the
+  // saved path is dropped and the next attempt checks everything again.
+  let pythonExe = cachedPy;
+  if (cachedPy) console.log(`[Whisper] Using saved Python: ${cachedPy}`);
+  for (const candidate of pythonExe ? [] : candidates) {
     try {
       execFileSync(candidate, ['-c',
         'import sys; v=sys.version_info; exit(0 if v.major==3 and 8<=v.minor<=12 else 1)'
       ], { timeout: 4000, windowsHide: true });
       execFileSync(candidate, ['-c',
         'from faster_whisper import WhisperModel'
-      ], { timeout: 6000, windowsHide: true });
+      ], { timeout: 20000, windowsHide: true });
       pythonExe = candidate;
       const label = (candidate === bundledPy || candidate === bundledPyMac)
         ? 'bundled' : candidate === cachedPy ? 'cached' : 'system';
@@ -6077,7 +6140,7 @@ async function startWhisperServer(model = 'small.en') {
     }
     console.log(`[Whisper] Setup needed — reason: ${whisperFailReason}`);
     // Send detailed status to renderer so it can show a specific message
-    mainWindow?.webContents.send('whisper-setup-needed', {
+    sendWhisperSetupNeeded({
       reason: whisperFailReason,
       setupBatExists: fs.existsSync(resolveRuntimeResource('setup_whisper.bat')),
     });
@@ -6149,12 +6212,13 @@ async function startWhisperServer(model = 'small.en') {
     whisperReady = false;
     whisperProc  = null;
     if (code !== 0 && code !== null) {
+      try { fs.unlinkSync(WHISPER_CACHE); } catch(_) {} // check Python again next time
       console.log(`[Whisper] Server exited (code ${code})`);
       // Detect model-not-found vs other errors
       if (_whisperStderr.includes('MARKER:model_not_found') ||
           _whisperStderr.includes('No such file') ||
           _whisperStderr.includes('model_not_found')) {
-        mainWindow?.webContents.send('whisper-setup-needed', {
+        sendWhisperSetupNeeded({
           reason: 'model_not_found',
           model: whisperModel,
           setupBatExists: fs.existsSync(resolveRuntimeResource('setup_whisper.bat')),
@@ -6164,13 +6228,13 @@ async function startWhisperServer(model = 'small.en') {
                  _whisperStderr.includes('msvcp140') ||
                  _whisperStderr.includes('vcruntime140')) {
         // ctranslate2 failed to load — VC++ runtime DLLs are missing
-        mainWindow?.webContents.send('whisper-setup-needed', {
+        sendWhisperSetupNeeded({
           reason: 'missing_vcredist',
           setupBatExists: fs.existsSync(resolveRuntimeResource('setup_whisper.bat')),
         });
       }
     }
-    mainWindow?.webContents.send('whisper-status', { ready: false });
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('whisper-status', { ready: false, starting: whisperStarting });
     _whisperStderr = '';
   });
 
@@ -6178,7 +6242,7 @@ async function startWhisperServer(model = 'small.en') {
   console.log('[Whisper] Waiting for model to load...');
   const deadline = Date.now() + 90000; // 90s max
   while (Date.now() < deadline) {
-    await new Promise(r => setTimeout(r, 2000));
+    await new Promise(r => setTimeout(r, 300));
     if (!whisperProc) { console.warn('[Whisper] Process died during startup'); return false; }
     if (await checkWhisperRunning()) {
       whisperReady = true;
@@ -6194,7 +6258,7 @@ async function startWhisperServer(model = 'small.en') {
   if (whisperProc && !whisperProc.killed) {
     try { whisperProc.kill(); } catch(_) {}
     whisperProc = null;
-    mainWindow?.webContents.send('whisper-setup-needed', {
+    sendWhisperSetupNeeded({
       reason: 'model_not_found',
       model: whisperModel,
       setupBatExists: fs.existsSync(resolveRuntimeResource('setup_whisper.bat')),
@@ -6220,7 +6284,7 @@ function stopWhisperServer() {
   }
 }
 
-ipcMain.handle('whisper-status',  () => ({ ready: whisperReady, model: whisperModel }));
+ipcMain.handle('whisper-status',  () => ({ ready: whisperReady || macSpeechReady, starting: whisperStarting, model: whisperModel }));
 ipcMain.handle('whisper-start',   async (_, model) => {
   const gate = getTranscriptionRegistrationBlock();
   if (gate) return { ready: false, ...gate };
@@ -6316,7 +6380,7 @@ ipcMain.handle('whisper-diagnostics', () => {
   const bundledPyNix = resolveRuntimeResource('python', 'bin', 'python3');
   const setupBatPath = resolveRuntimeResource('setup_whisper.bat');
   return {
-    ready: whisperReady,
+    ready: whisperReady || macSpeechReady,
     model: whisperModel,
     script: WHISPER_SCRIPT,
     scriptExists: fs.existsSync(WHISPER_SCRIPT),
