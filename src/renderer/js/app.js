@@ -3143,7 +3143,7 @@ function renderDetections() {
       if(old)card.style.animation='none';
       card.innerHTML=`<div class="det-header"><div class="det-dot ${indicator.className}" role="img" aria-label="${escapeHtml(indicator.label)}" title="${escapeHtml(indicator.label)}"></div><div class="det-ref">${escapeHtml(group.label)}</div><span class="det-type">${group.kind==='passage'?'PASSAGE':escapeHtml(best.confirmation||'suggestion')}</span><div class="det-score" title="Best supported match score, not a combined probability">${Math.round(best.confidence*100)}%</div></div>
         <div class="det-preview">${escapeHtml(String(det.text||'').slice(0,120))}${String(det.text||'').length>120?'…':''}</div>
-        <div class="det-readiness">${group.section==='suggestions'?'Suggestion / Review — not a confirmed citation':escapeHtml(readiness.label)}</div>
+        ${best.storyTitle?`<div class="det-story">Bible story: ${escapeHtml(best.storyTitle)} (${escapeHtml(best.storyRange||'')})</div>`:''}<div class="det-readiness">${best.storyTitle?'Suggested story — press Present to show it':group.section==='suggestions'?'Suggestion / Review — not a confirmed citation':escapeHtml(readiness.label)}</div>
         ${group.kind==='passage'?`<div class="det-group-meta">${group.verses.length} announced verses · starts at verse ${group.verses[0]}</div>`:''}<div class="det-actions"></div>`;
       const actions=card.querySelector('.det-actions');
       actions.appendChild(actionButton(group.kind==='passage'?`▶ Present verse ${group.verses[0]}`:'▶ Present','det-btn-present',()=>presentRecord(group.initial)));
