@@ -999,12 +999,14 @@ app.whenReady().then(async ()=>{
   const _modelReady = isModelInstalled(whisperModel) ||
     isModelInstalled(whisperModel.replace('.en', '')); // also check multilingual variant
 
-  if (_modelReady) {
-    _runAfterWindowReady(() => {
+  // The Mac's own speech engine needs no Whisper model.
+  if (_modelReady || await startMacSpeech()) {
+    // Load alongside the window, not after it: this is the slowest part of start-up.
+    {
       let _whisperStartAttempts = 0;
       const _tryStartWhisper = () => {
         _whisperStartAttempts++;
-        startWhisperServer(whisperModel).then(ok => {
+        startWhisperServer(whisperModel, _whisperStartAttempts < 4).then(ok => {
           if (!ok && _whisperStartAttempts < 4) {
             console.log(`[Whisper] Start attempt ${_whisperStartAttempts} failed — retrying in 3s...`);
             setTimeout(_tryStartWhisper, 3000);
@@ -1014,7 +1016,7 @@ app.whenReady().then(async ()=>{
         });
       };
       _tryStartWhisper();
-    }, 2000);
+    }
   } else {
     // Model not installed — detect WHY and show the correct banner.
     // Must run after did-finish-load so mainWindow.webContents.send() is not lost.
@@ -6608,6 +6610,7 @@ ipcMain.handle('run-whisper-setup', async () => {
 let whisperSource = 'local'; // 'deepgram' | 'local' | 'cloud'
 ipcMain.handle('set-whisper-source', (_, src) => {
   whisperSource = ['deepgram','local','cloud'].includes(src) ? src : 'local';
+  offlineSpeech.reset(); macWords.reset(); macSpeech?.drop();
   console.log(`[Transcribe] Source: ${whisperSource}`);
   return { source: whisperSource };
 });
@@ -6685,6 +6688,7 @@ function stitchTranscriptFragment(text) {
 }
 
 function clearBlockedTranscriptionAudio() {
+  offlineSpeech.reset(); macWords.reset(); macSpeech?.drop();
   // Do not reset pcmTranscribing here: an already-running request must finish
   // before another worker can start. Its result is checked again before emit.
   pcmChunks = [];
@@ -6695,6 +6699,51 @@ function clearBlockedTranscriptionAudio() {
   lastTranscriptWords = [];
 }
 
+// Offline: words appear while the sentence is still being spoken.
+function showLiveWords(text, paused) {
+  if (!getTranscriptionRegistrationBlock()) mainWindow?.webContents.send('transcript-live', text, paused ? 'paused' : 'speaking');
+}
+function showFinalWords(text) {
+  if (getTranscriptionRegistrationBlock()) return;
+  if (text) console.log(`[Speech] "${text.slice(0, 80)}"`);
+  if (text.length > 1) mainWindow?.webContents.send('transcript-result', text);
+  else mainWindow?.webContents.send('transcript-live', '');
+}
+// With the Mac's own engine (native-speech.js) ...
+const macWords = require('./native-speech').create({
+  begin: id => macSpeech?.begin(id), audio: pcm => macSpeech?.audio(pcm), end: () => macSpeech?.end(),
+  onLive: (text, paused) => showLiveWords(normalizeTranscriptText(text), paused),
+  onFinal: text => showFinalWords(normalizeTranscriptText(text)),
+});
+// ... or with Whisper (offline-speech.js).
+const offlineSpeech = require('./offline-speech').create({
+  async recognize(pcm, { final }) {
+    const seconds = pcm.length / pcmSampleRate;
+    const res = await fetch(`${WHISPER_URL}/live${final ? '?final=1' : ''}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream', 'X-Whisper-Secret': WHISPER_SECRET },
+      body: Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength),
+      signal: AbortSignal.timeout(Math.ceil(25000 + seconds * 4000)),
+    });
+    if (!res.ok) throw new Error(`Whisper server answered ${res.status}`);
+    return normalizeTranscriptText(((await res.json()).text || '').trim());
+  },
+  onLive: showLiveWords,
+  onFinal: showFinalWords,
+  onError(e) {
+    console.warn('[Whisper] request failed:', e.message);
+    if (['ECONNREFUSED', 'ECONNRESET'].includes(e.cause?.code)) {
+      whisperReady = false;
+      mainWindow?.webContents.send('whisper-status', { ready: false });
+    }
+  },
+});
+// finish:true completes the last sentence first (audio files); otherwise drop it.
+ipcMain.handle('end-audio-pcm', async (_, { finish = false } = {}) => {
+  if (finish) await (macSpeechReady ? macWords : offlineSpeech).flush();
+  clearBlockedTranscriptionAudio();
+});
+
 ipcMain.handle('push-audio-pcm', async (_, pcmBuffer) => {
   const gate = getTranscriptionRegistrationBlock();
   if (gate) {
@@ -6703,6 +6752,11 @@ ipcMain.handle('push-audio-pcm', async (_, pcmBuffer) => {
   }
   if (!pcmBuffer) return;
   const int16 = new Int16Array(pcmBuffer);
+  if (whisperSource === 'local' && macSpeechReady) { macWords.push(int16); return; }
+  if (whisperSource === 'local' && whisperReady) {
+    await offlineSpeech.push(int16);
+    return;
+  }
   pcmChunks.push(int16);
   pcmTotalSamples += int16.length;
 

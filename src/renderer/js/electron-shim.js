@@ -268,6 +268,8 @@
     reinforceWhisper: noop,
     setWhisperSource: noop,
     pushAudioPcm: noop,
+    endAudioPcm: noop,
+    onLiveTranscript: () => noop,
     onTranscript: (cb) => {
       if (!_listeners['transcript-result']) _listeners['transcript-result'] = [];
       _listeners['transcript-result'].push(cb);

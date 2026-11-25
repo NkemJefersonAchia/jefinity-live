@@ -158,6 +158,12 @@ contextBridge.exposeInMainWorld('electronAPI',{
   deleteTranslation:    (trans)         => ipcRenderer.invoke('delete-bible-version', trans),
   // Transcription — PCM audio bridge (renderer → main → transcription)
   pushAudioPcm:   (pcmBuffer) => ipcRenderer.invoke('push-audio-pcm', pcmBuffer),
+  endAudioPcm:    (opts) => ipcRenderer.invoke('end-audio-pcm', opts),
+  onLiveTranscript: (cb) => {
+    const sub = (_, text, tail) => cb(text, tail);
+    ipcRenderer.on('transcript-live', sub);
+    return () => ipcRenderer.removeListener('transcript-live', sub);
+  },
   onTranscript:   (cb) => {
     const sub = (_, text) => cb(text);
     ipcRenderer.on('transcript-result', sub);
