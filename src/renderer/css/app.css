@@ -1,5 +1,5 @@
 /* AnchorCast - Premium Church Presentation Software */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+/* Web fonts are added by app.js after start-up, so a slow connection never delays the app. */
 
 /* ── TOKENS ──────────────────────────────────────────────────────────────── */
 :root {
@@ -1362,6 +1362,7 @@ body {
 @keyframes anchorcastTimerBlink { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
 
 /* v1.7.2: green = confirmed and meets the saved threshold, not score alone. */
+.det-story{font-size:12px;font-weight:600;line-height:1.4;margin-top:6px;color:var(--text)}
 .det-readiness{font-size:11px;line-height:1.4;margin:5px 0 8px;color:var(--text-muted,#a5b1c9)}
 .det-pending-status{padding:10px 12px;margin:6px 0;border:1px solid #977a35;border-radius:6px;color:#f5dda0;background:#282218;font-size:12px}
 .det-pending-status[hidden]{display:none}

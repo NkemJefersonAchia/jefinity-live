@@ -1332,7 +1332,7 @@ function setupElectronEvents() {
   // Whisper local server status
   let _whisperSetupTimer = null;
   window.electronAPI.on('whisper-status', (status) => {
-    State.whisperLocalReady = !!status?.ready;
+    setLocalSpeechStatus(status);
     if (State.whisperLocalReady && _whisperSetupTimer) {
       clearTimeout(_whisperSetupTimer);
       _whisperSetupTimer = null;
@@ -1451,7 +1451,7 @@ function setupElectronEvents() {
     }
   });
   window.electronAPI.whisperStatus?.().then(s => {
-    State.whisperLocalReady = !!s?.ready;
+    setLocalSpeechStatus(s);
     State.whisperSource = 'local';
     window.electronAPI?.setWhisperSource?.('local');
     updateSrcToggleUI();
@@ -2047,7 +2047,26 @@ function handleTranscriptionRegistrationBlock(result) {
 }
 // TRANSCRIPTION_REGISTRATION_UI_END
 
+// Offline speech takes a few seconds to load. Pressing Start during that time is
+// remembered; pressing it again cancels.
+let _startWhenSpeechReady = false;
+function setLocalSpeechStatus(status) {
+  State.whisperLocalReady = !!status?.ready;
+  State.whisperLocalStarting = !!status?.starting && !State.whisperLocalReady;
+  if (_startWhenSpeechReady && !State.whisperLocalStarting) {
+    _startWhenSpeechReady = false;
+    if (State.whisperLocalReady && State.whisperSource === 'local' && !State.isRecording) startRecording();
+    else if (!State.whisperLocalReady) toast('Offline listening could not start');
+  }
+}
+
 function toggleRecording() {
+  if (_startWhenSpeechReady) {
+    _startWhenSpeechReady = false;
+    updateSrcToggleUI();
+    toast('Start cancelled');
+    return;
+  }
   if (State.isRecording) return stopRecording();
   return startRecording();
 }
@@ -2066,7 +2085,11 @@ async function startRecording() {
       cloud:    !!State.settings?.openAiKey,
     };
     if (!hasSrc[State.whisperSource]) {
-      if (State.whisperSource === 'local') {
+      if (State.whisperSource === 'local' && State.whisperLocalStarting) {
+        _startWhenSpeechReady = true;
+        updateSrcToggleUI();
+        toast('Offline listening is getting ready — the transcript will start by itself');
+      } else if (State.whisperSource === 'local') {
         // Show the detailed setup banner with a "Set Up Now" button
         _showWhisperSetupBanner({ reason: 'no_python', setupBatExists: true });
       } else if (State.whisperSource === 'deepgram') {
@@ -2223,10 +2246,7 @@ async function startPcmCapture() {
     // handles the normal case, but if the unsub function ever fails silently
     // we also check that the worklet node still exists (it is nulled in stopRecording).
     if (window.electronAPI?.onTranscript) {
-      pcmTranscriptUnsub = window.electronAPI.onTranscript((text) => {
-        if (!State.isRecording || !pcmWorkletNode || !text?.trim()) return;
-        pushTranscriptLine(text.trim(), true);
-      });
+      pcmTranscriptUnsub = listenForTranscript(() => State.isRecording && pcmWorkletNode);
     }
 
     _startSilenceDetection(pcmAudioContext, pcmSourceNode);
@@ -2324,13 +2344,13 @@ async function startSpeechAPI() {
     for (let i = e.resultIndex; i < e.results.length; i++) {
       if (e.results[i].isFinal) {
         const text = e.results[i][0].transcript.trim();
-        if (text) pushTranscriptLine(text, true);
-        removeInterim();
+        if (text) finishLiveWords(text);
+        else removeInterim();
       } else {
         interim += e.results[i][0].transcript;
       }
     }
-    if (interim) updateInterim(interim);
+    if (interim) handleLiveWords(interim);
   };
 
   recognition.onerror = (e) => {
@@ -2376,6 +2396,10 @@ async function transcribeAudioFile(file) {
   }
 
   // Check a transcription source is available
+  if (State.whisperSource === 'local' && State.whisperLocalStarting) {
+    toast('Offline listening is getting ready — try again in a few seconds');
+    return;
+  }
   if (State.whisperSource === 'local' && !State.whisperLocalReady) {
     _showWhisperSetupBanner({ reason: 'no_python', setupBatExists: true });
     return;
@@ -2432,10 +2456,7 @@ async function transcribeAudioFile(file) {
 
     // Wire transcript result listener
     if (window.electronAPI?.onTranscript && !pcmTranscriptUnsub) {
-      pcmTranscriptUnsub = window.electronAPI.onTranscript((text) => {
-        if (!text?.trim()) return;
-        pushTranscriptLine(text.trim(), true);
-      });
+      pcmTranscriptUnsub = listenForTranscript(() => State.isRecording);
     }
 
     const CHUNK_SAMPLES = Math.floor(sampleRate * 2.5); // 2.5s chunks
@@ -2475,7 +2496,8 @@ async function transcribeAudioFile(file) {
     }
 
     // Wait for last transcription to come back
-    await new Promise(r => setTimeout(r, 4000));
+    if (State.whisperSource === 'local') await window.electronAPI.endAudioPcm?.({ finish: true });
+    else await new Promise(r => setTimeout(r, 4000));
 
     toast(`File transcription complete`);
 
@@ -2530,6 +2552,7 @@ function stopRecording() {
   if (pcmStream)       { pcmStream.getTracks().forEach(t => t.stop()); pcmStream = null; }
   if (pcmAudioContext) { try { pcmAudioContext.close(); }       catch(e){} pcmAudioContext = null; }
   if (pcmTranscriptUnsub) { pcmTranscriptUnsub(); pcmTranscriptUnsub = null; }
+  window.electronAPI?.endAudioPcm?.();
 
   // Stop demo mode
   if (demoInterval)    { clearInterval(demoInterval); demoInterval = null; }
@@ -2640,13 +2663,58 @@ const _BIBLICAL_FIXES = [
   [/\becclesiast\b/gi,              'Ecclesiastes'],
   [/\becclesiat\b/gi,               'Ecclesiastes'],
 ];
+let _referenceRepair = null;
 function _applyBiblicalFixes(text) {
   let out = text;
   for (const [pat, rep] of _BIBLICAL_FIXES) out = out.replace(pat, rep);
-  return out;
+  _referenceRepair ||= ScriptureReferences.create(BibleDB).repair;
+  return _referenceRepair(out);
 }
 
-function pushTranscriptLine(text, detectVerses = false) {
+// Look for verses while the sentence is still being spoken. The finished sentence
+// reuses the same line id, so detection corrects itself instead of duplicating.
+let _liveLineId = null;
+const _newTranscriptLineId = () => `tl_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
+function handleLiveWords(text, tail) {
+  if (!text?.trim()) return;
+  updateInterim(text);
+  if (!window.AIDetection) return;
+  _liveLineId ||= _newTranscriptLineId();
+  try {
+    AIDetection.processText(_applyBiblicalFixes(text), false, { id:_liveLineId, live:true, tail });
+  } catch (error) {
+    console.warn('[Detection] Failed to process live words:', error.message);
+  }
+}
+function finishLiveWords(text) {
+  const id = _liveLineId;
+  _liveLineId = null;
+  removeInterim();
+  pushTranscriptLine(text, true, id);
+}
+
+// Web fonts load after the window is up; without internet the system fonts stay.
+window.addEventListener('load', () => {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap';
+  document.head.appendChild(link);
+});
+
+// Sentences and live words from the main process (offline Whisper / OpenAI).
+function listenForTranscript(active) {
+  const offFinal = window.electronAPI.onTranscript(text => {
+    if (active() && text?.trim()) finishLiveWords(text.trim());
+  });
+  const offLive = window.electronAPI.onLiveTranscript?.((text, tail) => {
+    if (!active()) return;
+    if (text?.trim()) handleLiveWords(text.trim(), tail);
+    else { _liveLineId = null; removeInterim(); }
+  });
+  return () => { offFinal?.(); offLive?.(); };
+}
+
+function pushTranscriptLine(text, detectVerses = false, lineId = null) {
   if (!text?.trim()) return;
 
   // Apply Biblical word corrections before everything else
@@ -2665,7 +2733,7 @@ function pushTranscriptLine(text, detectVerses = false) {
   }
 
   const line = {
-    id: `tl_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    id: lineId || _newTranscriptLineId(),
     text: displayText,
     raw: correctedInput,
     chunkId,
@@ -9657,8 +9725,14 @@ function updateSrcToggleUI() {
   // Dot colour: configured colour if available, grey if not
   dot.style.background   = ok ? cfg.color : '#555';
   dot.style.boxShadow    = ok ? `0 0 5px ${cfg.color}88` : 'none';
-  label.textContent      = cfg.label;
+  const preparing = src === 'local' && !!State.whisperLocalStarting;
+  label.textContent      = preparing ? 'GETTING READY…' : cfg.label;
   label.style.color      = ok ? cfg.color : 'var(--text-dim)';
+  const recordBtn = document.getElementById('recordBtn');
+  if (recordBtn && !State.isRecording) {
+    if (_startWhenSpeechReady) recordBtn.textContent = 'Starting soon…';
+    else if (recordBtn.textContent === 'Starting soon…') recordBtn.textContent = '▶ Start Transcript';
+  }
 
   // Tooltip shows all available sources
   const avail = SRC_ORDER.filter(s => available[s]).map(s => SRC_CONFIG[s].label).join(' · ');
@@ -9763,12 +9837,11 @@ async function startDeepgramStream() {
         if (msg.is_final) {
           const text = alt.transcript.trim();
           if (text) {
-            removeInterim();
-            pushTranscriptLine(text, true);
+            finishLiveWords(text);
           }
         } else {
           // Show interim words as they come in
-          if (alt.transcript.trim()) updateInterim(alt.transcript);
+          handleLiveWords(alt.transcript);
         }
       }
     } catch(e) { /* ignore parse errors */ }
@@ -9819,6 +9892,7 @@ async function startDeepgramStream() {
 }
 
 function stopDeepgramSocket() {
+  _liveLineId = null;
   ++_deepgramStartGeneration;
   if (deepgramSocket) {
     try {
