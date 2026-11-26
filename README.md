@@ -9,6 +9,7 @@ It is a desktop app for church services. It follows live speech, recognises Bibl
 - **Spoken references:** "John three sixteen", "Psalm twenty-three verse one" and references given in pieces.
 - **Changes of mind:** "John 3:16... no, sorry, Romans 8:28" moves to the corrected verse.
 - **Bible stories:** more than 100 well-known stories, recognised by name ("the prodigal son") or from several of their details. Stories are only suggested; the operator approves them.
+- **Live words, offline:** on macOS 26 or newer, the Mac's own speech engine shows words while they are being spoken. Other computers can use Whisper on the same machine.
 
 ## Getting started
 
