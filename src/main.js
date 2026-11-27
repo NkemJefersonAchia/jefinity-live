@@ -6014,10 +6014,10 @@ async function launchWhisperServer(model) {
   if (cachedPy) console.log(`[Whisper] Using saved Python: ${cachedPy}`);
   for (const candidate of pythonExe ? [] : candidates) {
     try {
-      execFileSync(candidate, ['-c',
+      await runPython(candidate, ['-c',
         'import sys; v=sys.version_info; exit(0 if v.major==3 and 8<=v.minor<=12 else 1)'
       ], { timeout: 4000, windowsHide: true });
-      execFileSync(candidate, ['-c',
+      await runPython(candidate, ['-c',
         'from faster_whisper import WhisperModel'
       ], { timeout: 20000, windowsHide: true });
       pythonExe = candidate;
@@ -8936,9 +8936,7 @@ ipcMain.handle('project-media', (_, data) => {
 
 ipcMain.handle('send-logo-overlay', (_, data) => {
   currentLogoOverlayState = data || null;
-  if (projectionWindow && !projectionWindow.isDestroyed()) {
-    projectionWindow.webContents.send('logo-overlay', data);
-  }
+  sendToScreens('logo-overlay', data);
   return { success: true };
 });
 
@@ -9354,18 +9352,14 @@ ipcMain.handle('delete-presentation', (_, { id }) => {
 ipcMain.handle('project-presentation-slide', (_, { imagePath }) => {
   const payload = { imagePath };
   pushRenderStateToProjection(buildRenderState('presentation-slide', payload));
-  if (projectionWindow) {
-    projectionWindow.webContents.send('show-presentation-slide', payload);
-  }
+  sendToScreens('show-presentation-slide', payload);
   return { success: true };
 });
 
 ipcMain.handle('project-created-slide', (_, { slide }) => {
   const payload = { slide };
   pushRenderStateToProjection(buildRenderState('created-slide', payload));
-  if (projectionWindow) {
-    projectionWindow.webContents.send('show-created-slide', payload);
-  }
+  sendToScreens('show-created-slide', payload);
   return { success: true };
 });
 
