@@ -501,6 +501,7 @@ process.stdout.write = (chunk, encoding, cb) => {
   return _origWrite(chunk, encoding, cb);
 };
 
+let ndiOutput=null; // hidden window drawn for NDI and the web stream
 let mainWindow=null, projectionWindow=null, historyWindow=null, themeWindow=null, splashWindow=null, countdownWindow=null;
 // Registration must not strand an invisible main window. Keep startup state per
 // BrowserWindow, so a delayed callback from a closed window cannot reveal a new one.
@@ -526,24 +527,28 @@ function buildRenderState(module, payload = null, extra = {}){
 }
 function pushRenderStateToProjection(state){
   currentRenderState = state || buildRenderState('clear');
-  if(projectionWindow && !projectionWindow.isDestroyed()){
-    projectionWindow.webContents.send('render-state', currentRenderState);
-  }
+  sendToScreens('render-state', currentRenderState);
   return currentRenderState;
 }
-function projectionWindowReadySync(){
-  if(projectionWindow && !projectionWindow.isDestroyed()){
-    projectionWindow.webContents.send('render-state', currentRenderState);
+// The projector window and the hidden NDI/web output always show the same thing.
+function sendToScreens(channel, ...args){
+  for (const win of [projectionWindow, ndiOutput?.window]) {
+    if (win && !win.isDestroyed()) win.webContents.send(channel, ...args);
+  }
+}
+function projectionWindowReadySync(win = projectionWindow){
+  if(win && !win.isDestroyed()){
+    win.webContents.send('render-state', currentRenderState);
     if (currentLogoOverlayState) {
-      projectionWindow.webContents.send('logo-overlay', currentLogoOverlayState);
+      win.webContents.send('logo-overlay', currentLogoOverlayState);
     }
     // Preserve the original baseline, including negative overtime, on reconnect.
     if (_activeTimer) {
-      projectionWindow.webContents.send('show-timer', TimerUtils.payload(_activeTimer));
+      win.webContents.send('show-timer', TimerUtils.payload(_activeTimer));
     }
     // Sync clock state if clock was active
     if (_activeClockData) {
-      projectionWindow.webContents.send('show-clock', _activeClockData);
+      win.webContents.send('show-clock', _activeClockData);
     }
   }
 }
@@ -1653,6 +1658,7 @@ function createMainWindow(){
     _mainWindowStartup.delete(win);
     if (mainWindow !== win) return;
     mainWindow = null;
+    ndiOutput?.stop(); ndiOutput = null; // a hidden window would keep the app alive
     if (projectionWindow) { projectionWindow.close(); projectionWindow = null; }
     if (countdownWindow && !countdownWindow.isDestroyed()) {
       countdownWindow.close();
@@ -2455,7 +2461,6 @@ function networkRegistrationGate(feature) {
 function restrictNetworkFeatureSettings(settings) {
   const result = { ...settings };
   if (networkRegistrationGate('Remote Control')) result.remoteEnabled = false;
-  if (networkRegistrationGate('External Output (NDI)')) result.ndiEnabled = false;
   return result;
 }
 function getRemoteFeatureStatus() {
@@ -2472,12 +2477,9 @@ function getRemoteFeatureStatus() {
     adapters:getAllNetworkAdapters(), roleLinks:running ? makeRoleRemoteLinks() : {} };
 }
 function getNdiFeatureStatus() {
-  const gate = networkRegistrationGate('External Output (NDI)');
-  if (gate) return { ...gate, method:'none', ndiSdkActive:false, obsUrl:null,
-    vmixUrl:null, clientCount:0 };
   const addonSt = ndiAddonStatus();
   const active = ndiStatus === 'running' || ndiStatus === 'fallback';
-  return { registered:true, registrationRequired:false, status:ndiStatus,
+  return { status:ndiStatus,
     method:ndiSdkActive ? 'ndi-sdk' : 'mjpeg', ndiSdkActive,
     obsUrl:active ? `http://localhost:${NDI_MJPEG_PORT}/stream` : null,
     vmixUrl:active ? `http://${localIp()}:${NDI_MJPEG_PORT}/stream` : null,
@@ -4323,9 +4325,7 @@ ipcMain.handle('close-projection',()=>{ if(projectionWindow)projectionWindow.clo
 // ── NDI Engine ────────────────────────────────────────────────────────────────
 // Priority 1: NDI SDK via ndi-addon (Jefinity appears as NDI source in OBS/vMix)
 // Priority 2: MJPEG HTTP stream (OBS Browser Source / vMix Web Browser)
-let ndiTimer      = null;
 let ndiStatus     = 'disabled';
-let ndiFrameCount = 0;
 let ndiMjpegServer= null;
 let mjpegClients  = [];
 let latestJpegFrame = null;
@@ -4341,17 +4341,12 @@ function tryLoadNdiAddon(){
 }
 
 function ndiAddonStatus(){
-  const addonDir = path.join(__dirname,'..','ndi-addon');
-  const built = fs.existsSync(path.join(addonDir,'build','Release','ndi_sender.node'));
-  const projectFilesPresent =
-    fs.existsSync(path.join(addonDir,'index.js')) ||
-    fs.existsSync(path.join(addonDir,'binding.gyp')) ||
-    fs.existsSync(path.join(addonDir,'build-ndi.bat'));
-  if(!projectFilesPresent) return { state:'missing', label:'NDI addon files not found' };
-  if(!built) return { state:'not-built', label:'NDI addon not compiled — run ndi-addon/build-ndi.bat' };
-  const addon = tryLoadNdiAddon();
-  if(addon) return { state:'ready', label:'NDI ready — Jefinity appears as NDI source' };
-  return { state:'load-error', label:'NDI addon compiled but failed to load — check NDI Runtime on this PC' };
+  let addon = null;
+  try { addon = require(path.join(__dirname,'..','ndi-addon','index.js')); } catch(_) {}
+  if(!addon) return { state:'missing', label:'NDI files not found' };
+  if(addon.isAvailable()) return { state:'ready', label:'NDI ready' };
+  if(addon.isBuilt()) return { state:'no-runtime', label:'The free NDI runtime is not installed on this computer' };
+  return { state:'not-built', label:`NDI sender not built — run ndi-addon/${process.platform === 'win32' ? 'build-ndi.bat' : 'build-mac.sh'}` };
 }
 
 function grandioseStatus(){
@@ -4362,12 +4357,8 @@ function grandioseStatus(){
 }
 
 function startMjpegServer(){
-  const gate = networkRegistrationGate('External Output (NDI)');
-  if (gate) return gate;
   if(ndiMjpegServer) return;
   ndiMjpegServer = http.createServer((req, res) => {
-    const access = networkRegistrationGate('External Output (NDI)');
-    if (access) return json(res,403,access);
     const url = req.url.split('?')[0];
     if(url === '/stream'){
       res.writeHead(200, {
@@ -4377,12 +4368,14 @@ function startMjpegServer(){
         'Access-Control-Allow-Origin': '*',
       });
       mjpegClients.push(res);
-      if(latestJpegFrame) pushFrame(res, latestJpegFrame);
+      const first = ndiOutput?.snapshot();
+      if(first) pushFrame(res, first);
       req.on('close', () => { mjpegClients = mjpegClients.filter(c => c !== res); });
     } else if(url === '/snapshot'){
-      if(latestJpegFrame){
+      const still = ndiOutput?.snapshot();
+      if(still){
         res.writeHead(200,{'Content-Type':'image/jpeg','Access-Control-Allow-Origin':'*'});
-        res.end(latestJpegFrame);
+        res.end(still);
       } else { res.writeHead(204); res.end(); }
     } else {
       const ip = localIp();
@@ -4425,8 +4418,6 @@ function pushFrame(res, jpegBuf){
 }
 
 function startNdi(){
-  const gate = networkRegistrationGate('External Output (NDI)');
-  if (gate) { stopNdi(); return gate; }
   if(ndiStatus === 'running' || ndiStatus === 'starting') return;
   ndiStatus = 'starting';
   ndiSdkActive = false;
@@ -4436,114 +4427,45 @@ function startNdi(){
   const addon = tryLoadNdiAddon();
   if(addon){
     try{
-      // Use actual projection window size if available, else default to 1920x1080
-      let W = 1920, H = 1080;
-      if(projectionWindow && !projectionWindow.isDestroyed()){
-        const b = projectionWindow.getContentBounds();
-        W = b.width  || 1920;
-        H = b.height || 1080;
-      }
-      addon.createSender(currentSettings.ndiSourceName || 'Jefinity', W, H, 30000, 1000);
+      addon.createSender(currentSettings.ndiSourceName || 'Jefinity', 1920, 1080, 30000, 1000);
       ndiSdkActive = true;
-      ndiStatus = 'running';
-      ndiFrameCount = 0;
-      console.log(`[NDI] Official NDI SDK active — "${currentSettings.ndiSourceName || 'Jefinity'}" at ${W}x${H}`);
-      notifyNdiStatus();
-      startNdiFrameLoop(addon);
-      return;
+      console.log(`[NDI] Official NDI SDK active — "${currentSettings.ndiSourceName || 'Jefinity'}" at 1920x1080`);
     } catch(e){
-      console.warn('[NDI] SDK addon failed:', e.message, '— falling back to MJPEG');
+      console.warn('[NDI] SDK addon failed:', e.message, '— using the web stream only');
       ndiSdkActive = false;
     }
   }
 
-  // Fallback: MJPEG stream
+  // The web stream always runs too: vMix can use it where NDI is not installed.
   startMjpegServer();
   ndiStatus = 'running';
-  ndiFrameCount = 0;
   notifyNdiStatus();
-  startNdiFrameLoop(null);
+  startOutputWindow(ndiSdkActive ? addon : null);
 }
 
-function startNdiFrameLoop(addon){
-  if(ndiTimer) clearInterval(ndiTimer);
-  let busy = false;
-  let ndiSenderW = 0;
-  let ndiSenderH = 0;
-
-  ndiTimer = setInterval(async () => {
-    if(busy) return;
-    if(!projectionWindow || projectionWindow.isDestroyed()) return;
-    busy = true;
-    try{
-      // Capture at native resolution (accounts for display scaling)
-      const scaleFactor = projectionWindow._displayScaleFactor || 1;
-      const cssW = projectionWindow._displayWidth  || 1920;
-      const cssH = projectionWindow._displayHeight || 1080;
-
-      // capturePage with explicit bounds in CSS pixels — Electron returns native pixels
-      const img = await projectionWindow.webContents.capturePage({
-        x: 0, y: 0, width: cssW, height: cssH
-      });
-      if(!img || img.isEmpty()){ busy=false; return; }
-
-      const nativeW = img.getSize().width;
-      const nativeH = img.getSize().height;
-      if(!nativeW || !nativeH){ busy=false; return; }
-
-      if(addon && ndiSdkActive){
-        // For NDI, resize to standard 1920x1080 if needed (NDI receivers expect standard sizes)
-        // If already 1920x1080 or native, send direct. Otherwise resize.
-        let sendImg = img;
-        let W = nativeW;
-        let H = nativeH;
-
-        // Resize to 1920x1080 if the captured size is different (e.g. 4K display scaled)
-        if(nativeW !== 1920 || nativeH !== 1080){
-          sendImg = img.resize({ width: 1920, height: 1080, quality: 'best' });
-          W = 1920; H = 1080;
-        }
-
-        // Recreate sender if dimensions changed
-        if(W !== ndiSenderW || H !== ndiSenderH){
-          ndiSenderW = W; ndiSenderH = H;
-          try{
-            addon.destroySender();
-            addon.createSender(currentSettings.ndiSourceName || 'Jefinity', W, H, 30000, 1000);
-            console.log(`[NDI] Sender created ${W}x${H}`);
-          } catch(e){ console.warn('[NDI] Resize failed:', e.message); }
-        }
-
-        const bitmap = sendImg.getBitmap();
-        addon.sendBGRA(Buffer.from(bitmap));
-        ndiFrameCount++;
-        if(ndiFrameCount % 150 === 1){
-          console.log(`[NDI] SDK frame ${ndiFrameCount} (native:${nativeW}x${nativeH} → NDI:${W}x${H})`);
-        }
-      } else {
-        // MJPEG — send at full native resolution, high quality
-        const jpeg = img.toJPEG(95);
-        latestJpegFrame = jpeg;
-        mjpegClients.forEach(c => pushFrame(c, jpeg));
-        ndiFrameCount++;
-        if(ndiFrameCount % 150 === 1){
-          console.log(`[Output] MJPEG frame ${ndiFrameCount} (${nativeW}x${nativeH}) — ${mjpegClients.length} client(s)`);
-        }
-      }
-    } catch(e){
-      // skip bad frames silently
-    } finally { busy = false; }
-  }, 33); // ~30fps
+function startOutputWindow(addon){
+  ndiOutput?.stop();
+  ndiOutput = require('./output-window').create({
+    BrowserWindow,
+    page: path.join(__dirname,'renderer','projection.html'),
+    preload: path.join(__dirname,'preload.js'),
+    onLoad: projectionWindowReadySync,
+    sendNdi: addon && (pixels => addon.sendBGRA(pixels)),
+    sendJpeg(make){
+      if(!mjpegClients.length) return;
+      latestJpegFrame = make();
+      mjpegClients.forEach(c => pushFrame(c, latestJpegFrame));
+    },
+  });
 }
 
 function stopNdi(){
-  if(ndiTimer){ clearInterval(ndiTimer); ndiTimer = null; }
+  ndiOutput?.stop(); ndiOutput = null;
   if(ndiSdkActive){
     try{ tryLoadNdiAddon()?.destroySender(); }catch(e){}
     ndiSdkActive = false;
   }
   stopMjpegServer();
-  ndiFrameCount = 0;
   ndiStatus = 'disabled';
   notifyNdiStatus();
   console.log('[Output] Stopped');
@@ -4556,13 +4478,8 @@ function notifyNdiStatus(){
 }
 
 ipcMain.handle('ndi-start', async () => {
-  const gate = networkRegistrationGate('External Output (NDI)');
-  if (gate) return gate;
-  const result = startNdi();
-  if (result?.blocked) return result;
+  startNdi();
   await new Promise(r => setTimeout(r, 400));
-  const access = networkRegistrationGate('External Output (NDI)');
-  if (access) { stopNdi(); return access; }
   currentSettings.ndiEnabled = ndiStatus === 'running' || ndiStatus === 'fallback';
   try{ fs.mkdirSync(path.dirname(SETTINGS_FILE),{recursive:true}); fs.writeFileSync(SETTINGS_FILE,JSON.stringify(currentSettings,null,2)); }catch(e){}
   return { success:currentSettings.ndiEnabled, ...getNdiFeatureStatus() };
@@ -4605,7 +4522,7 @@ ipcMain.handle('clear-projection',()=>{
   currentLiveVerse=null;
   currentBackgroundMedia=null;
   pushRenderStateToProjection(buildRenderState('clear', null, { backgroundMedia: null }));
-  if(projectionWindow){ projectionWindow.webContents.send('clear-verse'); }
+  sendToScreens('clear-verse');
   return{success:true};
 });
 ipcMain.handle('get-current-render-state',()=>currentRenderState);
