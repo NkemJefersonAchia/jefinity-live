@@ -266,11 +266,10 @@
             <div class="toggle-name" id="ndiSettLabel">Off</div>
             <div class="toggle-sub">Broadcast projection to OBS, vMix, or any browser via NDI</div>
           </div>
-          <div class="toggle" id="ndiSettToggle" data-registration-feature="ndi" role="switch" aria-label="External Output (NDI)" aria-checked="false" tabindex="0" onclick="toggleNdiSetting()">
+          <div class="toggle" id="ndiSettToggle" role="switch" aria-label="External Output (NDI)" aria-checked="false" tabindex="0" onclick="toggleNdiSetting()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleNdiSetting();}">
             <div class="toggle-knob" id="ndiSettKnob"></div>
           </div>
         </div>
-        <div class="registration-feature-note" data-registration-note="ndi" hidden><i data-icon="lock" data-size="13"></i> Registration required. <button type="button" data-registration-prompt="ndi">Register to use External Output</button>.</div>
         <div class="form-hint">Use <strong>Tools → External Output</strong> for OBS frame path and full NDI setup.</div>
 
         <div class="section-title">Overlay on Media</div>
@@ -2206,7 +2205,6 @@ async function loadRemoteStatus() {
   if (!window.electronAPI) return;
   try {
     if (!window.RegistrationAccess || !await window.RegistrationAccess.refresh()) {
-      updateNdiSettUI(false);
       const label=document.getElementById('remoteStatusLabel');
       if(label) label.textContent='Remote Control — registration required';
       const url=document.getElementById('remoteUrlLabel');
@@ -2282,8 +2280,7 @@ function onAdapterChange(val) {}
 // ── NDI ───────────────────────────────────────────────────────
 let _ndiEnabled = false;
 function updateNdiSettUI(enabled) {
-  const locked = !window.RegistrationAccess?.isGranted();
-  enabled = !locked && enabled === true;
+  enabled = enabled === true;
   _ndiEnabled = enabled;
   const toggle = document.getElementById('ndiSettToggle');
   const knob   = document.getElementById('ndiSettKnob');
@@ -2292,8 +2289,7 @@ function updateNdiSettUI(enabled) {
   toggle.style.background = enabled ? '#27ae60' : 'var(--border-lit)';
   if (knob) knob.style.left = enabled ? '21px' : '3px';
   toggle.setAttribute('aria-checked',String(enabled));
-  if (label) label.textContent = locked ? 'External Output — registration required' : enabled ? 'Running' : 'NDI / Web Output — Off';
-  window.RegistrationAccess?.apply();
+  if (label) label.textContent = enabled ? 'Running' : 'NDI / Web Output — Off';
 }
 
 let _ndiSettingsBusy = false;
@@ -2301,13 +2297,10 @@ async function toggleNdiSetting() {
   if (_ndiSettingsBusy) return;
   _ndiSettingsBusy=true;
   try {
-    if (!window.RegistrationAccess || !await window.RegistrationAccess.ensure('ndi')) return;
     const info=await window.electronAPI.ndiStatus();
-    if (window.RegistrationAccess.handleBlocked('ndi',info)) return;
     if (!info) throw new Error('External Output status unavailable.');
     const active=info.status==='running' || info.status==='fallback';
     const result=await (active ? window.electronAPI.ndiStop() : window.electronAPI.ndiStart());
-    if (window.RegistrationAccess.handleBlocked('ndi',result)) { updateNdiSettUI(false); return; }
     if (!result || result.success===false || result.error) throw new Error(result?.error || 'Could not change External Output.');
     updateNdiSettUI(result.status==='running' || result.status==='fallback');
   } catch(error) { alert(error?.message || 'Could not change External Output.'); }

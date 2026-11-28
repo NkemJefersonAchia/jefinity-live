@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const labels = { remote:'Remote Control', ndi:'External Output (NDI)' };
+  const labels = { remote:'Remote Control' };
   let registered = null;
   let checking = null;
   let promptPending = false;
