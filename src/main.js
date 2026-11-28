@@ -9369,13 +9369,13 @@ let _activeTimer = null; // { data, startedAt, seconds, mode }
 ipcMain.handle('show-timer', (_, data) => {
   // Block start if projection is not open — timer needs a screen to display on
   const projOpen = !!(projectionWindow && !projectionWindow.isDestroyed());
-  if (!projOpen) {
+  if (!projOpen && !ndiOutput) {
     return { success: false, projected: false, error: 'Projection screen is not open. Click Projection to open it first.' };
   }
 
   _activeTimer = TimerUtils.createState(data);
   const livePayload = TimerUtils.payload(_activeTimer);
-  projectionWindow.webContents.send('show-timer', livePayload);
+  sendToScreens('show-timer', livePayload);
   const syncPayload = TimerUtils.snapshot(_activeTimer);
   if (countdownWindow && !countdownWindow.isDestroyed()) {
     countdownWindow.webContents.send('timer-state-sync', syncPayload);
@@ -9403,7 +9403,7 @@ ipcMain.handle('set-timer-projection-visible', (_, data) => {
   }
   _activeTimer = TimerUtils.setProjectionVisibility(_activeTimer, data.visible);
   const state = TimerUtils.snapshot(_activeTimer);
-  for (const win of [projectionWindow, countdownWindow, mainWindow]) {
+  for (const win of [projectionWindow, ndiOutput?.window, countdownWindow, mainWindow]) {
     if (win && !win.isDestroyed()) win.webContents.send('timer-visibility', state);
   }
   return { success: true, projectionVisible: state.projectionVisible, state };
@@ -9411,7 +9411,7 @@ ipcMain.handle('set-timer-projection-visible', (_, data) => {
 
 ipcMain.handle('timer-scale', (_, data) => {
   if (_activeTimer) { _activeTimer.scale = data.scale; _activeTimer.position = data.position; }
-  if (projectionWindow && !projectionWindow.isDestroyed()) projectionWindow.webContents.send('timer-scale', data);
+  sendToScreens('timer-scale', data);
   if (countdownWindow && !countdownWindow.isDestroyed()) countdownWindow.webContents.send('timer-scale-sync', data);
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('timer-scale-sync', data);
   return { success: true };
@@ -9422,7 +9422,7 @@ ipcMain.handle('timer-scale', (_, data) => {
 ipcMain.handle('timer-flash-speed', (_, data) => {
   const speed = TimerUtils.flashSpeed(data?.speed);
   if (_activeTimer) _activeTimer.data.flashSpeed = speed;
-  for (const win of [projectionWindow, countdownWindow, mainWindow]) {
+  for (const win of [projectionWindow, ndiOutput?.window, countdownWindow, mainWindow]) {
     if (win && !win.isDestroyed()) win.webContents.send('timer-flash-speed', { speed });
   }
   return { success: true };
@@ -9436,14 +9436,12 @@ let _activeClockData = null; // store current clock state for projection reopen 
 
 ipcMain.handle('show-clock', (_, data) => {
   _activeClockData = data;
-  if (projectionWindow && !projectionWindow.isDestroyed())
-    projectionWindow.webContents.send('show-clock', data);
+  sendToScreens('show-clock', data);
   return { success: true };
 });
 ipcMain.handle('hide-clock', () => {
   _activeClockData = null;
-  if (projectionWindow && !projectionWindow.isDestroyed())
-    projectionWindow.webContents.send('hide-clock');
+  sendToScreens('hide-clock');
   return { success: true };
 });
 ipcMain.handle('get-clock-state', () => _activeClockData || null);
@@ -9470,7 +9468,7 @@ ipcMain.handle('pick-bg-file', async (_, type) => {
 
 ipcMain.handle('stop-timer', () => {
   _activeTimer = null;
-  if (projectionWindow) projectionWindow.webContents.send('stop-timer');
+  sendToScreens('stop-timer');
   // Notify countdown window if open
   if (countdownWindow && !countdownWindow.isDestroyed()) {
     countdownWindow.webContents.send('timer-stopped');
@@ -9482,12 +9480,12 @@ ipcMain.handle('stop-timer', () => {
 });
 
 ipcMain.handle('show-caption', (_, data) => {
-  if (projectionWindow) projectionWindow.webContents.send('show-caption', data);
+  sendToScreens('show-caption', data);
   return { success: true };
 });
 
 ipcMain.handle('show-alert', (_, data) => {
-  if (projectionWindow) projectionWindow.webContents.send('show-alert', data);
+  sendToScreens('show-alert', data);
   return { success: true };
 });
 
