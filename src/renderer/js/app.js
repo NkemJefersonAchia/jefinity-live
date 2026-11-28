@@ -10666,7 +10666,6 @@ function _parseTextNotes(text) {
 
 // ─── NDI PANEL ────────────────────────────────────────────────────────────────
 async function openNdiPanel() {
-  if (!window.RegistrationAccess || !await window.RegistrationAccess.ensure('ndi')) return;
   showModal('ndiOverlay');
   if (!window.electronAPI) return;
   const info = await window.electronAPI.ndiStatus().catch(() => ({}));
@@ -10678,11 +10677,7 @@ async function startNdiFromPanel() {
   if (_ndiPanelStartBusy) return;
   _ndiPanelStartBusy = true;
   try {
-    if (!window.RegistrationAccess || !await window.RegistrationAccess.ensure('ndi')) return;
     const result = await window.electronAPI.ndiStart();
-    if (window.RegistrationAccess.handleBlocked('ndi', result)) {
-      updateNdiPanel(result); return;
-    }
     if (!result || result.success === false || result.error) {
       toast(result?.error || 'Could not start External Output. Please try again.');
       return;
@@ -10694,18 +10689,6 @@ async function startNdiFromPanel() {
 
 function updateNdiPanel(info) {
   if (!info) return;
-  if (info.blocked || info.registrationRequired) {
-    const label=document.getElementById('ndiStatusLabel');
-    if(label) label.textContent='Registration required';
-    const method=document.getElementById('ndiMethodLabel');
-    if(method) method.textContent='Register Jefinity and complete activation to use External Output.';
-    ['ndiGrandioseOk','ndiStreamUrls','ndiStopBtn'].forEach(id=>{
-      const el=document.getElementById(id);if(el)el.style.display='none';
-    });
-    const start=document.getElementById('ndiStartBtn');if(start)start.style.display='';
-    window.RegistrationAccess?.apply();
-    return;
-  }
   const statusLabel = document.getElementById('ndiStatusLabel');
   const methodLabel = document.getElementById('ndiMethodLabel');
   const startBtn    = document.getElementById('ndiStartBtn');
@@ -10724,18 +10707,18 @@ function updateNdiPanel(info) {
   if (isActive) {
     if (ndiSdkActive) {
       statusLabel.textContent = 'NDI Output Running';
-      methodLabel.textContent = 'In OBS/vMix: look for "Jefinity" in NDI Sources';
+      methodLabel.textContent = `In vMix: Add Input → NDI → "${info.sourceName || 'Jefinity'}"`;
       if (activeInfo) {
         activeInfo.querySelector('div').innerHTML =
-          '<strong>NDI active</strong> — Jefinity appears as an NDI source in OBS, vMix, Wirecast etc.';
+          '<strong>NDI active</strong> — everything you present appears in vMix, even without a projector. The web links below also work.';
       }
     } else {
-      statusLabel.textContent = `Live Stream Running — MJPEG (${clientCount || 0} receiver(s))`;
+      statusLabel.textContent = `Live Stream Running — web link (${clientCount || 0} connected)`;
       methodLabel.textContent = 'Add as Browser Source in OBS, or Web Browser input in vMix';
       if (activeInfo) {
         activeInfo.querySelector('div').innerHTML =
-          '<strong>MJPEG stream active</strong> — connect OBS or vMix using the URLs below. ' +
-          '<span style="color:var(--text-dim)">Build ndi-addon for NDI output instead.</span>';
+          '<strong>Web stream active</strong> — connect OBS or vMix using the URLs below. ' +
+          `<span style="color:var(--text-dim)">NDI is off: ${escapeHtml(addonLabel || 'not available')}.</span>`;
       }
     }
   } else {
@@ -10743,13 +10726,13 @@ function updateNdiPanel(info) {
     statusLabel.textContent = 'External Output Off';
     methodLabel.textContent = addonReady
       ? 'Click Start — NDI detected, will appear as NDI source'
-      : 'Click Start — MJPEG stream (build ndi-addon for NDI)';
+      : `Click Start for the web link. NDI is off: ${addonLabel || 'not available'}`;
   }
 
   if (startBtn) startBtn.style.display = isActive ? 'none' : '';
   if (stopBtn)  stopBtn.style.display  = isActive ? ''     : 'none';
   if (activeInfo) activeInfo.style.display = isActive ? '' : 'none';
-  if (streamUrls) streamUrls.style.display = (isActive && !ndiSdkActive) ? '' : 'none';
+  if (streamUrls) streamUrls.style.display = isActive ? '' : 'none';
   if (offInfo)    offInfo.style.display    = isActive ? 'none' : '';
 
   if (obsUrlEl  && obsUrl)  obsUrlEl.textContent  = obsUrl;
