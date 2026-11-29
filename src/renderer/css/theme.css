@@ -1,0 +1,191 @@
+/* Jefinity design tokens: the only place where interface colours, type sizes, radii,
+   shadows and timing are defined. Slide, preview and projection CONTENT keeps its own
+   colours because it must match the congregation's screen (see "Stage" below).
+
+   Text sizes use rem so they follow the system or browser text size. */
+:root {
+  color-scheme: light dark;
+
+  /* ── Brand palette (large areas, icons, switches) ── */
+  --accent: #007AFF;
+  --success: #34C759;
+  --warning: #FF9500;
+  --danger: #FF3B30;
+  --purple: #AF52DE;
+
+  /* Darker partners: small text and white-on-colour buttons that must reach WCAG AA */
+  --accent-text: #005BBD;
+  --accent-fill: #0066D6;
+  --accent-fill-hover: #0058BA;
+  --success-text: #1B6E32;
+  --success-fill: #1F7A38;
+  --warning-text: #8F4700;
+  --danger-text: #C4001A;
+  --danger-fill: #D70015;
+  --danger-fill-hover: #B80012;
+  --purple-text: #8A35B8;
+  --on-accent: #FFFFFF;
+
+  --accent-tint: rgba(0, 122, 255, .12);
+  --accent-tint-hover: rgba(0, 122, 255, .18);
+  --accent-border: rgba(0, 122, 255, .35);
+  --success-tint: rgba(52, 199, 89, .14);
+  --success-border: rgba(52, 199, 89, .4);
+  --warning-tint: rgba(255, 149, 0, .14);
+  --warning-border: rgba(255, 149, 0, .4);
+  --danger-tint: rgba(255, 59, 48, .11);
+  --danger-border: rgba(255, 59, 48, .35);
+  --purple-tint: rgba(175, 82, 222, .12);
+
+  /* ── Surfaces ── */
+  --bg: #F2F2F7;
+  --surface: #FFFFFF;
+  --surface-inset: #F2F2F7;
+  --surface-raised: #FFFFFF;
+  --bar: #F9F9FB;
+  --bar-blur: rgba(249, 249, 251, .78);
+  --fill: rgba(120, 120, 128, .12);
+  --fill-hover: rgba(120, 120, 128, .2);
+  --fill-strong: rgba(120, 120, 128, .32);
+  --knob: #FFFFFF;
+  --scrim: rgba(0, 0, 0, .32);
+
+  /* ── Labels and lines ── */
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, .6);   /* 22 px and larger */
+  --label-secondary-small: rgba(60, 60, 67, .8); /* AA for small text */
+  --label-disabled: rgba(60, 60, 67, .5);
+  --separator: rgba(60, 60, 67, .29);
+  --separator-soft: rgba(60, 60, 67, .16);
+
+  /* ── Type ── */
+  --font: -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --text-display: 3rem;
+  --text-large-title: 2.125rem; /* 34 */
+  --text-title: 1.75rem;        /* 28 */
+  --text-section: 1.375rem;     /* 22 */
+  --text-body: 1.0625rem;       /* 17 */
+  --text-subhead: .9375rem;     /* 15 */
+  --text-footnote: .8125rem;    /* 13 */
+  --text-caption: .75rem;       /* 12, the smallest interface text */
+
+  /* ── Shape and spacing ── */
+  --radius-small: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control: 30px;      /* compact desktop controls */
+  --control-key: 44px;  /* key actions and touch */
+  --hairline: 1px;
+
+  /* ── Depth, motion, focus ── */
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, .14);
+  --shadow-sheet: 0 16px 48px rgba(0, 0, 0, .18);
+  --shadow-knob: 0 1px 3px rgba(0, 0, 0, .22);
+  --blur: saturate(180%) blur(20px);
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --fast: 200ms;
+  --slow: 320ms;
+  --focus-ring: 0 0 0 3px rgba(0, 122, 255, .5);
+
+  /* ── Stage: controls and labels drawn on top of slides and video.
+        Always dark, in both appearances, like the projected picture. ── */
+  --stage-bg: #000000;
+  --stage-card: #0A0A1E;
+  --stage-text: #FFFFFF;
+  --stage-text-soft: rgba(255, 255, 255, .72);
+  --stage-scripture: #EDE6D8;
+  --stage-ref: #C9A84C;
+  --stage-ref-soft: #E8C870;
+  --stage-line: rgba(255, 255, 255, .22);
+  --stage-control: rgba(0, 0, 0, .62);
+  --stage-control-hover: rgba(0, 0, 0, .82);
+  --stage-live: #FF6961;
+
+  --theme-sanctuary-bg1: #10082a;
+  --theme-sanctuary-bg2: #000518;
+  --theme-sanctuary-accent: rgba(201, 168, 76, .08);
+  --theme-dawn-bg1: #1a0a08;
+  --theme-dawn-bg2: #080010;
+  --theme-dawn-accent: rgba(220, 120, 60, .1);
+  --theme-deep-bg1: #000820;
+  --theme-deep-bg2: #000408;
+  --theme-deep-accent: rgba(41, 128, 185, .1);
+  --swatch-sanctuary: linear-gradient(135deg, #5b21b6, #1e1b4b);
+  --swatch-dawn: linear-gradient(135deg, #c2410c, #7c2d12);
+  --swatch-deep: linear-gradient(135deg, #1d4ed8, #0f172a);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #0A84FF;
+    --success: #30D158;
+    --warning: #FF9F0A;
+    --danger: #FF453A;
+    --purple: #BF5AF2;
+
+    --accent-text: #5AABFF;
+    --accent-fill: #0A6EDC;
+    --accent-fill-hover: #0A62C4;
+    --success-text: #30D158;
+    --success-fill: #1F7A38;
+    --warning-text: #FF9F0A;
+    --danger-text: #FF7A72;
+    --danger-fill: #D70015;
+    --danger-fill-hover: #B80012;
+    --purple-text: #D58CF7;
+
+    --accent-tint: rgba(10, 132, 255, .2);
+    --accent-tint-hover: rgba(10, 132, 255, .28);
+    --accent-border: rgba(10, 132, 255, .5);
+    --success-tint: rgba(48, 209, 88, .16);
+    --success-border: rgba(48, 209, 88, .4);
+    --warning-tint: rgba(255, 159, 10, .16);
+    --warning-border: rgba(255, 159, 10, .4);
+    --danger-tint: rgba(255, 69, 58, .16);
+    --danger-border: rgba(255, 69, 58, .45);
+    --purple-tint: rgba(191, 90, 242, .18);
+
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --surface-inset: #2C2C2E;
+    --surface-raised: #2C2C2E;
+    --bar: #161618;
+    --bar-blur: rgba(22, 22, 24, .76);
+    --fill: rgba(120, 120, 128, .24);
+    --fill-hover: rgba(120, 120, 128, .36);
+    --fill-strong: rgba(120, 120, 128, .5);
+    --scrim: rgba(0, 0, 0, .55);
+
+    --label: #FFFFFF;
+    --label-secondary: rgba(235, 235, 245, .6);
+    --label-secondary-small: rgba(235, 235, 245, .66);
+    --label-disabled: rgba(235, 235, 245, .42);
+    --separator: rgba(84, 84, 88, .6);
+    --separator-soft: rgba(84, 84, 88, .4);
+
+    --shadow-popover: 0 8px 28px rgba(0, 0, 0, .5);
+    --shadow-sheet: 0 16px 48px rgba(0, 0, 0, .6);
+    --focus-ring: 0 0 0 3px rgba(90, 171, 255, .65);
+  }
+}
+
+/* People who ask the system for solid surfaces, more contrast or less movement */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --bar-blur: var(--bar); --blur: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --separator: var(--label-secondary-small); --separator-soft: var(--separator); --label-secondary-small: var(--label); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 1ms; --slow: 1ms; }
+}
