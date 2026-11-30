@@ -31,6 +31,7 @@
   --accent-border: rgba(0, 122, 255, .35);
   --success-tint: rgba(52, 199, 89, .14);
   --success-border: rgba(52, 199, 89, .4);
+  --warning-fill: #B34700;
   --warning-tint: rgba(255, 149, 0, .14);
   --warning-border: rgba(255, 149, 0, .4);
   --danger-tint: rgba(255, 59, 48, .11);
@@ -114,12 +115,15 @@
   --theme-sanctuary-bg1: #10082a;
   --theme-sanctuary-bg2: #000518;
   --theme-sanctuary-accent: rgba(201, 168, 76, .08);
+  --theme-sanctuary-glow: rgba(201, 168, 76, .04);
   --theme-dawn-bg1: #1a0a08;
   --theme-dawn-bg2: #080010;
   --theme-dawn-accent: rgba(220, 120, 60, .1);
+  --theme-dawn-glow: rgba(220, 120, 60, .05);
   --theme-deep-bg1: #000820;
   --theme-deep-bg2: #000408;
   --theme-deep-accent: rgba(41, 128, 185, .1);
+  --theme-deep-glow: rgba(41, 128, 185, .06);
   --swatch-sanctuary: linear-gradient(135deg, #5b21b6, #1e1b4b);
   --swatch-dawn: linear-gradient(135deg, #c2410c, #7c2d12);
   --swatch-deep: linear-gradient(135deg, #1d4ed8, #0f172a);
@@ -149,6 +153,7 @@
     --accent-border: rgba(10, 132, 255, .5);
     --success-tint: rgba(48, 209, 88, .16);
     --success-border: rgba(48, 209, 88, .4);
+    --warning-fill: #B34700;
     --warning-tint: rgba(255, 159, 10, .16);
     --warning-border: rgba(255, 159, 10, .4);
     --danger-tint: rgba(255, 69, 58, .16);
