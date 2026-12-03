@@ -1029,26 +1029,26 @@ function _showWhisperSetupBanner(data) {
   n.id = 'whisperSetupNotice';
   n.style.cssText = [
     'position:fixed', 'bottom:52px', 'left:50%', 'transform:translateX(-50%)',
-    'z-index:8000', 'background:#1e293b', 'border:1px solid #f59e0b',
-    'border-radius:10px', 'padding:14px 18px', 'display:flex',
-    'align-items:center', 'gap:14px', 'box-shadow:0 8px 32px rgba(0,0,0,.6)',
+    'z-index:8000', 'background:var(--surface-inset)', 'border:1px solid var(--accent)',
+    'border-radius:var(--radius-control)', 'padding:14px 18px', 'display:flex',
+    'align-items:center', 'gap:14px', 'box-shadow:var(--shadow-popover)',
     'max-width:520px', 'width:calc(100vw - 40px)',
-    'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+    'font-family:var(--font)',
   ].join(';');
 
   n.innerHTML = `
-    <span style="font-size:22px;flex-shrink:0">${icon}</span>
+    <span style="font-size:var(--text-section);flex-shrink:0">${icon}</span>
     <div style="flex:1;min-width:0">
-      <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:3px">${title}</div>
-      <div style="font-size:12px;color:#94a3b8;line-height:1.4">${detail}</div>
+      <div style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);margin-bottom:3px">${title}</div>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.4">${detail}</div>
     </div>
     ${hasBat ? `<button id="whisperSetupBtn" style="
-      background:#f59e0b;color:#000;border:none;border-radius:7px;
-      padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;
+      background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:var(--radius-control);
+      padding:8px 15px;font-size:var(--text-caption);font-weight:700;cursor:pointer;
       white-space:nowrap;flex-shrink:0">${btnLabel}</button>` : ''}
     <button id="whisperSetupDismiss" style="
-      background:transparent;border:none;color:#475569;
-      cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0;line-height:1"></button>
+      background:transparent;border:none;color:var(--label-secondary-small);
+      cursor:pointer;font-size:var(--text-section);padding:0 2px;flex-shrink:0;line-height:1"></button>
   `;
   document.body.appendChild(n);
 
@@ -1064,8 +1064,8 @@ function _showWhisperSetupBanner(data) {
       btn.disabled = true;
       // Update banner to show progress state
       n.querySelector('div[style*="flex:1"]').innerHTML = `
-        <div style="font-size:13px;font-weight:700;color:#f59e0b;margin-bottom:3px">Setting up Whisper AI…</div>
-        <div style="font-size:12px;color:#94a3b8;line-height:1.4">A console window is running the setup. This may take 2-5 minutes.</div>
+        <div style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);margin-bottom:3px">Setting up Whisper AI…</div>
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.4">A console window is running the setup. This may take 2-5 minutes.</div>
       `;
       const r = await window.electronAPI?.runWhisperSetup?.();
       if (!r?.ok) {
@@ -1121,15 +1121,14 @@ function setupElectronEvents() {
     banner.id = '_displayWarnBanner';
     banner.style.cssText = [
       'position:fixed;top:0;left:0;right:0;z-index:99999',
-      'background:' + (level === 'error' ? '#7f1d1d' : '#78350f'),
-      'color:#fff;font-size:13px;font-weight:600',
+      'background:' + (level === 'error' ? 'var(--danger-fill)' : 'var(--warning-fill)'),
+      'color:var(--on-accent);font-size:var(--text-footnote);font-weight:600',
       'padding:10px 16px;display:flex;align-items:center;gap:12px',
-      'box-shadow:0 2px 12px rgba(0,0,0,.5)',
-      'border-bottom:2px solid ' + (level === 'error' ? '#ef4444' : '#f59e0b'),
+      'box-shadow:var(--shadow-popover)',
     ].join(';');
     banner.innerHTML = (level === 'error' ? '' : '') + msg +
-      '<button onclick="this.parentElement.remove()" style="margin-left:auto;background:rgba(255,255,255,.15);' +
-      'border:none;color:#fff;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:12px"></button>';
+      '<button onclick="this.parentElement.remove()" aria-label="Dismiss" style="margin-left:auto;background:none;' +
+      'border:none;color:inherit;min-width:30px;min-height:30px;cursor:pointer">' + acIcon('x', 14) + '</button>';
     document.body.appendChild(banner);
     // Auto-dismiss after 12 seconds
     setTimeout(() => { try { banner.remove(); } catch(_) {} }, 12000);
@@ -1361,38 +1360,38 @@ function setupElectronEvents() {
     d.id = 'quitGuardDialog';
     d.style.cssText = [
       'position:fixed','inset:0','z-index:10000',
-      'background:rgba(0,0,0,.72)','display:flex',
+      'background:var(--stage-control)','display:flex',
       'align-items:center','justify-content:center',
-      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+      'font-family:var(--font)',
     ].join(';');
     d.innerHTML = `
-      <div style="background:#1e293b;border:1px solid #334155;border-radius:14px;
-        padding:28px 32px;max-width:420px;width:90vw;box-shadow:0 24px 64px rgba(0,0,0,.6)">
-        <div style="font-size:18px;font-weight:700;color:#f1f5f9;margin-bottom:8px">
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-card);
+        padding:28px 32px;max-width:420px;width:90vw;box-shadow:var(--shadow-popover)">
+        <div style="font-size:var(--text-body);font-weight:700;color:var(--label);margin-bottom:8px">
           Close Jefinity?
         </div>
-        <div style="font-size:13px;color:#94a3b8;line-height:1.6;margin-bottom:24px">
-          You have a transcript with <strong style="color:#e2e8f0">${lines} lines</strong>.
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.6;margin-bottom:24px">
+          You have a transcript with <strong style="color:var(--label)">${lines} lines</strong>.
           It has been auto-saved to your Transcript History.<br><br>
           Would you like to generate Sermon Notes before closing?
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <button id="qgOpenNotes" style="
-            background:linear-gradient(135deg,rgba(201,168,76,.3),rgba(201,168,76,.15));
-            border:1px solid rgba(201,168,76,.5);color:#c9a84c;border-radius:8px;
-            padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;text-align:left">
+            background:var(--accent-tint);
+            border:1px solid var(--accent-border);color:var(--accent-text);border-radius:var(--radius-control);
+            padding:10px 16px;font-size:var(--text-footnote);font-weight:700;cursor:pointer;text-align:left">
             Generate Sermon Notes first
           </button>
           <button id="qgQuit" style="
-            background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);
-            color:#f87171;border-radius:8px;padding:10px 16px;
-            font-size:13px;font-weight:600;cursor:pointer;text-align:left">
+            background:var(--danger-tint);border:1px solid var(--danger-border);
+            color:var(--danger-text);border-radius:var(--radius-control);padding:10px 16px;
+            font-size:var(--text-footnote);font-weight:600;cursor:pointer;text-align:left">
             Close without generating notes
           </button>
           <button id="qgCancel" style="
-            background:transparent;border:1px solid #334155;color:#64748b;
-            border-radius:8px;padding:10px 16px;
-            font-size:13px;cursor:pointer;text-align:left">
+            background:transparent;border:1px solid var(--separator);color:var(--label-secondary-small);
+            border-radius:var(--radius-control);padding:10px 16px;
+            font-size:var(--text-footnote);cursor:pointer;text-align:left">
             ← Stay in Jefinity
           </button>
         </div>
@@ -1426,23 +1425,23 @@ function setupElectronEvents() {
       const n = document.createElement('div');
       n.style.cssText = [
         'position:fixed','bottom:52px','left:50%','transform:translateX(-50%)',
-        'z-index:8000','background:#1e293b','border:1px solid #ef4444',
-        'border-radius:10px','padding:16px 20px','display:flex',
-        'align-items:center','gap:14px','box-shadow:0 8px 32px rgba(0,0,0,.6)',
+        'z-index:8000','background:var(--surface-inset)','border:1px solid var(--danger-border)',
+        'border-radius:var(--radius-control)','padding:16px 20px','display:flex',
+        'align-items:center','gap:14px','box-shadow:var(--shadow-popover)',
         'max-width:520px','width:calc(100vw - 40px)',
-        'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+        'font-family:var(--font)',
       ].join(';');
       n.innerHTML = `
-        <span style="font-size:22px;flex-shrink:0"></span>
+        <span style="font-size:var(--text-section);flex-shrink:0"></span>
         <div style="flex:1">
-          <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:3px">Windows restart required</div>
-          <div style="font-size:12px;color:#94a3b8;line-height:1.4">
+          <div style="font-size:var(--text-footnote);font-weight:700;color:var(--danger-text);margin-bottom:3px">Windows restart required</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.4">
             Visual C++ was installed. Restart Windows, then reopen Jefinity — setup will complete automatically.
           </div>
         </div>
         <button onclick="this.parentElement.remove()" style="
-          background:transparent;border:none;color:#475569;
-          cursor:pointer;font-size:20px;padding:0 2px;flex-shrink:0"></button>
+          background:transparent;border:none;color:var(--label-secondary-small);
+          cursor:pointer;font-size:var(--text-section);padding:0 2px;flex-shrink:0"></button>
       `;
       document.body.appendChild(n);
     } else if (data?.success) {
@@ -1988,15 +1987,15 @@ function showTranscriptionRegistrationPrompt(unavailable = false) {
     dialog.id = 'transcriptionRegistrationDialog';
     dialog.setAttribute('aria-labelledby', 'transcriptionRegistrationTitle');
     dialog.setAttribute('aria-describedby', 'transcriptionRegistrationMessage');
-    dialog.style.cssText = 'max-width:480px;width:calc(100% - 40px);box-sizing:border-box;margin:auto;padding:26px;border:1px solid #a88a41;border-radius:14px;background:#151821;color:#f3f4f6;box-shadow:0 18px 80px #0009;font-family:inherit';
+    dialog.style.cssText = 'max-width:480px;width:calc(100% - 40px);box-sizing:border-box;margin:auto;padding:26px;border:1px solid var(--accent);border-radius:var(--radius-card);background:var(--surface-inset);color:var(--label);box-shadow:var(--shadow-popover);font-family:inherit';
     dialog.innerHTML = `
-      <h2 id="transcriptionRegistrationTitle" style="font-size:20px;margin:0 0 12px">Registration required</h2>
-      <p id="transcriptionRegistrationMessage" style="font-size:14px;line-height:1.7;margin:0 0 12px"></p>
-      <p style="font-size:13px;line-height:1.6;color:#cbd0de;margin:0 0 20px">You can continue using the basic features and register later from <strong>Help → Registration</strong>.</p>
-      <p id="transcriptionRegistrationStatus" role="status" aria-live="polite" style="font-size:13px;line-height:1.6;color:#edca75;margin:0 0 12px"></p>
+      <h2 id="transcriptionRegistrationTitle" style="font-size:var(--text-section);margin:0 0 12px">Registration required</h2>
+      <p id="transcriptionRegistrationMessage" style="font-size:var(--text-subhead);line-height:1.7;margin:0 0 12px"></p>
+      <p style="font-size:var(--text-footnote);line-height:1.6;color:var(--label);margin:0 0 20px">You can continue using the basic features and register later from <strong>Help → Registration</strong>.</p>
+      <p id="transcriptionRegistrationStatus" role="status" aria-live="polite" style="font-size:var(--text-footnote);line-height:1.6;color:var(--accent-text);margin:0 0 12px"></p>
       <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px">
-        <button id="transcriptionRegistrationDismiss" type="button" style="min-height:42px;padding:10px 16px;border:1px solid #626b7e;border-radius:7px;background:#252a38;color:#fff;cursor:pointer">Not now</button>
-        <button id="transcriptionRegistrationOpen" type="button" style="min-height:42px;padding:10px 16px;border:1px solid #c9a84c;border-radius:7px;background:#c9a84c;color:#16130a;font-weight:700;cursor:pointer">Register now</button>
+        <button id="transcriptionRegistrationDismiss" type="button" style="min-height:42px;padding:10px 16px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface-inset);color:var(--label);cursor:pointer">Not now</button>
+        <button id="transcriptionRegistrationOpen" type="button" style="min-height:42px;padding:10px 16px;border:1px solid var(--accent);border-radius:var(--radius-control);background:var(--accent-fill);color:var(--on-accent);font-weight:700;cursor:pointer">Register now</button>
       </div>`;
     document.body.appendChild(dialog);
     dialog.querySelector('#transcriptionRegistrationDismiss').addEventListener('click', () => dialog.close());
@@ -2766,13 +2765,13 @@ function pushTranscriptLine(text, detectVerses = false, lineId = null) {
   // Show correction indicator if text was changed
   if (displayText !== text) {  // show indicator if any fix changed the original
     div.title = `Original: "${text}"`;
-    div.style.borderLeft = '2px solid rgba(201,168,76,.4)';
+    div.style.borderLeft = '2px solid var(--accent-border)';
     div.style.paddingLeft = '6px';
 
     const sug = document.createElement('div');
     sug.className = 'transcript-inline-suggestion';
-    sug.style.cssText = 'margin-top:6px;padding:6px 8px;border:1px solid rgba(201,168,76,.18);border-radius:6px;background:rgba(201,168,76,.06);font-size:11px;color:var(--text-dim)';
-    sug.innerHTML = `Did you mean: <strong style="color:var(--gold)">${escapeHtml(displayText)}</strong> instead of <span>${escapeHtml(text)}</span>? <button type="button" style="margin-left:8px" class="btn-sm">Review</button>`;
+    sug.style.cssText = 'margin-top:6px;padding:6px 8px;border:1px solid var(--accent-border);border-radius:var(--radius-control);background:var(--accent-tint);font-size:var(--text-caption);color:var(--label-secondary-small)';
+    sug.innerHTML = `Did you mean: <strong style="color:var(--accent-text)">${escapeHtml(displayText)}</strong> instead of <span>${escapeHtml(text)}</span>? <button type="button" style="margin-left:8px" class="btn-sm">Review</button>`;
     sug.querySelector('button')?.addEventListener('click', () => { openTranscriptReviewPanel(); selectTranscriptReviewLine(line.id); });
     div.appendChild(sug);
   }
@@ -2960,10 +2959,10 @@ function startMicAnimation() {
         const threshold = (i + 1) / bars.length;
         const h = level > threshold * 0.3 ? Math.max(4, level * 18) : 4;
         b.style.height = h + 'px';
-        b.style.background = level < 0.02 ? '#555' : '';
+        b.style.background = level < 0.02 ? 'var(--surface-inset)' : '';
       });
     } else {
-      bars.forEach(b => { b.style.height = '4px'; b.style.background = '#555'; });
+      bars.forEach(b => { b.style.height = '4px'; b.style.background = 'var(--surface-inset)'; });
     }
   }, 80);
 }
@@ -9640,9 +9639,9 @@ let deepgramConnected = false;
 
 const SRC_ORDER = ['deepgram', 'local', 'cloud']; // cycle order
 const SRC_CONFIG = {
-  deepgram: { label: 'LIVE',  color: '#2ecc71', title: 'Deepgram real-time streaming (~300ms)' },
-  local:    { label: 'LOCAL', color: '#3498db', title: 'Local Whisper (offline)'               },
-  cloud:    { label: 'CLOUD', color: '#f39c12', title: 'OpenAI Whisper API (cloud)'            },
+  deepgram: { label: 'Live',  color: 'var(--success-text)', title: 'Deepgram real-time streaming (~300ms)' },
+  local:    { label: 'Local', color: 'var(--accent-text)', title: 'Local Whisper (offline)'               },
+  cloud:    { label: 'Cloud', color: 'var(--warning-text)', title: 'OpenAI Whisper API (cloud)'            },
 };
 
 async function cycleTranscriptSource() {
@@ -9723,11 +9722,10 @@ function updateSrcToggleUI() {
   const ok = available[src];
 
   // Dot colour: configured colour if available, grey if not
-  dot.style.background   = ok ? cfg.color : '#555';
-  dot.style.boxShadow    = ok ? `0 0 5px ${cfg.color}88` : 'none';
+  dot.style.background   = ok ? cfg.color : 'var(--surface-inset)';
   const preparing = src === 'local' && !!State.whisperLocalStarting;
-  label.textContent      = preparing ? 'GETTING READY…' : cfg.label;
-  label.style.color      = ok ? cfg.color : 'var(--text-dim)';
+  label.textContent      = preparing ? 'Getting ready…' : cfg.label;
+  label.style.color      = ok ? cfg.color : 'var(--label-secondary-small)';
   const recordBtn = document.getElementById('recordBtn');
   if (recordBtn && !State.isRecording) {
     if (_startWhenSpeechReady) recordBtn.textContent = 'Starting soon…';
@@ -9926,10 +9924,10 @@ function setPreviewViewMode(mode) {
   State.previewViewMode = mode;
   const listBtn  = document.getElementById('viewListBtn');
   const slideBtn = document.getElementById('viewSlideBtn');
-  if (listBtn)  { listBtn.style.background  = mode === 'list'   ? 'var(--gold)' : 'transparent';
-                  listBtn.style.color        = mode === 'list'   ? '#000' : 'var(--text-dim)'; }
-  if (slideBtn) { slideBtn.style.background = mode === 'slides' ? 'var(--gold)' : 'transparent';
-                  slideBtn.style.color       = mode === 'slides' ? '#000' : 'var(--text-dim)'; }
+  if (listBtn)  { listBtn.style.background  = mode === 'list'   ? 'var(--accent-text)' : 'transparent';
+                  listBtn.style.color        = mode === 'list'   ? 'var(--on-accent)' : 'var(--label-secondary-small)'; }
+  if (slideBtn) { slideBtn.style.background = mode === 'slides' ? 'var(--accent-text)' : 'transparent';
+                  slideBtn.style.color       = mode === 'slides' ? 'var(--on-accent)' : 'var(--label-secondary-small)'; }
 
   const tab = State.currentTab;
 

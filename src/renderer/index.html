@@ -298,9 +298,9 @@
               style="display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none"
               onclick="cycleTranscriptSource()">
               <span id="srcToggleDot"
-                style="width:7px;height:7px;border-radius:50%;background:#2ecc71;flex-shrink:0;transition:background .2s"></span>
+                style="width:7px;height:7px;border-radius:50%;background:var(--success-fill);flex-shrink:0;transition:background var(--fast) var(--ease)"></span>
               <span id="srcToggleLabel"
-                style="font-size:9px;font-weight:700;letter-spacing:.04em;color:#2ecc71;transition:color .2s">LIVE</span>
+                style="font-size:var(--text-caption);font-weight:700;color:var(--success-text);transition:color var(--fast) var(--ease)">LIVE</span>
             </div>
             <div class="mic-levels" id="micLevels">
               <div class="mic-bar"></div><div class="mic-bar"></div>
@@ -335,21 +335,21 @@
           <button class="btn-sm transcript-footer__export" id="exportTranscriptBtn" title="Export transcript">↓ Export</button>
         </div>
         <!-- Adaptive memory controls -->
-        <div style="padding:4px 8px 6px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div style="padding:4px 8px 6px;border-top:1px solid var(--separator);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <select id="tmSpeakerSelect" title="Speaker profile for adaptive corrections"
-            style="flex:1;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:4px;
-              color:var(--text-dim);font-size:10px;padding:3px 5px;font-family:inherit;cursor:pointer"
+            style="flex:1;min-width:0;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);
+              color:var(--label-secondary-small);font-size:var(--text-caption);padding:3px 5px;font-family:inherit;cursor:pointer"
             onchange="if(window.TranscriptMemory) TranscriptMemory.setProfile(this.value)">
             <option value="">Speaker…</option>
           </select>
           <button id="tmToggleBtn" title="Toggle adaptive corrections"
-            style="padding:3px 7px;background:rgba(201,168,76,.08);border:1px solid var(--border);
-              border-radius:4px;color:var(--text-dim);font-size:9px;font-weight:700;cursor:pointer;
+            style="padding:3px 7px;background:var(--accent-tint);border:1px solid var(--separator);
+              border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);font-weight:700;cursor:pointer;
               font-family:inherit;white-space:nowrap"
             onclick="toggleAdaptiveCorrections()"><i data-icon="cpu" data-size="12"></i> ON</button>
           <button title="View learning suggestions"
-            style="padding:3px 7px;background:var(--card);border:1px solid var(--border);
-              border-radius:4px;color:var(--text-dim);font-size:9px;cursor:pointer;font-family:inherit"
+            style="padding:3px 7px;background:var(--surface-inset);border:1px solid var(--separator);
+              border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer;font-family:inherit"
             onclick="openAdaptiveSettings()"><i data-icon="settings" data-size="14"></i></button>
         </div>
         <!-- Manual text input for testing without microphone -->
