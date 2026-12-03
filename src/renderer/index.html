@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#08101d">
+<html lang="en" style="background:var(--bg)">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="
@@ -23,35 +23,35 @@
   ">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jefinity</title>
-  <style>
-    html,body{background:#0b0d10;margin:0;padding:0}
+  <link rel="stylesheet" href="css/theme.css">
+<style>
+    html,body{background:var(--bg);margin:0;padding:0}
     #appBootOverlay{
       position:fixed;inset:0;z-index:9999;
       display:flex;align-items:center;justify-content:center;
-      background:#0b0d10;
+      background:var(--bg);
     }
     .spl-card{
       display:flex;flex-direction:column;align-items:center;gap:14px;
-      padding:40px 48px;border-radius:12px;
-      background:#13161b;border:1px solid rgba(255,255,255,.08);
-      box-shadow:0 20px 50px rgba(0,0,0,.55);
+      padding:40px 48px;border-radius:var(--radius-card);
+      background:var(--surface);border:1px solid var(--separator);
+      box-shadow:var(--shadow-popover);
       animation:splIn .25s ease;
     }
     @keyframes splIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
     .spl-logo{width:96px;height:96px;object-fit:contain;}
-    .spl-name{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      font-size:26px;font-weight:700;letter-spacing:.02em;color:#f3f4f6;}
-    .spl-sub{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8e96a4;}
-    .spl-track{width:200px;height:4px;border-radius:999px;
-      background:rgba(255,255,255,.08);overflow:hidden;}
-    .spl-bar{height:100%;width:40%;border-radius:999px;
-      background:#3b82f6;
+    .spl-name{font-family:var(--font);
+      font-size:var(--text-title);font-weight:700;color:var(--label);}
+    .spl-sub{font-family:var(--font);
+      font-size:var(--text-caption);color:var(--label-secondary-small);}
+    .spl-track{width:200px;height:4px;border-radius:var(--radius-pill);
+      background:var(--fill);overflow:hidden;}
+    .spl-bar{height:100%;width:40%;border-radius:var(--radius-pill);
+      background:var(--accent-fill);
       animation:splBar 1.4s ease-in-out infinite;}
     @keyframes splBar{0%{transform:translateX(-130%)}50%{transform:translateX(160%)}100%{transform:translateX(320%)}}
   </style>
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/anchorcast-theme.css">
   <script src="js/electron-shim.js"></script>
   <!-- Inject platform class early to prevent web menubar flash on Windows -->
   <script>
@@ -92,7 +92,7 @@
       body.platform-mac #remoteBtn,
       body.platform-mac #countdownTbBtn,
       body.platform-mac #alertsTbBtn {
-        font-size: 14px;
+        font-size: var(--text-subhead);
         padding: 5px 7px;
       }
       body.platform-mac #historyBtn::after { content: ''; }
@@ -121,8 +121,10 @@
       display: none;
     }
   </style>
+<link rel="stylesheet" href="css/components.css">
+<script src="js/ui.js"></script>
 </head>
-<body style="background:#08101d">
+<body style="background:var(--bg)">
 <div id="app">
   <div id="appBootOverlay">
     <div class="spl-card">
@@ -139,7 +141,7 @@
       <div class="brand-icon"><img src="/assets/anchorcast-logo.png" alt="Jefinity"></div>
       <div style="white-space:nowrap;line-height:1.2;">
         <div style="white-space:nowrap;">Jefinity</div>
-        <div class="brand-sub" style="white-space:nowrap;font-size:7.5px;letter-spacing:1.8px;">AI Sermon &amp; Worship Display</div>
+        <div class="brand-sub" style="white-space:nowrap;font-size:var(--text-caption);">AI Sermon &amp; Worship Display</div>
       </div>
     </div>
     <div class="tb-divider"></div>

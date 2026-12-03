@@ -180,14 +180,14 @@ function _applyImportedLicenseFileData(r) {
     const hwId = document.getElementById('hwId')?.textContent || '';
     if (r.hardwareId && hwId && hwId !== r.hardwareId) {
       if (res) {
-        res.style.color = '#f39c12';
+        res.style.color = 'var(--accent-text)';
         res.textContent = 'License file loaded, but the hardware ID inside the file does not match this computer.';
       }
       return;
     }
 
     if (res) {
-      res.style.color = '#2ecc71';
+      res.style.color = 'var(--success-text)';
       res.textContent = 'License file loaded. Review the fields and click Register Jefinity.';
     }
   } catch (_) {}
@@ -324,7 +324,7 @@ function applySettings(s) {
     const btn = document.getElementById('tmToggleBtn');
     if (btn) {
       btn.innerHTML = TranscriptMemory.enabled ? acIcon('cpu', 12) + ' ON' : acIcon('cpu', 12) + ' OFF';
-      btn.style.color  = TranscriptMemory.enabled ? 'var(--gold)' : 'var(--text-dim)';
+      btn.style.color  = TranscriptMemory.enabled ? 'var(--accent-text)' : 'var(--label-secondary-small)';
     }
   }
   if (window.AIDetection) {
@@ -346,8 +346,8 @@ function updateOverlayTextOnMediaUI() {
   const on = overlayTextOnMediaEnabled();
   if (btn) {
     btn.classList.toggle('active', on);
-    btn.style.background = on ? 'rgba(201,168,76,.22)' : '';
-    btn.style.borderColor = on ? 'rgba(201,168,76,.45)' : '';
+    btn.style.background = on ? 'var(--accent-tint)' : '';
+    btn.style.borderColor = on ? 'var(--accent-border)' : '';
     btn.innerHTML = on ? acIcon('image', 13) + ' +T On' : acIcon('image', 13) + ' +T Off';
     btn.title = on ? 'Overlay on media is ON' : 'Overlay on media is OFF';
   }
@@ -355,21 +355,21 @@ function updateOverlayTextOnMediaUI() {
   if (songBtn) {
     const songOn = overlayTextOnMediaEnabled('song');
     songBtn.classList.toggle('active', songOn);
-    songBtn.style.background = songOn ? 'rgba(201,168,76,.22)' : '';
+    songBtn.style.background = songOn ? 'var(--accent-tint)' : '';
     songBtn.title = songOn ? 'Song overlay enabled' : 'Song overlay disabled';
   }
   const scrBtn = document.getElementById('overlayScriptureToggle');
   if (scrBtn) {
     const scrOn = overlayTextOnMediaEnabled('scripture');
     scrBtn.classList.toggle('active', scrOn);
-    scrBtn.style.background = scrOn ? 'rgba(201,168,76,.22)' : '';
+    scrBtn.style.background = scrOn ? 'var(--accent-tint)' : '';
     scrBtn.title = scrOn ? 'Scripture overlay enabled' : 'Scripture overlay disabled';
   }
   const ltBtn = document.getElementById('overlayLowerThirdToggle');
   if (ltBtn) {
     const ltOn = !!State.settings?.overlayTextOnMediaLowerThird;
     ltBtn.classList.toggle('active', ltOn);
-    ltBtn.style.background = ltOn ? 'rgba(201,168,76,.22)' : '';
+    ltBtn.style.background = ltOn ? 'var(--accent-tint)' : '';
     ltBtn.title = ltOn ? 'Lower third mode enabled' : 'Lower third mode disabled';
   }
 }
@@ -926,7 +926,7 @@ function bindEvents() {
     State._selectedSavedTranscriptId = null;
     // Highlight active
     document.querySelectorAll('.saved-transcript-item').forEach(el => el.classList.remove('active'));
-    document.getElementById('useCurrentTranscriptBtn').style.background = 'rgba(201,168,76,.25)';
+    document.getElementById('useCurrentTranscriptBtn').style.background = 'var(--accent-tint)';
     const info = document.getElementById('transcriptPreviewInfo');
     info.style.display = 'block';
     info.textContent = `Using live transcript — ${State.transcriptLines.length} lines`;
