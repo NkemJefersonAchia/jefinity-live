@@ -1807,21 +1807,21 @@ async function openRemotePopover() {
   pop.id = 'remotePopover';
   pop.style.cssText = `
     position:fixed; top:54px; right:16px; z-index:400;
-    background:var(--panel); border:1px solid var(--border-lit);
-    border-radius:10px; padding:18px 20px; width:320px;
-    box-shadow:0 8px 40px rgba(0,0,0,0.7); animation:slideIn .15s ease;
+    background:var(--surface); border:1px solid var(--separator);
+    border-radius:var(--radius-control); padding:18px 20px; width:320px;
+    box-shadow:var(--shadow-popover); animation:slideIn .15s ease;
   `;
 
   pop.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div style="font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold-bright);letter-spacing:1px">Remote Control</div>
-      <button id="remotePopClose" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;line-height:1;padding:2px 4px"></button>
+      <div style="font-family:var(--font);font-size:var(--text-caption);font-weight:600;color:var(--accent-text);">Remote Control</div>
+      <button id="remotePopClose" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-subhead);cursor:pointer;line-height:1;padding:2px 4px"></button>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;background:var(--card);border-radius:7px;border:1px solid var(--border)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;background:var(--surface-inset);border-radius:var(--radius-control);border:1px solid var(--separator)">
       <div>
-        <div style="font-size:11px;font-weight:600;color:var(--text);margin-bottom:2px">Remote Server</div>
-        <div style="font-size:10px;color:var(--text-dim)">Allow phones on same WiFi to control the app</div>
+        <div style="font-size:var(--text-caption);font-weight:600;color:var(--label);margin-bottom:2px">Remote Server</div>
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small)">Allow phones on same WiFi to control the app</div>
       </div>
       <div id="remoteToggle" data-registration-feature="remote" role="switch" aria-label="Remote Control" aria-checked="${!!enabled}" tabindex="0" class="remote-toggle ${enabled ? 'on' : 'off'}" title="${enabled ? 'Click to disable' : 'Click to enable'}">
         <div class="remote-toggle-knob"></div>
@@ -1829,34 +1829,34 @@ async function openRemotePopover() {
     </div>
 
     <div id="remoteUrlSection" style="display:${enabled ? 'block' : 'none'}">
-      <div style="font-size:10px;font-weight:600;color:var(--text-sub);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">Open on phone/tablet (same WiFi):</div>
-      <div style="background:var(--void);border:1px solid var(--border-lit);border-radius:6px;padding:10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="font-family:'Courier New',monospace;font-size:12px;color:var(--gold-bright);flex:1;word-break:break-all" id="remoteUrlText">${url || '—'}</div>
-        <button id="remoteCopyBtn" title="Copy URL" style="padding:4px 8px;background:var(--gold-glow);border:1px solid var(--gold-dim);border-radius:4px;color:var(--gold);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0">Copy</button>
+      <div style="font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small);margin-bottom:6px">Open on phone/tablet (same WiFi):</div>
+      <div style="background:var(--bg);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="font-family:var(--font-mono);font-size:var(--text-caption);color:var(--accent-text);flex:1;word-break:break-all" id="remoteUrlText">${url || '—'}</div>
+        <button id="remoteCopyBtn" title="Copy URL" style="padding:4px 8px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-small);color:var(--accent-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0">Copy</button>
       </div>
-      <button id="remoteShareBtn" title="Copy shareable message for WhatsApp / SMS" style="width:100%;padding:7px 10px;background:var(--card);border:1px solid var(--border-lit);border-radius:6px;color:var(--text);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;transition:background .15s">
+      <button id="remoteShareBtn" title="Copy shareable message for WhatsApp / SMS" style="width:100%;padding:7px 10px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);color:var(--label);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;transition:background var(--fast) var(--ease)">
         Copy Link to Share via WhatsApp / SMS
       </button>
-      <div style="font-size:10px;color:var(--text-dim);line-height:1.6">
-        Port: <strong style="color:var(--text)">${data.port}</strong>
-        &nbsp;·&nbsp; IP: <strong style="color:var(--text)">${data.ip || '—'}</strong>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6">
+        Port: <strong style="color:var(--label)">${data.port}</strong>
+        &nbsp;·&nbsp; IP: <strong style="color:var(--label)">${data.ip || '—'}</strong>
       </div>
       <div style="margin-top:10px">
-        <div style="font-size:10px;font-weight:600;color:var(--text-sub);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px">Network Adapter</div>
-        <select id="remoteAdapterSel" style="width:100%;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-family:inherit;font-size:11px;padding:6px 8px;outline:none">
+        <div style="font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small);margin-bottom:5px">Network Adapter</div>
+        <select id="remoteAdapterSel" style="width:100%;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:6px 8px;outline:none">
           <option value="">Auto-detect</option>
           ${(data.adapters||[]).map(a=>`<option value="${a.name}" ${a.name===data.selectedAdapter?'selected':''}>${a.label}</option>`).join('')}
         </select>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:4px" id="adapterIpHint">Select the adapter your phone is on (same WiFi)</div>
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px" id="adapterIpHint">Select the adapter your phone is on (same WiFi)</div>
       </div>
     </div>
 
     <div id="remoteOffSection" style="display:${enabled ? 'none' : 'block'}">
-      <div style="font-size:11px;color:var(--text-dim);text-align:center;padding:8px 0">Remote control is disabled.<br>Toggle ON to start the server.</div>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);text-align:center;padding:8px 0">Remote control is disabled.<br>Toggle ON to start the server.</div>
     </div>
 
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:10px;color:var(--text-dim)">
-      Change port in <a href="#" id="remoteOpenSettings" style="color:var(--gold);text-decoration:none">Settings → Audio tab</a>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--separator);font-size:var(--text-caption);color:var(--label-secondary-small)">
+      Change port in <a href="#" id="remoteOpenSettings" style="color:var(--accent-text);text-decoration:none">Settings → Audio tab</a>
     </div>
   `;
 
