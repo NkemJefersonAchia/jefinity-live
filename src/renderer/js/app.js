@@ -6078,8 +6078,8 @@ function _showMacUpdateBanner(version, downloadUrl) {
   if (existing) existing.remove();
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
-  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #d4af37;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:500px;`;
-  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Click Download to get the latest version.</div></div><button onclick="window.electronAPI?.openExternal?.('${downloadUrl}')" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
+  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface-inset);border:1px solid var(--accent);border-radius:var(--radius-card);padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-popover);min-width:340px;max-width:500px;`;
+  banner.innerHTML = `<div style="font-size:var(--text-section)">🆕</div><div style="flex:1"><div style="font-weight:700;color:var(--accent-text);font-size:var(--text-footnote)">Update Available — v${version}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px">Click Download to get the latest version.</div></div><button onclick="window.electronAPI?.openExternal?.('${downloadUrl}')" style="background:var(--accent-fill);border:none;color:var(--on-accent);font-weight:700;font-size:var(--text-caption);padding:8px 14px;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6088,8 +6088,8 @@ function _showUpdateBanner(version) {
   if (existing) existing.remove();
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
-  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #d4af37;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:520px;`;
-  banner.innerHTML = `<div style="font-size:20px">🆕</div><div style="flex:1"><div style="font-weight:700;color:#d4af37;font-size:13px">Update Available — v${version}</div><div id="updateProgressLabel" style="font-size:11px;color:#9aa4c7;margin-top:2px">A new version of Jefinity is ready.</div><div style="background:#0d1422;border-radius:4px;height:4px;margin-top:6px;overflow:hidden;display:none" id="updateProgressWrap"><div id="updateProgressBar" style="height:100%;background:#d4af37;width:0%;transition:width .3s"></div></div></div><button id="updateDownloadBtn" onclick="_startUpdateDownload()" style="background:#d4af37;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
+  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface-inset);border:1px solid var(--accent);border-radius:var(--radius-card);padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-popover);min-width:340px;max-width:520px;`;
+  banner.innerHTML = `<div style="font-size:var(--text-section)">🆕</div><div style="flex:1"><div style="font-weight:700;color:var(--accent-text);font-size:var(--text-footnote)">Update Available — v${version}</div><div id="updateProgressLabel" style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px">A new version of Jefinity is ready.</div><div style="background:var(--surface);border-radius:var(--radius-small);height:4px;margin-top:6px;overflow:hidden;display:none" id="updateProgressWrap"><div id="updateProgressBar" style="height:100%;background:var(--accent-fill);width:0%;transition:width var(--fast) var(--ease)"></div></div></div><button id="updateDownloadBtn" onclick="_startUpdateDownload()" style="background:var(--accent-fill);border:none;color:var(--on-accent);font-weight:700;font-size:var(--text-caption);padding:8px 14px;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap">⬇ Download</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6108,8 +6108,8 @@ function _showUpdateReadyBanner(version) {
   if (existing) existing.remove();
   const banner = document.createElement('div');
   banner.id = 'updateBanner';
-  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a2035;border:1px solid #2ecc71;border-radius:12px;padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);min-width:340px;max-width:500px;`;
-  banner.innerHTML = `<div style="font-size:20px"></div><div style="flex:1"><div style="font-weight:700;color:#2ecc71;font-size:13px">v${version} Ready to Install</div><div style="font-size:11px;color:#9aa4c7;margin-top:2px">Restart Jefinity to apply the update.</div></div><button onclick="window.electronAPI?.updaterInstallNow?.()" style="background:#2ecc71;border:none;color:#000;font-weight:700;font-size:11px;padding:8px 14px;border-radius:6px;cursor:pointer;white-space:nowrap">Restart & Install</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:#9aa4c7;cursor:pointer;font-size:16px;padding:4px"></button>`;
+  banner.style.cssText = `position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface-inset);border:1px solid var(--success-border);border-radius:var(--radius-card);padding:14px 20px;z-index:9999;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-popover);min-width:340px;max-width:500px;`;
+  banner.innerHTML = `<div style="font-size:var(--text-section)"></div><div style="flex:1"><div style="font-weight:700;color:var(--success-text);font-size:var(--text-footnote)">v${version} Ready to Install</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px">Restart Jefinity to apply the update.</div></div><button onclick="window.electronAPI?.updaterInstallNow?.()" style="background:var(--success-fill);border:none;color:var(--on-accent);font-weight:700;font-size:var(--text-caption);padding:8px 14px;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap">Restart & Install</button><button onclick="document.getElementById('updateBanner').remove()" style="background:transparent;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px"></button>`;
   document.body.appendChild(banner);
 }
 
@@ -6492,7 +6492,7 @@ function renderSongList(filter = '') {
       <div class="song-item-actions">
         <button class="song-item-btn" data-action="schedule" title="Add all slides to Schedule">+</button>
         <button class="song-item-btn" data-action="edit" title="Edit song"></button>
-        <button class="song-item-btn" data-action="delete" title="Delete song" style="color:var(--live);border-color:rgba(224,82,82,.3)"></button>
+        <button class="song-item-btn" data-action="delete" title="Delete song" style="color:var(--danger-text);border-color:var(--danger-border)"></button>
       </div>
     </div>`;
   }).join('');
@@ -6539,9 +6539,9 @@ function _songListContextHandler(e) {
   menu.id = '_songCtxMenu';
   menu.style.cssText = `
     position:fixed;z-index:99999;min-width:180px;
-    background:var(--card,#16162a);border:1px solid var(--border-lit,rgba(255,255,255,.12));
-    border-radius:8px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.6);
-    font-size:13px;color:var(--text,#e0e0e0);
+    background:var(--surface-inset);border:1px solid var(--separator);
+    border-radius:var(--radius-control);padding:4px 0;box-shadow:var(--shadow-popover);
+    font-size:var(--text-footnote);color:var(--label);
   `;
 
   const menuItems = [
@@ -6558,17 +6558,17 @@ function _songListContextHandler(e) {
   for (const mi of menuItems) {
     if (mi.separator) {
       const sep = document.createElement('div');
-      sep.style.cssText = 'height:1px;background:var(--border,rgba(255,255,255,.08));margin:4px 0';
+      sep.style.cssText = 'height:1px;background:var(--separator-soft);margin:4px 0';
       menu.appendChild(sep);
       continue;
     }
     const btn = document.createElement('div');
     btn.style.cssText = `
       padding:8px 16px;cursor:pointer;display:flex;align-items:center;gap:8px;
-      ${mi.danger ? 'color:var(--live,#e05252)' : ''}
+      ${mi.danger ? 'color:var(--danger-text)' : ''}
     `;
     btn.innerHTML = `<span>${mi.icon}</span><span>${mi.label}</span>`;
-    btn.addEventListener('mouseenter', () => btn.style.background = 'var(--card-hover,rgba(255,255,255,.06))');
+    btn.addEventListener('mouseenter', () => btn.style.background = 'var(--fill)');
     btn.addEventListener('mouseleave', () => btn.style.background = '');
     btn.addEventListener('click', () => { menu.remove(); mi.action(); });
     menu.appendChild(btn);
@@ -6665,7 +6665,7 @@ function renderSongSlides() {
 
   const song = (State.songs || []).find(s => String(s.id) === String(State.currentSongId));
   if (!song || !song.sections?.length) {
-    body.innerHTML = `<div class="empty-state" style="font-size:11px">
+    body.innerHTML = `<div class="empty-state" style="font-size:var(--text-caption)">
       No slides yet.<br>Click <strong> Edit</strong> to add lyrics.
     </div>`;
     return;
@@ -6687,7 +6687,7 @@ function renderSongSlides() {
       <div class="song-slide-num">${i + 1}</div>
       <div class="song-slide-content">
         <div class="song-slide-tag" style="${_getSectionLabelStyle(sec.label)}">${escapeHtml(sec.label || `Slide ${i + 1}`)}</div>
-        <div class="song-slide-lyrics">${lyricsHtml || '<em style="color:var(--text-dim);font-size:10px">(empty)</em>'}</div>
+        <div class="song-slide-lyrics">${lyricsHtml || '<em style="color:var(--label-secondary-small);font-size:var(--text-caption)">(empty)</em>'}</div>
       </div>
       <div class="song-slide-actions">
         <button class="slide-action-btn live" data-action="live" title="Send Live">▶</button>
