@@ -406,11 +406,11 @@
           <div class="panel-title" id="previewPanelTitle"><i data-icon="eye" data-size="14"></i> Program Preview</div>
           <div class="panel-actions">
             <!-- View mode toggle: List ⟷ Slides -->
-            <div id="slideViewToggle" style="display:flex;border:1px solid var(--border-lit);border-radius:4px;overflow:hidden">
+            <div id="slideViewToggle" style="display:flex;border:1px solid var(--separator);border-radius:var(--radius-small);overflow:hidden">
               <button id="viewListBtn" title="List view" onclick="setPreviewViewMode('list')"
-                style="padding:3px 6px;font-size:10px;background:var(--gold);color:#000;border:none;cursor:pointer;font-weight:700"><i data-icon="menu" data-size="13"></i></button>
+                style="padding:3px 6px;font-size:var(--text-caption);background:var(--accent-fill);color:var(--on-accent);border:none;cursor:pointer;font-weight:700"><i data-icon="menu" data-size="13"></i></button>
               <button id="viewSlideBtn" title="Slide view" onclick="setPreviewViewMode('slides')"
-                style="padding:3px 6px;font-size:10px;background:transparent;color:var(--text-dim);border:none;cursor:pointer">⊞</button>
+                style="padding:3px 6px;font-size:var(--text-caption);background:transparent;color:var(--label-secondary-small);border:none;cursor:pointer">⊞</button>
             </div>
             <button class="icon-btn gold" id="presentToLiveBtn" title="Send to Live (Enter)">▶</button>
             <button class="icon-btn" id="overlayTextOnMediaToggle" title="Overlay scripture / songs on current media"><i data-icon="image" data-size="13"></i> +T Off</button>
@@ -435,29 +435,29 @@
           <button id="previewPrevBtn" onclick="previewPrevSlide()"
             title="Previous slide (Left arrow)"
             style="position:absolute;left:0;top:50%;transform:translateY(-50%);
-              z-index:20;width:32px;height:54px;background:rgba(0,0,0,.45);
-              border:none;border-radius:0 6px 6px 0;color:#fff;font-size:20px;
+              z-index:20;width:32px;height:54px;background:var(--stage-control);
+              border:none;border-radius:0 var(--radius-control) var(--radius-control) 0;color:var(--stage-text);font-size:var(--text-section);
               cursor:pointer;display:flex;align-items:center;justify-content:center;
-              opacity:0;transition:opacity .15s;user-select:none"
-            onmouseenter="this.style.background='rgba(201,168,76,.55)'"
-            onmouseleave="this.style.background='rgba(0,0,0,.45)'">&#8249;</button>
+              opacity:0;transition:opacity var(--fast) var(--ease);user-select:none"
+            onmouseenter="this.style.background='var(--accent-tint)'"
+            onmouseleave="this.style.background='var(--stage-control)'">&#8249;</button>
           <button id="previewNextBtn" onclick="previewNextSlide()"
             title="Next slide (Right arrow)"
             style="position:absolute;right:0;top:50%;transform:translateY(-50%);
-              z-index:20;width:32px;height:54px;background:rgba(0,0,0,.45);
-              border:none;border-radius:6px 0 0 6px;color:#fff;font-size:20px;
+              z-index:20;width:32px;height:54px;background:var(--stage-control);
+              border:none;border-radius:var(--radius-control) 0 0 var(--radius-control);color:var(--stage-text);font-size:var(--text-section);
               cursor:pointer;display:flex;align-items:center;justify-content:center;
-              opacity:0;transition:opacity .15s;user-select:none"
-            onmouseenter="this.style.background='rgba(201,168,76,.55)'"
-            onmouseleave="this.style.background='rgba(0,0,0,.45)'">&#8250;</button>
+              opacity:0;transition:opacity var(--fast) var(--ease);user-select:none"
+            onmouseenter="this.style.background='var(--accent-tint)'"
+            onmouseleave="this.style.background='var(--stage-control)'">&#8250;</button>
         </div>
 
         <!-- ── BIBLE SLIDE CARD VIEW (slide mode) ─────────────────────── -->
         <div id="bibleSlideArea" style="display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden;position:relative">
-          <div id="bibleSlideInfo" style="padding:6px 12px;background:var(--deep);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <div id="bibleSlideInfo" style="padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px;flex-shrink:0">
             <div style="flex:1;min-width:0">
-              <div id="bibleSlideTitle" style="font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Cinzel',serif;letter-spacing:.05em"></div>
-              <div id="bibleSlideSubtitle" style="font-size:10px;color:var(--text-dim);margin-top:1px"></div>
+              <div id="bibleSlideTitle" style="font-size:var(--text-caption);font-weight:700;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font);"></div>
+              <div id="bibleSlideSubtitle" style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:1px"></div>
             </div>
           </div>
           <div id="bibleSlideGrid" style="flex:1;overflow-y:auto;min-height:0;padding:8px"></div>
@@ -561,7 +561,7 @@
             <input class="search-input" id="searchInput"
               placeholder="e.g. Ge 1 · Gen 1:1 · Genesis 1:1"
               autocomplete="off" spellcheck="false">
-            <button class="btn-sm" id="clearBibleSearchBtn" style="flex-shrink:0;padding:5px 10px;font-size:11px">Clear</button>
+            <button class="btn-sm" id="clearBibleSearchBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">Clear</button>
             <select class="trans-select" id="searchTranslation">
               <option value="KJV" selected>KJV</option>
               

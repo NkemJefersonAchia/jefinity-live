@@ -3276,17 +3276,17 @@ function renderDetectionReviewList() {
   items.forEach(det => {
     const card = document.createElement('button');
     card.type = 'button';
-    card.style.cssText = 'text-align:left;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;color:var(--text)';
-    if (det.id === State.reviewDetectionId) card.style.borderColor = 'var(--gold)';
-    const statusColor = det.status === 'approved' ? 'var(--live)' : det.status === 'rejected' ? '#ff6b6b' : 'var(--gold)';
+    card.style.cssText = 'text-align:left;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px;cursor:pointer;color:var(--label)';
+    if (det.id === State.reviewDetectionId) card.style.borderColor = 'var(--accent-text)';
+    const statusColor = det.status === 'approved' ? 'var(--success-text)' : det.status === 'rejected' ? 'var(--danger-text)' : 'var(--accent-text)';
     card.innerHTML = `
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
-        <span style="font-size:10px;color:${statusColor}">${escapeHtml(det.status || 'pending')}</span>
-        <span style="font-size:10px;color:var(--text-dim)">${escapeHtml(det.type || 'ai')}</span>
-        <span style="margin-left:auto;font-size:10px;color:var(--text-dim)">${Math.round(Number(det.confidence || 0) * 100)}%</span>
+        <span style="font-size:var(--text-caption);color:${statusColor}">${escapeHtml(det.status || 'pending')}</span>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${escapeHtml(det.type || 'ai')}</span>
+        <span style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)">${Math.round(Number(det.confidence || 0) * 100)}%</span>
       </div>
-      <div style="font-size:12px;color:var(--text);font-weight:700">${escapeHtml(det.ref || '')}</div>
-      <div style="font-size:10px;color:var(--text-dim);margin-top:4px">${escapeHtml(String(det.sourceText || '').slice(0,120))}</div>
+      <div style="font-size:var(--text-caption);color:var(--label);font-weight:700">${escapeHtml(det.ref || '')}</div>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px">${escapeHtml(String(det.sourceText || '').slice(0,120))}</div>
     `;
     card.addEventListener('click', () => selectDetectionReview(det.id));
     list.appendChild(card);
@@ -3450,7 +3450,7 @@ function buildVerseHTML(book, chapter, verse, ref) {
   const roc = _getRefOutlineCss(sfs);
   return `
     <div class="verse-ref-label" style="${roc}">${dRef} &nbsp;·&nbsp; ${State.currentTranslation}</div>
-    ${refOnly ? '' : `<div class="verse-body-text" style="text-transform:${transform};${extraLSStyle}"><span class="verse-sup" style="color:var(--gold);${roc}">${verse}</span>${text}</div>`}
+    ${refOnly ? '' : `<div class="verse-body-text" style="text-transform:${transform};${extraLSStyle}"><span class="verse-sup" style="color:var(--accent-text);${roc}">${verse}</span>${text}</div>`}
     <div class="verse-trans-label">${State.currentTranslation} &nbsp;·&nbsp; ${dRef}</div>
   `;
 }
@@ -3475,7 +3475,7 @@ function buildVerseRangeHTML(book, chapter, startVerse, endVerse, ref) {
   const sep = breakOnNew ? '<br>' : '  ';
   const roc = _getRefOutlineCss(sfs);
   const body = verses.map(v =>
-    `<span class="verse-sup" style="color:var(--gold);${roc}">${v.verse}</span>${v.text}`
+    `<span class="verse-sup" style="color:var(--accent-text);${roc}">${v.verse}</span>${v.text}`
   ).join(sep);
   const extraLSStyle = sfs.scriptureAdditionalLineSpacing ? 'line-height:1.8;' : '';
   return `
@@ -3820,7 +3820,7 @@ function _updateVersePartIndicator(part, total) {
   if (!badge) {
     badge = document.createElement('div');
     badge.id = 'versePartBadge';
-    badge.style.cssText = 'position:absolute;top:6px;right:8px;font-size:10px;font-weight:700;' +
+    badge.style.cssText = 'position:absolute;top:6px;right:8px;font-size:var(--text-caption);font-weight:700;' +
       'background:rgba(201,168,76,.85);color:#000;padding:2px 7px;border-radius:4px;z-index:10;pointer-events:none';
     const lc = document.getElementById('liveCanvas');
     if (lc) lc.appendChild(badge);
@@ -3853,8 +3853,8 @@ function _renderVersePaginationControls() {
     wrap.style.cssText = 'position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px;z-index:8;pointer-events:none';
     wrap.innerHTML = `
       <button type="button" data-dir="-1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:8px;padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">◀ Prev part</button>
-      <div data-role="label" style="pointer-events:none;min-width:90px;text-align:center;border:1px solid rgba(201,168,76,.25);background:rgba(0,0,0,.45);color:#f3e7c0;border-radius:999px;padding:5px 12px;font:700 11px/1 inherit;letter-spacing:.04em"></div>
-      <button type="button" data-dir="1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:8px;padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">Next part ▶</button>`;
+      <div data-role="label" style="pointer-events:none;min-width:90px;text-align:center;border:1px solid rgba(201,168,76,.25);background:rgba(0,0,0,.45);color:#f3e7c0;border-radius:999px;padding:5px 12px;font:700 11px/1 inherit;"></div>
+      <button type="button" data-dir="1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:var(--radius-control);padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">Next part ▶</button>`;
     display.appendChild(wrap);
     wrap.querySelectorAll('button[data-dir]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -3944,7 +3944,7 @@ function _getSectionLabelStyle(label) {
   const norm = label.replace(/\s*\d+$/, '').toUpperCase().trim();
   const match = labels.find(l => norm === l.name || norm.startsWith(l.name));
   if (!match) return '';
-  return `background:${match.bgColor};color:${match.textColor};padding:1px 6px;border-radius:3px;font-size:9px`;
+  return `background:${match.bgColor};color:${match.textColor};padding:1px 6px;border-radius:var(--radius-small);font-size:var(--text-caption)`;
 }
 
 function _getSongTransform(themeData = null, sec = null) {
@@ -4452,7 +4452,7 @@ function renderSongLiveDisplay(song, sec, lines, themeData, mode = 'present') {
   textTarget.innerHTML = `
     <div style="position:relative;z-index:1;width:100%;text-transform:none">
       ${showMeta ? `<div style="font-size:${displayMetaFs};color:${themeData.accentColor||'#c9a84c'};
-        letter-spacing:.18em;text-transform:uppercase;margin-bottom:clamp(4px,1vh,10px);
+        margin-bottom:clamp(4px,1vh,10px);
         font-family:'${ff}',serif;opacity:.75">${_escapeHtmlBasic(song.title)}${sec.label ? ' · ' + _escapeHtmlBasic(sec.label) : ''}</div>` : ''}
       ${sec?.richHtml ? `<div class="song-lyric-block" style="${lyricStyle}">${_sanitizeSongHtml(sec.richHtml)}</div>` : lines.map(l=>`<div class="song-lyric-block" style="${lyricStyle}">${_escapeHtmlBasic(l)}</div>`).join('')}
     </div>`;
