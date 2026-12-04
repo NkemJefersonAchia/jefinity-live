@@ -5354,8 +5354,8 @@ function renderQueue() {
         <span class="q-type-badge ${typeClass}">${typeLabel}</span>
       </div>
       <div class="queue-actions">
-        <button class="icon-btn play" style="width:20px;height:20px;font-size:9px" title="Present">▶</button>
-        <button class="icon-btn remove" style="width:20px;height:20px;font-size:9px" title="Remove"></button>
+        <button class="icon-btn play" style="width:20px;height:20px;font-size:var(--text-caption)" title="Present">▶</button>
+        <button class="icon-btn remove" style="width:20px;height:20px;font-size:var(--text-caption)" title="Remove"></button>
       </div>`;
 
     div.querySelector('.icon-btn.play').addEventListener('click', (e) => {
@@ -5862,21 +5862,21 @@ function _confirmModal(message, onConfirm, onCancel) {
   document.getElementById('_acConfirmModal')?.remove();
   const overlay = document.createElement('div');
   overlay.id = '_acConfirmModal';
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:flex;align-items:center;justify-content:center';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:1000;display:flex;align-items:center;justify-content:center';
   const box = document.createElement('div');
-  box.style.cssText = 'background:var(--panel);border:1px solid var(--border-lit);border-radius:8px;padding:24px 22px;width:360px;box-shadow:0 8px 32px rgba(0,0,0,.7)';
+  box.style.cssText = 'background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:24px 22px;width:360px;box-shadow:var(--shadow-popover)';
   const msg = document.createElement('div');
-  msg.style.cssText = 'font-size:13px;color:var(--text);line-height:1.55;margin-bottom:20px';
+  msg.style.cssText = 'font-size:var(--text-footnote);color:var(--label);line-height:1.55;margin-bottom:20px';
   msg.textContent = message;
   const btns = document.createElement('div');
   btns.style.cssText = 'display:flex;gap:8px;justify-content:flex-end';
   const cancelBtn = document.createElement('button');
   cancelBtn.textContent = 'Cancel';
-  cancelBtn.style.cssText = 'padding:7px 18px;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit';
+  cancelBtn.style.cssText = 'padding:7px 18px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
   cancelBtn.onclick = () => { overlay.remove(); if (onCancel) onCancel(); };
   const okBtn = document.createElement('button');
   okBtn.textContent = 'Continue';
-  okBtn.style.cssText = 'padding:7px 18px;background:var(--live);border:none;border-radius:5px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit';
+  okBtn.style.cssText = 'padding:7px 18px;background:var(--danger-fill);border:none;border-radius:var(--radius-small);color:var(--on-accent);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit';
   okBtn.onclick = () => { overlay.remove(); onConfirm(); };
   btns.appendChild(cancelBtn);
   btns.appendChild(okBtn);
@@ -5911,19 +5911,19 @@ async function openLoadScheduleModal() {
 
   const modal = document.createElement('div');
   modal.id = 'scheduleModal';
-  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:flex;align-items:center;justify-content:center';
+  modal.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:900;display:flex;align-items:center;justify-content:center';
 
   const noSaved = !schedules.length;
   const inner = document.createElement('div');
-  inner.style.cssText = 'background:var(--panel);border:1px solid var(--border-lit);border-radius:8px;width:420px;max-height:520px;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,.6)';
+  inner.style.cssText = 'background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);width:420px;max-height:520px;display:flex;flex-direction:column;box-shadow:var(--shadow-popover)';
 
   // Header
   const header = document.createElement('div');
-  header.style.cssText = 'padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0';
-  header.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--text)"> Open Schedule</div>';
+  header.style.cssText = 'padding:14px 16px;border-bottom:1px solid var(--separator);display:flex;align-items:center;justify-content:space-between;flex-shrink:0';
+  header.innerHTML = '<div style="font-size:var(--text-footnote);font-weight:600;color:var(--label)"> Open Schedule</div>';
   const closeX = document.createElement('button');
   closeX.innerHTML = acIcon('x', 13);
-  closeX.style.cssText = 'background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer;padding:2px 6px';
+  closeX.style.cssText = 'background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-subhead);cursor:pointer;padding:2px 6px';
   closeX.onclick = () => modal.remove();
   header.appendChild(closeX);
   inner.appendChild(header);
@@ -5934,30 +5934,30 @@ async function openLoadScheduleModal() {
   body.style.cssText = 'flex:1;overflow-y:auto;padding:8px';
 
   if (noSaved) {
-    body.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-dim);font-size:12px">No saved schedules yet.<br>Build a schedule and press <strong>Ctrl+S</strong> to save.</div>';
+    body.innerHTML = '<div style="padding:32px;text-align:center;color:var(--label-secondary-small);font-size:var(--text-caption)">No saved schedules yet.<br>Build a schedule and press <strong>Ctrl+S</strong> to save.</div>';
   } else {
     schedules.forEach((s, idx) => {
       const row = document.createElement('div');
       row.className = '_sched-row';
       row.dataset.idx = idx;
-      row.style.cssText = 'padding:10px 12px;border-radius:6px;margin-bottom:4px;cursor:pointer;border:1px solid var(--border);transition:background .12s;display:flex;align-items:center;gap:10px';
+      row.style.cssText = 'padding:10px 12px;border-radius:var(--radius-control);margin-bottom:4px;cursor:pointer;border:1px solid var(--separator);transition:background var(--fast) var(--ease);display:flex;align-items:center;gap:10px';
 
       const info = document.createElement('div');
       info.style.cssText = 'flex:1;min-width:0';
       const itemCount = (s.items || []).filter(i => i.type !== 'section').length;
       const dateStr   = s.savedAt ? new Date(s.savedAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) : '';
-      info.innerHTML  = `<div style="font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(s.name)}</div>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:2px">${itemCount} items${dateStr ? ' · ' + dateStr : ''}</div>`;
+      info.innerHTML  = `<div style="font-size:var(--text-caption);font-weight:600;color:var(--label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(s.name)}</div>
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px">${itemCount} items${dateStr ? ' · ' + dateStr : ''}</div>`;
 
       const del = document.createElement('button');
       del.innerHTML = acIcon('trash', 13);
       del.title = 'Delete this schedule';
-      del.style.cssText = 'background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:4px;flex-shrink:0';
-      del.onmouseenter = () => { del.style.color = 'var(--live)'; };
-      del.onmouseleave = () => { del.style.color = 'var(--text-dim)'; };
+      del.style.cssText = 'background:none;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-footnote);padding:4px 6px;border-radius:var(--radius-small);flex-shrink:0';
+      del.onmouseenter = () => { del.style.color = 'var(--danger-text)'; };
+      del.onmouseleave = () => { del.style.color = 'var(--label-secondary-small)'; };
       del.onclick = (e) => { e.stopPropagation(); deleteScheduleFile(s.file); };
 
-      row.onmouseenter = () => { row.style.background = 'var(--card)'; };
+      row.onmouseenter = () => { row.style.background = 'var(--surface-inset)'; };
       row.onmouseleave = () => { row.style.background = ''; };
       row.onclick = () => { _scheduleModalSelectIdx(schedules, idx); };
 
@@ -5970,14 +5970,14 @@ async function openLoadScheduleModal() {
 
   // Footer
   const foot = document.createElement('div');
-  foot.style.cssText = 'padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0';
+  foot.style.cssText = 'padding:10px 14px;border-top:1px solid var(--separator);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0';
   const browseBtn = document.createElement('button');
   browseBtn.innerHTML = acIcon('folder', 13) + ' Browse Files…';
-  browseBtn.style.cssText = 'padding:6px 14px;background:rgba(201,168,76,.15);border:1px solid var(--gold-dim);border-radius:5px;color:var(--gold);font-size:11px;cursor:pointer;font-family:inherit';
+  browseBtn.style.cssText = 'padding:6px 14px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-small);color:var(--accent-text);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
   browseBtn.onclick = () => { openSchedule(); modal.remove(); };
   const cancelBtn = document.createElement('button');
   cancelBtn.textContent = 'Close';
-  cancelBtn.style.cssText = 'padding:6px 14px;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-size:11px;cursor:pointer;font-family:inherit';
+  cancelBtn.style.cssText = 'padding:6px 14px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
   cancelBtn.onclick = () => modal.remove();
   foot.appendChild(browseBtn);
   foot.appendChild(cancelBtn);
