@@ -487,26 +487,26 @@
         <!-- ── MEDIA PREVIEW (shown when media item selected) ────────── -->
         <div id="mediaPreviewArea" style="display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden">
           <!-- Media info bar -->
-          <div id="mediaPreviewBar" style="padding:7px 12px;background:var(--deep);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <div id="mediaPreviewBar" style="padding:7px 12px;background:var(--bar);border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px;flex-shrink:0">
             <div style="flex:1;min-width:0">
-              <div id="mediaPreviewTitle" style="font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
-              <div id="mediaPreviewMeta" style="font-size:10px;color:var(--text-dim)"></div>
+              <div id="mediaPreviewTitle" style="font-size:var(--text-caption);font-weight:700;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+              <div id="mediaPreviewMeta" style="font-size:var(--text-caption);color:var(--label-secondary-small)"></div>
             </div>
-            <button class="btn-sm" style="font-size:10px;padding:3px 8px"
+            <button class="btn-sm" style="font-size:var(--text-caption);padding:3px 8px"
               onclick="addMediaToQueueCurrent()">+<i data-icon="clipboard" data-size="14"></i> Schedule</button>
-            <button class="btn-sm gold" id="mediaGoLiveBtn" style="font-size:10px;padding:3px 8px"
+            <button class="btn-sm gold" id="mediaGoLiveBtn" style="font-size:var(--text-caption);padding:3px 8px"
               onclick="presentCurrentMedia()">▶ Go Live</button>
           </div>
           <!-- Media preview canvas — fills remaining space -->
-          <div id="mediaPreviewCanvas" style="flex:1;position:relative;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center">
+          <div id="mediaPreviewCanvas" style="flex:1;position:relative;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center">
             <!-- video/image injected here by previewMedia() -->
           </div>
           <!-- Video controls bar -->
-          <div id="mediaPreviewControls" style="display:none;padding:6px 10px;background:var(--deep);border-top:1px solid var(--border);align-items:center;gap:8px;flex-shrink:0">
-            <label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-dim);cursor:pointer">
+          <div id="mediaPreviewControls" style="display:none;padding:6px 10px;background:var(--bar);border-top:1px solid var(--separator);align-items:center;gap:8px;flex-shrink:0">
+            <label style="display:flex;align-items:center;gap:4px;font-size:var(--text-caption);color:var(--label-secondary-small);cursor:pointer">
               <input type="checkbox" id="mediaLoopChk" checked onchange="updateMediaOption('loop',this.checked)"> Loop
             </label>
-            <label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-dim);cursor:pointer">
+            <label style="display:flex;align-items:center;gap:4px;font-size:var(--text-caption);color:var(--label-secondary-small);cursor:pointer">
               <input type="checkbox" id="mediaMuteChk" checked onchange="updateMediaOption('mute',this.checked)"> Mute
             </label>
           </div>
@@ -605,13 +605,13 @@
           </div>
 
           <!-- Media import progress bar — shown only while files are being processed -->
-          <div id="mediaImportProgress" style="display:none;padding:6px 10px;background:var(--deep);border-bottom:1px solid var(--border);flex-shrink:0">
+          <div id="mediaImportProgress" style="display:none;padding:6px 10px;background:var(--bar);border-bottom:1px solid var(--separator);flex-shrink:0">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
-              <span id="mediaImportLabel" style="font-size:11px;font-weight:500;color:var(--text-dim)">Importing media…</span>
-              <span id="mediaImportCount" style="font-size:10px;color:var(--text-dim);opacity:.7"></span>
+              <span id="mediaImportLabel" style="font-size:var(--text-caption);font-weight:500;color:var(--label-secondary-small)">Importing media…</span>
+              <span id="mediaImportCount" style="font-size:var(--text-caption);color:var(--label-secondary-small);opacity:.7"></span>
             </div>
-            <div style="width:100%;height:5px;background:var(--border);border-radius:3px;overflow:hidden">
-              <div id="mediaImportBar" style="width:0%;height:100%;background:var(--gold);border-radius:3px;transition:width 0.25s ease"></div>
+            <div style="width:100%;height:5px;background:var(--separator);border-radius:var(--radius-small);overflow:hidden">
+              <div id="mediaImportBar" style="width:0%;height:100%;background:var(--accent-fill);border-radius:var(--radius-small);transition:width var(--fast) var(--ease)"></div>
             </div>
           </div>
 
@@ -690,8 +690,8 @@
              oncontextmenu="showThemeContextMenu(event)">
 
           <!-- Left: category sidebar (EasyWorship style) -->
-          <div id="themeCatSide" style="width:140px;flex-shrink:0;background:var(--deep);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden">
-            <div style="padding:5px 10px;font-size:9px;font-weight:700;color:var(--text-dim);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);flex-shrink:0">Themes</div>
+          <div id="themeCatSide" style="width:140px;flex-shrink:0;background:var(--bar);border-right:1px solid var(--separator);display:flex;flex-direction:column;overflow:hidden">
+            <div style="padding:5px 10px;font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);border-bottom:1px solid var(--separator);flex-shrink:0">Themes</div>
             <div id="themeCatList" style="overflow-y:auto;flex:1;padding:4px 0">
               <div class="theme-cat-item active" id="tcat-song"         onclick="setThemeCategory('song')"><i data-icon="music" data-size="14"></i> Song</div>
               <div class="theme-cat-item"        id="tcat-scripture"   onclick="setThemeCategory('scripture')"><i data-icon="book-open" data-size="13"></i> Scripture</div>
@@ -704,8 +704,8 @@
             <!-- Search bar -->
             <div class="search-bar" style="flex-shrink:0;gap:6px">
               <input class="search-input" id="themeSearchInput" placeholder="Search themes…" oninput="filterThemeGrid(this.value)">
-              <button class="btn-sm" onclick="openThemeEditorFor(null)" style="flex-shrink:0;padding:4px 10px;font-size:11px">+ New</button>
-              <button class="btn-sm" onclick="openThemeEditorFor(State.currentThemeCtxId)" style="flex-shrink:0;padding:4px 10px;font-size:11px" title="Open Theme Designer"><i data-icon="palette" data-size="13"></i></button>
+              <button class="btn-sm" onclick="openThemeEditorFor(null)" style="flex-shrink:0;padding:4px 10px;font-size:var(--text-caption)">+ New</button>
+              <button class="btn-sm" onclick="openThemeEditorFor(State.currentThemeCtxId)" style="flex-shrink:0;padding:4px 10px;font-size:var(--text-caption)" title="Open Theme Designer"><i data-icon="palette" data-size="13"></i></button>
             </div>
             <!-- Thumbnail grid -->
             <div id="themeGrid" style="flex:1;overflow-y:auto;padding:8px;
@@ -714,7 +714,7 @@
               <div class="empty-state" id="themeGridEmpty">
                 <span class="empty-icon"><i data-icon="palette" data-size="22"></i></span>
                 No themes yet.<br>
-                <span style="font-size:10px;color:var(--text-dim)">Right-click to create one.</span>
+                <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">Right-click to create one.</span>
               </div>
             </div>
           </div>
@@ -1292,14 +1292,14 @@
 
 <div class="modal-overlay" id="mediaPropsOverlay">
   <div class="modal" style="width:760px;max-width:92vw">
-    <div class="modal-header" style="padding:0;border-bottom:1px solid var(--border)">
-      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 18px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.05))">
+    <div class="modal-header" style="padding:0;border-bottom:1px solid var(--separator)">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 18px;background:var(--fill)">
         <div>
           <div class="modal-title" style="display:flex;align-items:center;gap:10px">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25)"><i data-icon="sliders" data-size="14"></i></span>
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-control);background:var(--accent-tint);border:1px solid var(--accent-border)"><i data-icon="sliders" data-size="14"></i></span>
             <span id="mediaPropsTitle">Media Properties</span>
           </div>
-          <div style="font-size:11px;color:var(--text-dim);margin-top:4px" id="mediaPropsSubtitle">Configure playback, layout, and audio output</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px" id="mediaPropsSubtitle">Configure playback, layout, and audio output</div>
         </div>
         <button class="icon-btn remove" onclick="closeMediaPropertiesDialog()"><i data-icon="x" data-size="13"></i></button>
       </div>
@@ -1462,12 +1462,12 @@
 
 
       <!-- Media integrity panel -->
-      <div id="mediaIntegrityOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;align-items:center;justify-content:center;padding:24px">
-        <div style="width:min(920px,96vw);max-height:84vh;background:var(--card);border:1px solid var(--border-lit);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)">
+      <div id="mediaIntegrityOverlay" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1000;align-items:center;justify-content:center;padding:24px">
+        <div style="width:min(920px,96vw);max-height:84vh;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);display:flex;flex-direction:column;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--separator)">
             <div>
               <div style="font-weight:700">Media Integrity Panel</div>
-              <div id="mediaIntegritySummary" style="font-size:11px;color:var(--text-dim);margin-top:2px">Checking media library…</div>
+              <div id="mediaIntegritySummary" style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px">Checking media library…</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
               <button class="btn-sm" onclick="repairMediaIntegrity()">Repair / Relink</button>
@@ -1475,7 +1475,7 @@
               <button class="btn-sm" onclick="closeMediaIntegrityPanel()">Close</button>
             </div>
           </div>
-          <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;color:var(--text-dim)">Shows missing files, broken links, and storage location for media in the library.</div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--separator);font-size:var(--text-caption);color:var(--label-secondary-small)">Shows missing files, broken links, and storage location for media in the library.</div>
           <div id="mediaIntegrityBody" style="overflow:auto;flex:1;padding:10px 14px"></div>
         </div>
       </div>

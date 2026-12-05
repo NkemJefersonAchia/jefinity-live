@@ -7384,7 +7384,7 @@ function renderMediaList(filter = '') {
     const useStaticVideoThumb = isVideo && mediaCategory === 'all';
     const thumbHtml = isVideo
       ? (useStaticVideoThumb
-          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#101522,#05070d);color:#d6c08a;font-size:18px"></div>
+          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--accent-text);font-size:var(--text-body)"></div>
              <div class="media-row-thumb-play"></div>
              ${item.duration ? `<span class="media-dur">${item.duration}</span>` : ''}`
           : `<video src="${toMediaUrl(item.path)}" preload="metadata" muted style="pointer-events:none"
@@ -7405,7 +7405,7 @@ function renderMediaList(filter = '') {
         <button class="media-row-btn live" data-action="live" title="Send to projection">▶</button>
         <button class="media-row-btn" data-action="sched" title="Add to schedule">+</button>
         <button class="media-row-btn" data-action="open" title="Open file location"></button>
-        <button class="media-row-btn" data-action="del" title="Delete from library" style="color:var(--live);border-color:rgba(224,82,82,.3)"></button>
+        <button class="media-row-btn" data-action="del" title="Delete from library" style="color:var(--danger-text);border-color:var(--danger-border)"></button>
       </div>`;
 
     row.draggable = true;
@@ -11807,22 +11807,22 @@ async function refreshMediaIntegrityPanel() {
     return;
   }
   body.innerHTML = `
-    <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <table style="width:100%;border-collapse:collapse;font-size:var(--text-caption)">
       <thead>
         <tr>
-          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Title</th>
-          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Type</th>
-          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Status</th>
-          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Storage Location</th>
+          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--separator)">Title</th>
+          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--separator)">Type</th>
+          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--separator)">Status</th>
+          <th style="text-align:left;padding:8px;border-bottom:1px solid var(--separator)">Storage Location</th>
         </tr>
       </thead>
       <tbody>
         ${items.map(item => `
           <tr>
-            <td style="padding:8px;border-bottom:1px solid var(--border)">${escapeHtml(item.title || '')}</td>
-            <td style="padding:8px;border-bottom:1px solid var(--border)">${escapeHtml(item.type || '')}</td>
-            <td style="padding:8px;border-bottom:1px solid var(--border);color:${item.broken ? '#ff9d9d' : 'var(--text)'}">${item.broken ? 'Broken / Missing' : 'OK'}</td>
-            <td style="padding:8px;border-bottom:1px solid var(--border);font-family:monospace;font-size:11px;word-break:break-all">${escapeHtml(item.storageLocation || '')}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--separator)">${escapeHtml(item.title || '')}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--separator)">${escapeHtml(item.type || '')}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--separator);color:${item.broken ? 'var(--danger-text)' : 'var(--label)'}">${item.broken ? 'Broken / Missing' : 'OK'}</td>
+            <td style="padding:8px;border-bottom:1px solid var(--separator);font-family:var(--font-mono);font-size:var(--text-caption);word-break:break-all">${escapeHtml(item.storageLocation || '')}</td>
           </tr>
         `).join('')}
       </tbody>
