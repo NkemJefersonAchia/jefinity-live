@@ -13194,20 +13194,20 @@ async function _refreshPresetList() {
   let presets = [];
   try { presets = await window.electronAPI.getPresets(); } catch(_) {}
   if (!Array.isArray(presets) || presets.length === 0) {
-    list.innerHTML = '<div style="font-size:10px;color:var(--text-dim);padding:4px 0">No presets saved</div>';
+    list.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 0">No presets saved</div>';
     return;
   }
   list.innerHTML = '';
   presets.forEach(p => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:4px;cursor:pointer;font-size:11px;color:var(--text)';
-    row.onmouseenter = () => row.style.background = 'var(--hover)';
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:var(--radius-small);cursor:pointer;font-size:var(--text-caption);color:var(--label)';
+    row.onmouseenter = () => row.style.background = 'var(--fill)';
     row.onmouseleave = () => row.style.background = '';
     const name = document.createElement('span');
     name.style.cssText = 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     name.textContent = p.name || 'Untitled';
     const info = document.createElement('span');
-    info.style.cssText = 'font-size:9px;color:var(--text-dim);white-space:nowrap';
+    info.style.cssText = 'font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap';
     const parts = [];
     if (p.settings) parts.push('Set');
     if (p.theme) parts.push('Thm');
@@ -13217,7 +13217,7 @@ async function _refreshPresetList() {
     info.textContent = parts.join('+') || 'empty';
     const loadBtn = document.createElement('button');
     loadBtn.className = 'btn-sm';
-    loadBtn.style.cssText = 'font-size:9px;padding:2px 6px';
+    loadBtn.style.cssText = 'font-size:var(--text-caption);padding:2px 6px';
     loadBtn.textContent = 'Load';
     loadBtn.onclick = (e) => { e.stopPropagation(); loadPreset(p); };
     row.appendChild(name);
@@ -13491,20 +13491,20 @@ async function _refreshManagePresetsList() {
   let presets = [];
   try { presets = await window.electronAPI.getPresets(); } catch(_) {}
   if (!Array.isArray(presets) || presets.length === 0) {
-    list.innerHTML = '<div style="font-size:12px;color:var(--text-dim);padding:12px 0;text-align:center">No presets saved</div>';
+    list.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:12px 0;text-align:center">No presets saved</div>';
     return;
   }
   list.innerHTML = '';
   presets.forEach(p => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:var(--deep);border:1px solid var(--border)';
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-control);background:var(--bar);border:1px solid var(--separator)';
     const info = document.createElement('div');
     info.style.cssText = 'flex:1;min-width:0';
     const nameEl = document.createElement('div');
-    nameEl.style.cssText = 'font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    nameEl.style.cssText = 'font-size:var(--text-caption);font-weight:600;color:var(--label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
     nameEl.textContent = p.name || 'Untitled';
     const meta = document.createElement('div');
-    meta.style.cssText = 'font-size:10px;color:var(--text-dim);margin-top:2px';
+    meta.style.cssText = 'font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px';
     const parts = [];
     if (p.settings) parts.push('Settings');
     if (p.theme) parts.push('Theme');
@@ -13517,12 +13517,12 @@ async function _refreshManagePresetsList() {
     info.appendChild(meta);
     const loadBtn = document.createElement('button');
     loadBtn.className = 'btn-sm';
-    loadBtn.style.cssText = 'font-size:10px;padding:4px 10px';
+    loadBtn.style.cssText = 'font-size:var(--text-caption);padding:4px 10px';
     loadBtn.textContent = 'Load';
     loadBtn.onclick = () => { loadPreset(p); closeManagePresets(); };
     const delBtn = document.createElement('button');
     delBtn.className = 'btn-sm';
-    delBtn.style.cssText = 'font-size:10px;padding:4px 8px;color:#ff6b6b';
+    delBtn.style.cssText = 'font-size:var(--text-caption);padding:4px 8px;color:var(--danger-text)';
     delBtn.textContent = 'Delete';
     delBtn.onclick = async () => {
       if (delBtn.dataset.confirmPending) {
@@ -13535,12 +13535,12 @@ async function _refreshManagePresetsList() {
       } else {
         delBtn.dataset.confirmPending = '1';
         delBtn.textContent = 'Confirm?';
-        delBtn.style.color = '#fff';
-        delBtn.style.background = '#c0392b';
+        delBtn.style.color = 'var(--label)';
+        delBtn.style.background = 'var(--danger-fill)';
         setTimeout(() => {
           delete delBtn.dataset.confirmPending;
           delBtn.textContent = 'Delete';
-          delBtn.style.color = '#ff6b6b';
+          delBtn.style.color = 'var(--danger-text)';
           delBtn.style.background = '';
         }, 3000);
       }
