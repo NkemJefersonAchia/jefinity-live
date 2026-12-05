@@ -8552,29 +8552,29 @@ function renderPresLibStrip(filter = '') {
     row.dataset.presid = String(pres.id);
     row.style.cssText = `
       display:flex;align-items:center;gap:8px;padding:7px 8px;
-      border-bottom:1px solid var(--border);cursor:pointer;
-      border-left:3px solid ${isActive ? 'var(--gold)' : 'transparent'};
-      background:${isActive ? 'rgba(201,168,76,.06)' : 'transparent'};
-      transition:background .1s;`;
+      border-bottom:1px solid var(--separator);cursor:pointer;
+      border-left:3px solid ${isActive ? 'var(--accent-text)' : 'transparent'};
+      background:${isActive ? 'var(--accent-tint)' : 'transparent'};
+      transition:background var(--fast) var(--ease);`;
 
     row.innerHTML = `
-      <div style="width:56px;height:32px;flex-shrink:0;border-radius:3px;overflow:hidden;
-        border:1px solid ${isActive ? 'var(--gold)' : 'var(--border)'};
+      <div style="width:56px;height:32px;flex-shrink:0;border-radius:var(--radius-small);overflow:hidden;
+        border:1px solid ${isActive ? 'var(--accent-text)' : 'var(--separator)'};
         background:${imgUrl ? `url('${imgUrl}') center/cover no-repeat` : bgColor}"></div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:11px;font-weight:600;
-          color:${isActive ? 'var(--gold)' : 'var(--text)'};
+        <div style="font-size:var(--text-caption);font-weight:600;
+          color:${isActive ? 'var(--accent-text)' : 'var(--label)'};
           white-space:nowrap;overflow:hidden;text-overflow:ellipsis"
           title="${escapeHtml(pres.name)}">${escapeHtml(pres.name)}</div>
-        <div style="font-size:9px;color:var(--text-dim);margin-top:1px">
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:1px">
           ${pres.slideCount || 0} slides · ${pres.type === 'imported' ? 'Imported' : 'Custom'}
         </div>
       </div>
       <div style="display:flex;gap:3px;flex-shrink:0">
         <button class="btn-sm" data-pres-action="edit"
-          style="font-size:9px;padding:2px 5px" title="Edit"></button>
+          style="font-size:var(--text-caption);padding:2px 5px" title="Edit"></button>
         <button class="btn-sm" data-pres-action="delete"
-          style="font-size:9px;padding:2px 5px;color:var(--live);border-color:rgba(224,82,82,.3)" title="Delete"></button>
+          style="font-size:var(--text-caption);padding:2px 5px;color:var(--danger-text);border-color:var(--danger-border)" title="Delete"></button>
       </div>`;
 
     row.querySelector('[data-pres-action=edit]')?.addEventListener('click',e=>{e.stopPropagation();_editPres(pres.id);});
@@ -8587,7 +8587,7 @@ function renderPresLibStrip(filter = '') {
       showPresContextMenu(e);
     });
     row.addEventListener('mouseover', () => {
-      if (!isActive) row.style.background = 'var(--card)';
+      if (!isActive) row.style.background = 'var(--surface-inset)';
     });
     row.addEventListener('mouseout', () => {
       if (!isActive) row.style.background = 'transparent';
@@ -8834,7 +8834,7 @@ function _updatePresPreviewArea(pres, activeIdx) {
     const box = document.createElement('div');
     box.style.cssText =
       'position:relative;border-radius:5px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:'+bg+';'+
-      'border:2px solid '+(isActive?'var(--gold)':'var(--border)')+';'+
+      'border:2px solid '+(isActive?'var(--accent-text)':'var(--separator)')+';'+
       'box-shadow:'+(isActive?'0 0 0 2px rgba(201,168,76,.25)':'none')+';'+
       'transition:border-color .12s,transform .1s;';
 
@@ -8912,19 +8912,19 @@ function _updatePresPreviewArea(pres, activeIdx) {
     }
 
     const num = document.createElement('div');
-    num.style.cssText = 'position:absolute;bottom:3px;left:4px;font-size:8px;font-weight:700;background:rgba(0,0,0,.75);color:#fff;padding:1px 4px;border-radius:3px;';
+    num.style.cssText = 'position:absolute;bottom:3px;left:4px;font-size:8px;font-weight:700;background:rgba(0,0,0,.75);color:#fff;padding:1px 4px;border-radius:var(--radius-small);';
     num.textContent = i + 1;
     box.appendChild(num);
 
     if (isActive) {
       const badge = document.createElement('div');
-      badge.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;font-weight:700;background:var(--gold);color:#000;padding:1px 5px;border-radius:3px;';
+      badge.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;font-weight:700;background:var(--accent-fill);color:#000;padding:1px 5px;border-radius:var(--radius-small);';
       badge.textContent = 'LIVE';
       box.appendChild(badge);
     }
 
     box.addEventListener('mouseenter', () => { box.style.transform='scale(1.04)'; if(!isActive)box.style.borderColor='rgba(201,168,76,.5)'; });
-    box.addEventListener('mouseleave', () => { box.style.transform=''; box.style.borderColor=isActive?'var(--gold)':'var(--border)'; });
+    box.addEventListener('mouseleave', () => { box.style.transform=''; box.style.borderColor=isActive?'var(--accent-text)':'var(--separator)'; });
     box.addEventListener('click', () => { State.currentPresSlideIdx=i; presentPresSlide(i); });
     box.addEventListener('dblclick', () => presentPresSlide(i));
     strip.appendChild(box);
@@ -9086,16 +9086,16 @@ async function importPresentation(pptxOnly = false) {
   if (overlay) {
     overlay.style.display = 'flex';
     overlay.innerHTML = `
-      <div style="text-align:center;padding:30px 40px;background:var(--panel);border-radius:10px;
-        border:1px solid var(--border-lit);min-width:280px">
-        <div style="font-size:28px;margin-bottom:12px"></div>
-        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">
+      <div style="text-align:center;padding:30px 40px;background:var(--surface);border-radius:var(--radius-control);
+        border:1px solid var(--separator);min-width:280px">
+        <div style="font-size:var(--text-title);margin-bottom:12px"></div>
+        <div style="font-size:var(--text-footnote);font-weight:600;color:var(--label);margin-bottom:4px">
           Importing ${escapeHtml(filePath.split(/[/\\]/).pop())}</div>
-        <div style="font-size:11px;color:var(--text-dim);margin-bottom:16px">
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:16px">
           ${ext === 'pdf' ? 'Rendering PDF pages…' : 'Checking installed presentation converters…'}</div>
-        <div style="background:var(--border);border-radius:2px;overflow:hidden;height:4px">
+        <div style="background:var(--separator);border-radius:2px;overflow:hidden;height:4px">
           <div class="pres-progress-bar"></div></div>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:10px">
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:10px">
           Large files take longer; keep Jefinity open until import finishes</div>
       </div>`;
   }
@@ -9122,8 +9122,8 @@ async function importPresentation(pptxOnly = false) {
 function _showPresentationImportError(message,title='Presentation import failed') {
   document.getElementById('presImportErrorDialog')?.remove();
   const overlay=document.createElement('div');overlay.id='presImportErrorDialog';
-  overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px';
-  const box=document.createElement('div');box.style.cssText='background:var(--panel);border:1px solid var(--border-lit);border-radius:10px;padding:24px;max-width:640px;max-height:80vh;overflow:auto';
+  overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px';
+  const box=document.createElement('div');box.style.cssText='background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:24px;max-width:640px;max-height:80vh;overflow:auto';
   box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',title);
   const h=document.createElement('h3');h.textContent=title;box.appendChild(h);
   const text=document.createElement('p');text.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5';text.textContent=String(message||'Unknown conversion error.');box.appendChild(text);
@@ -9227,7 +9227,7 @@ function renderContextResults(results, query) {
   body.innerHTML = '';
 
   const header = document.createElement('div');
-  header.style.cssText = 'padding:8px 14px;font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)';
+  header.style.cssText = 'padding:8px 14px;font-size:var(--text-caption);color:var(--accent-text);border-bottom:1px solid var(--separator)';
   header.textContent = `AI Results for: "${query}"`;
   body.appendChild(header);
 
@@ -9242,7 +9242,7 @@ function renderContextResults(results, query) {
     div.innerHTML = `
       <div class="vr-num">${r.verse}</div>
       <div style="flex:1">
-        <div style="font-family:'Cinzel',serif;font-size:10.5px;color:var(--gold);margin-bottom:3px">${r.ref}</div>
+        <div style="font-family:var(--font);font-size:var(--text-caption);color:var(--accent-text);margin-bottom:3px">${r.ref}</div>
         <div class="vr-text">${r.text || ''}</div>
       </div>
       <div class="vr-actions">
@@ -9314,14 +9314,14 @@ function renderSearchResults() {
   const allPlaceholders = verses.every(v => v.text && v.text.startsWith('[') && v.text.includes('upload kjv.json'));
   if (allPlaceholders) {
     const banner = document.createElement('div');
-    banner.style.cssText = 'padding:10px 14px;background:rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.2);display:flex;align-items:center;gap:10px;flex-shrink:0;';
+    banner.style.cssText = 'padding:10px 14px;background:var(--accent-tint);border-bottom:1px solid var(--accent-border);display:flex;align-items:center;gap:10px;flex-shrink:0;';
     banner.innerHTML = `
-      <span style="font-size:16px"></span>
-      <div style="flex:1;font-size:11px;color:var(--gold);line-height:1.5">
+      <span style="font-size:var(--text-subhead)"></span>
+      <div style="flex:1;font-size:var(--text-caption);color:var(--accent-text);line-height:1.5">
         <strong>Full Bible text not loaded.</strong><br>
-        <span style="color:var(--text-sub)">Go to <strong>Settings → Bible Versions</strong> and upload kjv.json to unlock all 31,102 verses.</span>
+        <span style="color:var(--label-secondary-small)">Go to <strong>Settings → Bible Versions</strong> and upload kjv.json to unlock all 31,102 verses.</span>
       </div>
-      <button onclick="window.electronAPI?.openSettings()" style="padding:5px 10px;background:rgba(201,168,76,.15);border:1px solid var(--gold-dim);border-radius:5px;color:var(--gold);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px">Open Settings</button>
+      <button onclick="window.electronAPI?.openSettings()" style="padding:5px 10px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-small);color:var(--accent-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;">Open Settings</button>
     `;
     body.appendChild(banner);
   }
@@ -9340,7 +9340,7 @@ function renderSearchResults() {
     if (!isPlaceholder) div.title = 'Click to preview · Double-click to send Live';
     div.innerHTML = `
       <div class="vr-num">${verse}</div>
-      <div class="vr-text">${isPlaceholder ? `<span style="color:var(--text-dim);font-style:italic;font-size:11px">${verse} — Full text not loaded. Go to Settings › Bible Versions to upload kjv.json</span>` : text}</div>
+      <div class="vr-text">${isPlaceholder ? `<span style="color:var(--label-secondary-small);font-style:italic;font-size:var(--text-caption)">${verse} — Full text not loaded. Go to Settings › Bible Versions to upload kjv.json</span>` : text}</div>
       ${!isPlaceholder ? `<div class="vr-actions">
         <button class="icon-btn play" title="Preview (click)">▶</button>
         <button class="icon-btn queue" title="Add to queue">+</button>
