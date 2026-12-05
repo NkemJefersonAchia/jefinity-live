@@ -746,12 +746,12 @@
           <div class="panel-title"><i data-icon="tv" data-size="14"></i> Live Display</div>
           <div class="panel-actions">
             <!-- Timer controls -->
-            <button class="icon-btn" id="timerBtn" title="Countdown timer" onclick="toggleTimerPopup()" style="font-size:11px;opacity:0.7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3l2 2"/><path d="M19 3l-2 2"/><line x1="12" y1="1" x2="12" y2="3"/></svg></button>
+            <button class="icon-btn" id="timerBtn" title="Countdown timer" onclick="toggleTimerPopup()" style="font-size:var(--text-caption);opacity:0.7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3l2 2"/><path d="M19 3l-2 2"/><line x1="12" y1="1" x2="12" y2="3"/></svg></button>
             <!-- Alerts -->
-            <button class="icon-btn" id="alertsBtn" title="Alerts" onclick="toggleAlertsPopup()" style="font-size:11px"><i data-icon="bell" data-size="13"></i></button>
-            <button class="icon-btn" id="presetBtn" title="Presets" onclick="togglePresetPopup()" style="font-size:10px;font-weight:700;letter-spacing:.3px;opacity:0.7"><i data-icon="star" data-size="13"></i></button>
-            <button class="icon-btn" id="logoOverlayBtn" title="Logo overlay" onclick="toggleLogoOverlayPopup()" style="font-size:10px;font-weight:700;letter-spacing:.3px">LOGO</button>
-            <button class="icon-btn" id="bgLogoBtn" title="Show background" onclick="toggleBgLogo()" style="font-size:10px;font-weight:700;letter-spacing:.3px">BG</button>
+            <button class="icon-btn" id="alertsBtn" title="Alerts" onclick="toggleAlertsPopup()" style="font-size:var(--text-caption)"><i data-icon="bell" data-size="13"></i></button>
+            <button class="icon-btn" id="presetBtn" title="Presets" onclick="togglePresetPopup()" style="font-size:var(--text-caption);font-weight:700;opacity:0.7"><i data-icon="star" data-size="13"></i></button>
+            <button class="icon-btn" id="logoOverlayBtn" title="Logo overlay" onclick="toggleLogoOverlayPopup()" style="font-size:var(--text-caption);font-weight:700;">LOGO</button>
+            <button class="icon-btn" id="bgLogoBtn" title="Show background" onclick="toggleBgLogo()" style="font-size:var(--text-caption);font-weight:700;">BG</button>
             <button class="icon-btn remove" id="clearLiveBtn" title="Blank screen (stays live — next content pushes instantly)"><i data-icon="x" data-size="13"></i></button>
             <button class="icon-btn" id="openLiveFullBtn" title="Fullscreen projection"><i data-icon="maximize" data-size="14"></i></button>
           </div>
@@ -759,60 +759,60 @@
 
         <!-- Timer popup (inline control bar) -->
         <!-- Quick timer controls — Row 1: mode, minutes, label, start/stop -->
-        <div id="timerPopup" style="display:none;flex-direction:column;gap:0;background:var(--deep);border-bottom:1px solid var(--border)">
+        <div id="timerPopup" style="display:none;flex-direction:column;gap:0;background:var(--bar);border-bottom:1px solid var(--separator)">
           <!-- Row 1: Mode + Minutes + Label (label gets all remaining space) -->
           <div style="display:flex;align-items:center;gap:6px;padding:6px 10px 4px;flex-wrap:nowrap">
-            <select id="timerInlineMode" class="trans-select" style="font-size:10px;padding:3px 5px;flex-shrink:0">
+            <select id="timerInlineMode" class="trans-select" style="font-size:var(--text-caption);padding:3px 5px;flex-shrink:0">
               <option value="countdown">Countdown</option>
               <option value="countup">Count Up</option>
             </select>
-            <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease size" style="font-size:11px;padding:2px 6px;font-weight:700;flex-shrink:0">−</button>
+            <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease size" style="font-size:var(--text-caption);padding:2px 6px;font-weight:700;flex-shrink:0">−</button>
             <input id="timerInlineMinutes" type="number" min="0" max="120" value="5"
-              style="width:38px;font-size:10px;padding:3px 4px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit;text-align:center;flex-shrink:0">
-            <span style="font-size:10px;color:var(--text-dim);flex-shrink:0">min</span>
-            <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase size" style="font-size:11px;padding:2px 6px;font-weight:700;flex-shrink:0">+</button>
+              style="width:38px;font-size:var(--text-caption);padding:3px 4px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit;text-align:center;flex-shrink:0">
+            <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">min</span>
+            <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase size" style="font-size:var(--text-caption);padding:2px 6px;font-weight:700;flex-shrink:0">+</button>
             <input id="timerInlineLabel" type="text" placeholder="e.g. SERVICE STARTS" value="SERVICE STARTS"
-              style="flex:1;font-size:10px;padding:3px 6px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit">
+              style="flex:1;font-size:var(--text-caption);padding:3px 6px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit">
           </div>
           <!-- Row 2: Position + Reset + Start + Stop -->
           <div style="display:flex;align-items:center;gap:6px;padding:0 10px 6px;flex-wrap:nowrap">
-            <span style="font-size:9px;color:var(--text-dim);flex-shrink:0;letter-spacing:.04em">POSITION</span>
-            <div style="display:flex;gap:0;border:1px solid var(--border-lit);border-radius:4px;overflow:hidden;flex-shrink:0">
+            <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0;">POSITION</span>
+            <div style="display:flex;gap:0;border:1px solid var(--separator);border-radius:var(--radius-small);overflow:hidden;flex-shrink:0">
               <button class="btn-sm" id="timerInlinePosCenter" onclick="setTimerPosition('center')" title="Centre"
-                style="font-size:9px;padding:3px 8px;border-radius:0;border:none;font-weight:600">Centre</button>
+                style="font-size:var(--text-caption);padding:3px 8px;border-radius:0;border:none;font-weight:600">Centre</button>
               <button class="btn-sm" id="timerInlinePosTop" onclick="setTimerPosition('top')" title="Top"
-                style="font-size:9px;padding:3px 8px;border-radius:0;border:none;font-weight:600;border-left:1px solid var(--border-lit);border-right:1px solid var(--border-lit)">Top</button>
+                style="font-size:var(--text-caption);padding:3px 8px;border-radius:0;border:none;font-weight:600;border-left:1px solid var(--separator);border-right:1px solid var(--separator)">Top</button>
               <button class="btn-sm" id="timerInlinePosEdge" onclick="setTimerPosition('edge')" title="Edge (corner)"
-                style="font-size:9px;padding:3px 8px;border-radius:0;border:none;font-weight:600">Edge</button>
+                style="font-size:var(--text-caption);padding:3px 8px;border-radius:0;border:none;font-weight:600">Edge</button>
             </div>
             <div style="flex:1"></div>
-            <button class="btn-sm" id="timerInlineResetBtn" style="font-size:10px;padding:3px 9px" onclick="resetProjectionTimer()">↺ Reset</button>
+            <button class="btn-sm" id="timerInlineResetBtn" style="font-size:var(--text-caption);padding:3px 9px" onclick="resetProjectionTimer()">↺ Reset</button>
             <button class="btn-sm" id="timerInlineStartBtn"
-              style="font-size:10px;padding:3px 12px;font-weight:700;min-width:68px;
-                background:linear-gradient(135deg,#c9a84c,#e0bf6a);color:#000;border-color:#c9a84c"
+              style="font-size:var(--text-caption);padding:3px 12px;font-weight:700;min-width:68px;
+                background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent)"
               onclick="startProjectionTimer()">▶ Start</button>
-            <button class="btn-sm" id="timerInlineStopBtn" style="font-size:10px;padding:3px 9px" onclick="stopProjectionTimer()">⏹ Stop</button>
+            <button class="btn-sm" id="timerInlineStopBtn" style="font-size:var(--text-caption);padding:3px 9px" onclick="stopProjectionTimer()">⏹ Stop</button>
           </div>
         </div>
 
 
         <!-- Alerts popup (inline control bar) -->
-        <div id="alertsPopup" style="display:none;padding:8px 10px;background:var(--deep);border-bottom:1px solid var(--border);flex-direction:column;gap:8px;position:relative;z-index:10">
-          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim);font-weight:700;letter-spacing:.06em;text-transform:uppercase">Nursery Alert</div>
+        <div id="alertsPopup" style="display:none;padding:8px 10px;background:var(--bar);border-bottom:1px solid var(--separator);flex-direction:column;gap:8px;position:relative;z-index:10">
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--text-caption);color:var(--label-secondary-small);font-weight:700;">Nursery Alert</div>
           <div style="display:flex;align-items:center;gap:6px">
             <input id="nurseryAlertInput" type="text" placeholder="e.g. Room 3, Child #42…"
-              style="flex:1;font-size:11px;padding:4px 8px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit">
-            <button class="btn-sm" id="nurseryAlertSendBtn" style="font-size:10px;padding:3px 8px">Send</button>
-            <button class="btn-sm" id="nurseryAlertHideBtn" style="font-size:10px;padding:3px 8px">Hide</button>
+              style="flex:1;font-size:var(--text-caption);padding:4px 8px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit">
+            <button class="btn-sm" id="nurseryAlertSendBtn" style="font-size:var(--text-caption);padding:3px 8px">Send</button>
+            <button class="btn-sm" id="nurseryAlertHideBtn" style="font-size:var(--text-caption);padding:3px 8px">Hide</button>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:4px">Message Alert</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--text-caption);color:var(--label-secondary-small);font-weight:700;margin-top:4px">Message Alert</div>
           <div style="display:flex;align-items:center;gap:6px">
             <input id="messageAlertInput" type="text" placeholder="e.g. Happy Birthday John…"
-              style="flex:1;font-size:11px;padding:4px 8px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit">
-            <button class="btn-sm" id="messageAlertSendBtn" style="font-size:10px;padding:3px 8px">Send</button>
-            <button class="btn-sm" id="messageAlertHideBtn" style="font-size:10px;padding:3px 8px">Hide</button>
+              style="flex:1;font-size:var(--text-caption);padding:4px 8px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit">
+            <button class="btn-sm" id="messageAlertSendBtn" style="font-size:var(--text-caption);padding:3px 8px">Send</button>
+            <button class="btn-sm" id="messageAlertHideBtn" style="font-size:var(--text-caption);padding:3px 8px">Hide</button>
           </div>
-          <div id="messageAlertQueue" style="font-size:10px;color:var(--text-dim);display:none"></div>
+          <div id="messageAlertQueue" style="font-size:var(--text-caption);color:var(--label-secondary-small);display:none"></div>
         </div>
 
         <!-- Logo overlay popup (inline control bar) -->
@@ -872,7 +872,7 @@
           </div>
           <div id="liveLogoOverlay" style="position:absolute;z-index:10;display:none;cursor:grab">
             <img id="liveLogoImg" style="width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none" draggable="false">
-            <div id="liveLogoResizeHandle" style="position:absolute;bottom:-4px;right:-4px;width:12px;height:12px;background:rgba(201,168,76,0.6);border:1px solid rgba(201,168,76,0.9);border-radius:2px;cursor:nwse-resize;opacity:0;transition:opacity .2s"></div>
+            <div id="liveLogoResizeHandle" style="position:absolute;bottom:-4px;right:-4px;width:12px;height:12px;background:var(--accent-fill);border:1px solid var(--accent-border);border-radius:2px;cursor:nwse-resize;opacity:0;transition:opacity var(--fast) var(--ease)"></div>
           </div>
         </div>
       </div>
@@ -938,39 +938,39 @@
     </div>
     <div class="modal-body" style="padding:18px 22px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-        <label style="font-size:12px;color:var(--text-sub);white-space:nowrap">Mode</label>
-        <select id="timerMode" class="trans-select" style="font-size:12px;padding:5px 8px;flex:1;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>');background-repeat:no-repeat;background-position:right 8px center;padding-right:28px">
+        <label style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Mode</label>
+        <select id="timerMode" class="trans-select" style="font-size:var(--text-caption);padding:5px 8px;flex:1;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>');background-repeat:no-repeat;background-position:right 8px center;padding-right:28px">
           <option value="countdown">Countdown</option>
           <option value="countup">Count Up</option>
         </select>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-        <label style="font-size:12px;color:var(--text-sub);white-space:nowrap">Duration</label>
-        <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease" style="font-size:14px;padding:4px 10px;font-weight:700">−</button>
+        <label style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Duration</label>
+        <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease" style="font-size:var(--text-subhead);padding:4px 10px;font-weight:700">−</button>
         <input id="timerMinutes" type="number" min="0" max="120" value="5"
-          style="width:56px;font-size:14px;padding:5px 8px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit;text-align:center">
-        <span style="font-size:12px;color:var(--text-dim)">min</span>
-        <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase" style="font-size:14px;padding:4px 10px;font-weight:700">+</button>
+          style="width:56px;font-size:var(--text-subhead);padding:5px 8px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit;text-align:center">
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">min</span>
+        <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase" style="font-size:var(--text-subhead);padding:4px 10px;font-weight:700">+</button>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-        <label style="font-size:12px;color:var(--text-sub);white-space:nowrap">Label</label>
+        <label style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Label</label>
         <input id="timerLabelInput" type="text" placeholder="Label…" value="SERVICE STARTS"
-          style="flex:1;font-size:12px;padding:5px 8px;background:var(--card);border:1px solid var(--border-lit);color:var(--text);border-radius:4px;font-family:inherit">
+          style="flex:1;font-size:var(--text-caption);padding:5px 8px;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-small);font-family:inherit">
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
-        <label style="font-size:12px;color:var(--text-sub);white-space:nowrap">Position</label>
-        <div style="display:flex;gap:0;border:1px solid var(--border-lit);border-radius:6px;overflow:hidden;flex:1">
-          <button class="btn-sm" id="timerPosCenter" onclick="setTimerPosition('center')" title="Centre" style="flex:1;font-size:11px;padding:5px 8px;border-radius:0;border:none">Centre</button>
-          <button class="btn-sm" id="timerPosTop" onclick="setTimerPosition('top')" title="Top" style="flex:1;font-size:11px;padding:5px 8px;border-radius:0;border:none;border-left:1px solid var(--border-lit);border-right:1px solid var(--border-lit)">Top</button>
-          <button class="btn-sm" id="timerPosEdge" onclick="setTimerPosition('edge')" title="Top-right corner" style="flex:1;font-size:11px;padding:5px 8px;border-radius:0;border:none">Edge</button>
+        <label style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Position</label>
+        <div style="display:flex;gap:0;border:1px solid var(--separator);border-radius:var(--radius-control);overflow:hidden;flex:1">
+          <button class="btn-sm" id="timerPosCenter" onclick="setTimerPosition('center')" title="Centre" style="flex:1;font-size:var(--text-caption);padding:5px 8px;border-radius:0;border:none">Centre</button>
+          <button class="btn-sm" id="timerPosTop" onclick="setTimerPosition('top')" title="Top" style="flex:1;font-size:var(--text-caption);padding:5px 8px;border-radius:0;border:none;border-left:1px solid var(--separator);border-right:1px solid var(--separator)">Top</button>
+          <button class="btn-sm" id="timerPosEdge" onclick="setTimerPosition('edge')" title="Top-right corner" style="flex:1;font-size:var(--text-caption);padding:5px 8px;border-radius:0;border:none">Edge</button>
         </div>
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('timerOverlay')">Close</button>
-      <button class="btn-save" id="timerResetBtn" onclick="resetProjectionTimer()" style="background:var(--card);color:var(--text);border:1px solid var(--border-lit)">↺ Reset</button>
-      <button class="btn-save" id="timerStartBtn" onclick="startProjectionTimer()" style="background:var(--card);color:var(--text);border:1px solid var(--border-lit)">▶ Start</button>
-      <button class="btn-save" id="timerStopBtn" onclick="stopProjectionTimer()" style="background:var(--card);color:var(--text);border:1px solid var(--border-lit)">⏹ Stop</button>
+      <button class="btn-save" id="timerResetBtn" onclick="resetProjectionTimer()" style="background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)">↺ Reset</button>
+      <button class="btn-save" id="timerStartBtn" onclick="startProjectionTimer()" style="background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)">▶ Start</button>
+      <button class="btn-save" id="timerStopBtn" onclick="stopProjectionTimer()" style="background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)">⏹ Stop</button>
     </div>
   </div>
 </div>
@@ -1416,28 +1416,28 @@
     <div class="modal-body" style="padding:16px 20px;display:flex;flex-direction:column;gap:16px">
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase">Nursery Alert</span>
-          <span style="font-size:10px;color:var(--text-dim)">(static notification overlay)</span>
+          <span style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);">Nursery Alert</span>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">(static notification overlay)</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <input id="nurseryAlertModalInput" type="text" placeholder="e.g. Room 3, Child #42…"
-            style="flex:1;font-size:12px;padding:8px 12px;background:var(--deep);border:1px solid var(--border-lit);color:var(--text);border-radius:6px;font-family:inherit">
-          <button class="btn-sm" id="nurseryAlertModalSendBtn" style="padding:6px 14px;font-size:11px;background:var(--gold);color:#000;font-weight:600;border-radius:6px">Send</button>
-          <button class="btn-sm" id="nurseryAlertModalHideBtn" style="padding:6px 14px;font-size:11px;border-radius:6px">Hide</button>
+            style="flex:1;font-size:var(--text-caption);padding:8px 12px;background:var(--bar);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-control);font-family:inherit">
+          <button class="btn-sm" id="nurseryAlertModalSendBtn" style="padding:6px 14px;font-size:var(--text-caption);background:var(--accent-fill);color:var(--on-accent);font-weight:600;border-radius:var(--radius-control)">Send</button>
+          <button class="btn-sm" id="nurseryAlertModalHideBtn" style="padding:6px 14px;font-size:var(--text-caption);border-radius:var(--radius-control)">Hide</button>
         </div>
       </div>
-      <div style="border-top:1px solid var(--border);padding-top:16px">
+      <div style="border-top:1px solid var(--separator);padding-top:16px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-          <span style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase">Message Alert</span>
-          <span style="font-size:10px;color:var(--text-dim)">(scrolling text overlay)</span>
+          <span style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);">Message Alert</span>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">(scrolling text overlay)</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <input id="messageAlertModalInput" type="text" placeholder="e.g. Happy Birthday John…"
-            style="flex:1;font-size:12px;padding:8px 12px;background:var(--deep);border:1px solid var(--border-lit);color:var(--text);border-radius:6px;font-family:inherit">
-          <button class="btn-sm" id="messageAlertModalSendBtn" style="padding:6px 14px;font-size:11px;background:var(--gold);color:#000;font-weight:600;border-radius:6px">Send</button>
-          <button class="btn-sm" id="messageAlertModalHideBtn" style="padding:6px 14px;font-size:11px;border-radius:6px">Hide</button>
+            style="flex:1;font-size:var(--text-caption);padding:8px 12px;background:var(--bar);border:1px solid var(--separator);color:var(--label);border-radius:var(--radius-control);font-family:inherit">
+          <button class="btn-sm" id="messageAlertModalSendBtn" style="padding:6px 14px;font-size:var(--text-caption);background:var(--accent-fill);color:var(--on-accent);font-weight:600;border-radius:var(--radius-control)">Send</button>
+          <button class="btn-sm" id="messageAlertModalHideBtn" style="padding:6px 14px;font-size:var(--text-caption);border-radius:var(--radius-control)">Hide</button>
         </div>
-        <div id="messageAlertModalQueue" style="font-size:10px;color:var(--text-dim);margin-top:6px;display:none"></div>
+        <div id="messageAlertModalQueue" style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:6px;display:none"></div>
       </div>
     </div>
   </div>

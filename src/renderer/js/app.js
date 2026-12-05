@@ -6906,14 +6906,8 @@ function toggleTimerPopup() {
     if (startBtn) {
       if (_liveTimerRunning) {
         startBtn.textContent = '⏸ Running';
-        startBtn.style.background  = 'linear-gradient(135deg,#1e5fa8,#3b82f6)';
-        startBtn.style.color       = '#fff';
-        startBtn.style.borderColor = '#3b82f6';
       } else {
         startBtn.textContent = '▶ Start';
-        startBtn.style.background  = 'linear-gradient(135deg,#c9a84c,#e0bf6a)';
-        startBtn.style.color       = '#000';
-        startBtn.style.borderColor = '#c9a84c';
       }
     }
   }
@@ -7090,12 +7084,12 @@ function _startLiveTimerDisplay(seconds, mode, label, state = null) {
     '<div id="_ltimerDisp" style="' +
       'font-family:Cinzel,serif;font-weight:700;color:#fff;line-height:1;' +
       'font-size:' + clampDisp + 'px;' +
-      'letter-spacing:.04em;transition:color .3s;' +
+      'transition:color var(--fast) var(--ease);' +
       'text-shadow:0 0 8px rgba(0,0,0,.9),1px 1px 0 #000,-1px -1px 0 #000">00:00</div>' +
     '<div id="_ltimerLbl" style="' +
       'font-family:Cinzel,serif;font-weight:700;' +
       'font-size:' + clampLbl + 'px;' +
-      'letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);' +
+      'color:rgba(255,255,255,.8);' +
       'margin-top:' + Math.round(clampDisp * 0.12) + 'px;' +
       'text-align:' + (isEdge ? 'right' : 'center') + ';' +
       'text-shadow:0 0 4px rgba(0,0,0,1),1px 1px 0 #000">' +
@@ -7106,9 +7100,6 @@ function _startLiveTimerDisplay(seconds, mode, label, state = null) {
   const startBtn = document.getElementById('timerInlineStartBtn');
   if (startBtn) {
     startBtn.textContent       = '⏸ Running';
-    startBtn.style.background  = 'linear-gradient(135deg,#1e5fa8,#3b82f6)';
-    startBtn.style.color       = '#fff';
-    startBtn.style.borderColor = '#3b82f6';
   }
 
   function tick() {
@@ -7125,7 +7116,7 @@ function _startLiveTimerDisplay(seconds, mode, label, state = null) {
       const monitor = document.getElementById(id);
       if (monitor) {
         monitor.textContent = frame.text;
-        monitor.style.color = (frame.warning || frame.overtime) ? '#e74c3c' : '';
+        monitor.style.color = (frame.warning || frame.overtime) ? 'var(--danger-text)' : '';
       }
     }
   }
@@ -7156,9 +7147,6 @@ function _stopLiveTimerDisplay() {
   const startBtn = document.getElementById('timerInlineStartBtn');
   if (startBtn) {
     startBtn.textContent       = '▶ Start';
-    startBtn.style.background  = 'linear-gradient(135deg,#c9a84c,#e0bf6a)';
-    startBtn.style.color       = '#000';
-    startBtn.style.borderColor = '#c9a84c';
   }
 }
 
