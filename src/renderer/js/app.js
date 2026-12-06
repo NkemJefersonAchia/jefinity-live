@@ -10792,7 +10792,7 @@ let _gsStep = 0;
 const _GS_STEPS = [
   {
     title: 'Welcome',
-    icon: '', iconColor: '#c9a84c',
+    icon: '', iconColor: 'var(--accent-text)',
     heading: 'Welcome to Jefinity',
     body: `Jefinity listens to your preacher in real-time, automatically detects Bible references, and displays them on your projection screen.<br><br>
       Use this guide to get set up in a few minutes. You can revisit it anytime from <strong>Help → Get Started / Welcome</strong>.`,
@@ -10804,17 +10804,17 @@ const _GS_STEPS = [
   },
   {
     title: 'Software Layout',
-    icon: '', iconColor: '#4a9ee8',
+    icon: '', iconColor: 'var(--accent-text)',
     heading: 'Understanding the Interface',
-    body: `<strong style="color:#e0e0e0">Schedule (left)</strong> — Drag songs, verses, media, and presentations for the service into order.<br><br>
-      <strong style="color:#e0e0e0">Program Preview (centre)</strong> — See what the operator is previewing before sending it live.<br><br>
-      <strong style="color:#e0e0e0">Live Display (right)</strong> — What is currently showing on the projection screen.<br><br>
-      <strong style="color:#e0e0e0">AI Detections (bottom-right)</strong> — Bible verses the AI automatically detected from the live sermon.`,
+    body: `<strong style="color:var(--label)">Schedule (left)</strong> — Drag songs, verses, media, and presentations for the service into order.<br><br>
+      <strong style="color:var(--label)">Program Preview (centre)</strong> — See what the operator is previewing before sending it live.<br><br>
+      <strong style="color:var(--label)">Live Display (right)</strong> — What is currently showing on the projection screen.<br><br>
+      <strong style="color:var(--label)">AI Detections (bottom-right)</strong> — Bible verses the AI automatically detected from the live sermon.`,
     tip: 'Drag the column dividers left or right to resize panels to suit your workflow.',
   },
   {
     title: 'Bible Setup',
-    icon: '', iconColor: '#c9a84c',
+    icon: '', iconColor: 'var(--accent-text)',
     heading: 'Install Bible Translations',
     body: `KJV is bundled by default. To add more translations:<br><br>
       1. Open <strong>Settings → Bible Versions</strong><br>
@@ -10825,7 +10825,7 @@ const _GS_STEPS = [
   },
   {
     title: 'Audio & Transcription',
-    icon: '', iconColor: '#e74c3c',
+    icon: '', iconColor: 'var(--danger-text)',
     heading: 'Set Up Live Transcription',
     body: `Jefinity transcribes the preacher's voice in real-time to auto-detect Bible verses.<br><br>
       1. Go to <strong>Settings → Audio & Transcription</strong><br>
@@ -10837,18 +10837,18 @@ const _GS_STEPS = [
   },
   {
     title: 'Multi-Monitor Setup',
-    icon: '', iconColor: '#27ae60',
+    icon: '', iconColor: 'var(--success-text)',
     heading: 'Open the Projection Window',
     body: `Connect your second screen (projector or TV), then:<br><br>
-      1. Press <kbd style="background:#333;padding:2px 7px;border-radius:4px;font-size:12px">Ctrl+P</kbd> or go to <strong>Display → Open Projection</strong><br>
+      1. Press <kbd style="background:var(--surface-inset);padding:2px 7px;border-radius:var(--radius-small);font-size:var(--text-caption)">Ctrl+P</kbd> or go to <strong>Display → Open Projection</strong><br>
       2. Drag the projection window to your second screen<br>
-      3. Press <kbd style="background:#333;padding:2px 7px;border-radius:4px;font-size:12px">F11</kbd> to make it fullscreen<br><br>
+      3. Press <kbd style="background:var(--surface-inset);padding:2px 7px;border-radius:var(--radius-small);font-size:var(--text-caption)">F11</kbd> to make it fullscreen<br><br>
       The screen stays black until you press <strong>Project Live</strong>.`,
     tip: 'Use Ctrl+Shift+O to open the Operator Command Center — a compact floating live-control panel.',
   },
   {
     title: 'Build a Schedule',
-    icon: '', iconColor: '#9b59b6',
+    icon: '', iconColor: 'var(--purple-text)',
     heading: 'Plan Your Service',
     body: `Add items to the schedule before the service starts:<br><br>
       • <strong>Songs</strong> — Search the Songs tab, click <strong>+Schedule</strong><br>
@@ -10860,11 +10860,11 @@ const _GS_STEPS = [
   },
   {
     title: 'Go Live',
-    icon: '', iconColor: '#e74c3c',
+    icon: '', iconColor: 'var(--danger-text)',
     heading: 'Present to Your Congregation',
     body: `When you're ready to display content on screen:<br><br>
       1. Click any verse, song slide, or media item to <strong>preview</strong> it<br>
-      2. Press <strong style="color:#e74c3c">Project Live</strong> (top-right) to send it to the screen<br>
+      2. Press <strong style="color:var(--danger-text)">Project Live</strong> (top-right) to send it to the screen<br>
       3. Use <strong>← →</strong> arrows to navigate between slides<br>
       4. Press <strong>Clear Screen</strong> to blank the display between items<br><br>
       The <strong>Remote Control</strong> feature lets your phone control the display over Wi-Fi.`,
@@ -10893,38 +10893,38 @@ function showGetStarted() {
 function _gsShowSimple() {
   const ov = document.createElement('div');
   ov.id = 'getStartedOverlay';
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:9999;';
+  ov.style.cssText = 'position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;z-index:9999;';
   ov.innerHTML = `
-    <div style="background:#1a1a2e;border:1px solid #2a2a42;border-radius:14px;padding:36px 40px;
-      max-width:500px;width:92%;color:#e0e0e0;font-family:inherit;text-align:center;
-      box-shadow:0 8px 48px rgba(0,0,0,.65);">
-      <div style="font-size:36px;margin-bottom:8px;color:#c9a84c"></div>
-      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700">Welcome to Jefinity</h2>
-      <div style="font-size:12px;color:#666;margin-bottom:22px;letter-spacing:.04em">AI-powered worship presentation for churches</div>
+    <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-card);padding:36px 40px;
+      max-width:500px;width:92%;color:var(--label);font-family:inherit;text-align:center;
+      box-shadow:var(--shadow-popover);">
+      <div style="font-size:var(--text-large-title);margin-bottom:8px;color:var(--accent-text)"></div>
+      <h2 style="margin:0 0 4px;font-size:var(--text-section);color:var(--label);font-weight:700">Welcome to Jefinity</h2>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:22px;">AI-powered worship presentation for churches</div>
       <div style="text-align:left;margin-bottom:22px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <span style="color:#c9a84c;font-weight:700;flex-shrink:0">1.</span>
-          <span style="font-size:13px;color:#bbb;line-height:1.6"><strong style="color:#ddd">Set up your Bible</strong> — Go to <strong>Settings → Bible Versions</strong>. KJV is bundled by default.</span>
+          <span style="color:var(--accent-text);font-weight:700;flex-shrink:0">1.</span>
+          <span style="font-size:var(--text-footnote);color:var(--label);line-height:1.6"><strong style="color:var(--label)">Set up your Bible</strong> — Go to <strong>Settings → Bible Versions</strong>. KJV is bundled by default.</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <span style="color:#c9a84c;font-weight:700;flex-shrink:0">2.</span>
-          <span style="font-size:13px;color:#bbb;line-height:1.6"><strong style="color:#ddd">Choose your microphone</strong> — Select your audio input in <strong>Settings → Audio</strong> for live transcription.</span>
+          <span style="color:var(--accent-text);font-weight:700;flex-shrink:0">2.</span>
+          <span style="font-size:var(--text-footnote);color:var(--label);line-height:1.6"><strong style="color:var(--label)">Choose your microphone</strong> — Select your audio input in <strong>Settings → Audio</strong> for live transcription.</span>
         </div>
         <div style="display:flex;align-items:flex-start;gap:10px">
-          <span style="color:#c9a84c;font-weight:700;flex-shrink:0">3.</span>
-          <span style="font-size:13px;color:#bbb;line-height:1.6"><strong style="color:#ddd">Open projection window</strong> — Press <kbd style="background:#222;padding:1px 6px;border-radius:3px;font-size:11px;border:1px solid #444">Ctrl+P</kbd> and drag it to your second screen.</span>
+          <span style="color:var(--accent-text);font-weight:700;flex-shrink:0">3.</span>
+          <span style="font-size:var(--text-footnote);color:var(--label);line-height:1.6"><strong style="color:var(--label)">Open projection window</strong> — Press <kbd style="background:var(--surface-inset);padding:1px 6px;border-radius:var(--radius-small);font-size:var(--text-caption);border:1px solid var(--separator)">Ctrl+P</kbd> and drag it to your second screen.</span>
         </div>
       </div>
-      <button id="_gsSimpleWizard" style="background:linear-gradient(135deg,#c9a84c,#a88a30);color:#000;
-        border:none;padding:9px 26px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;
+      <button id="_gsSimpleWizard" style="background:var(--accent-fill);color:var(--on-accent);
+        border:none;padding:9px 26px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-footnote);font-weight:600;
         margin-bottom:16px;width:100%">Get Started — Step by Step Guide ›</button>
       <label style="display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
-        font-size:12px;color:#666;margin-bottom:14px">
-        <input type="checkbox" id="_gsSimpleChk" style="accent-color:#c9a84c;width:13px;height:13px;cursor:pointer">
+        font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:14px">
+        <input type="checkbox" id="_gsSimpleChk" style="accent-color:var(--accent);width:13px;height:13px;cursor:pointer">
         Show on startup
       </label>
-      <button id="_gsSimpleClose" style="background:#222;color:#666;border:1px solid #2a2a3a;
-        padding:7px 28px;border-radius:6px;cursor:pointer;font-size:12px">Skip for now</button>
+      <button id="_gsSimpleClose" style="background:var(--surface-inset);color:var(--label-secondary-small);border:1px solid var(--separator);
+        padding:7px 28px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-caption)">Skip for now</button>
     </div>`;
   document.body.appendChild(ov);
 
@@ -10966,7 +10966,7 @@ let _gsOverlay = null;
 function _gsCreateOverlay() {
   _gsOverlay = document.createElement('div');
   _gsOverlay.id = 'getStartedOverlay';
-  _gsOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:9999;';
+  _gsOverlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;z-index:9999;';
   // Inner wrapper — only this is replaced on navigation, not the backdrop
   _gsOverlay.innerHTML = `<div id="_gsWrap"></div>`;
   document.body.appendChild(_gsOverlay);
@@ -10985,43 +10985,43 @@ function _gsRender() {
   wrap.innerHTML = `
     <style>
       #_gsW{display:flex;width:860px;max-width:96vw;height:540px;max-height:92vh;
-        background:#12121f;border-radius:12px;overflow:hidden;
-        box-shadow:0 24px 80px rgba(0,0,0,.75);border:1px solid #252538;font-family:inherit}
-      #_gsS{width:200px;flex-shrink:0;background:#0d0d1a;border-right:1px solid #1a1a2e;
+        background:var(--surface);border-radius:var(--radius-card);overflow:hidden;
+        box-shadow:var(--shadow-popover);border:1px solid var(--separator);font-family:inherit}
+      #_gsS{width:200px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--separator);
         display:flex;flex-direction:column;padding:0}
-      #_gsSL{padding:18px 16px 14px;border-bottom:1px solid #1a1a2e;
-        font-size:12px;font-weight:700;color:#c9a84c;letter-spacing:.15em;text-transform:uppercase}
+      #_gsSL{padding:18px 16px 14px;border-bottom:1px solid var(--separator);
+        font-size:var(--text-caption);font-weight:700;color:var(--accent-text);}
       ._gi{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;
-        font-size:12px;color:#444;transition:color .1s,background .1s;border-left:3px solid transparent;line-height:1.3}
-      ._gi:hover{color:#777;background:rgba(255,255,255,.03)}
-      ._gi.active{color:#e8e8f0;background:rgba(201,168,76,.09);border-left-color:#c9a84c;font-weight:600}
-      ._gi.done{color:#555}._gi.done ._gm{color:#c9a84c}
-      ._gm{width:14px;font-size:11px;flex-shrink:0;text-align:center;opacity:.7}
+        font-size:var(--text-caption);color:var(--label-secondary-small);transition:color .1s,background .1s;border-left:3px solid transparent;line-height:1.3}
+      ._gi:hover{color:var(--label-secondary-small);background:var(--fill)}
+      ._gi.active{color:var(--label);background:var(--accent-tint);border-left-color:var(--accent);font-weight:600}
+      ._gi.done{color:var(--label-secondary-small)}._gi.done ._gm{color:var(--accent-text)}
+      ._gm{width:14px;font-size:var(--text-caption);flex-shrink:0;text-align:center;opacity:.7}
       #_gR{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
       #_gT{padding:16px 24px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-      #_gTL{font-size:10px;font-weight:700;color:#2a2a40;letter-spacing:.18em;text-transform:uppercase}
-      #_gSU{display:flex;align-items:center;gap:6px;font-size:11px;color:#555;cursor:pointer;user-select:none}
-      #_gSU input{accent-color:#c9a84c;cursor:pointer;width:13px;height:13px}
+      #_gTL{font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);}
+      #_gSU{display:flex;align-items:center;gap:6px;font-size:var(--text-caption);color:var(--label-secondary-small);cursor:pointer;user-select:none}
+      #_gSU input{accent-color:var(--accent);cursor:pointer;width:13px;height:13px}
       #_gM{flex:1;padding:18px 24px 12px;overflow-y:auto}
-      #_gI{font-size:42px;margin-bottom:10px;line-height:1}
-      #_gH{font-size:18px;font-weight:700;color:#fff;margin:0 0 14px}
-      #_gC{font-size:13px;color:#999;line-height:1.85}
-      #_gTp{margin-top:14px;padding:9px 13px;background:rgba(201,168,76,.07);
-        border-left:3px solid rgba(201,168,76,.35);border-radius:0 5px 5px 0;
-        font-size:11.5px;color:#777;line-height:1.6}
+      #_gI{font-size:var(--text-large-title);margin-bottom:10px;line-height:1}
+      #_gH{font-size:var(--text-body);font-weight:700;color:var(--label);margin:0 0 14px}
+      #_gC{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.85}
+      #_gTp{margin-top:14px;padding:9px 13px;background:var(--accent-tint);
+        border-left:3px solid var(--accent-border);border-radius:0 var(--radius-small) var(--radius-small) 0;
+        font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6}
       #_gD{display:flex;gap:5px;justify-content:center;padding:8px 0;flex-shrink:0}
-      ._gd{width:7px;height:7px;border-radius:50%;background:#1e1e32;cursor:pointer;
+      ._gd{width:7px;height:7px;border-radius:50%;background:var(--surface-inset);cursor:pointer;
         transition:background .1s,transform .1s;border:none;padding:0}
-      ._gd.on{background:#c9a84c;transform:scale(1.25)}._gd:hover{background:#555}
+      ._gd.on{background:var(--accent-fill);transform:scale(1.25)}._gd:hover{background:var(--surface-inset)}
       #_gF{padding:12px 24px 18px;display:flex;align-items:center;justify-content:space-between;
-        border-top:1px solid #1a1a2e;flex-shrink:0;gap:8px}
-      ._gb{padding:8px 20px;border-radius:6px;font-size:12px;font-weight:600;
-        cursor:pointer;border:none;font-family:inherit;transition:opacity .1s}
+        border-top:1px solid var(--separator);flex-shrink:0;gap:8px}
+      ._gb{padding:8px 20px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;
+        cursor:pointer;border:none;font-family:inherit;transition:opacity var(--fast) var(--ease)}
       ._gb:hover{opacity:.82}
-      #_gBX{background:#1a1a2e;color:#666}
-      #_gBP{background:#1a1a2e;color:#666;min-width:70px}
+      #_gBX{background:var(--surface-inset);color:var(--label-secondary-small)}
+      #_gBP{background:var(--surface-inset);color:var(--label-secondary-small);min-width:70px}
       #_gBP:disabled{opacity:.22;cursor:default}
-      #_gBN{background:linear-gradient(135deg,#c9a84c,#a88a30);color:#000;min-width:130px}
+      #_gBN{background:var(--accent-fill);color:var(--on-accent);min-width:130px}
     </style>
     <div id="_gsW">
       <div id="_gsS">
@@ -11047,12 +11047,12 @@ function _gsRender() {
           ${step.buttons ? `<div id="_gBtns" style="display:flex;flex-direction:column;gap:9px;margin-top:20px">
             ${step.buttons.map(b => `
               <button id="${b.id}" style="
-                padding:11px 20px;border-radius:8px;font-size:13px;font-weight:600;
+                padding:11px 20px;border-radius:var(--radius-control);font-size:var(--text-footnote);font-weight:600;
                 cursor:pointer;border:none;font-family:inherit;text-align:left;
                 transition:opacity .15s;
                 ${b.style==='primary'
-                  ? 'background:linear-gradient(135deg,#c9a84c,#a88a30);color:#000;'
-                  : 'background:#1e1e32;color:#aaa;border:1px solid #2a2a3e;'}
+                  ? 'background:var(--accent-fill);color:var(--on-accent);'
+                  : 'background:var(--surface-inset);color:var(--label-secondary-small);border:1px solid var(--separator);'}
               ">${b.label}</button>
             `).join('')}
           </div>` : ''}
