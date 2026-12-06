@@ -10174,12 +10174,12 @@ function openFullscreenPreview() {
     if (text) {
       inner.innerHTML = `
         <div class="proj-ref">${v.ref} &nbsp;·&nbsp; ${State.currentTranslation}</div>
-        <div class="proj-text"><sup style="font-size:26px;color:var(--gold)">${v.verse}</sup>${text}</div>
+        <div class="proj-text"><sup style="font-size:var(--text-title);color:var(--accent-text)">${v.verse}</sup>${text}</div>
         <div class="proj-trans">${State.currentTranslation}</div>
       `;
     }
   } else {
-    inner.innerHTML = `<div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif"></div><div style="color:#555;font-size:18px;margin-top:20px">No verse selected</div>`;
+    inner.innerHTML = `<div style="font-size:var(--text-display);opacity:0.08;font-family:var(--font)"></div><div style="color:var(--label-secondary-small);font-size:var(--text-body);margin-top:20px">No verse selected</div>`;
   }
 
   overlay.classList.add('show');
@@ -10704,7 +10704,7 @@ function updateNdiPanel(info) {
       if (activeInfo) {
         activeInfo.querySelector('div').innerHTML =
           '<strong>Web stream active</strong> — connect OBS or vMix using the URLs below. ' +
-          `<span style="color:var(--text-dim)">NDI is off: ${escapeHtml(addonLabel || 'not available')}.</span>`;
+          `<span style="color:var(--label-secondary-small)">NDI is off: ${escapeHtml(addonLabel || 'not available')}.</span>`;
       }
     }
   } else {
@@ -10731,56 +10731,56 @@ function showAboutModal() {
   const overlay = document.createElement('div');
   overlay.id = 'aboutOverlay';
   overlay.className = 'modal-overlay show';
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:9999;';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;z-index:9999;';
   overlay.innerHTML = `
-    <div style="background:#1a1a2e;border:1px solid #333;border-radius:14px;padding:36px 40px;max-width:440px;width:90%;color:#e0e0e0;font-family:inherit;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.6);position:relative;">
-      <div style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px;">&#10022;</div>
-      <h2 style="margin:0 0 4px;font-size:24px;color:#fff;font-weight:700;">Jefinity</h2>
-      <div style="font-size:13px;color:#888;margin-bottom:18px;">v1.8.2</div>
-      <p style="font-size:14px;line-height:1.7;color:#bbb;margin:0 0 18px;">
+    <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-card);padding:36px 40px;max-width:440px;width:90%;color:var(--label);font-family:inherit;text-align:center;box-shadow:var(--shadow-popover);position:relative;">
+      <div style="font-size:var(--text-subhead);color:var(--label-secondary-small);margin-bottom:6px;">&#10022;</div>
+      <h2 style="margin:0 0 4px;font-size:var(--text-section);color:var(--label);font-weight:700;">Jefinity</h2>
+      <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:18px;">v1.8.2</div>
+      <p style="font-size:var(--text-subhead);line-height:1.7;color:var(--label);margin:0 0 18px;">
         AI-powered worship presentation, live sermon transcription &amp; Bible verse display for churches.
       </p>
-      <div style="font-size:13px;color:#999;line-height:1.8;margin-bottom:18px;">
+      <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.8;margin-bottom:18px;">
         Live Transcription &middot; AI Verse Detection &middot; Song Manager<br>
         Presentation Editor &middot; NDI Output &middot; Remote Control<br>
         Theme Designer &middot; Sermon Intelligence &middot; Analytics
       </div>
-      <div style="border-top:1px solid #333;padding-top:16px;margin-bottom:14px;">
-        <div style="font-size:13px;color:#888;margin-bottom:6px;">Developed by</div>
-        <div style="font-size:15px;color:#e0e0e0;font-weight:600;">Godbless Keku &amp; NK Ofodile</div>
+      <div style="border-top:1px solid var(--separator);padding-top:16px;margin-bottom:14px;">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:6px;">Developed by</div>
+        <div style="font-size:var(--text-subhead);color:var(--label);font-weight:600;">Godbless Keku &amp; NK Ofodile</div>
       </div>
       <div style="margin-bottom:18px;">
-        <span style="display:inline-block;background:#22c55e22;color:#4ade80;font-size:12px;padding:3px 12px;border-radius:20px;font-weight:600;letter-spacing:.5px;">FREE &amp; OPEN SOURCE</span>
+        <span style="display:inline-block;background:var(--success-tint);color:var(--success-text);font-size:var(--text-caption);padding:3px 12px;border-radius:var(--radius-pill);font-weight:600;">FREE &amp; OPEN SOURCE</span>
       </div>
-      <div style="border-top:1px solid #333;padding-top:16px;margin-bottom:14px;margin-top:6px;">
-        <div style="font-size:12px;color:#888;margin-bottom:10px;">Links</div>
+      <div style="border-top:1px solid var(--separator);padding-top:16px;margin-bottom:14px;margin-top:6px;">
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:10px;">Links</div>
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
           <a href="https://www.anchorcastapp.com" target="_blank" rel="noopener"
-             style="display:inline-flex;align-items:center;gap:6px;color:#c9a84c;font-size:13px;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:var(--text-footnote);text-decoration:none;">
             anchorcastapp.com
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp" target="_blank" rel="noopener"
-             style="display:inline-flex;align-items:center;gap:6px;color:#7aa2f7;font-size:13px;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:var(--text-footnote);text-decoration:none;">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub Repository
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp/wiki" target="_blank" rel="noopener"
-             style="display:inline-flex;align-items:center;gap:6px;color:#7aa2f7;font-size:13px;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-size:var(--text-footnote);text-decoration:none;">
             Documentation Wiki
           </a>
           <a href="mailto:info@kaitamtech.com"
-             style="display:inline-flex;align-items:center;gap:6px;color:#888;font-size:13px;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--label-secondary-small);font-size:var(--text-footnote);text-decoration:none;">
             info@kaitamtech.com
           </a>
           <a href="https://github.com/anchorcastapp-team/anchorcastapp/issues" target="_blank" rel="noopener"
-             style="display:inline-flex;align-items:center;gap:6px;color:#888;font-size:13px;text-decoration:none;">
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--label-secondary-small);font-size:var(--text-footnote);text-decoration:none;">
             Report an Issue
           </a>
         </div>
       </div>
       <div style="margin-top:16px;">
         <button onclick="document.getElementById('aboutOverlay').classList.remove('show')"
-                style="background:#333;color:#fff;border:none;padding:8px 28px;border-radius:6px;cursor:pointer;font-size:13px;">Close</button>
+                style="background:var(--surface-inset);color:var(--label);border:none;padding:8px 28px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-footnote);">Close</button>
       </div>
     </div>`;
   overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
@@ -11595,8 +11595,8 @@ function _renderThemePreview(container, id) {
     </div>`;
   } else if (t.category === 'song') {
     inner = `<div style="width:100%;text-align:${t.textAlign||'center'}">
-      <div style="font-size:clamp(8px,1.1vw,14px);color:${acc};letter-spacing:.18em;
-        text-transform:uppercase;margin-bottom:12px;font-family:'${ff}',serif;opacity:.8">Amazing Grace · Verse 1</div>
+      <div style="font-size:clamp(8px,1.1vw,14px);color:${acc};
+        margin-bottom:12px;font-family:'${ff}',serif;opacity:.8">Amazing Grace · Verse 1</div>
       <div style="font-size:clamp(13px,${fs/16}vw,${fs}px);color:${col};font-family:'${ff}',serif;
         font-style:${t.fontStyle||'normal'};line-height:${ls};text-shadow:${sh}">
         Amazing grace, how sweet the sound<br>That saved a wretch like me</div>
@@ -11605,13 +11605,13 @@ function _renderThemePreview(container, id) {
     const numHtml = t.showVerseNum !== false
       ? `<span style="color:${acc};vertical-align:super;font-size:.55em;margin-right:4px">16</span>` : '';
     inner = `<div style="width:100%;text-align:${t.textAlign||'center'}">
-      <div style="font-size:clamp(9px,1.2vw,15px);color:${t.refColor||acc};letter-spacing:.22em;
-        text-transform:uppercase;margin-bottom:12px;font-family:'${ff}',serif;font-weight:500">John 3:16</div>
+      <div style="font-size:clamp(9px,1.2vw,15px);color:${t.refColor||acc};
+        margin-bottom:12px;font-family:'${ff}',serif;font-weight:500">John 3:16</div>
       <div style="font-size:clamp(12px,${fs/16}vw,${fs}px);color:${col};font-family:'${ff}',serif;
         font-style:${t.fontStyle||'normal'};line-height:${ls};text-shadow:${sh}">
         ${numHtml}For God so loved the world that He gave His only begotten Son.</div>
-      <div style="font-size:clamp(7px,.8vw,11px);color:${t.transColor||'#555'};letter-spacing:.25em;
-        text-transform:uppercase;margin-top:10px;opacity:.7;font-family:'${ff}',serif">NKJV</div>
+      <div style="font-size:clamp(7px,.8vw,11px);color:${t.transColor||'#555'};
+        margin-top:10px;opacity:.7;font-family:'${ff}',serif">NKJV</div>
     </div>`;
   }
   container.innerHTML = inner;

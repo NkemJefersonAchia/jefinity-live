@@ -721,7 +721,7 @@
         </div>
 
         <!-- Theme context menu -->
-        <div id="themeContextMenu" style="display:none;position:fixed;z-index:800;min-width:200px;background:var(--card);border:1px solid var(--border-lit);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px 0">
+        <div id="themeContextMenu" style="display:none;position:fixed;z-index:800;min-width:200px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);box-shadow:var(--shadow-popover);padding:4px 0">
           <div class="ctx-item" onclick="openThemeEditorFor(null)">+ New <span id="themeCtxLabel">Song</span> Theme…</div>
           <div class="ctx-item" id="themeCtxEdit" onclick="openThemeEditorFor(State.currentThemeCtxId)"><i data-icon="edit" data-size="12"></i> Edit Theme…</div>
           <div class="ctx-sep"></div>
@@ -924,8 +924,8 @@
 <div class="proj-overlay" id="projOverlay">
   <div class="proj-close" id="projClose"><i data-icon="x" data-size="12"></i> Click to close &nbsp;<span class="kbd">Esc</span></div>
   <div class="proj-inner" id="projInner">
-    <div style="font-size:80px;opacity:0.08;font-family:'Cinzel',serif"><i data-icon="cross" data-size="56"></i></div>
-    <div style="color:#555;font-size:18px;margin-top:20px">No verse selected</div>
+    <div style="font-size:var(--text-display);opacity:0.08;font-family:var(--font)"><i data-icon="cross" data-size="56"></i></div>
+    <div style="color:var(--label-secondary-small);font-size:var(--text-body);margin-top:20px">No verse selected</div>
   </div>
 </div>
 
@@ -1212,10 +1212,10 @@
     <div class="modal-body">
 
       <!-- Status row -->
-      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border-lit);border-radius:var(--radius);padding:12px 14px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px 14px;margin-bottom:16px">
         <div>
-          <div style="font-size:13px;font-weight:600;color:var(--text)" id="ndiStatusLabel">External Output Off</div>
-          <div style="font-size:11px;color:var(--text-dim);margin-top:2px" id="ndiMethodLabel">Click Start to broadcast to OBS or vMix</div>
+          <div style="font-size:var(--text-footnote);font-weight:600;color:var(--label)" id="ndiStatusLabel">External Output Off</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px" id="ndiMethodLabel">Click Start to broadcast to OBS or vMix</div>
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-save" id="ndiStartBtn" style="padding:7px 16px">▶ Start</button>
@@ -1225,39 +1225,39 @@
 
       <!-- Active state info -->
       <div id="ndiGrandioseOk" style="display:none">
-        <div style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#2ecc71">
+        <div style="background:var(--success-tint);border:1px solid var(--success-border);border-radius:var(--radius-control);padding:10px 14px;margin-bottom:12px;font-size:var(--text-caption);color:var(--success-text)">
           <i data-icon="check" data-size="13"></i> <strong>Live stream active</strong> — connect OBS or vMix using the URLs below.
         </div>
       </div>
 
       <!-- Stream URLs (shown when active) -->
       <div id="ndiStreamUrls" style="display:none;margin-bottom:14px">
-        <div style="font-size:10px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Connect your software</div>
+        <div style="font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);margin-bottom:8px">Connect your software</div>
 
         <div style="margin-bottom:10px">
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px"><i data-icon="film" data-size="13"></i> <strong style="color:var(--text)">OBS</strong> → Add Source → Browser Source:</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:4px"><i data-icon="film" data-size="13"></i> <strong style="color:var(--label)">OBS</strong> → Add Source → Browser Source:</div>
           <div style="display:flex;gap:6px;align-items:center">
-            <div style="font-family:'Courier New',monospace;font-size:11px;color:var(--gold-bright);background:var(--void);border:1px solid var(--border-lit);border-radius:5px;padding:7px 10px;flex:1" id="ndiObsUrl">http://localhost:49876/stream</div>
+            <div style="font-family:var(--font-mono);font-size:var(--text-caption);color:var(--accent-text);background:var(--bg);border:1px solid var(--separator);border-radius:var(--radius-small);padding:7px 10px;flex:1" id="ndiObsUrl">http://localhost:49876/stream</div>
             <button class="btn-sm" id="ndiCopyObs" style="flex-shrink:0">Copy</button>
           </div>
         </div>
 
         <div style="margin-bottom:10px">
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px"><i data-icon="video" data-size="13"></i> <strong style="color:var(--text)">vMix</strong> → Add Input → Web Browser:</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:4px"><i data-icon="video" data-size="13"></i> <strong style="color:var(--label)">vMix</strong> → Add Input → Web Browser:</div>
           <div style="display:flex;gap:6px;align-items:center">
-            <div style="font-family:'Courier New',monospace;font-size:11px;color:var(--gold-bright);background:var(--void);border:1px solid var(--border-lit);border-radius:5px;padding:7px 10px;flex:1" id="ndiVmixUrl">http://[ip]:49876/stream</div>
+            <div style="font-family:var(--font-mono);font-size:var(--text-caption);color:var(--accent-text);background:var(--bg);border:1px solid var(--separator);border-radius:var(--radius-small);padding:7px 10px;flex:1" id="ndiVmixUrl">http://[ip]:49876/stream</div>
             <button class="btn-sm" id="ndiCopyVmix" style="flex-shrink:0">Copy</button>
           </div>
         </div>
 
-        <div style="font-size:10.5px;color:var(--text-dim);background:var(--card);border-radius:5px;padding:8px 10px;line-height:1.7">
+        <div style="font-size:var(--text-caption);color:var(--label-secondary-small);background:var(--surface-inset);border-radius:var(--radius-small);padding:8px 10px;line-height:1.7">
           <i data-icon="tv" data-size="14"></i> Set the browser source size to match your projection resolution (e.g. 1920×1080)<br>
-          <i data-icon="refresh" data-size="13"></i> Enable <strong style="color:var(--text)">Auto-Refresh</strong> in OBS browser source settings
+          <i data-icon="refresh" data-size="13"></i> Enable <strong style="color:var(--label)">Auto-Refresh</strong> in OBS browser source settings
         </div>
       </div>
 
       <!-- Offline info (shown when not active) -->
-      <div id="ndiOffInfo" style="font-size:12px;color:var(--text-dim);line-height:1.8;padding:4px 0">
+      <div id="ndiOffInfo" style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.8;padding:4px 0">
         Sends what you present to vMix, OBS and other software on the same network, at 1920×1080.<br>
         You do not need a projector or the Projection window: press Start, search a verse, and present it.
       </div>
@@ -1272,8 +1272,8 @@
 
 <input id="mediaQuickImportInput" type="file" style="display:none" multiple>
 <div id="mediaContextMenu" style="display:none;position:fixed;z-index:9999;
-  background:var(--panel);border:1px solid var(--border-lit);border-radius:6px;
-  box-shadow:0 12px 32px rgba(0,0,0,.7);min-width:220px;padding:4px 0;font-size:12px;
+  background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);
+  box-shadow:var(--shadow-popover);min-width:220px;padding:4px 0;font-size:var(--text-caption);
   overflow:visible;visibility:visible">
   <div class="ctx-item" onclick="importReplacementMediaForType(((State.media||[]).find(m=>String(m.id)===String(document.getElementById('mediaContextMenu').dataset.mediaid))||{}).type || 'image');hideMediaContextMenu()"><i data-icon="download" data-size="13"></i> Import New Media File…</div>
   <div class="ctx-item" onclick="editCurrentMediaProperties()"><i data-icon="edit" data-size="12"></i> Edit Media Properties…</div>
