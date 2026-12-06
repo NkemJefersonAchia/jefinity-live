@@ -10197,10 +10197,10 @@ function closeFullscreenPreview() {
 async function _loadSavedTranscripts() {
   const list = document.getElementById('savedTranscriptsList');
   if (!list) return;
-  list.innerHTML = '<div style="font-size:11px;color:var(--text-dim);padding:4px">Loading...</div>';
+  list.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px">Loading...</div>';
   const transcripts = await window.electronAPI?.getTranscripts?.() || [];
   if (!transcripts.length) {
-    list.innerHTML = '<div style="font-size:11px;color:var(--text-dim);padding:4px">No saved transcripts yet.<br>Transcripts are saved automatically when you stop recording.</div>';
+    list.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px">No saved transcripts yet.<br>Transcripts are saved automatically when you stop recording.</div>';
     return;
   }
   list.innerHTML = '';
@@ -10211,33 +10211,33 @@ async function _loadSavedTranscripts() {
     item.className = 'saved-transcript-item';
     item.dataset.id = t.id;
     item.style.cssText = [
-      'padding:7px 8px','border-radius:6px','border:1px solid var(--border)',
-      'background:var(--card)','cursor:pointer','font-size:11px',
+      'padding:7px 8px','border-radius:var(--radius-control)','border:1px solid var(--separator)',
+      'background:var(--surface-inset)','cursor:pointer','font-size:var(--text-caption)',
       'display:flex','align-items:flex-start','gap:6px',
-      'transition:background .15s',
+      'transition:background var(--fast) var(--ease)',
     ].join(';');
     item.innerHTML = `
       <div style="flex:1;min-width:0">
-        <div style="font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title || 'Sermon'}</div>
-        <div style="color:var(--text-dim);margin-top:1px">${date}${words ? ' · ' + words : ''}</div>
+        <div style="font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title || 'Sermon'}</div>
+        <div style="color:var(--label-secondary-small);margin-top:1px">${date}${words ? ' · ' + words : ''}</div>
       </div>
       <button data-del="${t.id}" style="
-        background:transparent;border:none;color:var(--text-dim);
-        cursor:pointer;font-size:14px;padding:0 2px;flex-shrink:0;
+        background:transparent;border:none;color:var(--label-secondary-small);
+        cursor:pointer;font-size:var(--text-subhead);padding:0 2px;flex-shrink:0;
         line-height:1;opacity:.6" title="Delete"></button>
     `;
     // Select transcript
     item.addEventListener('click', (e) => {
       if (e.target.dataset.del) return; // don't select on delete click
       document.querySelectorAll('.saved-transcript-item').forEach(el => {
-        el.style.background = 'var(--card)';
-        el.style.borderColor = 'var(--border)';
+        el.style.background = 'var(--surface-inset)';
+        el.style.borderColor = 'var(--separator)';
       });
       if (document.getElementById('useCurrentTranscriptBtn')) {
-        document.getElementById('useCurrentTranscriptBtn').style.background = 'rgba(201,168,76,.15)';
+        document.getElementById('useCurrentTranscriptBtn').style.background = 'var(--accent-tint)';
       }
-      item.style.background = 'rgba(56,189,248,.1)';
-      item.style.borderColor = 'rgba(56,189,248,.3)';
+      item.style.background = 'var(--accent-tint)';
+      item.style.borderColor = 'var(--accent-border)';
       State._selectedSavedTranscriptId = t.id;
       State._selectedSavedTranscriptText = t.text;
       const info = document.getElementById('transcriptPreviewInfo');
