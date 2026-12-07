@@ -12464,30 +12464,30 @@ function _inputModal(heading, label, defaultValue, onConfirm) {
   document.getElementById('_acInputModal')?.remove();
   const overlay = document.createElement('div');
   overlay.id = '_acInputModal';
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:flex;align-items:center;justify-content:center';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:1000;display:flex;align-items:center;justify-content:center';
   const box = document.createElement('div');
-  box.style.cssText = 'background:var(--panel);border:1px solid var(--border-lit);border-radius:8px;padding:22px;width:380px;box-shadow:0 8px 32px rgba(0,0,0,.7)';
+  box.style.cssText = 'background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:22px;width:380px;box-shadow:var(--shadow-popover)';
   const h = document.createElement('div');
-  h.style.cssText = 'font-size:13px;font-weight:700;color:var(--text);margin-bottom:14px';
+  h.style.cssText = 'font-size:var(--text-footnote);font-weight:700;color:var(--label);margin-bottom:14px';
   h.textContent = heading;
   const lbl = document.createElement('label');
-  lbl.style.cssText = 'display:block;font-size:11px;color:var(--text-dim);margin-bottom:6px';
+  lbl.style.cssText = 'display:block;font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px';
   lbl.textContent = label;
   const inp = document.createElement('input');
   inp.type = 'text';
   inp.value = defaultValue;
-  inp.style.cssText = 'width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-size:12px;padding:8px 10px;font-family:inherit;outline:none';
+  inp.style.cssText = 'width:100%;box-sizing:border-box;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);padding:8px 10px;font-family:inherit;outline:none';
   inp.addEventListener('focus', () => inp.select());
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { overlay.remove(); onConfirm(inp.value.trim()); } if (e.key === 'Escape') overlay.remove(); });
   const btns = document.createElement('div');
   btns.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:16px';
   const cancelBtn = document.createElement('button');
   cancelBtn.textContent = 'Cancel';
-  cancelBtn.style.cssText = 'padding:7px 16px;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit';
+  cancelBtn.style.cssText = 'padding:7px 16px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
   cancelBtn.onclick = () => overlay.remove();
   const okBtn = document.createElement('button');
   okBtn.textContent = 'Save';
-  okBtn.style.cssText = 'padding:7px 16px;background:var(--gold);border:none;border-radius:5px;color:#000;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit';
+  okBtn.style.cssText = 'padding:7px 16px;background:var(--accent-fill);border:none;border-radius:var(--radius-small);color:var(--on-accent);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit';
   okBtn.onclick = () => { overlay.remove(); onConfirm(inp.value.trim()); };
   btns.appendChild(cancelBtn);
   btns.appendChild(okBtn);
@@ -12515,14 +12515,14 @@ function renderServiceArchiveList() {
   list.innerHTML = '';
   const items = State.serviceArchiveItems || [];
   if (!items.length) {
-    list.innerHTML = '<div style="padding:16px;border:1px dashed #2f3650;border-radius:10px;color:#9aa4c7;text-align:center">No archived services yet.</div>';
+    list.innerHTML = '<div style="padding:16px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small);text-align:center">No archived services yet.</div>';
     return;
   }
   items.forEach(item => {
     const row = document.createElement('button');
     row.type = 'button';
-    row.style.cssText = `text-align:left;background:${State.serviceArchiveSelected?.id===item.id ? 'rgba(212,175,55,.12)' : '#11131a'};border:1px solid ${State.serviceArchiveSelected?.id===item.id ? '#d4af37' : '#232838'};color:#edf1ff;border-radius:8px;padding:10px;cursor:pointer`;
-    row.innerHTML = `<div style="font-size:12px;font-weight:700">${escapeHtml(item.title || 'Untitled Service')}</div><div style="font-size:11px;color:#9aa4c7">${new Date(item.serviceDate || item.savedAt || Date.now()).toLocaleString()} · ${escapeHtml(item.speaker || 'Unknown speaker')}</div><div style="font-size:11px;color:#9aa4c7">Transcript ${Number(item.transcriptCount||0)} · Verses ${Number(item.detectionCount||0)} · Media ${Number(item.mediaCount||0)}</div>`;
+    row.style.cssText = `text-align:left;background:${State.serviceArchiveSelected?.id===item.id ? 'var(--accent-tint)' : 'var(--surface)'};border:1px solid ${State.serviceArchiveSelected?.id===item.id ? 'var(--accent)' : 'var(--separator)'};color:var(--label);border-radius:var(--radius-control);padding:10px;cursor:pointer`;
+    row.innerHTML = `<div style="font-size:var(--text-caption);font-weight:700">${escapeHtml(item.title || 'Untitled Service')}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small)">${new Date(item.serviceDate || item.savedAt || Date.now()).toLocaleString()} · ${escapeHtml(item.speaker || 'Unknown speaker')}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small)">Transcript ${Number(item.transcriptCount||0)} · Verses ${Number(item.detectionCount||0)} · Media ${Number(item.mediaCount||0)}</div>`;
     row.addEventListener('click', () => loadServiceArchivePreview(item.id));
     list.appendChild(row);
   });
