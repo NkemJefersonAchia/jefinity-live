@@ -11880,8 +11880,8 @@ async function toggleAdaptiveCorrections() {
   const btn = document.getElementById('tmToggleBtn');
   if (btn) {
     btn.innerHTML = TranscriptMemory.enabled ? acIcon('cpu', 12) + ' ON' : acIcon('cpu', 12) + ' OFF';
-    btn.style.color = TranscriptMemory.enabled ? 'var(--gold)' : 'var(--text-dim)';
-    btn.style.borderColor = TranscriptMemory.enabled ? 'var(--gold-d)' : 'var(--border)';
+    btn.style.color = TranscriptMemory.enabled ? 'var(--accent-text)' : 'var(--label-secondary-small)';
+    btn.style.borderColor = TranscriptMemory.enabled ? 'var(--accent-border)' : 'var(--separator)';
   }
   try {
     const existing = await window.electronAPI?.getSettings?.();
@@ -11937,16 +11937,16 @@ function renderTranscriptReviewList() {
   items.forEach(line => {
     const card = document.createElement('button');
     card.type = 'button';
-    card.style.cssText = 'text-align:left;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;color:var(--text)';
-    if (line.id === State.reviewTranscriptLineId) card.style.borderColor = 'var(--gold)';
+    card.style.cssText = 'text-align:left;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px;cursor:pointer;color:var(--label)';
+    if (line.id === State.reviewTranscriptLineId) card.style.borderColor = 'var(--accent-text)';
     const changed = line.corrected && line.raw && line.raw !== line.text;
     card.innerHTML = `
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
-        <span style="font-size:10px;color:${changed ? 'var(--gold)' : 'var(--text-dim)'}">${changed ? 'Corrected' : 'Transcript'}</span>
-        <span style="margin-left:auto;font-size:10px;color:var(--text-dim)">${new Date(line.time || Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
+        <span style="font-size:var(--text-caption);color:${changed ? 'var(--accent-text)' : 'var(--label-secondary-small)'}">${changed ? 'Corrected' : 'Transcript'}</span>
+        <span style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)">${new Date(line.time || Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
       </div>
-      <div style="font-size:12px;line-height:1.45;color:var(--text)">${escapeHtml(String(line.text || '').slice(0,160))}</div>
-      ${changed ? `<div style="font-size:10px;color:var(--text-dim);margin-top:5px">Original: ${escapeHtml(String(line.raw || '').slice(0,120))}</div>` : ''}
+      <div style="font-size:var(--text-caption);line-height:1.45;color:var(--label)">${escapeHtml(String(line.text || '').slice(0,160))}</div>
+      ${changed ? `<div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:5px">Original: ${escapeHtml(String(line.raw || '').slice(0,120))}</div>` : ''}
     `;
     card.addEventListener('click', () => selectTranscriptReviewLine(line.id));
     list.appendChild(card);
@@ -12012,7 +12012,7 @@ async function applyTranscriptEditedText() {
   if (bodyLine) {
     bodyLine.textContent = edited;
     if (line.corrected) {
-      bodyLine.style.borderLeft = '2px solid rgba(201,168,76,.4)';
+      bodyLine.style.borderLeft = '2px solid var(--accent-border)';
       bodyLine.style.paddingLeft = '6px';
       bodyLine.title = `Original: "${line.raw || ''}"`;
     }

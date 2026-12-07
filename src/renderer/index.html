@@ -1501,31 +1501,31 @@
 </script>
 
 <!-- ── TRANSCRIPT REVIEW PANEL ────────────────────────────────────────── -->
-<div id="transcriptReviewModal" style="display:none;position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.66);align-items:center;justify-content:center;padding:20px">
-  <div style="width:min(980px,95vw);height:min(720px,92vh);background:var(--panel);border:1px solid var(--border-lit);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5);display:flex;overflow:hidden">
-    <div style="width:36%;min-width:280px;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--deep)">
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-        <div style="font-weight:700;color:var(--text)">Transcript Review</div>
-        <div style="margin-left:auto;font-size:11px;color:var(--text-dim)" id="transcriptReviewCount">0 lines</div>
+<div id="transcriptReviewModal" style="display:none;position:fixed;inset:0;z-index:950;background:var(--scrim);align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(980px,95vw);height:min(720px,92vh);background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);display:flex;overflow:hidden">
+    <div style="width:36%;min-width:280px;border-right:1px solid var(--separator);display:flex;flex-direction:column;background:var(--bar)">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px">
+        <div style="font-weight:700;color:var(--label)">Transcript Review</div>
+        <div style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)" id="transcriptReviewCount">0 lines</div>
       </div>
-      <div style="padding:10px;border-bottom:1px solid var(--border)">
+      <div style="padding:10px;border-bottom:1px solid var(--separator)">
         <input id="transcriptReviewSearch" class="search-input" placeholder="Search transcript lines…" autocomplete="off" spellcheck="false">
       </div>
       <div id="transcriptReviewList" style="flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px"></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-        <div style="font-weight:700;color:var(--text)">Review Details</div>
-        <div id="transcriptReviewBadge" style="font-size:10px;color:var(--gold);padding:3px 8px;border:1px solid rgba(201,168,76,.25);border-radius:999px;background:rgba(201,168,76,.06)">Select a line</div>
+      <div style="padding:12px 14px;border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px">
+        <div style="font-weight:700;color:var(--label)">Review Details</div>
+        <div id="transcriptReviewBadge" style="font-size:var(--text-caption);color:var(--accent-text);padding:3px 8px;border:1px solid var(--accent-border);border-radius:var(--radius-pill);background:var(--accent-tint)">Select a line</div>
         <button class="btn-sm" style="margin-left:auto" onclick="closeTranscriptReviewPanel()">Close</button>
       </div>
       <div style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px">
         <div>
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px">Original transcript</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Original transcript</div>
           <textarea id="transcriptReviewOriginal" class="form-input" style="min-height:92px;resize:vertical" readonly></textarea>
         </div>
         <div>
-          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px">Corrected / reviewed transcript</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Corrected / reviewed transcript</div>
           <textarea id="transcriptReviewEdited" class="form-input" style="min-height:110px;resize:vertical"></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1533,8 +1533,8 @@
           <button class="btn-cancel" type="button" onclick="rejectTranscriptReview()">Reject Correction</button>
           <button class="btn-sm" type="button" onclick="applyTranscriptEditedText()">Apply Edited Text</button>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px">
-          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">Save as Rule</div>
+        <div style="border-top:1px solid var(--separator);padding-top:12px">
+          <div style="font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:8px">Save as Rule</div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Wrong text</label>
@@ -1570,22 +1570,22 @@
 
 
 <!-- ── VERSE DETECTION REVIEW PANEL ───────────────────────────────────── -->
-<div id="detectionReviewModal" style="display:none;position:fixed;inset:0;z-index:955;background:rgba(0,0,0,.66);align-items:center;justify-content:center;padding:20px">
-  <div style="width:min(1020px,96vw);height:min(760px,92vh);background:var(--panel);border:1px solid var(--border-lit);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5);display:flex;overflow:hidden">
-    <div style="width:36%;min-width:300px;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--deep)">
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-        <div style="font-weight:700;color:var(--text)">Verse Detection Review</div>
-        <div id="detectionReviewCount" style="margin-left:auto;font-size:11px;color:var(--text-dim)">0 detections</div>
+<div id="detectionReviewModal" style="display:none;position:fixed;inset:0;z-index:955;background:var(--scrim);align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(1020px,96vw);height:min(760px,92vh);background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);display:flex;overflow:hidden">
+    <div style="width:36%;min-width:300px;border-right:1px solid var(--separator);display:flex;flex-direction:column;background:var(--bar)">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px">
+        <div style="font-weight:700;color:var(--label)">Verse Detection Review</div>
+        <div id="detectionReviewCount" style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)">0 detections</div>
       </div>
-      <div style="padding:10px;border-bottom:1px solid var(--border)">
+      <div style="padding:10px;border-bottom:1px solid var(--separator)">
         <input id="detectionReviewSearch" class="search-input" placeholder="Search ref, source phrase, or verse…" autocomplete="off" spellcheck="false">
       </div>
       <div id="detectionReviewList" style="flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px"></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;min-width:0">
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
-        <div style="font-weight:700;color:var(--text)">Detection Details</div>
-        <div id="detectionReviewBadge" style="font-size:10px;color:var(--gold);padding:3px 8px;border:1px solid rgba(201,168,76,.25);border-radius:999px;background:rgba(201,168,76,.06)">Select a detection</div>
+      <div style="padding:12px 14px;border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:8px">
+        <div style="font-weight:700;color:var(--label)">Detection Details</div>
+        <div id="detectionReviewBadge" style="font-size:var(--text-caption);color:var(--accent-text);padding:3px 8px;border:1px solid var(--accent-border);border-radius:var(--radius-pill);background:var(--accent-tint)">Select a detection</div>
         <button class="btn-sm" style="margin-left:auto" onclick="closeDetectionReviewPanel()">Close</button>
       </div>
       <div style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px">
@@ -1612,8 +1612,8 @@
           <button class="btn-cancel" type="button" onclick="rejectDetectionReview()">Reject</button>
           <button class="btn-sm" type="button" onclick="presentDetectionReview()">▶ Present</button>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px">
-          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">Replace with correct verse</div>
+        <div style="border-top:1px solid var(--separator);padding-top:12px">
+          <div style="font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:8px">Replace with correct verse</div>
           <div class="form-row">
             <div class="form-group">
               <input id="detectionReplaceRef" class="form-input" placeholder="e.g. John 3:16">
@@ -1623,8 +1623,8 @@
             </div>
           </div>
         </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px">
-          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">Teach this phrase</div>
+        <div style="border-top:1px solid var(--separator);padding-top:12px">
+          <div style="font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:8px">Teach this phrase</div>
           <div class="form-hint" style="margin-bottom:8px">Save the current source phrase so Jefinity can recognize this verse faster offline next time.</div>
           <button class="btn-save" type="button" onclick="teachDetectionPhrase()">Teach This Phrase</button>
         </div>
