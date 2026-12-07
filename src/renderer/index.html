@@ -1635,13 +1635,13 @@
 
 
 <!-- ── OPERATOR COMMAND CENTER ───────────────────────────────────────── -->
-<div id="commandCenter" style="position:fixed;bottom:20px;right:20px;width:280px;max-width:calc(100vw - 40px);background:#11131a;border:1px solid #2f3650;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:900">
-  <div style="padding:10px 12px;border-bottom:1px solid #232838;display:flex;align-items:center">
-    <div style="font-weight:700;color:#d4af37;font-size:11px">Operator Command Center</div>
-    <button id="ccToggle" title="Collapse / Expand" style="margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#9aa4c7;cursor:pointer;font-size:14px;padding:4px 10px;border-radius:4px;min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2">—</button>
-    <button id="ccClose" title="Close (restore from View menu)" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#9aa4c7;cursor:pointer;font-size:14px;padding:4px 10px;border-radius:4px;margin-left:4px;min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2"><i data-icon="x" data-size="13"></i></button>
+<div id="commandCenter" style="position:fixed;bottom:20px;right:20px;width:280px;max-width:calc(100vw - 40px);background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);z-index:900">
+  <div style="padding:10px 12px;border-bottom:1px solid var(--separator);display:flex;align-items:center">
+    <div style="font-weight:700;color:var(--accent-text);font-size:var(--text-caption)">Operator Command Center</div>
+    <button id="ccToggle" title="Collapse / Expand" style="margin-left:auto;background:var(--fill);border:1px solid var(--separator);color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px 10px;border-radius:var(--radius-small);min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2">—</button>
+    <button id="ccClose" title="Close (restore from View menu)" style="background:var(--fill);border:1px solid var(--separator);color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px 10px;border-radius:var(--radius-small);margin-left:4px;min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2"><i data-icon="x" data-size="13"></i></button>
   </div>
-  <div id="ccBody" style="padding:12px;font-size:12px;color:#edf1ff">
+  <div id="ccBody" style="padding:12px;font-size:var(--text-caption);color:var(--label)">
     <div>On Screen: <span id="ccLive">None</span></div>
     <div>Up Next: <span id="ccNext">None</span></div>
     <div>Transcript: <span id="ccTranscript">Idle</span></div>
@@ -1657,13 +1657,13 @@
 
 
 <!-- ── POST SERVICE REPORT ───────────────────────────────────────── -->
-<div id="postServiceReportModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center">
-  <div style="width:900px;max-width:95%;background:#11131a;border:1px solid #2f3650;border-radius:12px;padding:16px;max-height:90vh;overflow:auto">
+<div id="postServiceReportModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:999;align-items:center;justify-content:center">
+  <div style="width:900px;max-width:95%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:90vh;overflow:auto">
     <div style="display:flex;align-items:center;margin-bottom:10px">
-      <div style="font-weight:800;color:#d4af37">Post-Service Report</div>
+      <div style="font-weight:800;color:var(--accent-text)">Post-Service Report</div>
       <button onclick="closePostServiceReport()" style="margin-left:auto">Close</button>
     </div>
-    <div id="psrContent" style="font-size:12px;color:#edf1ff"></div>
+    <div id="psrContent" style="font-size:var(--text-caption);color:var(--label)"></div>
   </div>
 </div>
 
