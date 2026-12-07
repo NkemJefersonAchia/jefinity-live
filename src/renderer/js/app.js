@@ -12321,14 +12321,14 @@ function renderReplayTimelineList() {
   const items = State.replayTimeline || [];
   list.innerHTML = '';
   if (!items.length) {
-    list.innerHTML = '<div style="padding:14px;border:1px dashed #2f3650;border-radius:10px;color:#9aa4c7;text-align:center">No replay events yet.</div>';
+    list.innerHTML = '<div style="padding:14px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small);text-align:center">No replay events yet.</div>';
     return;
   }
   items.forEach((ev, idx) => {
     const row = document.createElement('button');
     row.type = 'button';
-    row.style.cssText = `text-align:left;background:${idx===State.replayIndex ? 'rgba(212,175,55,.12)' : '#11131a'};border:1px solid ${idx===State.replayIndex ? '#d4af37' : '#232838'};color:#edf1ff;border-radius:8px;padding:8px;cursor:pointer`;
-    row.innerHTML = `<div style="font-size:11px;color:#9aa4c7">${buildReplaySummary(ev)}</div><div style="font-size:12px">${escapeHtml((ev.payload?.ref || ev.payload?.title || ev.payload?.text || ev.payload?.summary || '').toString().slice(0,90))}</div>`;
+    row.style.cssText = `text-align:left;background:${idx===State.replayIndex ? 'var(--accent-tint)' : 'var(--surface)'};border:1px solid ${idx===State.replayIndex ? 'var(--accent)' : 'var(--separator)'};color:var(--label);border-radius:var(--radius-control);padding:8px;cursor:pointer`;
+    row.innerHTML = `<div style="font-size:var(--text-caption);color:var(--label-secondary-small)">${buildReplaySummary(ev)}</div><div style="font-size:var(--text-caption)">${escapeHtml((ev.payload?.ref || ev.payload?.title || ev.payload?.text || ev.payload?.summary || '').toString().slice(0,90))}</div>`;
     row.addEventListener('click', () => setReplayTimelineIndex(idx));
     list.appendChild(row);
   });
