@@ -12958,13 +12958,13 @@ function renderClipGenerator() {
   list.innerHTML = '';
   const candidates = State.clipCandidates || [];
   if (!candidates.length) {
-    list.innerHTML = '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No clip candidates yet.</div>';
+    list.innerHTML = '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No clip candidates yet.</div>';
   } else {
     candidates.forEach(c => {
       const row = document.createElement('button');
       row.type = 'button';
-      row.style.cssText = `text-align:left;background:${State.clipSelected?.id===c.id ? 'rgba(212,175,55,.12)' : '#11131a'};border:1px solid ${State.clipSelected?.id===c.id ? '#d4af37' : '#232838'};color:#edf1ff;border-radius:8px;padding:10px;cursor:pointer;margin-bottom:6px;width:100%`;
-      row.innerHTML = `<div style="font-size:12px;font-weight:700">${escapeHtml(c.title || 'Clip')}</div><div style="font-size:11px;color:#9aa4c7">${escapeHtml(String(c.transcriptSnippet || '').slice(0,120))}</div><div style="font-size:11px;color:#9aa4c7;margin-top:4px">Verses ${Number((c.verseRefs || []).length)} · Replay events ${Number((c.replayEvents || []).length)} · Score ${Number(c.score || 0)}</div>`;
+      row.style.cssText = `text-align:left;background:${State.clipSelected?.id===c.id ? 'var(--accent-tint)' : 'var(--surface)'};border:1px solid ${State.clipSelected?.id===c.id ? 'var(--accent)' : 'var(--separator)'};color:var(--label);border-radius:var(--radius-control);padding:10px;cursor:pointer;margin-bottom:6px;width:100%`;
+      row.innerHTML = `<div style="font-size:var(--text-caption);font-weight:700">${escapeHtml(c.title || 'Clip')}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small)">${escapeHtml(String(c.transcriptSnippet || '').slice(0,120))}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px">Verses ${Number((c.verseRefs || []).length)} · Replay events ${Number((c.replayEvents || []).length)} · Score ${Number(c.score || 0)}</div>`;
       row.addEventListener('click', () => {
         State.clipSelected = c;
         const input = document.getElementById('clipTitleInput');
@@ -13040,8 +13040,8 @@ function _updateLogoOverlayControls() {
   if (showBtn) showBtn.textContent = lo.visible !== false ? 'Showing' : 'Show';
   const posButtons = document.querySelectorAll('#logoOverlayPopup [data-pos]');
   posButtons.forEach(b => {
-    b.style.background = b.dataset.pos === lo.position ? 'var(--gold)' : '';
-    b.style.color = b.dataset.pos === lo.position ? '#000' : '';
+    b.style.background = b.dataset.pos === lo.position ? 'var(--accent-text)' : '';
+    b.style.color = b.dataset.pos === lo.position ? 'var(--on-accent)' : '';
   });
 }
 
@@ -13084,9 +13084,9 @@ function _updateAutoPlayBtn() {
   if (!btn) return;
   if (_autoPlayActive) {
     btn.textContent = '⏹ Stop';
-    btn.style.color = '#ff6b6b';
-    btn.style.background = 'rgba(255,107,107,.12)';
-    btn.style.borderColor = 'rgba(255,107,107,.3)';
+    btn.style.color = 'var(--danger-text)';
+    btn.style.background = 'var(--danger-tint)';
+    btn.style.borderColor = 'var(--danger-border)';
   } else {
     btn.textContent = '▶ Auto';
     btn.style.color = '';
