@@ -1793,33 +1793,33 @@
 
 
 <!-- ── SERMON INTELLIGENCE ENGINE ───────────────────────────────────── -->
-<div id="sermonIntelligenceModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1004;align-items:center;justify-content:center">
-  <div style="width:1080px;max-width:96%;background:#11131a;border:1px solid #2f3650;border-radius:12px;padding:16px;max-height:92vh;overflow:auto">
+<div id="sermonIntelligenceModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1004;align-items:center;justify-content:center">
+  <div style="width:1080px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div style="font-weight:800;color:#d4af37">Sermon Intelligence Engine</div>
+      <div style="font-weight:800;color:var(--accent-text)">Sermon Intelligence Engine</div>
       <button onclick="refreshSermonIntelligence()">Generate</button>
       <button onclick="closeSermonIntelligence()" style="margin-left:auto">Close</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Title Suggestions</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Title Suggestions</div>
         <div id="sermonIntelTitles" style="margin-bottom:14px"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Top Keywords</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Top Keywords</div>
         <div id="sermonIntelKeywords" style="margin-bottom:14px"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Recurring Verses</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Recurring Verses</div>
         <div id="sermonIntelVerses"></div>
       </div>
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Key Sermon Points</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Key Sermon Points</div>
         <div id="sermonIntelPoints" style="margin-bottom:14px"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Sermon Structure</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Sermon Structure</div>
         <div id="sermonIntelStructure" style="margin-bottom:14px"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Archive Theme Links</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Archive Theme Links</div>
         <div id="sermonIntelArchiveThemes"></div>
       </div>
     </div>
-    <div style="margin-top:12px;background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-      <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Stats</div>
+    <div style="margin-top:12px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+      <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Stats</div>
       <div id="sermonIntelStats"></div>
     </div>
   </div>
@@ -1827,35 +1827,35 @@
 
 
 <!-- ── ANALYTICS DASHBOARD ─────────────────────────────────────────── -->
-<div id="analyticsDashboardModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1005;align-items:center;justify-content:center">
-  <div style="width:1140px;max-width:96%;background:#11131a;border:1px solid #2f3650;border-radius:12px;padding:16px;max-height:92vh;overflow:auto">
+<div id="analyticsDashboardModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1005;align-items:center;justify-content:center">
+  <div style="width:1140px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div style="font-weight:800;color:#d4af37">Analytics Dashboard</div>
+      <div style="font-weight:800;color:var(--accent-text)">Analytics Dashboard</div>
       <button onclick="refreshAnalyticsDashboard()">Refresh</button>
       <button onclick="closeAnalyticsDashboard()" style="margin-left:auto">Close</button>
     </div>
     <div id="analyticsTotals" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Most Used Bible Books</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Most Used Bible Books</div>
         <div id="analyticsBooks"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin:14px 0 8px">Most Quoted Verses</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin:14px 0 8px">Most Quoted Verses</div>
         <div id="analyticsVerses"></div>
       </div>
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Most Used Songs</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Most Used Songs</div>
         <div id="analyticsSongs"></div>
-        <div style="font-size:13px;color:#9aa4c7;margin:14px 0 8px">Speaker Patterns</div>
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin:14px 0 8px">Speaker Patterns</div>
         <div id="analyticsSpeakers"></div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Keyword Frequency</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Keyword Frequency</div>
         <div id="analyticsKeywords"></div>
       </div>
-      <div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px">
-        <div style="font-size:13px;color:#9aa4c7;margin-bottom:8px">Recent Service Length Trends</div>
+      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Recent Service Length Trends</div>
         <div id="analyticsServiceLengths"></div>
       </div>
     </div>

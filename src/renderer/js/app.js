@@ -12757,7 +12757,7 @@ async function refreshSermonIntelligence() {
 
 function _renderIntelList(items, formatter) {
   if (!items || !items.length) {
-    return '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No data yet.</div>';
+    return '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No data yet.</div>';
   }
   return items.map(formatter).join('');
 }
@@ -12773,19 +12773,19 @@ function renderSermonIntelligence() {
   const archiveThemes = document.getElementById('sermonIntelArchiveThemes');
   const stats = document.getElementById('sermonIntelStats');
 
-  if (titles) titles.innerHTML = _renderIntelList(res.titleSuggestions || [], x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x)}</div>`);
-  if (keywords) keywords.innerHTML = _renderIntelList(res.topKeywords || [], x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x.word)} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`);
-  if (verses) verses.innerHTML = _renderIntelList(res.recurringVerses || [], x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x.ref)} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`);
-  if (points) points.innerHTML = _renderIntelList(res.keyPoints || [], x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x)}</div>`);
+  if (titles) titles.innerHTML = _renderIntelList(res.titleSuggestions || [], x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x)}</div>`);
+  if (keywords) keywords.innerHTML = _renderIntelList(res.topKeywords || [], x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x.word)} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`);
+  if (verses) verses.innerHTML = _renderIntelList(res.recurringVerses || [], x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x.ref)} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`);
+  if (points) points.innerHTML = _renderIntelList(res.keyPoints || [], x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x)}</div>`);
   if (structure) {
     const s = res.structure || {};
     structure.innerHTML = `
-      <div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><strong style="color:#d4af37">Intro</strong><br>${(s.intro || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
-      <div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><strong style="color:#d4af37">Body</strong><br>${(s.body || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
-      <div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><strong style="color:#d4af37">Closing</strong><br>${(s.closing || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
+      <div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><strong style="color:var(--accent-text)">Intro</strong><br>${(s.intro || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
+      <div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><strong style="color:var(--accent-text)">Body</strong><br>${(s.body || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
+      <div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><strong style="color:var(--accent-text)">Closing</strong><br>${(s.closing || []).map(x => escapeHtml(x)).join('<br>') || 'None'}</div>
     `;
   }
-  if (archiveThemes) archiveThemes.innerHTML = _renderIntelList(res.archiveThemes || [], x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x.ref)} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`);
+  if (archiveThemes) archiveThemes.innerHTML = _renderIntelList(res.archiveThemes || [], x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x.ref)} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`);
   if (stats) {
     const s = res.stats || {};
     stats.innerHTML = `
@@ -12831,9 +12831,9 @@ async function refreshAnalyticsDashboard() {
 
 function _renderAnalyticsList(items, labelKey) {
   if (!items || !items.length) {
-    return '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No data yet.</div>';
+    return '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No data yet.</div>';
   }
-  return items.map(x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x[labelKey] || '')} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`).join('');
+  return items.map(x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x[labelKey] || '')} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`).join('');
 }
 
 function renderAnalyticsDashboard() {
@@ -12857,7 +12857,7 @@ function renderAnalyticsDashboard() {
       ['Rejected', t.totalRejected || 0],
       ['Avg Transcript Lines', t.avgTranscriptLines || 0],
     ];
-    totals.innerHTML = cells.map(([label, value]) => `<div style="background:#171922;border:1px solid #232838;border-radius:10px;padding:12px"><div style="font-size:11px;color:#9aa4c7">${escapeHtml(label)}</div><div style="font-size:22px;font-weight:800;color:#edf1ff;margin-top:6px">${Number(value)}</div></div>`).join('');
+    totals.innerHTML = cells.map(([label, value]) => `<div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px"><div style="font-size:var(--text-caption);color:var(--label-secondary-small)">${escapeHtml(label)}</div><div style="font-size:var(--text-section);font-weight:800;color:var(--label);margin-top:6px">${Number(value)}</div></div>`).join('');
   }
 
   if (books) books.innerHTML = _renderAnalyticsList(res.mostUsedBooks || [], 'book');
@@ -12868,8 +12868,8 @@ function renderAnalyticsDashboard() {
   if (lengths) {
     const items = res.serviceLengths || [];
     lengths.innerHTML = items.length
-      ? items.map(x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><div style="font-size:12px;color:#edf1ff">${escapeHtml(x.title || 'Untitled Service')}</div><div style="font-size:11px;color:#9aa4c7">${new Date(x.serviceDate || Date.now()).toLocaleDateString()} · transcript ${Number(x.transcriptLines || 0)} · detections ${Number(x.detections || 0)} · replay ${Number(x.replayEvents || 0)}</div></div>`).join('')
-      : '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No service length data yet.</div>';
+      ? items.map(x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${escapeHtml(x.title || 'Untitled Service')}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small)">${new Date(x.serviceDate || Date.now()).toLocaleDateString()} · transcript ${Number(x.transcriptLines || 0)} · detections ${Number(x.detections || 0)} · replay ${Number(x.replayEvents || 0)}</div></div>`).join('')
+      : '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No service length data yet.</div>';
   }
 }
 
