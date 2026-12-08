@@ -12611,14 +12611,14 @@ function renderAutoServiceBuilder() {
 
   if (templateEl) {
     templateEl.innerHTML = (res.template || []).map(slot => {
-      const suggestions = (slot.suggestions || []).map(x => `<div style="font-size:12px;color:#edf1ff">${escapeHtml(x.value)} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`).join('');
-      return `<div style="padding:10px;border:1px solid #232838;border-radius:8px;background:#11131a"><div style="font-size:12px;color:#d4af37;font-weight:700;margin-bottom:6px">${escapeHtml(slot.slot)}</div>${suggestions || '<div style="font-size:12px;color:#9aa4c7">No suggestion</div>'}</div>`;
+      const suggestions = (slot.suggestions || []).map(x => `<div style="font-size:var(--text-caption);color:var(--label)">${escapeHtml(x.value)} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`).join('');
+      return `<div style="padding:10px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface)"><div style="font-size:var(--text-caption);color:var(--accent-text);font-weight:700;margin-bottom:6px">${escapeHtml(slot.slot)}</div>${suggestions || '<div style="font-size:var(--text-caption);color:var(--label-secondary-small)">No suggestion</div>'}</div>`;
     }).join('');
   }
 
   const renderList = (items) => items && items.length
-    ? items.map(x => `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px">${escapeHtml(x.value)} <span style="color:#9aa4c7">(${Number(x.count || 0)})</span></div>`).join('')
-    : '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No suggestions yet.</div>';
+    ? items.map(x => `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px">${escapeHtml(x.value)} <span style="color:var(--label-secondary-small)">(${Number(x.count || 0)})</span></div>`).join('')
+    : '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No suggestions yet.</div>';
 
   if (songsEl) songsEl.innerHTML = renderList(res.openingSongs || []);
   if (versesEl) versesEl.innerHTML = renderList(res.scriptures || []);
@@ -12680,15 +12680,15 @@ async function refreshLiveSmartSuggestions() {
 
 function _renderSuggestionList(items, type) {
   if (!items || !items.length) {
-    return '<div style="padding:10px;border:1px dashed #2f3650;border-radius:8px;color:#9aa4c7">No suggestions yet.</div>';
+    return '<div style="padding:10px;border:1px dashed var(--separator);border-radius:var(--radius-control);color:var(--label-secondary-small)">No suggestions yet.</div>';
   }
   return items.map(x => {
     const value = escapeHtml(x.value || '');
     const score = Number(x.score || 0);
     if (type === 'scripture') {
-      return `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><div style="font-size:12px;color:#edf1ff">${value}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="font-size:11px;color:#9aa4c7">score ${score}</span><button onclick="applyLiveSmartScripture('${String(x.value || '').replace(/'/g, '&#39;')}')" style="margin-left:auto">Use</button></div></div>`;
+      return `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${value}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="font-size:var(--text-caption);color:var(--label-secondary-small)">score ${score}</span><button onclick="applyLiveSmartScripture('${String(x.value || '').replace(/'/g, '&#39;')}')" style="margin-left:auto">Use</button></div></div>`;
     }
-    return `<div style="padding:8px;border:1px solid #232838;border-radius:8px;background:#11131a;margin-bottom:6px"><div style="font-size:12px;color:#edf1ff">${value}</div><div style="font-size:11px;color:#9aa4c7;margin-top:4px">score ${score}</div></div>`;
+    return `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${value}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px">score ${score}</div></div>`;
   }).join('');
 }
 
