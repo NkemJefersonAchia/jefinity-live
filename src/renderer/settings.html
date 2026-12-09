@@ -1232,22 +1232,22 @@ YOUR</textarea>
 
         <div class="section-title">AI & Transcription</div>
         <div class="form-group">
-          <label class="form-label">Claude API Key <span style="color:var(--dim);font-weight:400">— verse detection</span></label>
+          <label class="form-label">Claude API Key <span style="color:var(--label-secondary-small);font-weight:400">— verse detection</span></label>
           <input class="form-input" id="apiKey" type="password" placeholder="sk-ant-api03-…">
           <div class="form-hint">Powers AI verse detection and sermon notes. Get yours at console.anthropic.com</div>
         </div>
         <div class="form-group">
-          <label class="form-label">Deepgram API Key <span style="color:var(--dim);font-weight:400">— real-time transcription</span></label>
+          <label class="form-label">Deepgram API Key <span style="color:var(--label-secondary-small);font-weight:400">— real-time transcription</span></label>
           <input class="form-input" id="deepgramKey" type="password" placeholder="…">
           <div class="form-hint">Best quality + lowest latency (~300ms). ~$0.0043/min. Get free key at <strong>deepgram.com</strong></div>
         </div>
         <div class="form-group">
-          <label class="form-label">OpenAI API Key <span style="color:var(--dim);font-weight:400">— cloud fallback</span></label>
+          <label class="form-label">OpenAI API Key <span style="color:var(--label-secondary-small);font-weight:400">— cloud fallback</span></label>
           <input class="form-input" id="openAiKey" type="password" placeholder="sk-…">
           <div class="form-hint">Used if Deepgram is not set. ~$0.006/min via Whisper API.</div>
         </div>
         <div class="form-group">
-          <label class="form-label">Genius API Key <span style="color:var(--dim);font-weight:400">— song lyrics search</span></label>
+          <label class="form-label">Genius API Key <span style="color:var(--label-secondary-small);font-weight:400">— song lyrics search</span></label>
           <input class="form-input" id="geniusApiKey" type="password" placeholder="Paste your Genius API token…">
           <div class="form-hint">Powers the Search Lyrics feature in Song Manager. Get a free key at <strong>genius.com/api-clients</strong></div>
         </div>
@@ -1309,7 +1309,7 @@ YOUR</textarea>
           <button type="button" class="secondary-btn" onclick="newProfile()">+ New</button>
           <button type="button" class="secondary-btn danger-btn" id="deleteProfileBtn" onclick="deleteProfile()" style="display:none"><i data-icon="trash" data-size="13"></i></button>
         </div>
-        <div id="profileEditor" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px">
+        <div id="profileEditor" style="display:none;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px;margin-bottom:10px">
           <div class="form-group">
             <label class="form-label">Name</label>
             <input class="form-input" id="profileName" placeholder="e.g. Pastor John">
@@ -1350,7 +1350,7 @@ YOUR</textarea>
         <div class="form-hint" style="margin-bottom:8px">These patterns were detected in your correction history. Review and approve to activate them.</div>
         <button type="button" class="secondary-btn" onclick="runLearningJob()" style="margin-bottom:10px">↺ Run Learning Job Now</button>
         <div id="learningQueue" style="display:flex;flex-direction:column;gap:6px"></div>
-        <div id="learningEmpty" style="font-size:11px;color:var(--text-dim);padding:8px 0">No suggestions yet. Use the app more to build up correction history.</div>
+        <div id="learningEmpty" style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:8px 0">No suggestions yet. Use the app more to build up correction history.</div>
 
       </div>
 
@@ -2428,19 +2428,19 @@ function renderVocabList() {
   el.innerHTML = '';
   const items = _tmData.vocab || [];
   if (!items.length) {
-    el.innerHTML = '<div style="font-size:11px;color:var(--text-dim);padding:4px 0">No vocabulary terms yet.</div>';
+    el.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 0">No vocabulary terms yet.</div>';
     return;
   }
   items.forEach(v => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:11px';
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);padding:6px 8px;font-size:var(--text-caption)';
     row.innerHTML = `
       <div style="flex:1;min-width:0">
-        <span style="color:var(--text);font-weight:600">${escapeHtml(v.canonicalTerm)}</span>
-        ${v.aliases?.length ? `<span style="color:var(--text-dim)"> ← ${escapeHtml(v.aliases.join(', '))}</span>` : ''}
+        <span style="color:var(--label);font-weight:600">${escapeHtml(v.canonicalTerm)}</span>
+        ${v.aliases?.length ? `<span style="color:var(--label-secondary-small)"> ← ${escapeHtml(v.aliases.join(', '))}</span>` : ''}
       </div>
-      <span style="font-size:9px;color:var(--text-dim);flex-shrink:0">${v.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeVocabTerm('${v.id}')"></button>`;
+      <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">${v.scope||'global'}</span>
+      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--danger-text);font-size:var(--text-caption);cursor:pointer" onclick="removeVocabTerm('${v.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2481,23 +2481,23 @@ function renderRulesList() {
   el.innerHTML = '';
   const rules = (_tmData.rules || []).filter(r => r.isActive !== 0);
   if (!rules.length) {
-    el.innerHTML = '<div style="font-size:11px;color:var(--text-dim);padding:4px 0">No custom rules yet. Add rules above or approve learning suggestions below.</div>';
+    el.innerHTML = '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 0">No custom rules yet. Add rules above or approve learning suggestions below.</div>';
     return;
   }
   rules.forEach(r => {
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:6px 8px;font-size:11px';
-    const hits = r.hitCount ? `<span style="font-size:9px;color:var(--text-dim)"> (${r.hitCount}×)</span>` : '';
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);padding:6px 8px;font-size:var(--text-caption)';
+    const hits = r.hitCount ? `<span style="font-size:var(--text-caption);color:var(--label-secondary-small)"> (${r.hitCount}×)</span>` : '';
     const src  = r.createdBy === 'system' ? '' : r.createdBy === 'user_approved' ? '' : '';
     row.innerHTML = `
-      <span style="flex-shrink:0;font-size:12px">${src}</span>
+      <span style="flex-shrink:0;font-size:var(--text-caption)">${src}</span>
       <div style="flex:1;min-width:0">
-        <span style="color:var(--live)">${escapeHtml(r.sourceText)}</span>
-        <span style="color:var(--text-dim)"> → </span>
-        <span style="color:var(--gold)">${escapeHtml(r.targetText)}</span>${hits}
+        <span style="color:var(--danger-text)">${escapeHtml(r.sourceText)}</span>
+        <span style="color:var(--label-secondary-small)"> → </span>
+        <span style="color:var(--accent-text)">${escapeHtml(r.targetText)}</span>${hits}
       </div>
-      <span style="font-size:9px;color:var(--text-dim);flex-shrink:0">${r.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--border);border-radius:3px;color:var(--live);font-size:10px;cursor:pointer" onclick="removeCorrectionRule('${r.id}')"></button>`;
+      <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">${r.scope||'global'}</span>
+      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--danger-text);font-size:var(--text-caption);cursor:pointer" onclick="removeCorrectionRule('${r.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2547,23 +2547,23 @@ function renderLearningQueue() {
   if (empty) empty.style.display = 'none';
   queue.forEach(s => {
     const card = document.createElement('div');
-    card.style.cssText = 'background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:11px';
+    card.style.cssText = 'background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px 12px;font-size:var(--text-caption)';
     card.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-        <span style="color:var(--live)">${escapeHtml(s.sourceText)}</span>
-        <span style="color:var(--text-dim)">→</span>
-        <span style="color:var(--gold)">${escapeHtml(s.targetText)}</span>
-        <span style="margin-left:auto;font-size:9px;color:var(--text-dim)">${escapeHtml(s.evidence||'')}</span>
+        <span style="color:var(--danger-text)">${escapeHtml(s.sourceText)}</span>
+        <span style="color:var(--label-secondary-small)">→</span>
+        <span style="color:var(--accent-text)">${escapeHtml(s.targetText)}</span>
+        <span style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)">${escapeHtml(s.evidence||'')}</span>
       </div>
       <div style="display:flex;gap:6px">
         <button type="button" onclick="approveSuggestion('${s.id}')"
-          style="padding:4px 10px;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);
-          border-radius:4px;color:#2ecc71;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit">
+          style="padding:4px 10px;background:var(--success-tint);border:1px solid var(--success-border);
+          border-radius:var(--radius-small);color:var(--success-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit">
           Approve
         </button>
         <button type="button" onclick="rejectSuggestion('${s.id}')"
-          style="padding:4px 10px;background:transparent;border:1px solid var(--border);
-          border-radius:4px;color:var(--text-dim);font-size:10px;cursor:pointer;font-family:inherit">
+          style="padding:4px 10px;background:transparent;border:1px solid var(--separator);
+          border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer;font-family:inherit">
           Reject
         </button>
       </div>`;
@@ -2712,7 +2712,7 @@ async function runAdaptiveTestMode() {
   }
   document.getElementById('adaptiveTestOutput').innerHTML = `
     <strong>Corrected:</strong> ${escapeHtml(corrected)}<br>
-    <strong>Detections:</strong> ${uniq.length ? uniq.map(d => `${escapeHtml(d.ref)} <span style="color:var(--gold)">(${escapeHtml(d.type || 'unknown')}, ${Math.round(Number(d.confidence || 0) * 100)}%)</span>`).join('<br>') : 'None'}
+    <strong>Detections:</strong> ${uniq.length ? uniq.map(d => `${escapeHtml(d.ref)} <span style="color:var(--accent-text)">(${escapeHtml(d.type || 'unknown')}, ${Math.round(Number(d.confidence || 0) * 100)}%)</span>`).join('<br>') : 'None'}
   `;
 }
 
@@ -2790,28 +2790,28 @@ async function _loadWhisperModelManager() {
     const card = document.createElement('div');
     card.style.cssText = [
       'display:flex','align-items:center','gap:10px',
-      'padding:8px 10px','border-radius:8px','border:1px solid',
-      m.installed ? 'border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.05)'
-                  : 'border-color:var(--border);background:var(--card)',
+      'padding:8px 10px','border-radius:var(--radius-control)','border:1px solid',
+      m.installed ? 'border-color:var(--success-border);background:var(--success-tint)'
+                  : 'border-color:var(--separator);background:var(--surface-inset)',
     ].join(';');
 
     const tagCol = tagColors[m.tag] || '#888';
     card.innerHTML = `
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:6px">
-          <span style="font-size:12px;font-weight:600;color:var(--text)">${m.name}</span>
-          <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;
+          <span style="font-size:var(--text-caption);font-weight:600;color:var(--label)">${m.name}</span>
+          <span style="font-size:var(--text-caption);font-weight:700;padding:1px 6px;border-radius:var(--radius-small);
             background:${tagCol}22;color:${tagCol};border:1px solid ${tagCol}44">${m.tag}</span>
-          <span style="font-size:10px;color:var(--text-dim)">${m.size}</span>
-          ${m.installed ? '<span style="font-size:10px;color:#22c55e;font-weight:700">Installed</span>' : ''}
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${m.size}</span>
+          ${m.installed ? '<span style="font-size:var(--text-caption);color:var(--success-text);font-weight:700">Installed</span>' : ''}
         </div>
-        <div id="wm-progress-${m.id}" style="font-size:10px;color:var(--text-dim);margin-top:2px;display:none"></div>
+        <div id="wm-progress-${m.id}" style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px;display:none"></div>
       </div>
       ${m.installed
-        ? `<span style="font-size:18px;color:#22c55e"></span>`
+        ? `<span style="font-size:var(--text-body);color:var(--success-text)"></span>`
         : `<button id="wm-btn-${m.id}" style="
-            background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);
-            color:#60a5fa;border-radius:6px;padding:4px 10px;font-size:11px;
+            background:var(--accent-tint);border:1px solid var(--accent-border);
+            color:var(--accent-text);border-radius:var(--radius-control);padding:4px 10px;font-size:var(--text-caption);
             font-weight:700;cursor:pointer;white-space:nowrap">
             ↓ Download
            </button>`
@@ -3012,7 +3012,7 @@ async function loadSongLibraryInfo() {
   if (!el || !window.electronAPI?.getSongLibraryInfo) return;
   try {
     const info = await window.electronAPI.getSongLibraryInfo();
-    el.innerHTML = `Songs in library: <strong>${Number(info.count || 0).toLocaleString()}</strong> · Backups: <strong>${Number(info.backups || 0).toLocaleString()}</strong><br><span style="color:var(--dim)">Library: ${escapeHtml(info.path || '—')}</span>`;
+    el.innerHTML = `Songs in library: <strong>${Number(info.count || 0).toLocaleString()}</strong> · Backups: <strong>${Number(info.backups || 0).toLocaleString()}</strong><br><span style="color:var(--label-secondary-small)">Library: ${escapeHtml(info.path || '—')}</span>`;
   } catch (e) {
     el.textContent = 'Could not load song library details';
   }
