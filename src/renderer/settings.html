@@ -1522,7 +1522,7 @@ YOUR</textarea>
             <label class="form-label">Background Opacity</label>
             <div style="display:flex;align-items:center;gap:8px">
               <input type="range" id="nurseryAlertBgOpacity" min="0" max="100" value="100" style="flex:1">
-              <span id="nurseryAlertBgOpacityVal" style="font-size:11px;color:var(--text-dim);min-width:28px">100</span>
+              <span id="nurseryAlertBgOpacityVal" style="font-size:var(--text-caption);color:var(--label-secondary-small);min-width:28px">100</span>
             </div>
           </div>
         </div>
@@ -1595,7 +1595,7 @@ YOUR</textarea>
             <label class="form-label">Background Opacity</label>
             <div style="display:flex;align-items:center;gap:8px">
               <input type="range" id="messageAlertBgOpacity" min="0" max="100" value="100" style="flex:1">
-              <span id="messageAlertBgOpacityVal" style="font-size:11px;color:var(--text-dim);min-width:28px">100</span>
+              <span id="messageAlertBgOpacityVal" style="font-size:var(--text-caption);color:var(--label-secondary-small);min-width:28px">100</span>
             </div>
           </div>
         </div>
@@ -1611,7 +1611,7 @@ YOUR</textarea>
             <label class="form-label">Scroll Speed</label>
             <div style="display:flex;align-items:center;gap:8px">
               <input type="range" id="messageAlertScrollSpeed" min="1" max="10" value="5" style="flex:1">
-              <span id="messageAlertScrollSpeedVal" style="font-size:11px;color:var(--text-dim);min-width:28px">5</span>
+              <span id="messageAlertScrollSpeedVal" style="font-size:var(--text-caption);color:var(--label-secondary-small);min-width:28px">5</span>
             </div>
           </div>
         </div>
@@ -3431,21 +3431,21 @@ function renderSectionLabelsTable() {
   const tbody = document.getElementById('sectionLabelsBody');
   if (!tbody) return;
   tbody.innerHTML = _sectionLabels.map((lb, i) => `
-    <tr style="border-top:1px solid var(--border)">
+    <tr style="border-top:1px solid var(--separator)">
       <td style="padding:6px 10px">
-        <input class="form-input sl-name" value="${lb.name}" style="font-size:11px;font-weight:700;text-transform:uppercase;padding:5px 8px;background:${lb.bgColor};color:${lb.textColor};border:none;border-radius:4px;width:100%">
+        <input class="form-input sl-name" value="${lb.name}" style="font-size:var(--text-caption);font-weight:700;padding:5px 8px;background:${lb.bgColor};color:${lb.textColor};border:none;border-radius:var(--radius-small);width:100%">
       </td>
       <td style="padding:6px 10px;text-align:center">
         <div style="display:flex;gap:4px;justify-content:center">
-          <input type="color" class="sl-bg" value="${lb.bgColor}" title="Background color" style="width:28px;height:28px;border:1px solid var(--border);border-radius:4px;cursor:pointer;padding:0" onchange="this.closest('tr').querySelector('.sl-name').style.background=this.value">
-          <input type="color" class="sl-text" value="${lb.textColor}" title="Text color" style="width:28px;height:28px;border:1px solid var(--border);border-radius:4px;cursor:pointer;padding:0" onchange="this.closest('tr').querySelector('.sl-name').style.color=this.value">
+          <input type="color" class="sl-bg" value="${lb.bgColor}" title="Background color" style="width:28px;height:28px;border:1px solid var(--separator);border-radius:var(--radius-small);cursor:pointer;padding:0" onchange="this.closest('tr').querySelector('.sl-name').style.background=this.value">
+          <input type="color" class="sl-text" value="${lb.textColor}" title="Text color" style="width:28px;height:28px;border:1px solid var(--separator);border-radius:var(--radius-small);cursor:pointer;padding:0" onchange="this.closest('tr').querySelector('.sl-name').style.color=this.value">
         </div>
       </td>
       <td style="padding:6px 10px">
-        <input class="form-input sl-shortcut" value="${lb.shortcut}" placeholder="Key" style="font-size:11px;padding:5px 8px;width:100%">
+        <input class="form-input sl-shortcut" value="${lb.shortcut}" placeholder="Key" style="font-size:var(--text-caption);padding:5px 8px;width:100%">
       </td>
       <td style="padding:6px 4px;text-align:center">
-        <button type="button" onclick="removeSectionLabel(${i})" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;padding:4px" title="Remove">—</button>
+        <button type="button" onclick="removeSectionLabel(${i})" style="background:none;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px" title="Remove">—</button>
       </td>
     </tr>
   `).join('');
