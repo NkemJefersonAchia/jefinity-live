@@ -1432,7 +1432,7 @@ YOUR</textarea>
       <div class="pane" id="pane-bible-general">
         <div class="section-title">Installed Translations</div>
         <div class="bvm-grid" id="bvmGrid">
-          <div style="color:var(--dim);font-size:12px;grid-column:1/-1;padding:8px 0">Loading…</div>
+          <div style="color:var(--label-secondary-small);font-size:var(--text-caption);grid-column:1/-1;padding:8px 0">Loading…</div>
         </div>
 
         <div class="section-title">Upload New Translation</div>
@@ -1452,10 +1452,10 @@ YOUR</textarea>
           <div class="code-title">Paste JSON Data</div>
           <textarea class="form-input" id="customJson" rows="5"
             placeholder='{"1": {"1": {"1": "In the beginning..."}}}'
-            style="font-family:monospace;font-size:11px;resize:vertical"></textarea>
+            style="font-family:var(--font-mono);font-size:var(--text-caption);resize:vertical"></textarea>
           <button onclick="importCustom()"
-            style="margin-top:8px;padding:7px 16px;background:rgba(201,168,76,.1);border:1px solid var(--gold-d);
-              border-radius:var(--r);color:var(--gold);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">
+            style="margin-top:8px;padding:7px 16px;background:var(--accent-tint);border:1px solid var(--accent-border);
+              border-radius:var(--radius-control);color:var(--accent-text);font-family:inherit;font-size:var(--text-caption);font-weight:700;cursor:pointer">
             Import Translation
           </button>
         </div>
@@ -1474,18 +1474,18 @@ YOUR</textarea>
           oninput="renderDlBibleList()" style="margin-bottom:14px">
         <div id="dlBibleStatus"></div>
         <div id="dlBibleList" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto">
-          <div style="color:var(--dim);font-size:12px;padding:8px 0">Loading translation list…</div>
+          <div style="color:var(--label-secondary-small);font-size:var(--text-caption);padding:8px 0">Loading translation list…</div>
         </div>
       </div>
 
       <!-- License Required modal -->
       <div id="bibleLicenseModal" style="display:none;position:fixed;inset:0;z-index:9999;
-        background:rgba(0,0,0,.6);align-items:center;justify-content:center">
-        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;
-          max-width:420px;width:90%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.5)">
-          <div style="font-size:13px;font-weight:700;color:#f39c12;margin-bottom:10px"> This translation is copyrighted.</div>
-          <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:6px">This translation is copyrighted.</div>
-          <div style="font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:18px">
+        background:var(--scrim);align-items:center;justify-content:center">
+        <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);
+          max-width:420px;width:90%;padding:22px;box-shadow:var(--shadow-popover)">
+          <div style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);margin-bottom:10px"> This translation is copyrighted.</div>
+          <div style="font-size:var(--text-caption);color:var(--label);line-height:1.6;margin-bottom:6px">This translation is copyrighted.</div>
+          <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6;margin-bottom:18px">
             Please obtain it from the copyright holder or an authorized source before importing into Jefinity.
           </div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -1977,7 +1977,7 @@ async function loadDlBibleCatalog() {
     renderDlBibleList();
     return;
   }
-  list.innerHTML = `<div style="color:var(--dim);font-size:12px;padding:8px 0">Loading translation list…</div>`;
+  list.innerHTML = `<div style="color:var(--label-secondary-small);font-size:var(--text-caption);padding:8px 0">Loading translation list…</div>`;
   try {
     const r = await window.electronAPI.fetchBibleCatalog();
     if (!r?.success) throw new Error(r?.error || 'Could not load the translation list.');
@@ -2017,11 +2017,11 @@ function renderDlBibleList() {
   if (dlBibleCatalog.length === 0) {
     // Nothing loaded (yet, or due to error) — don't show a confusing "no
     // matches" message on top of/instead of the real error above.
-    list.innerHTML = dlBibleLoadError ? '' : `<div style="color:var(--dim);font-size:12px;padding:8px 0">Loading translation list…</div>`;
+    list.innerHTML = dlBibleLoadError ? '' : `<div style="color:var(--label-secondary-small);font-size:var(--text-caption);padding:8px 0">Loading translation list…</div>`;
     return;
   }
   if (filtered.length === 0) {
-    list.innerHTML = `<div style="color:var(--dim);font-size:12px;padding:8px 0">No translations match "${q}".</div>`;
+    list.innerHTML = `<div style="color:var(--label-secondary-small);font-size:var(--text-caption);padding:8px 0">No translations match "${q}".</div>`;
     return;
   }
   list.innerHTML = filtered.map(t => {
@@ -2030,29 +2030,29 @@ function renderDlBibleList() {
     const active = dlBibleActive[t.slug];
     let rightSide;
     if (active) {
-      rightSide = `<div style="font-size:10px;color:var(--gold);white-space:nowrap">${active}</div>`;
+      rightSide = `<div style="font-size:var(--text-caption);color:var(--accent-text);white-space:nowrap">${active}</div>`;
     } else if (isInstalled) {
-      rightSide = `<div class="bvm-btn" style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.25);color:#2ecc71;cursor:default">Installed</div>`;
+      rightSide = `<div class="bvm-btn" style="background:var(--success-tint);border:1px solid var(--success-border);color:var(--success-text);cursor:default">Installed</div>`;
     } else {
       const licStatus = bibleLicenseStatus(t.slug);
       const safeSlug = t.slug.replace(/'/g,"\\'");
       const safeName = t.fullName.replace(/'/g,"\\'");
       if (licStatus === 'public_domain') {
-        rightSide = `<button class="bvm-btn" style="background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.35);color:#2ecc71"
+        rightSide = `<button class="bvm-btn" style="background:var(--success-tint);border:1px solid var(--success-border);color:var(--success-text)"
           onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Public Domain)</button>`;
       } else if (licStatus === 'free_license') {
-        rightSide = `<button class="bvm-btn" style="background:rgba(52,152,219,.12);border:1px solid rgba(52,152,219,.35);color:#3498db"
+        rightSide = `<button class="bvm-btn" style="background:var(--accent-tint);border:1px solid var(--accent-border);color:var(--accent-text)"
           onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Free License)</button>`;
       } else {
-        rightSide = `<button class="bvm-btn" style="background:rgba(243,156,18,.12);border:1px solid rgba(243,156,18,.35);color:#f39c12"
+        rightSide = `<button class="bvm-btn" style="background:var(--accent-tint);border:1px solid var(--accent-border);color:var(--accent-text)"
           onclick="showBibleLicenseModal('${safeSlug}','${safeName}')">LICENSE REQUIRED</button>`;
       }
     }
     return `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;
-        padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px">
+        padding:10px 12px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control)">
         <div style="min-width:0">
-          <div style="font-weight:700;font-size:12px">${t.slug} <span style="font-weight:400;color:var(--dim)">— ${t.fullName}</span></div>
+          <div style="font-weight:700;font-size:var(--text-caption)">${t.slug} <span style="font-weight:400;color:var(--label-secondary-small)">— ${t.fullName}</span></div>
         </div>
         ${rightSide}
       </div>`;
@@ -2120,11 +2120,11 @@ function makeRemoteRoleCard(role, item, exp) {
   const safeRole = escapeHtml(role);
   const safeUrl = escapeHtml(item?.url || '');
   const qrSrc = item?.qrDataUri || buildFallbackQrSvg(item?.url || '');
-  const qrHtml = `<img alt="${safeRole} QR" style="width:140px;height:140px;border-radius:10px;background:#fff;padding:6px;object-fit:contain" src="${qrSrc}" onerror="this.onerror=null;this.src=buildFallbackQrSvg('${safeUrl}')">`;
+  const qrHtml = `<img alt="${safeRole} QR" style="width:140px;height:140px;border-radius:var(--radius-control);background:var(--surface);padding:6px;object-fit:contain" src="${qrSrc}" onerror="this.onerror=null;this.src=buildFallbackQrSvg('${safeUrl}')">`;
   return `<div class="settings-card" style="padding:12px">
     <div style="font-weight:700;text-transform:capitalize;margin-bottom:8px">${safeRole}</div>
     ${qrHtml}
-    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px;font-size:11px" onclick="this.select()">
+    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px;font-size:var(--text-caption)" onclick="this.select()">
     <div class="form-hint">Expires: ${escapeHtml(exp)}</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button type="button" class="secondary-btn" onclick="copyRemoteUrl('${safeRole}')">Copy URL</button>
@@ -2225,7 +2225,7 @@ async function loadRemoteStatus() {
     if (s?.running === true) {
       label.textContent = 'Remote control running';
       if (url) url.textContent = s.url || (s.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
-      if (tog) tog.style.background = '#27ae60';
+      if (tog) tog.style.background = 'var(--success-fill)';
       if (knob) knob.style.left = '21px';
       if (qrArea && s.roleLinks) {
         const roles = ['admin','scripture','songs','media','monitor'];
@@ -2241,7 +2241,7 @@ async function loadRemoteStatus() {
     } else {
       label.textContent = s?.enabled ? (s?.running ? 'Remote control running' : 'Remote enabled') : 'Remote control off';
       if (url) url.textContent = s?.url || (s?.ip ? `http://${s.ip}:${s.port || 8080}/remote` : '');
-      if (tog) tog.style.background = s?.enabled ? '#27ae60' : 'var(--border-lit)';
+      if (tog) tog.style.background = s?.enabled ? 'var(--success-fill)' : 'var(--separator)';
       if (knob) knob.style.left = s?.enabled ? '21px' : '3px';
       if (qrArea && s?.roleLinks) {
         const roles = ['admin','scripture','songs','media','monitor'];
@@ -2286,7 +2286,7 @@ function updateNdiSettUI(enabled) {
   const knob   = document.getElementById('ndiSettKnob');
   const label  = document.getElementById('ndiSettLabel');
   if (!toggle) return;
-  toggle.style.background = enabled ? '#27ae60' : 'var(--border-lit)';
+  toggle.style.background = enabled ? 'var(--success-fill)' : 'var(--separator)';
   if (knob) knob.style.left = enabled ? '21px' : '3px';
   toggle.setAttribute('aria-checked',String(enabled));
   if (label) label.textContent = enabled ? 'Running' : 'NDI / Web Output — Off';
