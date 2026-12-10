@@ -1,133 +1,133 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#08101d">
+<html lang="en" style="background:var(--bg)">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self'; img-src 'self' data: blob:;">
 <title>Jefinity — Song Manager</title>
+<link rel="stylesheet" href="css/theme.css">
 <script src="js/electron-shim.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/anchorcast-theme.css">
-<style>
+  <style>
 html,body{height:100%;overflow:hidden;display:flex;flex-direction:column;margin:0}
-body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
+body{background:var(--bg);font-family:var(--font);color:var(--label)}
 .shell{display:flex;flex:1;min-height:0}
-.sidebar{width:240px;background:var(--deep);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar{width:240px;background:var(--bar);border-right:1px solid var(--separator);display:flex;flex-direction:column;flex-shrink:0}
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
-.hdr{height:46px;background:var(--deep);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:8px;flex-shrink:0}
-.hdr-title{font-family:'Cinzel',serif;font-size:13px;font-weight:600;color:var(--gold-bright);letter-spacing:1.5px;flex:1}
-.sb-search{padding:8px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
-.sb-input{width:100%;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-family:inherit;font-size:12px;padding:6px 10px;outline:none;box-sizing:border-box}
-.sb-input:focus{border-color:var(--gold-dim)}
+.hdr{height:46px;background:var(--bar);border-bottom:1px solid var(--separator);display:flex;align-items:center;padding:0 14px;gap:8px;flex-shrink:0}
+.hdr-title{font-family:var(--font);font-size:var(--text-footnote);font-weight:600;color:var(--accent-text);flex:1}
+.sb-search{padding:8px 10px;border-bottom:1px solid var(--separator);flex-shrink:0}
+.sb-input{width:100%;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:6px 10px;outline:none;box-sizing:border-box}
+.sb-input:focus{border-color:var(--accent-border)}
 .sb-list{flex:1;overflow-y:auto}
-.sb-item{padding:9px 12px;border-bottom:1px solid rgba(37,37,64,.5);cursor:pointer;transition:background .12s;display:flex;align-items:center;gap:6px}
-.sb-item:hover{background:var(--card)}
-.sb-item.active{background:rgba(201,168,76,.07);border-left:2px solid var(--gold)}
-.sb-title{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.sb-meta{font-size:10px;color:var(--text-dim);white-space:nowrap}
-.sb-footer{padding:10px;border-top:1px solid var(--border);flex-shrink:0;display:flex;gap:6px}
+.sb-item{padding:9px 12px;border-bottom:1px solid var(--separator);cursor:pointer;transition:background var(--fast) var(--ease);display:flex;align-items:center;gap:6px}
+.sb-item:hover{background:var(--surface-inset)}
+.sb-item.active{background:var(--accent-tint);border-left:2px solid var(--accent)}
+.sb-title{font-size:var(--text-caption);font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.sb-meta{font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap}
+.sb-footer{padding:10px;border-top:1px solid var(--separator);flex-shrink:0;display:flex;gap:6px}
 /* Editor layout: meta bar + two columns */
-.no-song{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-dim);gap:10px}
-.no-song-icon{font-size:48px;opacity:.25}
+.no-song{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--label-secondary-small);gap:10px}
+.no-song-icon{font-size:var(--text-display);opacity:.25}
 .song-editor{flex:1;display:flex;flex-direction:column;min-height:0}
-.meta-bar{padding:9px 14px;border-bottom:1px solid var(--border);background:var(--panel);flex-shrink:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta-bar{padding:9px 14px;border-bottom:1px solid var(--separator);background:var(--surface);flex-shrink:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .meta-field{display:flex;flex-direction:column;gap:2px}
-.meta-label{font-size:9px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.6px}
-.mi{background:var(--card);border:1px solid var(--border-lit);border-radius:4px;color:var(--text);font-family:inherit;font-size:12px;padding:5px 8px;outline:none}
-.mi:focus{border-color:var(--gold-dim)}
+.meta-label{font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);}
+.mi{background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:5px 8px;outline:none}
+.mi:focus{border-color:var(--accent-border)}
 .editor-body{display:flex;flex:1;min-height:0;overflow:hidden}
 /* Left: big text editor */
-.lyrics-pane{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--border)}
-.lyrics-toolbar{padding:6px 10px;border-bottom:1px solid var(--border);background:var(--panel);display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
-.lt-label{font-size:10px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.lt-info{font-size:11px;color:var(--text-sub);flex:1}
-#lyricsEditor{flex:1;background:var(--void);border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.9;padding:14px 16px;resize:none;outline:none;overflow-y:auto}
-#lyricsEditor::placeholder{color:var(--text-dim)}
-.rich-pane{border-top:1px solid var(--border);background:var(--panel);display:flex;flex-direction:column;min-height:220px;max-height:320px}
-.rich-toolbar{padding:6px 10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.rtb{padding:4px 8px;border-radius:4px;border:1px solid var(--border-lit);background:var(--card);color:var(--text);font-size:11px;cursor:pointer}
-.rtb:hover{border-color:var(--gold-dim)}
-.rich-editor{flex:1;min-height:120px;padding:12px 14px;outline:none;overflow-y:auto;font-size:13px;line-height:1.8;color:var(--text)}
-.rich-editor .placeholder{color:var(--text-dim)}
-.slide-transform{background:transparent;border:1px solid var(--border);color:var(--text-dim);font-size:9px;border-radius:4px;padding:2px 4px;max-width:96px}
+.lyrics-pane{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--separator)}
+.lyrics-toolbar{padding:6px 10px;border-bottom:1px solid var(--separator);background:var(--surface);display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.lt-label{font-size:var(--text-caption);color:var(--label-secondary-small);font-weight:600;}
+.lt-info{font-size:var(--text-caption);color:var(--label-secondary-small);flex:1}
+#lyricsEditor{flex:1;background:var(--bg);border:none;color:var(--label);font-family:var(--font);font-size:var(--text-footnote);line-height:1.9;padding:14px 16px;resize:none;outline:none;overflow-y:auto}
+#lyricsEditor::placeholder{color:var(--label-secondary-small)}
+.rich-pane{border-top:1px solid var(--separator);background:var(--surface);display:flex;flex-direction:column;min-height:220px;max-height:320px}
+.rich-toolbar{padding:6px 10px;border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rtb{padding:4px 8px;border-radius:var(--radius-small);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label);font-size:var(--text-caption);cursor:pointer}
+.rtb:hover{border-color:var(--accent-border)}
+.rich-editor{flex:1;min-height:120px;padding:12px 14px;outline:none;overflow-y:auto;font-size:var(--text-footnote);line-height:1.8;color:var(--label)}
+.rich-editor .placeholder{color:var(--label-secondary-small)}
+.slide-transform{background:transparent;border:1px solid var(--separator);color:var(--label-secondary-small);font-size:var(--text-caption);border-radius:var(--radius-small);padding:2px 4px;max-width:96px}
 /* Right: slide preview */
 .slides-pane{width:280px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
-.slides-hdr{padding:8px 12px;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.7px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.slides-hdr{padding:8px 12px;border-bottom:1px solid var(--separator);font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .slides-list{flex:1;overflow-y:auto;padding:6px}
-.slide-card{background:var(--card);border:1px solid var(--border);border-radius:6px;margin-bottom:6px;overflow:hidden;cursor:pointer;transition:all .12s}
-.slide-card:hover{border-color:var(--border-lit)}
-.slide-card.active{border-color:var(--gold-dim);background:rgba(201,168,76,.05)}
-.slide-card-hdr{display:flex;align-items:center;padding:5px 8px;border-bottom:1px solid var(--border);background:var(--deep);gap:6px}
-.slide-num{font-size:9px;font-weight:700;color:var(--text-dim);min-width:16px}
-.slide-label-input{background:transparent;border:none;color:var(--gold);font-family:inherit;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;outline:none;flex:1;cursor:text}
-.slide-label-input:focus{color:var(--gold-bright)}
+.slide-card{background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);margin-bottom:6px;overflow:hidden;cursor:pointer;transition:background-color var(--fast) var(--ease)}
+.slide-card:hover{border-color:var(--separator)}
+.slide-card.active{border-color:var(--accent-border);background:var(--accent-tint)}
+.slide-card-hdr{display:flex;align-items:center;padding:5px 8px;border-bottom:1px solid var(--separator);background:var(--bar);gap:6px}
+.slide-num{font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);min-width:16px}
+.slide-label-input{background:transparent;border:none;color:var(--accent-text);font-family:inherit;font-size:var(--text-caption);font-weight:700;outline:none;flex:1;cursor:text}
+.slide-label-input:focus{color:var(--accent-text)}
 .slide-actions{display:flex;gap:3px;margin-left:auto}
-.sab{padding:2px 5px;border-radius:3px;font-size:9px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:transparent;color:var(--text-dim);transition:all .1s}
-.sab:hover{background:var(--card);color:var(--text)}
-.sab.present{border-color:rgba(39,174,96,.4);color:#2ecc71}
-.sab.present:hover{background:rgba(39,174,96,.12)}
-.sab.del{border-color:rgba(192,57,43,.3);color:var(--live)}
-.sab.del:hover{background:rgba(231,76,60,.1)}
-.slide-lines{font-size:12px;color:var(--text-sub);line-height:1.6;padding:7px 8px;white-space:pre-wrap}
+.sab{padding:2px 5px;border-radius:var(--radius-small);font-size:var(--text-caption);cursor:pointer;font-family:inherit;border:1px solid var(--separator);background:transparent;color:var(--label-secondary-small);transition:background-color var(--fast) var(--ease)}
+.sab:hover{background:var(--surface-inset);color:var(--label)}
+.sab.present{border-color:var(--success-border);color:var(--success-text)}
+.sab.present:hover{background:var(--success-tint)}
+.sab.del{border-color:var(--danger-border);color:var(--danger-text)}
+.sab.del:hover{background:var(--danger-tint)}
+.slide-lines{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6;padding:7px 8px;white-space:pre-wrap}
 /* Import overlay */
-.imp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:center;justify-content:center}
+.imp-overlay{position:fixed;inset:0;background:var(--scrim);z-index:100;display:none;align-items:center;justify-content:center}
 .imp-overlay.open{display:flex}
-.imp-box{background:var(--panel);border:1px solid var(--border-lit);border-radius:10px;width:580px;max-height:85vh;display:flex;flex-direction:column}
-.imp-hdr{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.imp-box{background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);width:580px;max-height:85vh;display:flex;flex-direction:column}
+.imp-hdr{padding:13px 16px;border-bottom:1px solid var(--separator);display:flex;align-items:center;justify-content:space-between}
 .imp-body{padding:14px 16px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.imp-ta{width:100%;height:260px;background:var(--card);border:1px solid var(--border-lit);border-radius:6px;color:var(--text);font-family:'Courier New',monospace;font-size:12px;line-height:1.7;padding:10px;resize:vertical;outline:none;box-sizing:border-box}
-.imp-ta:focus{border-color:var(--gold-dim)}
+.imp-ta{width:100%;height:260px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);color:var(--label);font-family:var(--font-mono);font-size:var(--text-caption);line-height:1.7;padding:10px;resize:vertical;outline:none;box-sizing:border-box}
+.imp-ta:focus{border-color:var(--accent-border)}
 .imp-row{display:flex;gap:8px}
 .imp-row > div{flex:1}
-.imp-mi{background:var(--card);border:1px solid var(--border-lit);border-radius:4px;color:var(--text);font-family:inherit;font-size:12px;padding:6px 9px;outline:none;width:100%;box-sizing:border-box}
-.imp-mi:focus{border-color:var(--gold-dim)}
-.imp-preview{font-size:11px;color:var(--text-dim);min-height:18px}
-.imp-footer{padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+.imp-mi{background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:6px 9px;outline:none;width:100%;box-sizing:border-box}
+.imp-mi:focus{border-color:var(--accent-border)}
+.imp-preview{font-size:var(--text-caption);color:var(--label-secondary-small);min-height:18px}
+.imp-footer{padding:10px 16px;border-top:1px solid var(--separator);display:flex;gap:8px;justify-content:flex-end}
 /* ── Genius search overlay ── */
-.genius-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:none;align-items:center;justify-content:center}
+.genius-overlay{position:fixed;inset:0;background:var(--scrim);z-index:200;display:none;align-items:center;justify-content:center}
 .genius-overlay.open{display:flex}
-.genius-box{background:var(--panel);border:1px solid var(--border-lit);border-radius:12px;width:780px;height:82vh;max-height:720px;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.6)}
-.genius-hdr{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.genius-title{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-bright);display:flex;align-items:center;gap:8px}
+.genius-box{background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);width:780px;height:82vh;max-height:720px;display:flex;flex-direction:column;box-shadow:var(--shadow-popover)}
+.genius-hdr{padding:13px 16px;border-bottom:1px solid var(--separator);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.genius-title{font-family:var(--font);font-size:var(--text-footnote);color:var(--accent-text);display:flex;align-items:center;gap:8px}
 .genius-body{display:flex;flex:1;min-height:0}
 /* Left: search + results */
-.genius-left{width:280px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column}
-.genius-search-row{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-shrink:0}
-.genius-input{flex:1;background:var(--card);border:1px solid var(--border-lit);border-radius:5px;color:var(--text);font-family:inherit;font-size:12px;padding:7px 10px;outline:none}
-.genius-input:focus{border-color:var(--gold-dim)}
-.genius-search-btn{padding:7px 12px;border-radius:5px;border:1px solid rgba(201,168,76,.4);background:var(--gold-glow);color:var(--gold);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
-.genius-search-btn:hover{background:var(--gold-dim)}
+.genius-left{width:280px;flex-shrink:0;border-right:1px solid var(--separator);display:flex;flex-direction:column}
+.genius-search-row{padding:10px 12px;border-bottom:1px solid var(--separator);display:flex;gap:6px;flex-shrink:0}
+.genius-input{flex:1;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:7px 10px;outline:none}
+.genius-input:focus{border-color:var(--accent-border)}
+.genius-search-btn{padding:7px 12px;border-radius:var(--radius-small);border:1px solid var(--accent-border);background:var(--accent-tint);color:var(--accent-text);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.genius-search-btn:hover{background:var(--accent-tint)}
 .genius-search-btn:disabled{opacity:.4;cursor:not-allowed}
 .genius-results{flex:1;overflow-y:auto;padding:4px}
-.genius-result{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:background .12s;border:1px solid transparent}
-.genius-result:hover{background:var(--card)}
-.genius-result.active{background:rgba(201,168,76,.07);border-color:var(--gold-dim)}
-.genius-thumb{width:38px;height:38px;border-radius:5px;object-fit:cover;background:var(--card2);flex-shrink:0}
-.genius-thumb-placeholder{width:38px;height:38px;border-radius:5px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.genius-result-title{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.genius-result-artist{font-size:10px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.genius-status{padding:16px;text-align:center;font-size:12px;color:var(--text-dim)}
+.genius-result{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-control);cursor:pointer;transition:background var(--fast) var(--ease);border:1px solid transparent}
+.genius-result:hover{background:var(--surface-inset)}
+.genius-result.active{background:var(--accent-tint);border-color:var(--accent-border)}
+.genius-thumb{width:38px;height:38px;border-radius:var(--radius-small);object-fit:cover;background:var(--surface-inset);flex-shrink:0}
+.genius-thumb-placeholder{width:38px;height:38px;border-radius:var(--radius-small);background:var(--surface-inset);border:1px solid var(--separator);display:flex;align-items:center;justify-content:center;font-size:var(--text-subhead);flex-shrink:0}
+.genius-result-title{font-size:var(--text-caption);font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.genius-result-artist{font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.genius-status{padding:16px;text-align:center;font-size:var(--text-caption);color:var(--label-secondary-small)}
 /* Right: lyrics preview */
 .genius-right{flex:1;display:flex;flex-direction:column;min-width:0}
-.genius-preview-hdr{padding:10px 14px;border-bottom:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.genius-preview-hdr{padding:10px 14px;border-bottom:1px solid var(--separator);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .genius-preview-info{flex:1;min-width:0}
-.genius-preview-title{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.genius-preview-artist{font-size:10px;color:var(--text-dim)}
+.genius-preview-title{font-size:var(--text-footnote);font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.genius-preview-artist{font-size:var(--text-caption);color:var(--label-secondary-small)}
 .genius-lyrics-wrap{flex:1;overflow-y:auto;padding:14px 16px}
-.genius-lyrics{font-size:12px;color:var(--text-sub);line-height:1.9;white-space:pre-wrap;font-family:'DM Sans',sans-serif}
-.genius-lyrics-loading{display:flex;align-items:center;justify-content:center;height:120px;font-size:12px;color:var(--text-dim)}
-.genius-footer{padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-shrink:0}
-.genius-credit{font-size:9px;color:var(--text-dim);flex:1}
-.genius-credit a{color:var(--gold-dim);text-decoration:none}
+.genius-lyrics{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.9;white-space:pre-wrap;font-family:var(--font)}
+.genius-lyrics-loading{display:flex;align-items:center;justify-content:center;height:120px;font-size:var(--text-caption);color:var(--label-secondary-small)}
+.genius-footer{padding:10px 14px;border-top:1px solid var(--separator);display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-shrink:0}
+.genius-credit{font-size:var(--text-caption);color:var(--label-secondary-small);flex:1}
+.genius-credit a{color:var(--accent-text);text-decoration:none}
 </style>
+<link rel="stylesheet" href="css/components.css">
+<script src="js/ui.js"></script>
 </head>
-<body style="background:#08101d" style="background:#08101d">
+<body style="background:var(--bg)" style="background:var(--bg)">
 
 <div class="hdr">
   <button class="btn-sm" onclick="if(window.electronAPI?.isWeb){if(window.opener)window.close();else window.location.href='/';}else window.close();" style="padding:5px 10px;margin-right:4px" title="Back to app">← Back</button>
   <div class="hdr-title"><i data-icon="music" data-size="13"></i> Song Manager</div>
-  <button class="btn-sm" onclick="openGeniusSearch()" style="border-color:rgba(201,168,76,.4);color:var(--gold)"><i data-icon="search" data-size="13"></i> Search Lyrics</button>
+  <button class="btn-sm" onclick="openGeniusSearch()" style="border-color:var(--accent-border);color:var(--accent-text)"><i data-icon="search" data-size="13"></i> Search Lyrics</button>
   <button class="btn-sm" onclick="openImport()">↑ Paste / Import</button>
   <button class="btn-sm" onclick="importSongsFile()">⇪ Import Files</button>
   <button class="btn-sm" onclick="exportSongsJson()">⇩ Export JSON</button>
@@ -153,7 +153,7 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
     <!-- No song selected -->
     <div class="no-song" id="noSong">
       <div class="no-song-icon"><i data-icon="music" data-size="13"></i></div>
-      <div style="font-size:13px;color:var(--text-dim)">Select a song or create a new one</div>
+      <div style="font-size:var(--text-footnote);color:var(--label-secondary-small)">Select a song or create a new one</div>
       <button class="btn-save" onclick="newSong()" style="padding:7px 18px;margin-top:4px">+ New Song</button>
     </div>
 
@@ -185,7 +185,7 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
             title="Copyright line shown on slides">
         </div>
         <button class="btn-sm" onclick="deleteSong()"
-          style="margin-left:auto;color:var(--live);border-color:rgba(192,57,43,.4);padding:5px 10px">
+          style="margin-left:auto;color:var(--danger-text);border-color:var(--danger-border);padding:5px 10px">
           <i data-icon="trash" data-size="13"></i> Delete
         </button>
       </div>
@@ -198,7 +198,7 @@ body{background:var(--void);font-family:'DM Sans',sans-serif;color:var(--text)}
           <div class="lyrics-toolbar">
             <span class="lt-label">Lyrics</span>
             <span class="lt-info" id="lyricsInfo">Blank line between paragraphs = new slide</span>
-            <button class="btn-sm" onclick="addBlankSlide()" style="font-size:10px;padding:3px 8px">+ Slide</button>
+            <button class="btn-sm" onclick="addBlankSlide()" style="font-size:var(--text-caption);padding:3px 8px">+ Slide</button>
           </div>
           <textarea id="lyricsEditor"
             placeholder="Type or paste lyrics here.
@@ -236,7 +236,7 @@ You can paste directly from Notepad — spacing between paragraphs is detected a
         <div class="slides-pane">
           <div class="slides-hdr">
             <span id="slideCount">0 slides</span>
-            <button class="btn-sm" style="font-size:9px;padding:2px 6px" onclick="resetLabels()">↺ Reset labels</button>
+            <button class="btn-sm" style="font-size:var(--text-caption);padding:2px 6px" onclick="resetLabels()">↺ Reset labels</button>
           </div>
           <div class="slides-list" id="slidesList"></div>
         </div>
@@ -250,13 +250,13 @@ You can paste directly from Notepad — spacing between paragraphs is detected a
 <div class="imp-overlay" id="importOverlay">
   <div class="imp-box">
     <div class="imp-hdr">
-      <span style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold-bright)"><i data-icon="clipboard" data-size="13"></i> Paste Song Lyrics</span>
-      <button onclick="closeImport()" style="background:none;border:none;color:var(--text-dim);font-size:16px;cursor:pointer"><i data-icon="x" data-size="13"></i></button>
+      <span style="font-family:var(--font);font-size:var(--text-footnote);color:var(--accent-text)"><i data-icon="clipboard" data-size="13"></i> Paste Song Lyrics</span>
+      <button onclick="closeImport()" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-subhead);cursor:pointer"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="imp-body">
-      <div style="font-size:11px;color:var(--text-dim);line-height:1.7">
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.7">
         Paste from Notepad, Word, or any source. Title/artist auto-detected from first line.<br>
-        <strong style="color:var(--text)">Blank lines</strong> = new slide. <strong style="color:var(--text)">[Verse 1]</strong>, <strong style="color:var(--text)">[Chorus]</strong> etc. set labels automatically.
+        <strong style="color:var(--label)">Blank lines</strong> = new slide. <strong style="color:var(--label)">[Verse 1]</strong>, <strong style="color:var(--label)">[Chorus]</strong> etc. set labels automatically.
       </div>
       <textarea class="imp-ta" id="importText"
         placeholder="Bless the Lord - Tye Tribbett
@@ -276,7 +276,7 @@ Bless the Lord
 Oh my soul"></textarea>
       <div class="imp-row">
         <div>
-          <div class="meta-label" style="margin-bottom:3px">Title override <span style="color:var(--text-dim)">(leave blank = auto)</span></div>
+          <div class="meta-label" style="margin-bottom:3px">Title override <span style="color:var(--label-secondary-small)">(leave blank = auto)</span></div>
           <input class="imp-mi" id="importTitle" placeholder="Auto-detected from first line…">
         </div>
         <div>
@@ -297,8 +297,8 @@ Oh my soul"></textarea>
 <div class="genius-overlay" id="geniusOverlay">
   <div class="genius-box">
     <div class="genius-hdr">
-      <div class="genius-title"><i data-icon="search" data-size="13"></i> Search Song Lyrics <span style="font-size:9px;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:0">Genius &amp; LRCLIB</span></div>
-      <button onclick="closeGeniusSearch()" style="background:none;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;line-height:1"><i data-icon="x" data-size="13"></i></button>
+      <div class="genius-title"><i data-icon="search" data-size="13"></i> Search Song Lyrics <span style="font-size:var(--text-caption);color:var(--label-secondary-small);font-family:var(--font);font-weight:400;">Genius &amp; LRCLIB</span></div>
+      <button onclick="closeGeniusSearch()" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-body);cursor:pointer;line-height:1"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="genius-body">
       <!-- Left: search box + results list -->
@@ -315,7 +315,7 @@ Oh my soul"></textarea>
       <div class="genius-right">
         <div class="genius-preview-hdr">
           <div class="genius-preview-info">
-            <div class="genius-preview-title" id="geniusPreviewTitle" style="color:var(--text-dim)">Select a song from the results</div>
+            <div class="genius-preview-title" id="geniusPreviewTitle" style="color:var(--label-secondary-small)">Select a song from the results</div>
             <div class="genius-preview-artist" id="geniusPreviewArtist"></div>
           </div>
         </div>
@@ -400,7 +400,7 @@ function renderSongList(q = '') {
         (s.author||'').toLowerCase().includes(q.toLowerCase()))
     : songs;
   if (!filtered.length) {
-    list.innerHTML = `<div style="padding:20px 12px;text-align:center;color:var(--dim);font-size:12px">
+    list.innerHTML = `<div style="padding:20px 12px;text-align:center;color:var(--label-secondary-small);font-size:var(--text-caption)">
       ${q ? `No songs match "${escHtml(q)}"` : 'No songs yet'}</div>`;
     return;
   }
@@ -556,7 +556,7 @@ function renderSlides() {
   const song = getSong();
   const list = document.getElementById('slidesList');
   if (!song || !song.sections?.length) {
-    list.innerHTML = '<div style="padding:16px;text-align:center;font-size:11px;color:var(--text-dim)">Type lyrics on the left to see slides here.</div>';
+    list.innerHTML = '<div style="padding:16px;text-align:center;font-size:var(--text-caption);color:var(--label-secondary-small)">Type lyrics on the left to see slides here.</div>';
     return;
   }
 
@@ -747,16 +747,16 @@ function deleteSongById(id) {
 
 function _showDeleteConfirm(title, onConfirm) {
   const ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn .12s ease';
+  ov.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn .12s ease';
   ov.innerHTML = `
-    <div style="background:var(--panel);border:1px solid var(--border-lit);border-radius:10px;padding:24px 28px;width:360px;box-shadow:0 12px 40px rgba(0,0,0,.6)">
-      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px">Delete Song?</div>
-      <div style="font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:20px">
-        Are you sure you want to delete "<strong style="color:var(--text)">${escHtml(title)}</strong>"?<br>This cannot be undone.
+    <div style="background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:24px 28px;width:360px;box-shadow:var(--shadow-popover)">
+      <div style="font-size:var(--text-subhead);font-weight:700;color:var(--label);margin-bottom:8px">Delete Song?</div>
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6;margin-bottom:20px">
+        Are you sure you want to delete "<strong style="color:var(--label)">${escHtml(title)}</strong>"?<br>This cannot be undone.
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button id="_delCancel" style="padding:7px 16px;border-radius:6px;border:1px solid var(--border-lit);background:var(--card);color:var(--text);font-size:12px;cursor:pointer;font-family:inherit">Cancel</button>
-        <button id="_delConfirm" style="padding:7px 16px;border-radius:6px;border:none;background:#cc3333;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Delete</button>
+        <button id="_delCancel" style="padding:7px 16px;border-radius:var(--radius-control);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit">Cancel</button>
+        <button id="_delConfirm" style="padding:7px 16px;border-radius:var(--radius-control);border:none;background:var(--danger-fill);color:var(--on-accent);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit">Delete</button>
       </div>
     </div>`;
   document.body.appendChild(ov);
@@ -775,12 +775,12 @@ function songContextMenu(e, id) {
   const menu = document.createElement('div');
   menu.id = 'songCtxMenu';
   menu.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;
-    background:var(--panel);border:1px solid var(--border-lit);border-radius:6px;
-    padding:4px 0;z-index:999;min-width:170px;box-shadow:0 4px 16px rgba(0,0,0,.5)`;
+    background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);
+    padding:4px 0;z-index:999;min-width:170px;box-shadow:var(--shadow-popover)`;
   menu.innerHTML = `
     <div onclick="deleteSongById(${id});document.getElementById('songCtxMenu')?.remove()"
-      style="padding:8px 14px;font-size:12px;color:var(--live);cursor:pointer"
-      onmouseover="this.style.background='var(--card)'" onmouseout="this.style.background=''">
+      style="padding:8px 14px;font-size:var(--text-caption);color:var(--danger-text);cursor:pointer"
+      onmouseover="this.style.background='var(--surface-inset)'" onmouseout="this.style.background=''">
       Delete "${escHtml(song.title.slice(0,22))}"
     </div>`;
   document.body.appendChild(menu);
@@ -813,9 +813,9 @@ function openImport() {
     if (!raw) { document.getElementById('importPreview').textContent = ''; return; }
     const p = parseLyrics(raw, '', '');
     document.getElementById('importPreview').innerHTML =
-      `<span style="color:var(--gold)">Detected:</span> <strong style="color:var(--text)">"${escHtml(p.title)}"</strong>` +
-      (p.author ? ` by <strong style="color:var(--text)">${escHtml(p.author)}</strong>` : '') +
-      ` &nbsp;·&nbsp; <span style="color:#2ecc71">${p.sections.length} slides</span>`;
+      `<span style="color:var(--accent-text)">Detected:</span> <strong style="color:var(--label)">"${escHtml(p.title)}"</strong>` +
+      (p.author ? ` by <strong style="color:var(--label)">${escHtml(p.author)}</strong>` : '') +
+      ` &nbsp;·&nbsp; <span style="color:var(--success-text)">${p.sections.length} slides</span>`;
   };
 }
 
@@ -1002,27 +1002,27 @@ function showToast(msg, type) {
     t.id = 'smToast';
     t.style.cssText = [
       'position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px)',
-      'border-radius:8px;padding:9px 20px;font-size:12px;font-weight:600',
+      'border-radius:var(--radius-control);padding:9px 20px;font-size:var(--text-caption);font-weight:600',
       'z-index:9999;pointer-events:none',
       'transition:opacity .25s ease, transform .25s ease',
       'display:flex;align-items:center;gap:8px;white-space:nowrap',
-      'box-shadow:0 4px 20px rgba(0,0,0,.4)'
+      'box-shadow:var(--shadow-popover)'
     ].join(';');
     document.body.appendChild(t);
   }
   // Style by type
   if (type === 'success') {
-    t.style.background = 'rgba(15,211,164,.15)';
-    t.style.border     = '1px solid rgba(15,211,164,.35)';
-    t.style.color      = '#0fd3a4';
+    t.style.background = 'var(--success-tint)';
+    t.style.border     = '1px solid var(--success-border)';
+    t.style.color      = 'var(--success-text)';
   } else if (type === 'error') {
-    t.style.background = 'rgba(231,76,60,.15)';
-    t.style.border     = '1px solid rgba(231,76,60,.35)';
-    t.style.color      = '#ff8f86';
+    t.style.background = 'var(--danger-tint)';
+    t.style.border     = '1px solid var(--danger-border)';
+    t.style.color      = 'var(--danger-text)';
   } else {
-    t.style.background = 'var(--card,#16162a)';
-    t.style.border     = '1px solid var(--border-lit,#2e3360)';
-    t.style.color      = 'var(--text,#edf1ff)';
+    t.style.background = 'var(--surface-inset)';
+    t.style.border     = '1px solid var(--separator)';
+    t.style.color      = 'var(--label)';
   }
   t.textContent = msg;
   t.style.opacity   = '1';
@@ -1163,7 +1163,7 @@ async function geniusSearch() {
 
     // ── Step 2: Genius fallback ───────────────────────────────────────────────
     resultsEl.innerHTML =
-      '<div class="genius-status" style="color:var(--text-dim);font-size:11px">' +
+      '<div class="genius-status" style="color:var(--label-secondary-small);font-size:var(--text-caption)">' +
       'Not on LRCLIB — trying Genius…</div>';
     await new Promise(r => setTimeout(r, 250));
 
@@ -1182,12 +1182,12 @@ async function geniusSearch() {
     if (!hasApiKey) {
       resultsEl.innerHTML =
         `<div class="genius-status" style="text-align:left;padding:20px 16px;line-height:1.8">
-          <div style="color:var(--gold);font-weight:700;font-size:13px;margin-bottom:8px">No Results Found</div>
-          <div style="color:var(--text-dim);font-size:12px">
+          <div style="color:var(--accent-text);font-weight:700;font-size:var(--text-footnote);margin-bottom:8px">No Results Found</div>
+          <div style="color:var(--label-secondary-small);font-size:var(--text-caption)">
             LRCLIB found nothing. Genius could cover more songs but needs a free API key:<br><br>
-            1. Go to <span style="color:var(--gold)">genius.com/api-clients</span><br>
+            1. Go to <span style="color:var(--accent-text)">genius.com/api-clients</span><br>
             2. Sign up free → New API Client → copy <strong>Client Access Token</strong><br>
-            3. Paste in <strong style="color:var(--text)">Settings → Audio → Genius API Key</strong>
+            3. Paste in <strong style="color:var(--label)">Settings → Audio → Genius API Key</strong>
           </div>
         </div>`;
     } else {
@@ -1196,7 +1196,7 @@ async function geniusSearch() {
     }
   } catch (e) {
     resultsEl.innerHTML =
-      `<div class="genius-status" style="color:var(--live)">Search failed: ${escHtml(e.message||'unknown')}</div>`;
+      `<div class="genius-status" style="color:var(--danger-text)">Search failed: ${escHtml(e.message||'unknown')}</div>`;
   } finally {
     _geniusSearching = false;
     btn.disabled = false;
@@ -1207,11 +1207,11 @@ async function geniusSearch() {
 function _showSourceBadge(source, count) {
   const resultsEl = document.getElementById('geniusResults');
   const badge = document.createElement('div');
-  badge.style.cssText = 'font-size:10px;color:var(--text-dim);padding:4px 10px 2px;' +
+  badge.style.cssText = 'font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 10px 2px;' +
     'display:flex;align-items:center;gap:6px;';
   const dot = source === 'genius'
-    ? '<span style="color:#c9a84c;font-weight:700">Genius</span>'
-    : '<span style="color:#4a9eff;font-weight:700">◈ LRCLIB</span>';
+    ? '<span style="color:var(--accent-text);font-weight:700">Genius</span>'
+    : '<span style="color:var(--accent-text);font-weight:700">◈ LRCLIB</span>';
   badge.innerHTML = dot + ` — ${count} result${count === 1 ? '' : 's'}`;
   resultsEl.insertBefore(badge, resultsEl.firstChild);
 }
@@ -1277,7 +1277,7 @@ async function _geniusSelectResult(idx) {
     if (loadingEl) loadingEl.style.display = 'none';
     if (lyricsEl) {
       lyricsEl.textContent = _geniusLyrics || 'No lyrics available for this track.';
-      lyricsEl.style.color = _geniusLyrics ? '' : 'var(--text-dim)';
+      lyricsEl.style.color = _geniusLyrics ? '' : 'var(--label-secondary-small)';
     }
     if (addBtn) {
       addBtn.disabled     = !_geniusLyrics.trim();
@@ -1316,7 +1316,7 @@ async function _geniusSelectResult(idx) {
     const resp = await window.electronAPI.geniusFetchLyrics({ url: r.url, artist: r.artist, title: r.title });
     if (resp.error) {
       lyricsEl.textContent = `Could not load lyrics:\n${resp.error}`;
-      lyricsEl.style.color = 'var(--text-dim)';
+      lyricsEl.style.color = 'var(--label-secondary-small)';
       return;
     }
     _geniusLyrics = resp.lyrics || '';
@@ -1328,7 +1328,7 @@ async function _geniusSelectResult(idx) {
     }
   } catch (e) {
     lyricsEl.textContent = `Error: ${e.message}`;
-    lyricsEl.style.color = 'var(--live)';
+    lyricsEl.style.color = 'var(--danger-text)';
   } finally {
     _geniusFetching = false;
     loadingEl.style.display = 'none';
@@ -1337,7 +1337,7 @@ async function _geniusSelectResult(idx) {
 
 function _geniusResetPreview() {
   document.getElementById('geniusPreviewTitle').textContent = 'Select a song from the results';
-  document.getElementById('geniusPreviewTitle').style.color = 'var(--text-dim)';
+  document.getElementById('geniusPreviewTitle').style.color = 'var(--label-secondary-small)';
   document.getElementById('geniusPreviewArtist').textContent = '';
   document.getElementById('geniusLyricsText').textContent = '';
   document.getElementById('geniusLyricsLoading').style.display = 'none';
