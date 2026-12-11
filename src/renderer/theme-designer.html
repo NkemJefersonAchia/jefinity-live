@@ -1,73 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#08101d">
+<html lang="en" style="background:var(--bg)">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self'; img-src 'self' data: blob: file: https:; media-src 'self' blob: data: file:;">
 <title>Theme Editor — Jefinity</title>
+<link rel="stylesheet" href="css/theme.css">
 <script src="js/electron-shim.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --void:#08080f;--deep:#0c0c17;--panel:#10101c;--card:#16162a;
-  --border:#252540;--border-lit:#343458;
-  --gold:#c9a84c;--gold-b:#e8c870;--gold-d:#6a5220;
-  --text:#ddddf0;--sub:#8888aa;--dim:#4a4a68;--live:#e74c3c;--r:5px;
-}
-html,body{height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;background:var(--void);color:var(--text)}
+html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--label)}
 button{font-family:inherit;cursor:pointer}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--border-lit);border-radius:4px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--separator);border-radius:var(--radius-small)}
 
 /* ── TITLE BAR ── */
-#titleBar{height:40px;background:var(--deep);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;-webkit-app-region:drag}
+#titleBar{height:40px;background:var(--bar);border-bottom:1px solid var(--separator);display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;-webkit-app-region:drag}
 #titleBar *{-webkit-app-region:no-drag}
-#themeTitle{font-size:11px;font-weight:600;color:var(--sub)}
+#themeTitle{font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small)}
 .sp{flex:1}
-.hbtn{padding:5px 12px;border-radius:var(--r);font-size:11px;font-weight:600;cursor:pointer;border:1px solid;transition:all .12s;font-family:inherit}
-.hbtn-gold{background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold)}
-.hbtn-gold:hover{background:rgba(201,168,76,.28)}
-.hbtn-ghost{background:transparent;border-color:var(--border-lit);color:var(--sub)}
-.hbtn-ghost:hover{color:var(--text);border-color:var(--text)}
+.hbtn{padding:5px 12px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;cursor:pointer;border:1px solid;transition:background-color var(--fast) var(--ease);font-family:inherit}
+.hbtn-gold{background:var(--accent-tint);border-color:var(--accent);color:var(--accent-text)}
+.hbtn-gold:hover{background:var(--accent-tint)}
+.hbtn-ghost{background:transparent;border-color:var(--separator);color:var(--label-secondary-small)}
+.hbtn-ghost:hover{color:var(--label);border-color:var(--separator)}
 
 /* ── TOOLBAR ── */
-#toolbar{height:44px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 10px;gap:4px;flex-shrink:0}
-.tsep{width:1px;height:24px;background:var(--border);margin:0 4px;flex-shrink:0}
-.tbtn{padding:5px 10px;border-radius:var(--r);border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;transition:all .12s;white-space:nowrap}
-.tbtn:hover{background:var(--border-lit)}
-.tbtn.active{background:rgba(201,168,76,.12);border-color:var(--gold-d);color:var(--gold)}
-.tlabel{font-size:10px;color:var(--sub);margin-right:2px}
+#toolbar{height:44px;background:var(--surface);border-bottom:1px solid var(--separator);display:flex;align-items:center;padding:0 10px;gap:4px;flex-shrink:0}
+.tsep{width:1px;height:24px;background:var(--separator);margin:0 4px;flex-shrink:0}
+.tbtn{padding:5px 10px;border-radius:var(--radius-control);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label);font-size:var(--text-caption);transition:background-color var(--fast) var(--ease);white-space:nowrap}
+.tbtn:hover{background:var(--separator)}
+.tbtn.active{background:var(--accent-tint);border-color:var(--accent-border);color:var(--accent-text)}
+.tlabel{font-size:var(--text-caption);color:var(--label-secondary-small);margin-right:2px}
 
 /* ── MAIN LAYOUT ── */
 #main{display:flex;flex:1;min-height:0;overflow:hidden}
 
 /* ── LEFT: Slide list sidebar ── */
-#slidesSide{width:190px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-#slidesSideHdr{padding:5px 10px;font-size:9px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+#slidesSide{width:190px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--separator);display:flex;flex-direction:column;overflow:hidden}
+#slidesSideHdr{padding:5px 10px;font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);border-bottom:1px solid var(--separator);display:flex;align-items:center;justify-content:space-between}
 #slidesList{flex:1;overflow-y:auto;padding:6px}
-.slide-item{border-radius:4px;overflow:hidden;cursor:pointer;border:2px solid var(--border);margin-bottom:6px;transition:border-color .12s}
-.slide-item:hover{border-color:var(--border-lit)}
-.slide-item.active{border-color:var(--gold)}
-.slide-canvas-mini{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:7px}
-.slide-label-mini{padding:2px 5px;font-size:9px;color:var(--text);background:var(--deep);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-item{border-radius:var(--radius-small);overflow:hidden;cursor:pointer;border:2px solid var(--separator);margin-bottom:6px;transition:border-color var(--fast) var(--ease)}
+.slide-item:hover{border-color:var(--separator)}
+.slide-item.active{border-color:var(--accent)}
+.slide-canvas-mini{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:var(--text-caption)}
+.slide-label-mini{padding:2px 5px;font-size:var(--text-caption);color:var(--label);background:var(--bar);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ── CENTER: Canvas area ── */
-#canvasCol{flex:1;display:flex;flex-direction:column;min-width:0;background:#111;overflow:hidden}
-#canvasWrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#111}
-#slideCanvas{position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.8);cursor:default}
+#canvasCol{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg);overflow:hidden}
+#canvasWrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:var(--bg)}
+#slideCanvas{position:relative;overflow:hidden;box-shadow:var(--shadow-popover);cursor:default}
 #bgLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #bgVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
 #bgOverlayDiv{position:absolute;inset:0;pointer-events:none;z-index:2}
-#mediaLabel{position:absolute;bottom:6px;right:8px;font-size:8px;background:rgba(0,0,0,.6);color:#888;padding:2px 6px;border-radius:3px;pointer-events:none}
-.canvas-footer{height:28px;background:var(--panel);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 12px;font-size:9px;color:var(--dim);gap:12px;flex-shrink:0}
-.zoom-btn{padding:2px 7px;background:var(--card);border:1px solid var(--border);border-radius:3px;color:var(--sub);font-size:10px;cursor:pointer}
-.zoom-btn:hover{color:var(--text)}
+#mediaLabel{position:absolute;bottom:6px;right:8px;font-size:var(--text-caption);background:var(--stage-control);color:var(--stage-text);padding:2px 6px;border-radius:var(--radius-small);pointer-events:none}
+.canvas-footer{height:28px;background:var(--surface);border-top:1px solid var(--separator);display:flex;align-items:center;padding:0 12px;font-size:var(--text-caption);color:var(--label-secondary-small);gap:12px;flex-shrink:0}
+.zoom-btn{padding:2px 7px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer}
+.zoom-btn:hover{color:var(--label)}
 
 /* ── Text boxes on canvas ── */
 .text-box{position:absolute;cursor:move;user-select:none;box-sizing:border-box}
-.text-box.selected{outline:2px solid var(--gold)}
+.text-box.selected{outline:2px solid var(--accent)}
 .text-box.selected .tb-resize-handle{display:block}
 .tb-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
-.tb-resize-handle{display:none;position:absolute;width:8px;height:8px;background:var(--gold);border:1px solid #000;border-radius:1px}
+.tb-resize-handle{display:none;position:absolute;width:8px;height:8px;background:var(--accent-fill);border:1px solid var(--separator);border-radius:1px}
 .rh-tl{top:-4px;left:-4px;cursor:nw-resize}
 .rh-tr{top:-4px;right:-4px;cursor:ne-resize}
 .rh-bl{bottom:-4px;left:-4px;cursor:sw-resize}
@@ -76,61 +71,63 @@ button{font-family:inherit;cursor:pointer}
 .rh-bm{bottom:-4px;left:calc(50% - 4px);cursor:s-resize}
 .rh-ml{top:calc(50% - 4px);left:-4px;cursor:w-resize}
 .rh-mr{top:calc(50% - 4px);right:-4px;cursor:e-resize}
-.tb-rotate-handle{display:none;position:absolute;top:-28px;left:calc(50% - 8px);width:16px;height:16px;background:var(--gold);border-radius:50%;cursor:crosshair;border:1px solid #000}
+.tb-rotate-handle{display:none;position:absolute;top:-28px;left:calc(50% - 8px);width:16px;height:16px;background:var(--accent-fill);border-radius:50%;cursor:crosshair;border:1px solid var(--separator)}
 .text-box.selected .tb-rotate-handle{display:block}
 
 /* ── RIGHT: Inspector ── */
-#inspector{width:270px;flex-shrink:0;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
-.ins-tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
-.ins-tab{flex:1;padding:8px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);border-bottom:2px solid transparent;cursor:pointer;text-align:center;transition:all .12s}
-.ins-tab:hover{color:var(--sub)}
-.ins-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+#inspector{width:270px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--separator);display:flex;flex-direction:column;overflow:hidden}
+.ins-tabs{display:flex;border-bottom:1px solid var(--separator);flex-shrink:0}
+.ins-tab{flex:1;padding:8px 4px;font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);border-bottom:2px solid transparent;cursor:pointer;text-align:center;transition:background-color var(--fast) var(--ease)}
+.ins-tab:hover{color:var(--label-secondary-small)}
+.ins-tab.active{color:var(--accent-text);border-bottom-color:var(--accent)}
 #inspectorBody{flex:1;overflow-y:auto;padding:12px}
 .ig{margin-bottom:12px}
-.il{font-size:10px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;display:block}
-.ii,.is{width:100%;background:var(--card);border:1px solid var(--border-lit);border-radius:var(--r);color:var(--text);font-family:inherit;font-size:12px;padding:5px 8px;outline:none}
-.ii:focus,.is:focus{border-color:var(--gold-d)}
+.il{font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small);margin-bottom:4px;display:block}
+.ii,.is{width:100%;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:5px 8px;outline:none}
+.ii:focus,.is:focus{border-color:var(--accent-border)}
 .irow{display:flex;gap:6px;align-items:center}
 .irow .ii{flex:1}
-.range{width:100%;accent-color:var(--gold);margin-top:2px;cursor:pointer}
+.range{width:100%;accent-color:var(--accent);margin-top:2px;cursor:pointer}
 .color-row{display:flex;align-items:center;gap:6px}
-.cswatch{width:28px;height:28px;border-radius:var(--r);border:1px solid var(--border-lit);cursor:pointer;flex-shrink:0;transition:transform .12s}
+.cswatch{width:28px;height:28px;border-radius:var(--radius-control);border:1px solid var(--separator);cursor:pointer;flex-shrink:0;transition:transform var(--fast) var(--ease)}
 .cswatch:hover{transform:scale(1.12)}
 input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;height:1px}
-.idivider{height:1px;background:var(--border);margin:10px 0}
-.isec{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
-.ibtn{width:100%;padding:7px;background:rgba(201,168,76,.08);border:1px solid var(--gold-d);border-radius:var(--r);color:var(--gold);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:6px;transition:background .12s}
-.ibtn:hover{background:rgba(201,168,76,.18)}
-.ibtn-red{background:rgba(231,76,60,.07);border-color:rgba(192,57,43,.4);color:var(--live)}
-.ibtn-red:hover{background:rgba(231,76,60,.18)}
-.hint{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.5}
-.check-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text)}
+.idivider{height:1px;background:var(--separator);margin:10px 0}
+.isec{font-size:var(--text-caption);font-weight:700;color:var(--accent-text);margin-bottom:8px}
+.ibtn{width:100%;padding:7px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-control);color:var(--accent-text);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit;margin-top:6px;transition:background var(--fast) var(--ease)}
+.ibtn:hover{background:var(--accent-tint)}
+.ibtn-red{background:var(--danger-tint);border-color:var(--danger-border);color:var(--danger-text)}
+.ibtn-red:hover{background:var(--danger-tint)}
+.hint{font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px;line-height:1.5}
+.check-row{display:flex;align-items:center;gap:6px;font-size:var(--text-caption);color:var(--label)}
 
 /* ── Status bar ── */
-#statusBar{height:22px;background:var(--deep);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 12px;font-size:9px;color:var(--dim);gap:14px;flex-shrink:0}
+#statusBar{height:22px;background:var(--bar);border-top:1px solid var(--separator);display:flex;align-items:center;padding:0 12px;font-size:var(--text-caption);color:var(--label-secondary-small);gap:14px;flex-shrink:0}
 
 /* ── Context menu ── */
-#ctxMenu{position:fixed;display:none;min-width:190px;background:var(--card);border:1px solid var(--border-lit);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;padding:4px 0}
-.ctx-i{padding:8px 14px;font-size:12px;color:var(--text);cursor:pointer;transition:background .1s}
-.ctx-i:hover{background:rgba(255,255,255,.06)}
-.ctx-i.red{color:var(--live)}
-.ctx-sep{height:1px;background:var(--border);margin:3px 0}
+#ctxMenu{position:fixed;display:none;min-width:190px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);box-shadow:var(--shadow-popover);z-index:999;padding:4px 0}
+.ctx-i{padding:8px 14px;font-size:var(--text-caption);color:var(--label);cursor:pointer;transition:background var(--fast) var(--ease)}
+.ctx-i:hover{background:var(--fill)}
+.ctx-i.red{color:var(--danger-text)}
+.ctx-sep{height:1px;background:var(--separator);margin:3px 0}
 
 /* ── Toast ── */
-#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--border-lit);border-radius:7px;padding:6px 16px;font-size:12px;color:var(--gold-b);z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:6px 16px;font-size:var(--text-caption);color:var(--accent-text);z-index:9999;opacity:0;transition:opacity var(--fast) var(--ease);pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
 </style>
+<link rel="stylesheet" href="css/components.css">
+<script src="js/ui.js"></script>
 </head>
-<body style="background:#08101d;display:flex;flex-direction:column;height:100vh;overflow:hidden">
+<body style="background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden">
 
 <!-- Title bar -->
 <div id="titleBar">
-  <button class="hbtn hbtn-ghost" onclick="closeManager()" style="padding:2px 8px;margin-right:4px;font-size:11px" title="Back to app">← Back</button>
-  <span style="font-size:12px;color:var(--gold)"><i data-icon="palette" data-size="13"></i></span>
-  <span style="font-size:12px;font-weight:700;color:var(--gold-b)">Theme Editor</span>
-  <span id="themeTitle" style="font-size:11px;color:var(--sub)">— Untitled</span>
+  <button class="hbtn hbtn-ghost" onclick="closeManager()" style="padding:2px 8px;margin-right:4px;font-size:var(--text-caption)" title="Back to app">← Back</button>
+  <span style="font-size:var(--text-caption);color:var(--accent-text)"><i data-icon="palette" data-size="13"></i></span>
+  <span style="font-size:var(--text-caption);font-weight:700;color:var(--accent-text)">Theme Editor</span>
+  <span id="themeTitle" style="font-size:var(--text-caption);color:var(--label-secondary-small)">— Untitled</span>
   <div class="sp"></div>
-  <select id="categorySelect" class="ii" style="width:130px;padding:3px 6px;font-size:11px" onchange="setCategory(this.value)">
+  <select id="categorySelect" class="ii" style="width:130px;padding:3px 6px;font-size:var(--text-caption)" onchange="setCategory(this.value)">
     <option value="song"><i data-icon="music" data-size="13"></i> Song Theme</option>
     <option value="scripture"><i data-icon="book-open" data-size="13"></i> Scripture Theme</option>
     <option value="presentation"><i data-icon="file-text" data-size="13"></i> Presentation Theme</option>
@@ -161,7 +158,7 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
   <button class="tbtn" onclick="autoSplitSlide()" id="btnSplit" title="Split text box into multiple slides when text overflows">⊞ Auto-Split</button>
   <div class="sp"></div>
   <span class="tlabel">Theme:</span>
-  <select id="themeSelect" class="ii" style="width:150px;padding:3px 6px;font-size:11px" onchange="selectTheme(this.value)"></select>
+  <select id="themeSelect" class="ii" style="width:150px;padding:3px 6px;font-size:var(--text-caption)" onchange="selectTheme(this.value)"></select>
 </div>
 
 <!-- Hidden file inputs -->
@@ -174,7 +171,7 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
   <div id="slidesSide">
     <div id="slidesSideHdr">
       <span>Slides</span>
-      <span id="catBadge" style="font-size:8px;color:var(--gold);background:rgba(201,168,76,.1);padding:1px 5px;border-radius:3px">SONG</span>
+      <span id="catBadge" style="font-size:var(--text-caption);color:var(--accent-text);background:var(--accent-tint);padding:1px 5px;border-radius:var(--radius-small)">SONG</span>
     </div>
     <div id="slidesList"></div>
   </div>
@@ -493,20 +490,20 @@ function renderSlideList() {
     if (t.bgType === 'video') {
       // Video: show dark bg with video icon + filename hint
       mini.style.background = t.bgColor1
-        ? `linear-gradient(135deg,${t.bgColor1}cc,#000c)`
-        : 'linear-gradient(135deg,#001830,#000)';
+        ? `linear-gradient(135deg,${t.bgColor1}cc,var(--scrim))`
+        : 'var(--surface)';
       const badge = document.createElement('div');
       badge.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1';
       const fname = (t.bgVideo || '').split('/').pop().split('\\').pop();
-      badge.innerHTML = '<div style="font-size:16px">▶</div>' +
-        '<div style="font-size:8px;color:#4cf;text-align:center;padding:0 3px;word-break:break-all;max-width:90%">' +
+      badge.innerHTML = '<div style="font-size:var(--text-subhead)">▶</div>' +
+        '<div style="font-size:var(--text-caption);color:var(--accent-text);text-align:center;padding:0 3px;word-break:break-all;max-width:90%">' +
         (fname ? fname.slice(0,20) : 'Video BG') + '</div>';
       mini.appendChild(badge);
     } else if (t.bgType === 'image' && t.bgImage) {
       // Image: show actual thumbnail via background-image (base64 data URL)
       mini.style.background = `url('${_toMediaUrl(t.bgImage)}') center/cover no-repeat`;
       const badge = document.createElement('div');
-      badge.style.cssText = 'position:absolute;top:3px;right:4px;font-size:9px;background:rgba(0,0,0,.55);color:#afc;padding:1px 4px;border-radius:2px;z-index:1;backdrop-filter:blur(2px)';
+      badge.style.cssText = 'position:absolute;top:3px;right:4px;font-size:var(--text-caption);background:var(--stage-control);color:var(--success);padding:1px 4px;border-radius:2px;z-index:1;';
       badge.textContent = '';
       mini.appendChild(badge);
     }
@@ -514,7 +511,7 @@ function renderSlideList() {
     if (t.boxes?.length) {
       const b = t.boxes[0];
       const d = document.createElement('div');
-      d.style.cssText = `font-size:${Math.max(5, Math.round(b.fontSize/22))}px;color:${b.color||'#fff'};
+      d.style.cssText = `font-size:${Math.max(5, Math.round(b.fontSize/22))}px;color:${b.color||'var(--label)'};
         font-family:'${b.fontFamily||'DM Sans'}',sans-serif;text-align:center;padding:3px;
         font-weight:${b.bold?'700':'400'};overflow:hidden;width:100%;line-height:1.2`;
       d.textContent = b.text?.split('\n').slice(0,3).join(' · ') || '';
@@ -555,14 +552,14 @@ function drawCanvas() {
   const bgOverlay = document.getElementById('bgOverlayDiv');
   const mediaLabel = document.getElementById('mediaLabel');
 
-  if (!t) { bgLayer.style.background='#111'; return; }
+  if (!t) { bgLayer.style.background='var(--bg)'; return; }
 
   const ov = (t.bgOverlay||0)/100;
   bgOverlay.style.cssText = `position:absolute;inset:0;pointer-events:none;background:rgba(0,0,0,${ov})`;
 
   if (t.bgType === 'video' && t.bgVideo) {
     // Video: set bgLayer to black, show the <video> element inside it
-    bgLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:#000';
+    bgLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:var(--bg)';
     bgVideo.style.display = 'block';
     const mediaSrc = _toMediaUrl(t.bgVideo);
     if (bgVideo.src !== mediaSrc) {
@@ -609,7 +606,7 @@ function drawCanvas() {
     }
     // Border
     if (box.borderW > 0) {
-      el.style.border = `${box.borderW * sc}px solid ${box.borderColor || '#fff'}`;
+      el.style.border = `${box.borderW * sc}px solid ${box.borderColor || 'var(--separator)'}`;
       if (box.borderRadius > 0) el.style.borderRadius = (box.borderRadius * sc) + 'px';
     }
 
@@ -638,7 +635,7 @@ function drawCanvas() {
       const refSpan = document.createElement('div');
       refSpan.style.fontFamily = `'${_refPrefs.scriptureRefFontFamily||'Cinzel'}',serif`;
       refSpan.style.fontSize = ((_refPrefs.scriptureRefFontSize||38) * sc) + 'px';
-      refSpan.style.color = _refPrefs.scriptureRefFontColor || '#c9a84c';
+      refSpan.style.color = _refPrefs.scriptureRefFontColor || 'var(--accent-text)';
       const _rfBold = _refPrefs.scriptureRefFontStyle === 'bold' || _refPrefs.scriptureRefFontStyle === 'bold-italic';
       refSpan.style.fontWeight = _rfBold ? '700' : '500';
       refSpan.style.lineHeight = '1.4';
@@ -652,7 +649,7 @@ function drawCanvas() {
       const bodySpan = document.createElement('div');
       bodySpan.style.fontFamily = `'${nb.fontFamily||'DM Sans'}',serif`;
       bodySpan.style.fontSize = ((nb.fontSize||52) * sc) + 'px';
-      bodySpan.style.color = nb.color || '#fff';
+      bodySpan.style.color = nb.color || 'var(--label)';
       bodySpan.style.fontWeight = String(nb.fontWeight || (nb.bold ? 700 : 400));
       bodySpan.style.fontStyle = nb.italic ? 'italic' : 'normal';
       bodySpan.style.lineHeight = String(nb.lineSpacing || 1.4);
@@ -667,7 +664,7 @@ function drawCanvas() {
       const span = document.createElement('div');
       span.style.fontFamily  = `'${nb.fontFamily||'DM Sans'}',serif`;
       span.style.fontSize    = ((nb.fontSize||52) * sc) + 'px';
-      span.style.color       = nb.color || '#fff';
+      span.style.color       = nb.color || 'var(--label)';
       span.style.fontWeight  = String(nb.fontWeight || (nb.bold ? 700 : 400));
       span.style.fontStyle   = nb.italic ? 'italic' : 'normal';
       span.style.lineHeight  = String(nb.lineSpacing || 1.4);
@@ -775,7 +772,7 @@ function startInlineEdit(e, idx) {
     d.contentEditable = 'true';
     d.style.cursor = 'text';
     d.style.outline = 'none';
-    d.style.caretColor = '#fff';
+    d.style.caretColor = 'var(--label)';
     d.addEventListener('blur', _onInlineEditBlur);
     d.addEventListener('keydown', _onInlineEditKey);
   });
@@ -1133,15 +1130,15 @@ function renderBoxInspector(el, t, box) {
     </div></div>
     <div class="ig"><label class="il">Snap to</label>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
-        <button class="ibtn" onclick="snapBox('tl')" style="font-size:10px">↖ Top Left</button>
-        <button class="ibtn" onclick="snapBox('tc')" style="font-size:10px">↑ Top Ctr</button>
-        <button class="ibtn" onclick="snapBox('tr')" style="font-size:10px">↗ Top Right</button>
-        <button class="ibtn" onclick="snapBox('ml')" style="font-size:10px">← Mid Left</button>
-        <button class="ibtn" onclick="snapBox('mc')" style="font-size:10px">⊕ Center</button>
-        <button class="ibtn" onclick="snapBox('mr')" style="font-size:10px">→ Mid Right</button>
-        <button class="ibtn" onclick="snapBox('bl')" style="font-size:10px">↙ Bot Left</button>
-        <button class="ibtn" onclick="snapBox('bc')" style="font-size:10px">↓ Bot Ctr</button>
-        <button class="ibtn" onclick="snapBox('br')" style="font-size:10px">↘ Bot Right</button>
+        <button class="ibtn" onclick="snapBox('tl')" style="font-size:var(--text-caption)">↖ Top Left</button>
+        <button class="ibtn" onclick="snapBox('tc')" style="font-size:var(--text-caption)">↑ Top Ctr</button>
+        <button class="ibtn" onclick="snapBox('tr')" style="font-size:var(--text-caption)">↗ Top Right</button>
+        <button class="ibtn" onclick="snapBox('ml')" style="font-size:var(--text-caption)">← Mid Left</button>
+        <button class="ibtn" onclick="snapBox('mc')" style="font-size:var(--text-caption)">⊕ Center</button>
+        <button class="ibtn" onclick="snapBox('mr')" style="font-size:var(--text-caption)">→ Mid Right</button>
+        <button class="ibtn" onclick="snapBox('bl')" style="font-size:var(--text-caption)">↙ Bot Left</button>
+        <button class="ibtn" onclick="snapBox('bc')" style="font-size:var(--text-caption)">↓ Bot Ctr</button>
+        <button class="ibtn" onclick="snapBox('br')" style="font-size:var(--text-caption)">↘ Bot Right</button>
       </div>
     </div>
     <div class="idivider"></div>
@@ -1151,8 +1148,8 @@ function renderBoxInspector(el, t, box) {
         oninput="updBox('borderW',+this.value);document.getElementById('vBW').textContent=this.value"></div>
     <div class="ig"><label class="il">Border Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.borderColor||'#fff'}" onclick="openPicker('borderColor','${b.borderColor||'#ffffff'}')"></div>
-        <span style="font-size:11px;color:var(--sub)">${b.borderColor||'#ffffff'}</span>
+        <div class="cswatch" style="background:${b.borderColor||'var(--surface)'}" onclick="openPicker('borderColor','${b.borderColor||'var(--surface)'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.borderColor||'var(--label)'}</span>
       </div></div>
     <div class="ig"><label class="il">Border Radius — <span id="vBR">${b.borderRadius||0}</span>px</label>
       <input type="range" class="range" min="0" max="100" value="${b.borderRadius||0}"
@@ -1161,8 +1158,8 @@ function renderBoxInspector(el, t, box) {
     <div class="isec">Box Fill</div>
     <div class="ig"><label class="il">Fill Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.bgFill||'#000000'}" onclick="openPicker('bgFill','${b.bgFill||'#000000'}')"></div>
-        <span style="font-size:11px;color:var(--sub)">${b.bgFill||'none'}</span>
+        <div class="cswatch" style="background:${b.bgFill||'var(--bg)'}" onclick="openPicker('bgFill','${b.bgFill||'var(--bg)'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.bgFill||'none'}</span>
       </div></div>
     <div class="ig"><label class="il">Fill Opacity — <span id="vBO">${b.bgOpacity||0}</span>%</label>
       <input type="range" class="range" min="0" max="100" value="${b.bgOpacity||0}"
@@ -1197,8 +1194,8 @@ function renderTextInspector(el, t, box) {
         oninput="updBox('fontWeight',+this.value);document.getElementById('vFW').textContent=this.value"></div>
     <div class="ig"><label class="il">Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.color||'#fff'}" onclick="openPicker('color','${b.color||'#ffffff'}')"></div>
-        <span style="font-size:11px;color:var(--sub)">${b.color||'#ffffff'}</span>
+        <div class="cswatch" style="background:${b.color||'var(--surface)'}" onclick="openPicker('color','${b.color||'var(--surface)'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.color||'var(--label)'}</span>
       </div></div>
     <div class="ig"><label class="il">Align</label>
       <select class="is" onchange="updBox('align',this.value)">
@@ -1227,8 +1224,8 @@ function renderTextInspector(el, t, box) {
     <div class="isec">Shadow</div>
     <div class="ig"><label class="il">Shadow Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.shadowColor||'#000000'}" onclick="openPicker('shadowColor','${b.shadowColor||'#000000'}')"></div>
-        <span style="font-size:11px;color:var(--sub)">${b.shadowColor||'#000000'}</span>
+        <div class="cswatch" style="background:${b.shadowColor||'var(--bg)'}" onclick="openPicker('shadowColor','${b.shadowColor||'var(--bg)'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.shadowColor||'var(--on-accent)'}</span>
       </div></div>
     <div class="ig"><label class="il">Blur — <span id="vSBlur">${b.shadowBlur??8}</span>px</label>
       <input type="range" class="range" min="0" max="40" step="1" value="${b.shadowBlur??8}"
@@ -1261,9 +1258,9 @@ function renderBgInspectorEl() {
     el.innerHTML = `
       <div class="ig">
         <div id="bgPrevBox" onclick="${t.bgType==='image'?'pickBgImage()':'pickBgVideo()'}"
-          style="width:100%;height:80px;border-radius:var(--r);border:1px dashed var(--border-lit);cursor:pointer;
-          display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);
-          ${t.bgImage?`background:url('${t.bgImage}') center/cover no-repeat`:'background:var(--card)'}">
+          style="width:100%;height:80px;border-radius:var(--radius-control);border:1px dashed var(--separator);cursor:pointer;
+          display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);color:var(--label-secondary-small);
+          ${t.bgImage?`background:url('${t.bgImage}') center/cover no-repeat`:'background:var(--surface-inset)'}">
           ${t.bgImage?'':(t.bgType==='video'?'▶ Click to load video':'Click to load image')}
         </div>
         <button class="ibtn" style="margin-top:6px" onclick="${t.bgType==='image'?'pickBgImage()':'pickBgVideo()'}">
@@ -1278,20 +1275,20 @@ function renderBgInspectorEl() {
     el.innerHTML = `
       <div class="ig"><label class="il">Color 1</label>
         <div class="color-row">
-          <div class="cswatch" style="background:${t.bgColor1||'#000'}" onclick="openPickerTheme('bgColor1','${t.bgColor1||'#000000'}')"></div>
-          <span style="font-size:11px;color:var(--sub)">${t.bgColor1||'#000000'}</span>
+          <div class="cswatch" style="background:${t.bgColor1||'var(--bg)'}" onclick="openPickerTheme('bgColor1','${t.bgColor1||'var(--bg)'}')"></div>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor1||'var(--on-accent)'}</span>
         </div></div>
       ${t.bgType!=='solid'?`<div class="ig"><label class="il">Color 2</label>
         <div class="color-row">
-          <div class="cswatch" style="background:${t.bgColor2||'#000'}" onclick="openPickerTheme('bgColor2','${t.bgColor2||'#000000'}')"></div>
-          <span style="font-size:11px;color:var(--sub)">${t.bgColor2||'#000000'}</span>
+          <div class="cswatch" style="background:${t.bgColor2||'var(--bg)'}" onclick="openPickerTheme('bgColor2','${t.bgColor2||'var(--bg)'}')"></div>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor2||'var(--on-accent)'}</span>
         </div></div>`:''}
       <div class="isec" style="margin-top:10px">Quick Presets</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
         ${[['Black','#000000','#000000'],['Navy','#001040','#000010'],['Dark Blue','#060820','#000418'],
            ['Deep Purple','#130820','#050008'],['Crimson','#200408','#080000'],['Forest','#061208','#000800'],
            ['Gold Dark','#1a1408','#080600'],['Charcoal','#181820','#080808']]
-          .map(([n,c1,c2])=>`<button class="ibtn" style="background:linear-gradient(135deg,${c1},${c2});color:#fff;border:none;font-size:10px"
+          .map(([n,c1,c2])=>`<button class="ibtn" style="background:linear-gradient(135deg,${c1},${c2});color:var(--label);border:none;font-size:var(--text-caption)"
             onclick="updTheme('bgColor1','${c1}');updTheme('bgColor2','${c2}');updTheme('bgType','${t.bgType==='solid'?'solid':'radial'}')">${n}</button>`).join('')}
       </div>`;
   }
