@@ -16,31 +16,31 @@
     }
     .toggle[data-registration-locked="true"],
     .remote-toggle[data-registration-locked="true"] {
-      background:#484b53 !important; border-color:#676b75 !important;
+      background:var(--surface-inset) !important; border-color:var(--separator) !important;
     }
     [data-registration-locked="true"] .toggle-knob { left:3px !important; }
     [data-registration-locked="true"] .remote-toggle-knob { transform:none !important; }
     [data-registration-feature]:focus-visible {
-      outline:2px solid #8bcaff !important; outline-offset:4px;
+      outline:2px solid var(--accent) !important; outline-offset:4px;
     }
-    .registration-feature-note { color:var(--text-sub,#bcc2d1); font-size:12px;
+    .registration-feature-note { color:var(--label-secondary-small); font-size:var(--text-caption);
       line-height:1.6; margin:8px 0 14px; }
-    .registration-feature-note button { font:inherit; color:var(--gold,#dfbe69);
+    .registration-feature-note button { font:inherit; color:var(--accent-text);
       background:transparent; border:0; padding:4px 2px; text-decoration:underline; cursor:pointer; }
     #featureRegistrationDialog { max-width:480px; width:calc(100% - 40px);
       max-height:calc(100vh - 40px); overflow:auto; box-sizing:border-box;
-      margin:auto; padding:26px; border:1px solid #a88a41; border-radius:14px;
-      background:#151821; color:#f3f4f6; box-shadow:0 18px 80px #0009; font-family:inherit; }
-    #featureRegistrationDialog::backdrop { background:#0009; }
-    #featureRegistrationDialog h2 { font-size:20px; margin:0 0 12px; }
-    #featureRegistrationDialog p { font-size:14px; line-height:1.7; margin:0 0 16px; }
+      margin:auto; padding:26px; border:1px solid var(--accent); border-radius:var(--radius-card);
+      background:var(--surface-inset); color:var(--label); box-shadow:var(--shadow-popover); font-family:inherit; }
+    #featureRegistrationDialog::backdrop { background:var(--stage-control); }
+    #featureRegistrationDialog h2 { font-size:var(--text-section); margin:0 0 12px; }
+    #featureRegistrationDialog p { font-size:var(--text-subhead); line-height:1.7; margin:0 0 16px; }
     #featureRegistrationDialog .actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
     #featureRegistrationDialog button { min-height:42px; padding:10px 16px;
-      border:1px solid #626b7e; border-radius:7px; background:#252a38;
-      color:#fff; cursor:pointer; font:inherit; }
-    #featureRegistrationDialog #featureRegistrationOpen { border-color:#c9a84c;
-      background:#c9a84c; color:#16130a; font-weight:700; }
-    #featureRegistrationDialog button:focus-visible { outline:2px solid #8bcaff; outline-offset:3px; }
+      border:1px solid var(--separator); border-radius:var(--radius-control); background:var(--surface-inset);
+      color:var(--label); cursor:pointer; font:inherit; }
+    #featureRegistrationDialog #featureRegistrationOpen { border-color:var(--accent);
+      background:var(--accent-fill); color:var(--on-accent); font-weight:700; }
+    #featureRegistrationDialog button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   `;
   document.head.appendChild(style);
 
