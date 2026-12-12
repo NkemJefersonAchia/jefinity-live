@@ -1,126 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#08101d">
+<html lang="en" style="background:var(--bg)">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;">
 <title>Jefinity — Help & Documentation</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=DM+Sans:wght@300;400;500;600&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/theme.css">
 <style>
-:root{
-  --void:#08080f;--deep:#0c0c17;--panel:#10101c;--card:#16162a;
-  --border:#252540;--border-lit:#343458;
-  --gold:#c9a84c;--gold-b:#e8c870;--gold-d:#6a5220;
-  --text:#ddddf0;--sub:#8888aa;--dim:#4a4a68;
-  --green:#27ae60;--green-b:#2ecc71;
-  --live:#e74c3c;--r:6px;
-}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
-body{font-family:'DM Sans',sans-serif;background:var(--void);color:var(--text);display:flex;flex-direction:column}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--border-lit);border-radius:4px}
+body{font-family:var(--font);background:var(--bg);color:var(--label);display:flex;flex-direction:column}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--separator);border-radius:var(--radius-small)}
 
 /* Layout */
 .shell{display:flex;flex:1;min-height:0}
 
 /* Sidebar */
-.sidebar{width:220px;background:var(--deep);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
-.sidebar-brand{padding:18px 16px 14px;border-bottom:1px solid var(--border)}
-.sidebar-brand-title{font-family:'Cinzel',serif;font-size:13px;font-weight:600;color:var(--gold-b);letter-spacing:1.5px}
-.sidebar-brand-sub{font-size:9px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.sidebar{width:220px;background:var(--bar);border-right:1px solid var(--separator);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-brand{padding:18px 16px 14px;border-bottom:1px solid var(--separator)}
+.sidebar-brand-title{font-family:var(--font);font-size:var(--text-footnote);font-weight:600;color:var(--accent-text);}
+.sidebar-brand-sub{font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:2px}
 .sidebar-nav{flex:1;overflow-y:auto;padding:8px 0}
-.nav-section{font-size:9px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:1px;padding:10px 16px 4px}
-.nav-item{padding:7px 16px;font-size:12px;color:var(--sub);cursor:pointer;transition:all .12s;border-left:2px solid transparent;display:flex;align-items:center;gap:8px}
-.nav-item:hover{background:var(--panel);color:var(--text)}
-.nav-item.active{background:rgba(201,168,76,.07);color:var(--gold);border-left-color:var(--gold)}
-.nav-item .nav-icon{font-size:14px;flex-shrink:0}
+.nav-section{font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);padding:10px 16px 4px}
+.nav-item{padding:7px 16px;font-size:var(--text-caption);color:var(--label-secondary-small);cursor:pointer;transition:background-color var(--fast) var(--ease);border-left:2px solid transparent;display:flex;align-items:center;gap:8px}
+.nav-item:hover{background:var(--surface);color:var(--label)}
+.nav-item.active{background:var(--accent-tint);color:var(--accent-text);border-left-color:var(--accent)}
+.nav-item .nav-icon{font-size:var(--text-subhead);flex-shrink:0}
 
 /* Content */
 .content{flex:1;overflow-y:auto;padding:32px 40px}
 .section{display:none}
 .section.active{display:block}
 
-h1{font-family:'Cinzel',serif;font-size:22px;font-weight:600;color:var(--gold-b);letter-spacing:1px;margin-bottom:6px}
-h2{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--gold);letter-spacing:.5px;margin:28px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border)}
-h3{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 7px}
-p{font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:10px}
-.lead{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px}
-ul,ol{margin:8px 0 12px 20px;font-size:13px;color:var(--sub);line-height:1.9}
+h1{font-family:var(--font);font-size:var(--text-section);font-weight:600;color:var(--accent-text);margin-bottom:6px}
+h2{font-family:var(--font);font-size:var(--text-subhead);font-weight:600;color:var(--accent-text);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--separator)}
+h3{font-size:var(--text-footnote);font-weight:700;color:var(--label);margin:18px 0 7px}
+p{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.8;margin-bottom:10px}
+.lead{font-size:var(--text-subhead);color:var(--label);line-height:1.7;margin-bottom:20px}
+ul,ol{margin:8px 0 12px 20px;font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.9}
 li{margin-bottom:2px}
-strong{color:var(--text);font-weight:600}
+strong{color:var(--label);font-weight:600}
 
 /* Cards */
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
-.card-icon{font-size:22px;margin-bottom:8px}
-.card-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
-.card-desc{font-size:11.5px;color:var(--sub);line-height:1.6}
+.card{background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:14px 16px}
+.card-icon{font-size:var(--text-section);margin-bottom:8px}
+.card-title{font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:4px}
+.card-desc{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6}
 
 /* Keyboard shortcuts table */
-.shortcut-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:12.5px}
-.shortcut-table th{text-align:left;padding:7px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);border-bottom:1px solid var(--border)}
-.shortcut-table td{padding:8px 10px;border-bottom:1px solid rgba(37,37,64,.5);color:var(--sub);vertical-align:middle}
+.shortcut-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:var(--text-footnote)}
+.shortcut-table th{text-align:left;padding:7px 10px;font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);border-bottom:1px solid var(--separator)}
+.shortcut-table td{padding:8px 10px;border-bottom:1px solid var(--separator);color:var(--label-secondary-small);vertical-align:middle}
 .shortcut-table tr:last-child td{border-bottom:none}
-.shortcut-table td:first-child{color:var(--text);font-weight:500}
-.kbd{display:inline-block;background:var(--card);border:1px solid var(--border-lit);border-radius:4px;padding:2px 7px;font-family:'Courier New',monospace;font-size:10.5px;color:var(--gold-b);white-space:nowrap}
+.shortcut-table td:first-child{color:var(--label);font-weight:500}
+.kbd{display:inline-block;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);padding:2px 7px;font-family:var(--font-mono);font-size:var(--text-caption);color:var(--accent-text);white-space:nowrap}
 
 /* Steps */
 .steps{counter-reset:step;margin:12px 0 20px}
 .step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
-.step-num{width:28px;height:28px;border-radius:50%;background:var(--gold-d);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold-b);flex-shrink:0;margin-top:1px}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--accent-tint);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);font-weight:700;color:var(--accent-text);flex-shrink:0;margin-top:1px}
 .step-body{}
-.step-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
-.step-desc{font-size:12.5px;color:var(--sub);line-height:1.7}
+.step-title{font-size:var(--text-footnote);font-weight:600;color:var(--label);margin-bottom:3px}
+.step-desc{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.7}
 
 /* Tips */
-.tip{background:rgba(201,168,76,.07);border:1px solid var(--gold-d);border-radius:7px;padding:11px 14px;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
-.tip-icon{font-size:16px;flex-shrink:0;margin-top:1px}
-.tip-text{font-size:12.5px;color:var(--sub);line-height:1.7}
-.tip-text strong{color:var(--gold)}
+.tip{background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-control);padding:11px 14px;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.tip-icon{font-size:var(--text-subhead);flex-shrink:0;margin-top:1px}
+.tip-text{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.7}
+.tip-text strong{color:var(--accent-text)}
 
-.warn{background:rgba(231,76,60,.07);border:1px solid rgba(192,57,43,.3);border-radius:7px;padding:11px 14px;margin:12px 0;display:flex;gap:10px}
-.warn-icon{font-size:15px;flex-shrink:0}
-.warn-text{font-size:12.5px;color:var(--sub);line-height:1.7}
+.warn{background:var(--danger-tint);border:1px solid var(--danger-border);border-radius:var(--radius-control);padding:11px 14px;margin:12px 0;display:flex;gap:10px}
+.warn-icon{font-size:var(--text-subhead);flex-shrink:0}
+.warn-text{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.7}
 
 /* Version badge */
-.version-badge{display:inline-block;background:var(--gold-d);color:var(--gold-b);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px;margin-left:10px;vertical-align:middle}
+.version-badge{display:inline-block;background:var(--accent-tint);color:var(--accent-text);font-size:var(--text-caption);font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);margin-left:10px;vertical-align:middle}
 
 /* Interactive help */
 .help-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.help-search{flex:1;min-width:260px;background:var(--deep);border:1px solid var(--border-lit);border-radius:8px;padding:10px 12px;color:var(--text);font-family:inherit;font-size:13px;outline:none}
-.help-search:focus{border-color:var(--gold)}
+.help-search{flex:1;min-width:260px;background:var(--bar);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px 12px;color:var(--label);font-family:inherit;font-size:var(--text-footnote);outline:none}
+.help-search:focus{border-color:var(--accent)}
 .help-chipbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.help-chip{padding:6px 10px;border-radius:999px;border:1px solid var(--border-lit);background:var(--card);color:var(--sub);font-size:11px;cursor:pointer}
-.help-chip.active,.help-chip:hover{border-color:var(--gold);color:var(--gold)}
+.help-chip{padding:6px 10px;border-radius:var(--radius-pill);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer}
+.help-chip.active,.help-chip:hover{border-color:var(--accent);color:var(--accent-text)}
 .quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.quick-btn{background:linear-gradient(180deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border:1px solid var(--border-lit);border-radius:9px;padding:12px 14px;cursor:pointer}
-.quick-btn:hover{border-color:var(--gold)}
-.quick-btn-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
-.quick-btn-desc{font-size:11px;color:var(--sub);line-height:1.55}
+.quick-btn{background:var(--accent-tint);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px 14px;cursor:pointer}
+.quick-btn:hover{border-color:var(--accent)}
+.quick-btn-title{font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:4px}
+.quick-btn-desc{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.55}
 .section.hidden-by-search{display:none !important}
-mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px;border-radius:3px}
-.acc{border:1px solid var(--border);border-radius:8px;background:var(--card);margin:10px 0;overflow:hidden}
-.acc-btn{width:100%;text-align:left;background:transparent;border:none;color:var(--text);padding:12px 14px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
-.acc-btn:hover{background:rgba(255,255,255,.02)}
+mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 2px;border-radius:var(--radius-small)}
+.acc{border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface-inset);margin:10px 0;overflow:hidden}
+.acc-btn{width:100%;text-align:left;background:transparent;border:none;color:var(--label);padding:12px 14px;font-family:inherit;font-size:var(--text-footnote);font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.acc-btn:hover{background:var(--fill)}
 .acc-panel{display:none;padding:0 14px 14px}
 .acc.open .acc-panel{display:block}
-.acc-caret{color:var(--gold)}
-.help-empty{display:none;border:1px dashed var(--border-lit);border-radius:8px;padding:18px;color:var(--sub);font-size:12px;background:rgba(255,255,255,.02)}
-.tip-box{background:rgba(201,168,76,.07);border:1px solid var(--gold-d);border-radius:7px;padding:11px 14px;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
-.tip-box .tip-icon{font-size:16px;flex-shrink:0;margin-top:1px}
-.tip-box .tip-text{font-size:12.5px;color:var(--sub);line-height:1.7}
-.tip-box .tip-text strong{color:var(--gold)}
+.acc-caret{color:var(--accent-text)}
+.help-empty{display:none;border:1px dashed var(--separator);border-radius:var(--radius-control);padding:18px;color:var(--label-secondary-small);font-size:var(--text-caption);background:var(--fill)}
+.tip-box{background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-control);padding:11px 14px;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.tip-box .tip-icon{font-size:var(--text-subhead);flex-shrink:0;margin-top:1px}
+.tip-box .tip-text{font-size:var(--text-footnote);color:var(--label-secondary-small);line-height:1.7}
+.tip-box .tip-text strong{color:var(--accent-text)}
 .jump-links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-.jump-links a{font-size:11px;color:var(--gold);text-decoration:none;border:1px solid var(--gold-d);padding:4px 8px;border-radius:999px;background:rgba(201,168,76,.06)}
-.jump-links a:hover{background:rgba(201,168,76,.12)}
+.jump-links a{font-size:var(--text-caption);color:var(--accent-text);text-decoration:none;border:1px solid var(--accent-border);padding:4px 8px;border-radius:var(--radius-pill);background:var(--accent-tint)}
+.jump-links a:hover{background:var(--accent-tint)}
 
 @media (max-width: 980px){
   .quick-actions{grid-template-columns:1fr}
   .card-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="css/components.css">
+<script src="js/ui.js"></script>
 </head>
-<body style="background:#08101d">
+<body style="background:var(--bg)">
 
 <div class="shell">
 
@@ -393,7 +386,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <h2>JSON Format</h2>
       <p>Bible JSON files must be an array of verse objects:</p>
-      <pre style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px;font-family:'Courier New',monospace;font-size:11px;color:#7ec8a0;overflow-x:auto;margin:8px 0">[
+      <pre style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px;font-family:var(--font-mono);font-size:var(--text-caption);color:var(--success-text);overflow-x:auto;margin:8px 0">[
   {"b": 1, "c": 1, "v": 1, "t": "In the beginning God created..."},
   {"b": 1, "c": 1, "v": 2, "t": "And the earth was without form..."}
 ]</pre>
@@ -442,7 +435,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Sermon Notes:</strong> Once transcription is running, use <a href="#" onclick="showSection('sermon-notes');return false" style="color:var(--gold)">Sermon Notes</a> (<span class="kbd">Ctrl+Shift+N</span>) to generate AI-powered structured notes from the live transcript.</div>
+        <div class="tip-text"><strong>Sermon Notes:</strong> Once transcription is running, use <a href="#" onclick="showSection('sermon-notes');return false" style="color:var(--accent-text)">Sermon Notes</a> (<span class="kbd">Ctrl+Shift+N</span>) to generate AI-powered structured notes from the live transcript.</div>
       </div>
     </div>
 
@@ -478,9 +471,9 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <h2>Confidence Scores</h2>
       <ul>
-        <li><strong style="color:#2ecc71">85%+</strong> — High confidence (green dot) — direct quote or very clear reference</li>
-        <li><strong style="color:#f39c12">65–84%</strong> — Medium confidence (yellow dot) — likely reference</li>
-        <li><strong style="color:#e74c3c">Below 65%</strong> — Low confidence (red dot) — possible reference</li>
+        <li><strong style="color:var(--success-text)">85%+</strong> — High confidence (green dot) — direct quote or very clear reference</li>
+        <li><strong style="color:var(--accent-text)">65–84%</strong> — Medium confidence (yellow dot) — likely reference</li>
+        <li><strong style="color:var(--danger-text)">Below 65%</strong> — Low confidence (red dot) — possible reference</li>
       </ul>
 
       <h2>Present from Detections</h2>
@@ -741,7 +734,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Auto Service Builder:</strong> Use <a href="#" onclick="showSection('auto-builder');return false" style="color:var(--gold)">Auto Service Builder</a> to automatically generate a schedule based on your church's service history and patterns.</div>
+        <div class="tip-text"><strong>Auto Service Builder:</strong> Use <a href="#" onclick="showSection('auto-builder');return false" style="color:var(--accent-text)">Auto Service Builder</a> to automatically generate a schedule based on your church's service history and patterns.</div>
       </div>
     </div>
 
@@ -795,7 +788,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <h2>Importing from Other Worship Software</h2>
       <p>Jefinity can import songs from <strong>EasyWorship</strong>, <strong>ProPresenter</strong> (all versions including 7), plain text files, and SQLite databases. Go to <strong>Settings → Songs → General → Song Library Management → Import from other app</strong>.</p>
-      <p>For full step-by-step instructions, supported file types, and tips, see <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Importing Songs from Other Worship Software</a>.</p>
+      <p>For full step-by-step instructions, supported file types, and tips, see <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Importing Songs from Other Worship Software</a>.</p>
 
       <h2>Presenting Songs</h2>
       <p>From the main dashboard, use the <strong>Songs</strong> tab in the bottom panel to browse your library. Click a song to load it into the Preview, then use <strong>Go Live</strong> or the Present button. Navigate slides with arrow keys.</p>
@@ -914,7 +907,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Save with Presets:</strong> Your background setting is saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--gold)">Presets</a>, so you can quickly switch between different service looks including their backgrounds.</div>
+        <div class="tip-text"><strong>Save with Presets:</strong> Your background setting is saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--accent-text)">Presets</a>, so you can quickly switch between different service looks including their backgrounds.</div>
       </div>
     </div>
 
@@ -950,7 +943,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Save with Presets:</strong> Logo settings (image, position, size, opacity, visibility) are all saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--gold)">Presets</a>. Switch between different logo configurations for different services or events.</div>
+        <div class="tip-text"><strong>Save with Presets:</strong> Logo settings (image, position, size, opacity, visibility) are all saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--accent-text)">Presets</a>. Switch between different logo configurations for different services or events.</div>
       </div>
 
       <div class="tip">
@@ -1059,7 +1052,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       </ul>
 
       <h2>Enabling / Disabling</h2>
-      <p>Click <strong>Remote</strong> in the titlebar to open the remote popover. Use the toggle switch to enable or disable the server. You can also toggle it in <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Network</a>.</p>
+      <p>Click <strong>Remote</strong> in the titlebar to open the remote popover. Use the toggle switch to enable or disable the server. You can also toggle it in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Network</a>.</p>
 
       <div class="warn">
         <div class="warn-icon">⚠️</div>
@@ -1284,7 +1277,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
         <li>Type a message (e.g. "Room 3, Child #42") and click <strong>Send</strong></li>
         <li>The alert appears on the projection screen immediately</li>
         <li>Click <strong>Hide</strong> to remove it</li>
-        <li>Customise appearance (position, size, colours, duration) in <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Alerts</a></li>
+        <li>Customise appearance (position, size, colours, duration) in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Alerts</a></li>
       </ul>
 
       <h2>Message Alert</h2>
@@ -1294,7 +1287,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
         <li>The message scrolls across the screen</li>
         <li>Multiple messages are queued and displayed one after another</li>
         <li>Click <strong>Hide</strong> to clear the current message</li>
-        <li>Customise scroll speed, position, font, colours, and background in <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Alerts</a></li>
+        <li>Customise scroll speed, position, font, colours, and background in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Alerts</a></li>
       </ul>
 
       <h2>Sending from Remote</h2>
@@ -1367,7 +1360,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <p>When you teach a phrase, Jefinity saves the mapping (e.g. "the Lord is my shepherd" → Psalm 23:1). Next time the preacher says it, the verse is detected instantly without needing AI — even in offline mode. This is one of the most powerful features for building accuracy over time.</p>
 
       <h2>Managing Learned Data</h2>
-      <p>View and manage all learned phrases and review history in the <a href="#" onclick="showSection('adaptive');return false" style="color:var(--gold)">Adaptive Memory</a> management window. You can edit, delete, or export learned phrases from there.</p>
+      <p>View and manage all learned phrases and review history in the <a href="#" onclick="showSection('adaptive');return false" style="color:var(--accent-text)">Adaptive Memory</a> management window. You can edit, delete, or export learned phrases from there.</p>
 
       <h2>Data Storage</h2>
       <p>Review events and learned phrases are stored as portable JSON files:</p>
@@ -1399,14 +1392,14 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
         <li><strong>Recurring Verses</strong> — Scriptures referenced multiple times during the service</li>
         <li><strong>Key Sermon Points</strong> — Main arguments and themes extracted from the transcript</li>
         <li><strong>Sermon Structure</strong> — Introduction, body, and closing sections identified automatically</li>
-        <li><strong>Archive Theme Links</strong> — Connections to past sermons with similar topics from the <a href="#" onclick="showSection('archive');return false" style="color:var(--gold)">Service Archive</a></li>
+        <li><strong>Archive Theme Links</strong> — Connections to past sermons with similar topics from the <a href="#" onclick="showSection('archive');return false" style="color:var(--accent-text)">Service Archive</a></li>
       </ul>
 
       <h2>Related Features</h2>
       <ul>
-        <li><a href="#" onclick="showSection('sermon-notes');return false" style="color:var(--gold)">Sermon Notes</a> — Generate structured notes from the transcript for sharing or presentation</li>
-        <li><a href="#" onclick="showSection('smart-suggestions');return false" style="color:var(--gold)">Smart Suggestions</a> — Real-time verse and song suggestions based on the sermon content</li>
-        <li><a href="#" onclick="showSection('analytics');return false" style="color:var(--gold)">Analytics Dashboard</a> — Long-term trends across all services</li>
+        <li><a href="#" onclick="showSection('sermon-notes');return false" style="color:var(--accent-text)">Sermon Notes</a> — Generate structured notes from the transcript for sharing or presentation</li>
+        <li><a href="#" onclick="showSection('smart-suggestions');return false" style="color:var(--accent-text)">Smart Suggestions</a> — Real-time verse and song suggestions based on the sermon content</li>
+        <li><a href="#" onclick="showSection('analytics');return false" style="color:var(--accent-text)">Analytics Dashboard</a> — Long-term trends across all services</li>
       </ul>
     </div>
 
@@ -1508,7 +1501,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <p class="lead">Replay any past service event by event — see what was said, what was detected, and what was presented.</p>
 
       <h2>Opening Replay</h2>
-      <p>Open from the <a href="#" onclick="showSection('archive');return false" style="color:var(--gold)">Service Archive</a> by selecting an archived service and clicking <strong>Replay</strong>. You can also access it from <strong>Tools → Service Replay</strong>.</p>
+      <p>Open from the <a href="#" onclick="showSection('archive');return false" style="color:var(--accent-text)">Service Archive</a> by selecting an archived service and clicking <strong>Replay</strong>. You can also access it from <strong>Tools → Service Replay</strong>.</p>
 
       <h2>Timeline Events</h2>
       <p>The replay timeline records every significant moment from the service:</p>
@@ -1545,7 +1538,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <p class="lead">Save, search, and browse all your past services in one place.</p>
 
       <h2>Saving a Service</h2>
-      <p>After a service, click <strong>Save to Archive</strong> in the <a href="#" onclick="showSection('post-service');return false" style="color:var(--gold)">Post-Service Report</a> to preserve the full record — transcript, detections, timeline, and metadata.</p>
+      <p>After a service, click <strong>Save to Archive</strong> in the <a href="#" onclick="showSection('post-service');return false" style="color:var(--accent-text)">Post-Service Report</a> to preserve the full record — transcript, detections, timeline, and metadata.</p>
 
       <h2>Searching the Archive</h2>
       <p>Search by:</p>
@@ -1561,10 +1554,10 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <h2>What You Can Do</h2>
       <ul>
         <li>Preview archived transcripts and detected verses</li>
-        <li>Open any service in the <a href="#" onclick="showSection('replay');return false" style="color:var(--gold)">Service Replay Timeline</a> to step through events</li>
+        <li>Open any service in the <a href="#" onclick="showSection('replay');return false" style="color:var(--accent-text)">Service Replay Timeline</a> to step through events</li>
         <li>Compare services over time to spot patterns</li>
-        <li>Feed data into the <a href="#" onclick="showSection('analytics');return false" style="color:var(--gold)">Analytics Dashboard</a> for trends and statistics</li>
-        <li>Use archived data to power the <a href="#" onclick="showSection('auto-builder');return false" style="color:var(--gold)">Auto Service Builder</a></li>
+        <li>Feed data into the <a href="#" onclick="showSection('analytics');return false" style="color:var(--accent-text)">Analytics Dashboard</a> for trends and statistics</li>
+        <li>Use archived data to power the <a href="#" onclick="showSection('auto-builder');return false" style="color:var(--accent-text)">Auto Service Builder</a></li>
       </ul>
 
       <h2>Data Storage</h2>
@@ -1575,7 +1568,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Backup:</strong> Archive data is included in a full Jefinity backup. You can create one from <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Songs → General → Song Library Management → Full Jefinity Backup</a>.</div>
+        <div class="tip-text"><strong>Backup:</strong> Archive data is included in a full Jefinity backup. You can create one from <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Songs → General → Song Library Management → Full Jefinity Backup</a>.</div>
       </div>
     </div>
 
@@ -1628,11 +1621,11 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       </ul>
 
       <h2>Data Sources</h2>
-      <p>Analytics are built from <a href="#" onclick="showSection('archive');return false" style="color:var(--gold)">archived services</a> — transcripts, detection records, and replay timeline summaries. The more services you archive, the more useful the analytics become.</p>
+      <p>Analytics are built from <a href="#" onclick="showSection('archive');return false" style="color:var(--accent-text)">archived services</a> — transcripts, detection records, and replay timeline summaries. The more services you archive, the more useful the analytics become.</p>
 
       <div class="tip">
         <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Archive consistently:</strong> Make a habit of saving every service to the archive after the <a href="#" onclick="showSection('post-service');return false" style="color:var(--gold)">Post-Service Report</a>. This ensures your analytics data is comprehensive and trends are accurate.</div>
+        <div class="tip-text"><strong>Archive consistently:</strong> Make a habit of saving every service to the archive after the <a href="#" onclick="showSection('post-service');return false" style="color:var(--accent-text)">Post-Service Report</a>. This ensures your analytics data is comprehensive and trends are accurate.</div>
       </div>
     </div>
 
@@ -1644,14 +1637,14 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <p class="lead">Create shareable clip packages from sermon highlights for social media, websites, and ministry outreach.</p>
 
       <h2>Opening the Clip Generator</h2>
-      <p>Open from <strong>Tools → Clip Generator</strong> after a service, or from the <a href="#" onclick="showSection('archive');return false" style="color:var(--gold)">Service Archive</a> by selecting an archived service.</p>
+      <p>Open from <strong>Tools → Clip Generator</strong> after a service, or from the <a href="#" onclick="showSection('archive');return false" style="color:var(--accent-text)">Service Archive</a> by selecting an archived service.</p>
 
       <h2>Building Clips</h2>
       <p>Clip candidates are automatically identified from:</p>
       <ul>
         <li><strong>Detected verses</strong> — Scripture moments from the service with surrounding transcript context</li>
         <li><strong>Transcript snippets</strong> — Key quotes, impactful statements, and sermon highlights</li>
-        <li><strong>Replay events</strong> — Significant moments from the <a href="#" onclick="showSection('replay');return false" style="color:var(--gold)">Service Replay</a> timeline</li>
+        <li><strong>Replay events</strong> — Significant moments from the <a href="#" onclick="showSection('replay');return false" style="color:var(--accent-text)">Service Replay</a> timeline</li>
       </ul>
 
       <h2>Clip Workflow</h2>
@@ -1774,7 +1767,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <ul>
         <li><strong>Export Library</strong> — Download your entire song library as a JSON file for backup or transfer.</li>
         <li><strong>Import Library</strong> — Import songs from a JSON backup file.</li>
-        <li><strong>Import from other app</strong> — Import songs from EasyWorship, ProPresenter, or other worship software. See <a href="#" onclick="showSection('songs');return false" style="color:var(--gold)">Song Manager → Importing from Other Worship Software</a> for full details.</li>
+        <li><strong>Import from other app</strong> — Import songs from EasyWorship, ProPresenter, or other worship software. See <a href="#" onclick="showSection('songs');return false" style="color:var(--accent-text)">Song Manager → Importing from Other Worship Software</a> for full details.</li>
         <li><strong>Song Library Backups</strong> — Create manual backups and restore from previous ones.</li>
         <li><strong>Automatic Sunday Backup</strong> — When enabled, Jefinity automatically backs up your song library every Sunday.</li>
         <li><strong>Full Jefinity Backup</strong> — Back up all Jefinity data (songs, settings, presentations, adaptive data) in one file.</li>
@@ -1961,7 +1954,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       </div>
 
       <h2>Verses show placeholder text instead of Bible text</h2>
-      <p>The full Bible database has not been loaded. Go to <strong>Settings → Bible Versions</strong> and upload a <code>kjv.json</code> file. See <a href="#" onclick="showSection('bible-setup');return false" style="color:var(--gold)">Bible Setup</a> for instructions.</p>
+      <p>The full Bible database has not been loaded. Go to <strong>Settings → Bible Versions</strong> and upload a <code>kjv.json</code> file. See <a href="#" onclick="showSection('bible-setup');return false" style="color:var(--accent-text)">Bible Setup</a> for instructions.</p>
 
       <h2>Transcription not working / no microphone</h2>
       <ul>
@@ -2019,7 +2012,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
         <li>Check slide formatting — use blank lines between sections for slide breaks</li>
         <li>Long lines may wrap differently on the projection screen depending on the theme's font size</li>
         <li>Try switching to Slides view in Program Preview to check the layout before presenting</li>
-        <li>Check font and sizing settings in <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Songs → Font</a></li>
+        <li>Check font and sizing settings in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Songs → Font</a></li>
       </ul>
 
       <h2>Timer not showing on projection</h2>
@@ -2032,7 +2025,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
       <h2>Alerts not appearing on projection</h2>
       <ul>
         <li>Ensure <strong>Go Live</strong> is active and the projection window is open</li>
-        <li>Check alert settings in <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Alerts</a> — the alert may be configured with a very short duration or small size</li>
+        <li>Check alert settings in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Alerts</a> — the alert may be configured with a very short duration or small size</li>
         <li>Try sending from the Tools menu (<strong>Tools → Alerts</strong>) instead of the inline control bar panel</li>
       </ul>
 
@@ -2048,7 +2041,7 @@ mark.help-mark{background:rgba(201,168,76,.18);color:var(--gold-b);padding:0 2px
         <li>Ensure you're selecting the correct file types: <code>.pro</code>, <code>.pro4</code>, <code>.pro5</code>, <code>.pro6</code>, or <code>.propresenter</code></li>
         <li>ProPresenter 7 files use a different format — Jefinity supports both XML-based and newer formats</li>
         <li>Try importing one file at a time to identify problematic files</li>
-        <li>See <a href="#" onclick="showSection('settings');return false" style="color:var(--gold)">Settings → Importing Songs from Other Worship Software</a> for full details</li>
+        <li>See <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Importing Songs from Other Worship Software</a> for full details</li>
       </ul>
 
       <h2>Schedule not saving</h2>
