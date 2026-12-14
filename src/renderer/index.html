@@ -70,7 +70,7 @@
        On macOS hiddenInset titlebar, traffic lights sit at x:16 y:12
        and are ~70px wide. Push titlebar content right to avoid overlap. */
     body.platform-mac .titlebar {
-      padding-left: 80px !important;
+      padding-left: 88px !important;
     }
     /* ── Operator Command Center — responsive width on Mac ───────────── */
     body.platform-mac #commandCenter {
@@ -80,10 +80,6 @@
       flex-wrap: wrap;
     }
     /* ── Responsive titlebar — hide button text when window is narrow ── */
-    body.platform-mac .titlebar {
-      overflow: hidden;
-      min-width: 0;
-    }
     /* Hide text labels on toolbar buttons at narrower widths, keep icons */
     @media (max-width: 1200px) {
       body.platform-mac #historyBtn,
@@ -144,8 +140,6 @@
         <div class="brand-sub" style="white-space:nowrap;font-size:var(--text-caption);">AI Sermon &amp; Worship Display</div>
       </div>
     </div>
-    <div class="tb-divider"></div>
-
     <nav class="web-menubar" id="webMenubar">
       <div class="web-menu" data-menu="file">
         <span class="web-menu-label">File</span>

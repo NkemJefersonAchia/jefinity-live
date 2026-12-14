@@ -346,30 +346,28 @@ function updateOverlayTextOnMediaUI() {
   const on = overlayTextOnMediaEnabled();
   if (btn) {
     btn.classList.toggle('active', on);
-    btn.style.background = on ? 'var(--accent-tint)' : '';
-    btn.style.borderColor = on ? 'var(--accent-border)' : '';
-    btn.innerHTML = on ? acIcon('image', 13) + ' +T On' : acIcon('image', 13) + ' +T Off';
+    btn.setAttribute('aria-pressed', String(on));
     btn.title = on ? 'Overlay on media is ON' : 'Overlay on media is OFF';
   }
   const songBtn = document.getElementById('overlaySongToggle');
   if (songBtn) {
     const songOn = overlayTextOnMediaEnabled('song');
     songBtn.classList.toggle('active', songOn);
-    songBtn.style.background = songOn ? 'var(--accent-tint)' : '';
+    songBtn.setAttribute('aria-pressed', String(songOn));
     songBtn.title = songOn ? 'Song overlay enabled' : 'Song overlay disabled';
   }
   const scrBtn = document.getElementById('overlayScriptureToggle');
   if (scrBtn) {
     const scrOn = overlayTextOnMediaEnabled('scripture');
     scrBtn.classList.toggle('active', scrOn);
-    scrBtn.style.background = scrOn ? 'var(--accent-tint)' : '';
+    scrBtn.setAttribute('aria-pressed', String(scrOn));
     scrBtn.title = scrOn ? 'Scripture overlay enabled' : 'Scripture overlay disabled';
   }
   const ltBtn = document.getElementById('overlayLowerThirdToggle');
   if (ltBtn) {
     const ltOn = !!State.settings?.overlayTextOnMediaLowerThird;
     ltBtn.classList.toggle('active', ltOn);
-    ltBtn.style.background = ltOn ? 'var(--accent-tint)' : '';
+    ltBtn.setAttribute('aria-pressed', String(ltOn));
     ltBtn.title = ltOn ? 'Lower third mode enabled' : 'Lower third mode disabled';
   }
 }
@@ -530,7 +528,7 @@ async function toggleOverlayLowerThird() {
     State.settings = { ...State.settings, overlayTextOnMediaLowerThird: next };
     updateOverlayTextOnMediaUI();
     refreshCanvases();
-    toast(next ? '▁ Overlay lower-third enabled' : '▁ Overlay lower-third disabled');
+    toast(next ? 'Overlay lower-third enabled' : 'Overlay lower-third disabled');
   } catch (e) {}
 }
 
@@ -816,7 +814,7 @@ function bindEvents() {
           State.isRecording = true;
           State.recordingStartTime = Date.now();
           const btn = document.getElementById('recordBtn');
-          btn.textContent = '⏹ Stop Transcript';
+          btn.innerHTML = '<i data-icon="stop" data-size="13"></i> Stop Transcript';
           btn.classList.add('active');
           startMicAnimation();
           const body = document.getElementById('transcriptBody');
