@@ -5,7 +5,7 @@ body{display:grid;place-items:center;background:radial-gradient(circle at 20% 20
 .ring,.ring2{position:absolute;border-radius:50%;filter:blur(.2px);inset:auto;pointer-events:none}
 .ring{width:420px;height:420px;border:1px solid var(--accent-border);animation:spin 16s linear infinite}
 .ring2{width:300px;height:300px;border:1px solid var(--purple-tint);animation:spin2 12s linear infinite reverse}
-.logo{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(29,161,242,.22));animation:float 3.2s ease-in-out infinite}
+.logo{width:132px;height:132px;object-fit:contain;animation:float 3.2s ease-in-out infinite}
 .name{font-size:var(--text-large-title);font-weight:800;background:var(--surface);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:var(--text-footnote);color:var(--label-secondary-small)}
 .loader{width:260px;height:8px;border-radius:var(--radius-pill);background:var(--fill);overflow:hidden;position:relative}

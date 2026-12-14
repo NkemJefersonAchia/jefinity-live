@@ -99,7 +99,12 @@
   }
   const NAMED = 'button, [role="button"], input, select, textarea';
   function scan(root) {
-    if (root.nodeType !== 1) return;
+    if (root.nodeType !== 1 || !root.isConnected) return;
+    // Icons written as <i data-icon="…"> in content added later
+    if (window.hydrateIcons) {
+      if (root.matches('[data-icon]')) { window.hydrateIcons(root.parentElement); return; }
+      if (root.querySelector('[data-icon]')) window.hydrateIcons(root);
+    }
     if (root.matches(ALL)) describe(root);
     if (root.matches(NAMED)) name(root);
     root.querySelectorAll(ALL).forEach(describe);
