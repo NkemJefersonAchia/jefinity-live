@@ -1622,7 +1622,7 @@ function createMainWindow(){
 
     },
     titleBarStyle:process.platform==='darwin'?'hiddenInset':'default',
-    trafficLightPosition:{x:16,y:12},
+    trafficLightPosition:{x:18,y:20},
   });
   const win = mainWindow;
   const startup = { revealed: false, notified: false, fallback: null, revealTimer: null };
