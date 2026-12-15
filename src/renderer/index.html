@@ -461,9 +461,9 @@
               <div id="songPreviewTitle" style="font-size:var(--text-caption);font-weight:700;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
               <div id="songPreviewMeta" style="font-size:var(--text-caption);color:var(--label-secondary-small)"></div>
             </div>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:3px 8px" title="Add all slides to Schedule"
-              onclick="addSongToQueue(State.currentSongId)">+<i data-icon="clipboard" data-size="14"></i> Schedule</button>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:3px 8px" title="Edit in Song Manager"
+            <button class="btn-sm" title="Add all slides to Schedule"
+              onclick="addSongToQueue(State.currentSongId)"><i data-icon="plus" data-size="13"></i> Schedule</button>
+            <button class="btn-sm" title="Edit in Song Manager"
               onclick="if(window.electronAPI)window.electronAPI.openSongManager({songId:State.currentSongId});else openSongManager()"><i data-icon="edit" data-size="12"></i> Edit</button>
           </div>
           <!-- Numbered slide rows — click = preview, double-click = go live -->
@@ -569,8 +569,8 @@
         <div id="songLibContent" style="display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden">
           <div class="search-bar" style="gap:6px">
             <input class="search-input" id="songSearchInput" placeholder="Search songs…" autocomplete="off" spellcheck="false">
-            <button class="btn-sm" id="clearSongSearchBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">Clear</button>
-            <button class="btn-sm" id="newSongBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">+ New</button>
+            <button class="btn-sm" id="clearSongSearchBtn" style="flex-shrink:0">Clear</button>
+            <button class="btn-sm" id="newSongBtn" style="flex-shrink:0"><i data-icon="plus" data-size="13"></i> New</button>
           </div>
           <div class="panel-body" id="songListBody" style="flex:1;height:0;overflow-y:scroll;padding:0">
             <div class="empty-state" id="songListEmpty">
@@ -586,9 +586,9 @@
           <!-- Top: search + add -->
           <div class="search-bar" style="gap:6px;flex-shrink:0">
             <input class="search-input" id="mediaSearchInput" placeholder="Search media…" autocomplete="off" spellcheck="false">
-            <button class="btn-sm" id="addMediaBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">+ Import</button>
-            <button class="btn-sm" id="mediaIntegrityBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">Integrity</button>
-            <button class="btn-sm" id="clearMediaCacheBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">Clear Cache</button>
+            <button class="btn-sm" id="addMediaBtn" style="flex-shrink:0"><i data-icon="plus" data-size="13"></i> Import</button>
+            <button class="btn-sm" id="mediaIntegrityBtn" style="flex-shrink:0">Integrity</button>
+            <button class="btn-sm" id="clearMediaCacheBtn" style="flex-shrink:0">Clear Cache</button>
             <input type="file" id="mediaFileInput"
               accept="image/jpeg,image/png,image/gif,image/webp,image/bmp,video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-ms-wmv,audio/mpeg,audio/wav,audio/ogg,audio/flac,audio/aac,audio/mp4,audio/x-ms-wma,.mp4,.webm,.mov,.mkv,.avi,.wmv,.mp3,.wav,.flac,.aac,.m4a,.ogg,.wma"
               multiple style="display:none">
@@ -611,7 +611,7 @@
             <!-- Category sidebar -->
             <div id="mediaSidebar" style="width:72px;flex-shrink:0;border-right:1px solid var(--separator);overflow-y:auto;padding:4px 0">
               <div class="media-cat active" data-cat="all"    onclick="setMediaCategory('all')">
-                <span class="media-cat-icon">⊞</span><span class="media-cat-label">All</span>
+                <span class="media-cat-icon"><i data-icon="grid" data-size="13"></i></span><span class="media-cat-label">All</span>
               </div>
               <div class="media-cat" data-cat="video"  onclick="setMediaCategory('video')">
                 <span class="media-cat-icon"><i data-icon="film" data-size="13"></i></span><span class="media-cat-label">Videos</span>
