@@ -1797,7 +1797,7 @@ async function openRemotePopover() {
   pop.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
       <div style="font-family:var(--font);font-size:var(--text-caption);font-weight:600;color:var(--accent-text);">Remote Control</div>
-      <button id="remotePopClose" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-subhead);cursor:pointer;line-height:1;padding:2px 4px"></button>
+      <button class="btn-plain" id="remotePopClose" aria-label="Close"><i data-icon="x" data-size="13"></i></button>
     </div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;background:var(--surface-inset);border-radius:var(--radius-control);border:1px solid var(--separator)">
@@ -1814,9 +1814,9 @@ async function openRemotePopover() {
       <div style="font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small);margin-bottom:6px">Open on phone/tablet (same WiFi):</div>
       <div style="background:var(--bg);border:1px solid var(--separator);border-radius:var(--radius-control);padding:10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:8px">
         <div style="font-family:var(--font-mono);font-size:var(--text-caption);color:var(--accent-text);flex:1;word-break:break-all" id="remoteUrlText">${url || '—'}</div>
-        <button id="remoteCopyBtn" title="Copy URL" style="padding:4px 8px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-small);color:var(--accent-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0">Copy</button>
+        <button class="btn-tinted" id="remoteCopyBtn" title="Copy URL" style="flex-shrink:0">Copy</button>
       </div>
-      <button id="remoteShareBtn" title="Copy shareable message for WhatsApp / SMS" style="width:100%;padding:7px 10px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);color:var(--label);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;transition:background var(--fast) var(--ease)">
+      <button class="btn" id="remoteShareBtn" title="Copy shareable message for WhatsApp / SMS" style="width:100%;margin-bottom:10px">
         Copy Link to Share via WhatsApp / SMS
       </button>
       <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6">
@@ -1825,7 +1825,7 @@ async function openRemotePopover() {
       </div>
       <div style="margin-top:10px">
         <div style="font-size:var(--text-caption);font-weight:600;color:var(--label-secondary-small);margin-bottom:5px">Network Adapter</div>
-        <select id="remoteAdapterSel" style="width:100%;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-family:inherit;font-size:var(--text-caption);padding:6px 8px;outline:none">
+        <select id="remoteAdapterSel" style="width:100%">
           <option value="">Auto-detect</option>
           ${(data.adapters||[]).map(a=>`<option value="${a.name}" ${a.name===data.selectedAdapter?'selected':''}>${a.label}</option>`).join('')}
         </select>
@@ -3127,7 +3127,7 @@ function renderDetections() {
         ${best.storyTitle?`<div class="det-story">Bible story: ${escapeHtml(best.storyTitle)} (${escapeHtml(best.storyRange||'')})</div>`:''}<div class="det-readiness">${best.storyTitle?'Suggested story — press Present to show it':group.section==='suggestions'?'Suggestion / Review — not a confirmed citation':escapeHtml(readiness.label)}</div>
         ${group.kind==='passage'?`<div class="det-group-meta">${group.verses.length} announced verses · starts at verse ${group.verses[0]}</div>`:''}<div class="det-actions"></div>`;
       const actions=card.querySelector('.det-actions');
-      actions.appendChild(actionButton(group.kind==='passage'?`▶ Present verse ${group.verses[0]}`:'▶ Present','det-btn-present',()=>presentRecord(group.initial)));
+      actions.appendChild(actionButton(group.kind==='passage'?`Present verse ${group.verses[0]}`:'Present','det-btn-present',()=>presentRecord(group.initial)));
       actions.appendChild(actionButton(group.kind==='passage'?'+ Schedule passage':'+ Scheduled','det-btn-queue',()=>{
         if(group.kind==='passage')for(const verse of group.verses)addToQueue(group.book,group.chapter,verse,`${group.book} ${group.chapter}:${verse}`);
         else addToQueue(det.book,det.chapter,det.verse,det.ref);
@@ -3212,7 +3212,7 @@ async function exportDetectionDiagnostics() {
   const defaultName = `Jefinity-detection-diagnostics-${new Date().toISOString().slice(0,10)}.json`;
   if (window.electronAPI?.exportFile) {
     const result = await window.electronAPI.exportFile({content,defaultName,filters:[{name:'JSON',extensions:['json']}]});
-    if (result?.success) toast('↓ Detection diagnostics exported — review transcript excerpts before sharing');
+    if (result?.success) toast('Detection diagnostics exported — review transcript excerpts before sharing');
   } else {
     const url = URL.createObjectURL(new Blob([content],{type:'application/json'}));
     const a = document.createElement('a');a.href=url;a.download=defaultName;a.click();
@@ -3252,7 +3252,7 @@ function renderDetectionReviewList() {
   list.innerHTML = '';
   if (count) count.textContent = `${items.length} recorded matches`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"></span>No detections to review.</div>`;
+    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"><i data-icon="search" data-size="22"></i></span>No detections to review.</div>`;
     return;
   }
   items.forEach(det => {
@@ -3320,7 +3320,7 @@ async function rejectDetectionReview() {
   cancelAutomaticScripture('operator-rejected-detection',true);renderDetections();
   await persistDetectionFeedback(det, 'reject', false);
   selectDetectionReview(det.id);
-  toast('↺ Detection rejected');
+  toast('Detection rejected');
 }
 
 function presentDetectionReview() {
@@ -3328,7 +3328,7 @@ function presentDetectionReview() {
   if (!det) return;
   presentVerse(det.book, det.chapter, det.verse, det.ref);
   navigateBibleSearch(det.book, det.chapter, det.verse);
-  toast('▶ Detection presented');
+  toast('Detection presented');
 }
 
 async function replaceDetectionReview() {
@@ -3834,9 +3834,9 @@ function _renderVersePaginationControls() {
     wrap.id = 'versePreviewPager';
     wrap.style.cssText = 'position:absolute;left:10px;right:10px;bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px;z-index:8;pointer-events:none';
     wrap.innerHTML = `
-      <button type="button" data-dir="-1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:8px;padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">◀ Prev part</button>
+      <button type="button" data-dir="-1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:8px;padding:6px 10px;font:600 11px/1 inherit;cursor:pointer"><i data-icon="chevron-left" data-size="13"></i> Prev part</button>
       <div data-role="label" style="pointer-events:none;min-width:90px;text-align:center;border:1px solid rgba(201,168,76,.25);background:rgba(0,0,0,.45);color:#f3e7c0;border-radius:999px;padding:5px 12px;font:700 11px/1 inherit;"></div>
-      <button type="button" data-dir="1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:var(--radius-control);padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">Next part ▶</button>`;
+      <button type="button" data-dir="1" style="pointer-events:auto;border:1px solid rgba(201,168,76,.35);background:rgba(0,0,0,.55);color:#f3e7c0;border-radius:var(--radius-control);padding:6px 10px;font:600 11px/1 inherit;cursor:pointer">Next part <i data-icon="chevron-right" data-size="13"></i></button>`;
     display.appendChild(wrap);
     wrap.querySelectorAll('button[data-dir]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -4792,7 +4792,7 @@ function blankScreen() {
   if (window.electronAPI) window.electronAPI.clearProjection();
   else if (State.isProjectionOpen) _webPostRenderState('clear', null);
 
-  toast('⬜ Screen blanked');
+  toast('Screen blanked');
   _syncRemoteLiveState();
 }
 
