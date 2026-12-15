@@ -1040,13 +1040,8 @@ function _showWhisperSetupBanner(data) {
       <div style="font-size:var(--text-footnote);font-weight:700;color:var(--accent-text);margin-bottom:3px">${title}</div>
       <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.4">${detail}</div>
     </div>
-    ${hasBat ? `<button id="whisperSetupBtn" style="
-      background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:var(--radius-control);
-      padding:8px 15px;font-size:var(--text-caption);font-weight:700;cursor:pointer;
-      white-space:nowrap;flex-shrink:0">${btnLabel}</button>` : ''}
-    <button id="whisperSetupDismiss" style="
-      background:transparent;border:none;color:var(--label-secondary-small);
-      cursor:pointer;font-size:var(--text-section);padding:0 2px;flex-shrink:0;line-height:1"></button>
+    ${hasBat ? `<button class="btn-filled" id="whisperSetupBtn" style="flex-shrink:0">${btnLabel}</button>` : ''}
+    <button class="btn-plain" id="whisperSetupDismiss" style="flex-shrink:0" aria-label="Close"><i data-icon="x" data-size="13"></i></button>
   `;
   document.body.appendChild(n);
 
@@ -1374,22 +1369,13 @@ function setupElectronEvents() {
           Would you like to generate Sermon Notes before closing?
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <button id="qgOpenNotes" style="
-            background:var(--accent-tint);
-            border:1px solid var(--accent-border);color:var(--accent-text);border-radius:var(--radius-control);
-            padding:10px 16px;font-size:var(--text-footnote);font-weight:700;cursor:pointer;text-align:left">
+          <button class="btn-tinted" id="qgOpenNotes" style="text-align:left">
             Generate Sermon Notes first
           </button>
-          <button id="qgQuit" style="
-            background:var(--danger-tint);border:1px solid var(--danger-border);
-            color:var(--danger-text);border-radius:var(--radius-control);padding:10px 16px;
-            font-size:var(--text-footnote);font-weight:600;cursor:pointer;text-align:left">
+          <button class="btn-danger" id="qgQuit" style="text-align:left">
             Close without generating notes
           </button>
-          <button id="qgCancel" style="
-            background:transparent;border:1px solid var(--separator);color:var(--label-secondary-small);
-            border-radius:var(--radius-control);padding:10px 16px;
-            font-size:var(--text-footnote);cursor:pointer;text-align:left">
+          <button class="btn-plain" id="qgCancel" style="text-align:left">
             ← Stay in Jefinity
           </button>
         </div>
@@ -1437,9 +1423,7 @@ function setupElectronEvents() {
             Visual C++ was installed. Restart Windows, then reopen Jefinity — setup will complete automatically.
           </div>
         </div>
-        <button onclick="this.parentElement.remove()" style="
-          background:transparent;border:none;color:var(--label-secondary-small);
-          cursor:pointer;font-size:var(--text-section);padding:0 2px;flex-shrink:0"></button>
+        <button class="btn-plain" onclick="this.parentElement.remove()" style="flex-shrink:0" aria-label="Close"><i data-icon="x" data-size="13"></i></button>
       `;
       document.body.appendChild(n);
     } else if (data?.success) {
@@ -1992,8 +1976,8 @@ function showTranscriptionRegistrationPrompt(unavailable = false) {
       <p style="font-size:var(--text-footnote);line-height:1.6;color:var(--label);margin:0 0 20px">You can continue using the basic features and register later from <strong>Help → Registration</strong>.</p>
       <p id="transcriptionRegistrationStatus" role="status" aria-live="polite" style="font-size:var(--text-footnote);line-height:1.6;color:var(--accent-text);margin:0 0 12px"></p>
       <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px">
-        <button id="transcriptionRegistrationDismiss" type="button" style="min-height:42px;padding:10px 16px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface-inset);color:var(--label);cursor:pointer">Not now</button>
-        <button id="transcriptionRegistrationOpen" type="button" style="min-height:42px;padding:10px 16px;border:1px solid var(--accent);border-radius:var(--radius-control);background:var(--accent-fill);color:var(--on-accent);font-weight:700;cursor:pointer">Register now</button>
+        <button class="btn" id="transcriptionRegistrationDismiss" type="button">Not now</button>
+        <button class="btn-filled" id="transcriptionRegistrationOpen" type="button">Register now</button>
       </div>`;
     document.body.appendChild(dialog);
     dialog.querySelector('#transcriptionRegistrationDismiss').addEventListener('click', () => dialog.close());
@@ -2101,7 +2085,7 @@ async function startRecording() {
     State.isRecording = true;
     State.recordingStartTime = Date.now();
     const btn = document.getElementById('recordBtn');
-    btn.textContent = '⏹ Stop Transcript';
+    btn.innerHTML = '<i data-icon="stop" data-size="13"></i> Stop Transcript';
     btn.classList.add('active');
     _startTranscriptAutosave();
 
@@ -2371,7 +2355,7 @@ async function startDemoMode() {
   if (!await ensureTranscriptionRegistration()) return;
   if (!State.isRecording) return;
   demoIdx = 0;
-  toast('▶ Demo mode — simulating live sermon');
+  toast('Demo mode — simulating live sermon');
   demoInterval = setInterval(() => {
     if (!State.isRecording) return;
     const line = SERMON_DEMO[demoIdx % SERMON_DEMO.length];
@@ -2444,7 +2428,7 @@ async function transcribeAudioFile(file) {
     State.isRecording = true;
     State.recordingStartTime = Date.now();
     const btn = document.getElementById('recordBtn');
-    btn.textContent = '⏹ Stop';
+    btn.innerHTML = '<i data-icon="stop" data-size="13"></i> Stop';
     btn.classList.add('active');
     startMicAnimation();
     const body = document.getElementById('transcriptBody');
@@ -2461,7 +2445,7 @@ async function transcribeAudioFile(file) {
     const durationSec   = totalSamples / sampleRate;
 
     toast(`Transcribing ${file.name} (${Math.round(durationSec)}s)…`);
-    document.getElementById('audioUploadBtn').textContent = '⏳';
+    document.getElementById('audioUploadBtn').innerHTML = '<i data-icon="clock" data-size="13"></i>';
     document.getElementById('audioUploadBtn').disabled = true;
 
     // Send chunks with small gaps so the IPC queue doesn't flood
@@ -2504,12 +2488,12 @@ async function transcribeAudioFile(file) {
   } finally {
     // Restore button
     const uploadBtn = document.getElementById('audioUploadBtn');
-    if (uploadBtn) { uploadBtn.innerHTML = acIcon('music', 13) + ' File'; uploadBtn.disabled = false; }
+    if (uploadBtn) { uploadBtn.innerHTML = acIcon('upload', 14); uploadBtn.disabled = false; }
     // Stop recording state
     if (State.isRecording) {
       State.isRecording = false;
       const btn = document.getElementById('recordBtn');
-      btn.textContent = '▶ Start Transcript';
+      btn.innerHTML = '<i data-icon="play" data-size="13"></i> Start Transcript';
       btn.classList.remove('active');
       stopMicAnimation();
       if (pcmTranscriptUnsub) { pcmTranscriptUnsub(); pcmTranscriptUnsub = null; }
@@ -2532,7 +2516,7 @@ function stopRecording() {
   _stopSilenceDetection();
   _stopTranscriptAutosave(false); // stop the timer now; file is removed once saveTranscriptHistory() succeeds below
   const btn = document.getElementById('recordBtn');
-  btn.textContent = '▶ Start Transcript';
+  btn.innerHTML = '<i data-icon="play" data-size="13"></i> Start Transcript';
   btn.classList.remove('active');
   stopMicAnimation();
   removeInterim();
@@ -2569,7 +2553,7 @@ function stopRecording() {
     }
   }
 
-  toast('⏹ Transcription stopped');
+  toast('Transcription stopped');
 }
 
 // ── Client-side Biblical word corrections ────────────────────────────────────
@@ -2818,8 +2802,8 @@ function clearTranscript() {
   renderDetections();
   window.electronAPI?.clearTranscriptAutosave?.().catch(() => {});
   document.getElementById('transcriptBody').innerHTML =
-    `<div class="empty-state"><span class="empty-icon"></span>Start transcription to see the live sermon text here.</div>`;
-  toast('↺ Transcript cleared');
+    `<div class="empty-state"><span class="empty-icon"><i data-icon="mic" data-size="22"></i></span>Start transcription to see the live sermon text here.</div>`;
+  toast('Transcript cleared');
 }
 
 async function exportTranscript() {
@@ -2830,14 +2814,14 @@ async function exportTranscript() {
       content: text,
       defaultName: `sermon-${new Date().toISOString().slice(0,10)}.txt`
     });
-    if (result.success) toast('↓ Transcript exported');
+    if (result.success) toast('Transcript exported');
   } else {
     const blob = new Blob([text], { type: 'text/plain' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `sermon-${new Date().toISOString().slice(0,10)}.txt`;
     a.click();
-    toast('↓ Transcript exported');
+    toast('Transcript exported');
   }
 }
 
@@ -9669,7 +9653,7 @@ async function cycleTranscriptSource() {
       local:    '(Local Whisper not set up — click Set Up Now in the notification)',
       cloud:    '(OpenAI key not set — add in Settings)',
     };
-    toast(`⏭ Skipped ${next.toUpperCase()} ${skippedMsgs[next]}`);
+    toast(`Skipped ${next.toUpperCase()} ${skippedMsgs[next]}`);
   }
 
   State.whisperSource = picked;
@@ -9715,7 +9699,7 @@ function updateSrcToggleUI() {
   const recordBtn = document.getElementById('recordBtn');
   if (recordBtn && !State.isRecording) {
     if (_startWhenSpeechReady) recordBtn.textContent = 'Starting soon…';
-    else if (recordBtn.textContent === 'Starting soon…') recordBtn.textContent = '▶ Start Transcript';
+    else if (recordBtn.textContent === 'Starting soon…') recordBtn.innerHTML = '<i data-icon="play" data-size="13"></i> Start Transcript';
   }
 
   // Tooltip shows all available sources
@@ -9910,10 +9894,8 @@ function setPreviewViewMode(mode) {
   State.previewViewMode = mode;
   const listBtn  = document.getElementById('viewListBtn');
   const slideBtn = document.getElementById('viewSlideBtn');
-  if (listBtn)  { listBtn.style.background  = mode === 'list'   ? 'var(--accent-text)' : 'transparent';
-                  listBtn.style.color        = mode === 'list'   ? 'var(--on-accent)' : 'var(--label-secondary-small)'; }
-  if (slideBtn) { slideBtn.style.background = mode === 'slides' ? 'var(--accent-text)' : 'transparent';
-                  slideBtn.style.color       = mode === 'slides' ? 'var(--on-accent)' : 'var(--label-secondary-small)'; }
+  listBtn?.classList.toggle('active', mode === 'list');
+  slideBtn?.classList.toggle('active', mode === 'slides');
 
   const tab = State.currentTab;
 

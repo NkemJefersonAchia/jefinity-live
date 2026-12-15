@@ -311,11 +311,11 @@
           </div>
         </div>
         <div class="transcript-footer">
-          <button class="btn-record transcript-footer__record" id="recordBtn">▶ Start Transcript</button>
+          <button class="btn-record transcript-footer__record" id="recordBtn"><i data-icon="play" data-size="13"></i> Start Transcript</button>
           <div class="transcript-footer__grid">
-            <button class="btn-sm" id="audioUploadBtn" title="Transcribe an audio file"><i data-icon="music" data-size="14"></i> File</button>
+            <button class="btn-sm" id="audioUploadBtn" title="Transcribe an audio file"><i data-icon="upload" data-size="14"></i></button>
             <input type="file" id="audioFileInput" accept="audio/*,video/*" style="display:none">
-            <button class="btn-sm" id="clearTranscriptBtn" title="Clear transcript">↺</button>
+            <button class="btn-sm" id="clearTranscriptBtn" title="Clear transcript"><i data-icon="refresh" data-size="13"></i></button>
             <button class="btn-sm" id="reviewTranscriptBtn" title="Review transcript lines"><i data-icon="file-text" data-size="13"></i></button>
             <button class="btn-sm" id="clipGeneratorBtn" title="Open clip generator"><i data-icon="film" data-size="13"></i></button>
             <button class="btn-sm" id="analyticsDashboardBtn" title="Open analytics dashboard"><i data-icon="chart" data-size="13"></i></button>
@@ -324,26 +324,22 @@
             <button class="btn-sm" id="liveSmartSuggestionsBtn" title="Open live smart suggestions"><i data-icon="lightbulb" data-size="13"></i></button>
             <button class="btn-sm" id="autoServiceBuilderBtn" title="Open auto service builder"><i data-icon="sparkles" data-size="13"></i></button>
             <button class="btn-sm" id="serviceArchiveBtn" title="Open service archive and search center"><i data-icon="layers" data-size="13"></i></button>
-            <button class="btn-sm" id="serviceReplayBtn" title="Open service replay timeline">⏯</button>
+            <button class="btn-sm" id="serviceReplayBtn" title="Open service replay timeline"><i data-icon="skip" data-size="13"></i></button>
           </div>
-          <button class="btn-sm transcript-footer__export" id="exportTranscriptBtn" title="Export transcript">↓ Export</button>
+          <button class="btn-sm transcript-footer__export" id="exportTranscriptBtn" title="Export transcript"><i data-icon="download" data-size="13"></i> Export</button>
         </div>
         <!-- Adaptive memory controls -->
         <div style="padding:4px 8px 6px;border-top:1px solid var(--separator);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <select id="tmSpeakerSelect" title="Speaker profile for adaptive corrections"
-            style="flex:1;min-width:0;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);
-              color:var(--label-secondary-small);font-size:var(--text-caption);padding:3px 5px;font-family:inherit;cursor:pointer"
+            style="flex:1;min-width:0"
             onchange="if(window.TranscriptMemory) TranscriptMemory.setProfile(this.value)">
             <option value="">Speaker…</option>
           </select>
-          <button id="tmToggleBtn" title="Toggle adaptive corrections"
-            style="padding:3px 7px;background:var(--accent-tint);border:1px solid var(--separator);
-              border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);font-weight:700;cursor:pointer;
-              font-family:inherit;white-space:nowrap"
+          <button class="btn-tinted" id="tmToggleBtn" title="Toggle adaptive corrections"
+           
             onclick="toggleAdaptiveCorrections()"><i data-icon="cpu" data-size="12"></i> ON</button>
-          <button title="View learning suggestions"
-            style="padding:3px 7px;background:var(--surface-inset);border:1px solid var(--separator);
-              border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer;font-family:inherit"
+          <button class="btn" title="View learning suggestions"
+           
             onclick="openAdaptiveSettings()"><i data-icon="settings" data-size="14"></i></button>
         </div>
         <!-- Manual text input for testing without microphone -->
