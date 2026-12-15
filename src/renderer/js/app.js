@@ -5195,7 +5195,7 @@ function toggleGoLive() {
     document.getElementById('liveEmpty').style.display = 'flex';
     if (window.electronAPI) window.electronAPI.clearProjection();
     else if (State.isProjectionOpen) _webPostRenderState('clear', null);
-    toast('⬛ Broadcast ended — screen cleared');
+    toast('Broadcast ended — screen cleared');
   }
 }
 
@@ -5287,7 +5287,7 @@ function renderQueue() {
           class="queue-section-input"
           onclick="event.stopPropagation()"
           onchange="updateSectionLabel(${i}, this.value)">
-        <button class="queue-section-remove" onclick="removeFromQueue(${i})" title="Remove section"></button>`;
+        <button class="queue-section-remove" onclick="removeFromQueue(${i})" title="Remove section"><i data-icon="x" data-size="13"></i></button>`;
       _makeQueueItemDraggable(sec, i);
       _makeQueueDropTarget(sec, i);
       body.appendChild(sec);
@@ -5336,8 +5336,8 @@ function renderQueue() {
         <span class="q-type-badge ${typeClass}">${typeLabel}</span>
       </div>
       <div class="queue-actions">
-        <button class="icon-btn play" style="width:20px;height:20px;font-size:var(--text-caption)" title="Present">▶</button>
-        <button class="icon-btn remove" style="width:20px;height:20px;font-size:var(--text-caption)" title="Remove"></button>
+        <button class="icon-btn play" title="Present"><i data-icon="play" data-size="13"></i></button>
+        <button class="icon-btn remove" title="Remove"><i data-icon="x" data-size="13"></i></button>
       </div>`;
 
     div.querySelector('.icon-btn.play').addEventListener('click', (e) => {
@@ -5841,33 +5841,9 @@ function _doNewSchedule() {
 
 // Reusable lightweight confirm modal (avoids native confirm() which is blocked in Electron)
 function _confirmModal(message, onConfirm, onCancel) {
-  document.getElementById('_acConfirmModal')?.remove();
-  const overlay = document.createElement('div');
-  overlay.id = '_acConfirmModal';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:1000;display:flex;align-items:center;justify-content:center';
-  const box = document.createElement('div');
-  box.style.cssText = 'background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:24px 22px;width:360px;box-shadow:var(--shadow-popover)';
-  const msg = document.createElement('div');
-  msg.style.cssText = 'font-size:var(--text-footnote);color:var(--label);line-height:1.55;margin-bottom:20px';
-  msg.textContent = message;
-  const btns = document.createElement('div');
-  btns.style.cssText = 'display:flex;gap:8px;justify-content:flex-end';
-  const cancelBtn = document.createElement('button');
-  cancelBtn.textContent = 'Cancel';
-  cancelBtn.style.cssText = 'padding:7px 18px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
-  cancelBtn.onclick = () => { overlay.remove(); if (onCancel) onCancel(); };
-  const okBtn = document.createElement('button');
-  okBtn.textContent = 'Continue';
-  okBtn.style.cssText = 'padding:7px 18px;background:var(--danger-fill);border:none;border-radius:var(--radius-small);color:var(--on-accent);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit';
-  okBtn.onclick = () => { overlay.remove(); onConfirm(); };
-  btns.appendChild(cancelBtn);
-  btns.appendChild(okBtn);
-  box.appendChild(msg);
-  box.appendChild(btns);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click', e => { if (e.target === overlay) { overlay.remove(); if (onCancel) onCancel(); } });
-  okBtn.focus();
+  const danger = /delete|remove|cannot be undone/i.test(message);
+  UI.confirm(message, { danger, ok: /^delete/i.test(message) ? 'Delete' : 'Continue' })
+    .then(yes => { if (yes) onConfirm(); else if (onCancel) onCancel(); });
 }
 
 // ── Open Schedule — native Open dialog ────────────────────────────────────────

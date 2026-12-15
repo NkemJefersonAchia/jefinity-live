@@ -362,8 +362,8 @@
             <span class="queue-badge" id="queueCount">0</span>
           </div>
           <div class="panel-actions" style="gap:3px">
-            <button class="link-btn" id="autoPlayBtn" title="Auto-play schedule" onclick="toggleAutoPlay()" style="font-size:var(--text-caption);padding:2px 6px">▶ Auto</button>
-            <button class="link-btn" id="addSectionBtn" title="Add section divider" style="font-size:var(--text-caption);padding:2px 6px">+ §</button>
+            <button class="link-btn" id="autoPlayBtn" title="Auto-play schedule" onclick="toggleAutoPlay()"><i data-icon="play" data-size="13"></i> Auto</button>
+            <button class="link-btn" id="addSectionBtn" title="Add section divider"><i data-icon="divider" data-size="14"></i></button>
             <button class="link-btn" id="saveScheduleBtn" title="Save schedule (Ctrl+S)"><i data-icon="save" data-size="13"></i></button>
             <button class="link-btn" id="loadScheduleBtn" title="Open schedule (Ctrl+O)"><i data-icon="folder" data-size="13"></i></button>
             <button class="link-btn" id="clearQueueBtn" title="Clear all"><i data-icon="x" data-size="13"></i></button>
@@ -373,9 +373,9 @@
         <div id="scheduleNameBar" style="display:none;padding:4px 10px;font-size:var(--text-caption);color:var(--accent-text);background:var(--accent-tint);border-bottom:1px solid var(--separator);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
         <!-- Current position + navigation controls (shown when schedule is active) -->
         <div id="schedPosBar" style="display:none;padding:3px 6px;font-size:var(--text-caption);color:var(--label-secondary-small);background:var(--bar);border-bottom:1px solid var(--separator);display:none;align-items:center;gap:4px">
-          <button class="sched-nav-btn" id="schedPrevBtn" title="Previous item" onclick="prevQueueItem()" style="width:18px;height:18px;font-size:var(--text-caption)">‹</button>
+          <button class="sched-nav-btn" id="schedPrevBtn" title="Previous item" onclick="prevQueueItem()"><i data-icon="chevron-left" data-size="13"></i></button>
           <span id="schedPosText" style="flex:1;text-align:center;"></span>
-          <button class="sched-nav-btn" id="schedNextBtn" title="Next item" onclick="nextQueueItem()" style="width:18px;height:18px;font-size:var(--text-caption)">›</button>
+          <button class="sched-nav-btn" id="schedNextBtn" title="Next item" onclick="nextQueueItem()"><i data-icon="chevron-right" data-size="13"></i></button>
         </div>
         <div class="panel-body" id="queueBody">
           <div class="empty-state" id="queueEmpty">
