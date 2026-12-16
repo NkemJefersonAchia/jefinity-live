@@ -808,7 +808,7 @@
         <div id="logoOverlayPopup" style="display:none;padding:10px 12px;background:var(--bar);border-bottom:1px solid var(--separator);gap:8px;flex-wrap:wrap;align-items:center">
           <div style="display:flex;align-items:center;gap:6px;width:100%">
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small);font-weight:700;white-space:nowrap">Logo Overlay</span>
-            <button class="btn-sm" id="logoOverlayPickBtn" onclick="pickLogoOverlayFile()" style="font-size:var(--text-caption);padding:3px 8px;white-space:nowrap">Choose File</button>
+            <button class="btn-sm" id="logoOverlayPickBtn" onclick="pickLogoOverlayFile()">Choose File</button>
             <span id="logoOverlayFileName" style="font-size:var(--text-caption);color:var(--label-secondary-small);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No file selected</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap">
@@ -821,17 +821,17 @@
           </div>
           <div style="display:flex;align-items:center;gap:4px;width:100%">
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Position</span>
-            <div style="display:flex;gap:2px;border:1px solid var(--separator);border-radius:var(--radius-small);overflow:hidden">
-              <button class="btn-sm logo-pos-btn" data-pos="top-left" onclick="setLogoOverlayPosition('top-left')" title="Top Left" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none">TL</button>
-              <button class="btn-sm logo-pos-btn" data-pos="top-right" onclick="setLogoOverlayPosition('top-right')" title="Top Right" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none;border-left:1px solid var(--separator)">TR</button>
-              <button class="btn-sm logo-pos-btn" data-pos="bottom-left" onclick="setLogoOverlayPosition('bottom-left')" title="Bottom Left" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none;border-left:1px solid var(--separator)">BL</button>
-              <button class="btn-sm logo-pos-btn active" data-pos="bottom-right" onclick="setLogoOverlayPosition('bottom-right')" title="Bottom Right" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none;border-left:1px solid var(--separator)">BR</button>
-              <button class="btn-sm logo-pos-btn" data-pos="center" onclick="setLogoOverlayPosition('center')" title="Center" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none;border-left:1px solid var(--separator)">C</button>
-              <button class="btn-sm logo-pos-btn" data-pos="custom" onclick="setLogoOverlayPosition('custom')" title="Custom (drag on projection)" style="font-size:var(--text-caption);padding:3px 6px;border-radius:0;border:none;border-left:1px solid var(--separator)">Drag</button>
+            <div class="segmented compact" role="group">
+              <button class="logo-pos-btn" data-pos="top-left" onclick="setLogoOverlayPosition('top-left')" title="Top Left">TL</button>
+              <button class="logo-pos-btn" data-pos="top-right" onclick="setLogoOverlayPosition('top-right')" title="Top Right">TR</button>
+              <button class="logo-pos-btn" data-pos="bottom-left" onclick="setLogoOverlayPosition('bottom-left')" title="Bottom Left">BL</button>
+              <button class="logo-pos-btn active" data-pos="bottom-right" onclick="setLogoOverlayPosition('bottom-right')" title="Bottom Right">BR</button>
+              <button class="logo-pos-btn" data-pos="center" onclick="setLogoOverlayPosition('center')" title="Center">C</button>
+              <button class="logo-pos-btn" data-pos="custom" onclick="setLogoOverlayPosition('custom')" title="Custom (drag on projection)">Drag</button>
             </div>
             <div style="flex:1"></div>
-            <button class="btn-sm" id="logoOverlayShowBtn" onclick="toggleLogoOverlayVisibility()" style="font-size:var(--text-caption);padding:3px 10px">Show</button>
-            <button class="btn-sm" onclick="hideLogoOverlay()" style="font-size:var(--text-caption);padding:3px 8px">Hide</button>
+            <button class="btn-sm" id="logoOverlayShowBtn" onclick="toggleLogoOverlayVisibility()">Show</button>
+            <button class="btn-sm" onclick="hideLogoOverlay()">Hide</button>
           </div>
         </div>
 
@@ -840,7 +840,7 @@
           <div style="display:flex;align-items:center;gap:6px">
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small);font-weight:700;white-space:nowrap">Presets</span>
             <div style="flex:1"></div>
-            <button class="btn-sm" onclick="savePresetDialog()" style="font-size:var(--text-caption);padding:3px 8px">Save Current…</button>
+            <button class="btn-sm" onclick="savePresetDialog()">Save Current…</button>
           </div>
           <div id="presetList" style="max-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:2px">
             <div style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 0">No presets saved</div>
