@@ -7321,8 +7321,8 @@ function renderMediaList(filter = '') {
     if (empty) {
       empty.style.display = '';
       empty.innerHTML = filter
-        ? `<span class="empty-icon"></span>No results for "<strong>${escapeHtml(filter)}</strong>"`
-        : `<span class="empty-icon"></span>No ${mediaCategory === 'all' ? '' : mediaCategory + ' '}media yet.<br>Click <strong>+ Import</strong> to add files.`;
+        ? `<span class="empty-icon"><i data-icon="search" data-size="22"></i></span>No results for "<strong>${escapeHtml(filter)}</strong>"`
+        : `<span class="empty-icon"><i data-icon="image" data-size="22"></i></span>No ${mediaCategory === 'all' ? '' : mediaCategory + ' '}media yet.<br>Click <strong>+ Import</strong> to add files.`;
     }
     return;
   }
@@ -7359,10 +7359,10 @@ function renderMediaList(filter = '') {
       </div>
       <div class="media-row-type">${item.type === 'video' ? 'Video' : item.type === 'audio' ? 'Audio' : 'Image'}</div>
       <div class="media-row-actions">
-        <button class="media-row-btn live" data-action="live" title="Send to projection">▶</button>
+        <button class="media-row-btn live" data-action="live" title="Send to projection"><i data-icon="play" data-size="13"></i></button>
         <button class="media-row-btn" data-action="sched" title="Add to schedule">+</button>
-        <button class="media-row-btn" data-action="open" title="Open file location"></button>
-        <button class="media-row-btn" data-action="del" title="Delete from library" style="color:var(--danger-text);border-color:var(--danger-border)"></button>
+        <button class="media-row-btn" data-action="open" title="Open file location"><i data-icon="folder" data-size="13"></i></button>
+        <button class="media-row-btn remove" data-action="del" title="Delete from library"><i data-icon="trash" data-size="13"></i></button>
       </div>`;
 
     row.draggable = true;
@@ -11744,7 +11744,7 @@ async function refreshMediaIntegrityPanel() {
   const body = document.getElementById('mediaIntegrityBody');
   const summary = document.getElementById('mediaIntegritySummary');
   if (!body || !summary) return;
-  body.innerHTML = '<div class="empty-state"><span class="empty-icon"></span>Checking media library…</div>';
+  body.innerHTML = '<div class="empty-state"><span class="empty-icon"><i data-icon="image" data-size="22"></i></span>Checking media library…</div>';
   if (!window.electronAPI?.getMediaIntegrity) {
     summary.textContent = 'Media integrity tools are unavailable in this build.';
     return;
@@ -11752,13 +11752,13 @@ async function refreshMediaIntegrityPanel() {
   const res = await window.electronAPI.getMediaIntegrity();
   if (!res?.success) {
     summary.textContent = 'Could not inspect media library.';
-    body.innerHTML = `<div class="empty-state"><span class="empty-icon"></span>${escapeHtml(res?.error || 'Unknown error')}</div>`;
+    body.innerHTML = `<div class="empty-state"><span class="empty-icon"><i data-icon="alert" data-size="22"></i></span>${escapeHtml(res?.error || 'Unknown error')}</div>`;
     return;
   }
   const items = res.items || [];
   summary.textContent = `${res.summary?.healthy || 0} healthy, ${res.summary?.broken || 0} broken, ${res.summary?.total || items.length} total`;
   if (!items.length) {
-    body.innerHTML = '<div class="empty-state"><span class="empty-icon"></span>No media items found.</div>';
+    body.innerHTML = '<div class="empty-state"><span class="empty-icon"><i data-icon="image" data-size="22"></i></span>No media items found.</div>';
     return;
   }
   body.innerHTML = `

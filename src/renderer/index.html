@@ -482,10 +482,10 @@
               <div id="mediaPreviewTitle" style="font-size:var(--text-caption);font-weight:700;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
               <div id="mediaPreviewMeta" style="font-size:var(--text-caption);color:var(--label-secondary-small)"></div>
             </div>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:3px 8px"
-              onclick="addMediaToQueueCurrent()">+<i data-icon="clipboard" data-size="14"></i> Schedule</button>
-            <button class="btn-sm gold" id="mediaGoLiveBtn" style="font-size:var(--text-caption);padding:3px 8px"
-              onclick="presentCurrentMedia()">▶ Go Live</button>
+            <button class="btn-sm"
+              onclick="addMediaToQueueCurrent()"><i data-icon="plus" data-size="13"></i> Schedule</button>
+            <button class="btn-filled" id="mediaGoLiveBtn"
+              onclick="presentCurrentMedia()"><i data-icon="play" data-size="13"></i> Go Live</button>
           </div>
           <!-- Media preview canvas — fills remaining space -->
           <div id="mediaPreviewCanvas" style="flex:1;position:relative;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center">
@@ -694,8 +694,8 @@
             <!-- Search bar -->
             <div class="search-bar" style="flex-shrink:0;gap:6px">
               <input class="search-input" id="themeSearchInput" placeholder="Search themes…" oninput="filterThemeGrid(this.value)">
-              <button class="btn-sm" onclick="openThemeEditorFor(null)" style="flex-shrink:0;padding:4px 10px;font-size:var(--text-caption)">+ New</button>
-              <button class="btn-sm" onclick="openThemeEditorFor(State.currentThemeCtxId)" style="flex-shrink:0;padding:4px 10px;font-size:var(--text-caption)" title="Open Theme Designer"><i data-icon="palette" data-size="13"></i></button>
+              <button class="btn-sm" onclick="openThemeEditorFor(null)" style="flex-shrink:0"><i data-icon="plus" data-size="13"></i> New</button>
+              <button class="btn-sm" onclick="openThemeEditorFor(State.currentThemeCtxId)" style="flex-shrink:0" title="Open Theme Designer"><i data-icon="palette" data-size="13"></i></button>
             </div>
             <!-- Thumbnail grid -->
             <div id="themeGrid" style="flex:1;overflow-y:auto;padding:8px;
