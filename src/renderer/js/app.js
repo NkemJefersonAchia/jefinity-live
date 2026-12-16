@@ -6864,9 +6864,9 @@ function toggleTimerPopup() {
     const startBtn = document.getElementById('timerInlineStartBtn');
     if (startBtn) {
       if (_liveTimerRunning) {
-        startBtn.textContent = '⏸ Running';
+        startBtn.innerHTML = '<i data-icon="pause" data-size="13"></i> Running';
       } else {
-        startBtn.textContent = '▶ Start';
+        startBtn.innerHTML = '<i data-icon="play" data-size="13"></i> Start';
       }
     }
   }
@@ -6878,9 +6878,7 @@ function _highlightTimerPosBtn() {
     ['timerPosEdge','timerInlinePosEdge','edge'],
   ];
   ids.forEach(([modal,inline,pos]) => {
-    const active = _timerPosition === pos ? 'var(--accent)' : '';
-    const m = document.getElementById(modal); if (m) m.style.background = active;
-    const i = document.getElementById(inline); if (i) i.style.background = active;
+    for (const id of [modal, inline]) document.getElementById(id)?.classList.toggle('active', _timerPosition === pos);
   });
 }
 
@@ -6893,13 +6891,13 @@ function setTimerPosition(pos) {
   if (window.electronAPI) {
     window.electronAPI.timerScale?.({ scale: _timerScale, position: _timerPosition });
   }
-  toast(`⏱ Position: ${pos}`);
+  toast(`Position: ${pos}`);
 }
 
 function adjustTimerSize(dir) {
   _timerScale = Math.max(0.4, Math.min(2.0, _timerScale + dir * 0.1));
   const pct = Math.round(_timerScale * 100);
-  toast(`⏱ Timer size: ${pct}%`);
+  toast(`Timer size: ${pct}%`);
   if (window.electronAPI) {
     window.electronAPI.timerScale?.({ scale: _timerScale, position: _timerPosition });
   }
@@ -6928,7 +6926,7 @@ function resetProjectionTimer() {
   if (window.electronAPI) {
     window.electronAPI.timerScale?.({ scale: _timerScale, position: _timerPosition });
   }
-  toast('⏱ Timer reset: Edge, 100%, 5 min');
+  toast('Timer reset: Edge, 100%, 5 min');
 }
 
 // ── Live timer tracking ───────────────────────────────────────────────────────
@@ -7058,7 +7056,7 @@ function _startLiveTimerDisplay(seconds, mode, label, state = null) {
   // Update Start button
   const startBtn = document.getElementById('timerInlineStartBtn');
   if (startBtn) {
-    startBtn.textContent       = '⏸ Running';
+    startBtn.innerHTML       = '<i data-icon="pause" data-size="13"></i> Running';
   }
 
   function tick() {
@@ -7105,7 +7103,7 @@ function _stopLiveTimerDisplay() {
   // Reset Start button
   const startBtn = document.getElementById('timerInlineStartBtn');
   if (startBtn) {
-    startBtn.textContent       = '▶ Start';
+    startBtn.innerHTML       = '<i data-icon="play" data-size="13"></i> Start';
   }
 }
 
@@ -7126,7 +7124,7 @@ async function startProjectionTimer() {
       return;
     }
     _startLiveTimerDisplay(seconds, mode, label, result?.state);
-    toast(`⏱ Timer started: ${minutes}min ${mode}`);
+    toast(`Timer started: ${minutes}min ${mode}`);
   } catch (error) {
     toast('Could not start timer:' + (error?.message || 'Please try again.'));
   }
@@ -7135,7 +7133,7 @@ async function startProjectionTimer() {
 async function stopProjectionTimer() {
   if (window.electronAPI) await window.electronAPI.stopTimer();
   _stopLiveTimerDisplay();
-  toast('⏱ Timer stopped');
+  toast('Timer stopped');
 }
 
 // ─── ALERTS ───────────────────────────────────────────────────────────────────
