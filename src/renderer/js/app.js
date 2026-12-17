@@ -10734,8 +10734,8 @@ function showAboutModal() {
         </div>
       </div>
       <div style="margin-top:16px;">
-        <button onclick="document.getElementById('aboutOverlay').classList.remove('show')"
-                style="background:var(--surface-inset);color:var(--label);border:none;padding:8px 28px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-footnote);">Close</button>
+        <button class="btn" onclick="document.getElementById('aboutOverlay').classList.remove('show')"
+               >Close</button>
       </div>
     </div>`;
   overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
@@ -11330,7 +11330,7 @@ function renderThemeGrid() {
     if (t.bgType === 'video') {
       const vb = document.createElement('div');
       vb.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;background:rgba(0,40,60,.8);color:#4cf;padding:1px 5px;border-radius:3px;font-weight:700;z-index:2';
-      vb.textContent = '▶ Video';
+      vb.innerHTML = '<i data-icon="play" data-size="13"></i> Video';
       canvas.appendChild(vb);
     } else if (t.bgType === 'image' && t.bgImage) {
       const ib = document.createElement('div');
@@ -11684,7 +11684,7 @@ function applyThemeFromGrid(id) {
     previewDisplay.style.display = 'flex';
     _renderThemePreview(previewDisplay, id);
   }
-  toast(`⭐ "${t?.name || id}" set as default`);
+  toast(`"${t?.name || id}" set as default`);
 }
 
 function setThemeAsDefault() {
