@@ -10807,7 +10807,7 @@ const _GS_STEPS = [
       • <strong>Bible verses</strong> — Search a reference, click <strong>+Schedule</strong><br>
       • <strong>Media</strong> — Import images or videos from the Media tab<br>
       • <strong>Section dividers</strong> — Click the § button to add labelled sections<br><br>
-      Drag items to reorder. Click <strong>▶ Auto</strong> to auto-advance through the schedule.`,
+      Drag items to reorder. Click <strong>Auto</strong> to auto-advance through the schedule.`,
     tip: 'Save your whole setup — schedule, theme, logo — as a Preset for next Sunday.',
   },
   {
@@ -10867,16 +10867,13 @@ function _gsShowSimple() {
           <span style="font-size:var(--text-footnote);color:var(--label);line-height:1.6"><strong style="color:var(--label)">Open projection window</strong> — Press <kbd style="background:var(--surface-inset);padding:1px 6px;border-radius:var(--radius-small);font-size:var(--text-caption);border:1px solid var(--separator)">Ctrl+P</kbd> and drag it to your second screen.</span>
         </div>
       </div>
-      <button id="_gsSimpleWizard" style="background:var(--accent-fill);color:var(--on-accent);
-        border:none;padding:9px 26px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-footnote);font-weight:600;
-        margin-bottom:16px;width:100%">Get Started — Step by Step Guide ›</button>
+      <button class="btn-filled" id="_gsSimpleWizard" style="margin-bottom:16px;width:100%">Get Started — Step by Step Guide ›</button>
       <label style="display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
         font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:14px">
         <input type="checkbox" id="_gsSimpleChk" style="accent-color:var(--accent);width:13px;height:13px;cursor:pointer">
         Show on startup
       </label>
-      <button id="_gsSimpleClose" style="background:var(--surface-inset);color:var(--label-secondary-small);border:1px solid var(--separator);
-        padding:7px 28px;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-caption)">Skip for now</button>
+      <button class="btn" id="_gsSimpleClose">Skip for now</button>
     </div>`;
   document.body.appendChild(ov);
 
@@ -10998,14 +10995,9 @@ function _gsRender() {
           <div id="_gC">${step.body}</div>
           ${step.buttons ? `<div id="_gBtns" style="display:flex;flex-direction:column;gap:9px;margin-top:20px">
             ${step.buttons.map(b => `
-              <button id="${b.id}" style="
-                padding:11px 20px;border-radius:var(--radius-control);font-size:var(--text-footnote);font-weight:600;
-                cursor:pointer;border:none;font-family:inherit;text-align:left;
-                transition:opacity .15s;
-                ${b.style==='primary'
+              <button class="btn" id="${b.id}" style="text-align:left;${b.style==='primary'
                   ? 'background:var(--accent-fill);color:var(--on-accent);'
-                  : 'background:var(--surface-inset);color:var(--label-secondary-small);border:1px solid var(--separator);'}
-              ">${b.label}</button>
+                  : 'background:var(--surface-inset);color:var(--label-secondary-small);border:1px solid var(--separator);'}">${b.label}</button>
             `).join('')}
           </div>` : ''}
           ${step.tip?`<div id="_gTp"> ${step.tip}</div>`:''}
@@ -11016,9 +11008,9 @@ function _gsRender() {
         <div id="_gF">
           <button class="_gb" id="_gBX">Close</button>
           <div style="display:flex;gap:8px">
-            <button class="_gb" id="_gBP" ${_gsStep===0?'disabled':''}>‹ Prev</button>
+            <button class="_gb" id="_gBP" ${_gsStep===0?'disabled':''}>Back</button>
             <button class="_gb" id="_gBN">
-              ${isLast ? 'Finish ' : 'Next: '+_GS_STEPS[_gsStep+1].title+' ›'}
+              ${isLast ? 'Finish ' : 'Next: '+_GS_STEPS[_gsStep+1].title+' '}
             </button>
           </div>
         </div>
