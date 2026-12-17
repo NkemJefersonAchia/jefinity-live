@@ -8529,9 +8529,9 @@ function renderPresLibStrip(filter = '') {
       </div>
       <div style="display:flex;gap:3px;flex-shrink:0">
         <button class="btn-sm" data-pres-action="edit"
-          style="font-size:var(--text-caption);padding:2px 5px" title="Edit"></button>
-        <button class="btn-sm" data-pres-action="delete"
-          style="font-size:var(--text-caption);padding:2px 5px;color:var(--danger-text);border-color:var(--danger-border)" title="Delete"></button>
+          title="Edit"><i data-icon="edit" data-size="13"></i></button>
+        <button class="btn-danger" data-pres-action="delete"
+          title="Delete"><i data-icon="trash" data-size="13"></i></button>
       </div>`;
 
     row.querySelector('[data-pres-action=edit]')?.addEventListener('click',e=>{e.stopPropagation();_editPres(pres.id);});
@@ -8875,7 +8875,7 @@ function _updatePresPreviewArea(pres, activeIdx) {
 
     if (isActive) {
       const badge = document.createElement('div');
-      badge.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;font-weight:700;background:var(--accent-fill);color:#000;padding:1px 5px;border-radius:var(--radius-small);';
+      badge.style.cssText = 'position:absolute;top:3px;right:3px;font-size:8px;font-weight:700;background:var(--accent-fill);color:var(--on-accent);padding:1px 5px;border-radius:var(--radius-small);';
       badge.textContent = 'LIVE';
       box.appendChild(badge);
     }
@@ -9137,7 +9137,7 @@ function runContextSearch(query) {
 
 async function runClaudeSearch(query) {
   const body = document.getElementById('searchResults');
-  body.innerHTML = '<div class="empty-state"><span class="empty-icon">⏳</span>Searching with AI…</div>';
+  body.innerHTML = '<div class="empty-state"><span class="empty-icon"><i data-icon="clock" data-size="13"></i></span>Searching with AI…</div>';
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -9189,7 +9189,7 @@ function renderContextResults(results, query) {
   body.appendChild(header);
 
   if (!results.length) {
-    body.innerHTML += '<div class="empty-state"><span class="empty-icon"></span>No matching verses found.</div>';
+    body.innerHTML += '<div class="empty-state"><span class="empty-icon"><i data-icon="search" data-size="22"></i></span>No matching verses found.</div>';
     return;
   }
 
@@ -9203,8 +9203,8 @@ function renderContextResults(results, query) {
         <div class="vr-text">${r.text || ''}</div>
       </div>
       <div class="vr-actions">
-        <button class="icon-btn play" title="Present">▶</button>
-        <button class="icon-btn queue" title="Queue">+</button>
+        <button class="icon-btn play" title="Present"><i data-icon="play" data-size="13"></i></button>
+        <button class="icon-btn queue" title="Add to schedule"><i data-icon="plus" data-size="13"></i></button>
       </div>
     `;
     div.querySelector('.icon-btn.play').addEventListener('click', () => {
@@ -9231,7 +9231,7 @@ function renderSearchResults() {
 
   if (!verses.length) {
     body.innerHTML =
-      '<div class="empty-state"><span class="empty-icon"></span>' +
+      '<div class="empty-state"><span class="empty-icon"><i data-icon="search" data-size="22"></i></span>' +
       'No verses found for this chapter.<br>Try a different book or chapter.</div>';
     return;
   }
@@ -9278,7 +9278,7 @@ function renderSearchResults() {
         <strong>Full Bible text not loaded.</strong><br>
         <span style="color:var(--label-secondary-small)">Go to <strong>Settings → Bible Versions</strong> and upload kjv.json to unlock all 31,102 verses.</span>
       </div>
-      <button onclick="window.electronAPI?.openSettings()" style="padding:5px 10px;background:var(--accent-tint);border:1px solid var(--accent-border);border-radius:var(--radius-small);color:var(--accent-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;">Open Settings</button>
+      <button class="btn-tinted" onclick="window.electronAPI?.openSettings()">Open Settings</button>
     `;
     body.appendChild(banner);
   }
@@ -9299,8 +9299,8 @@ function renderSearchResults() {
       <div class="vr-num">${verse}</div>
       <div class="vr-text">${isPlaceholder ? `<span style="color:var(--label-secondary-small);font-style:italic;font-size:var(--text-caption)">${verse} — Full text not loaded. Go to Settings › Bible Versions to upload kjv.json</span>` : text}</div>
       ${!isPlaceholder ? `<div class="vr-actions">
-        <button class="icon-btn play" title="Preview (click)">▶</button>
-        <button class="icon-btn queue" title="Add to queue">+</button>
+        <button class="icon-btn play" title="Preview (click)"><i data-icon="play" data-size="13"></i></button>
+        <button class="icon-btn queue" title="Add to schedule"><i data-icon="plus" data-size="13"></i></button>
       </div>` : ''}
     `;
 

@@ -508,10 +508,10 @@
           <div id="presPreviewBar" style="padding:5px 10px;background:var(--bar);border-bottom:1px solid var(--separator);display:flex;align-items:center;gap:6px;flex-shrink:0">
             <div id="presPreviewTitle" style="flex:1;font-size:var(--text-caption);font-weight:700;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
             <span id="presPreviewPos" style="font-size:var(--text-caption);color:var(--label-secondary-small)"></span>
-            <button class="btn-sm" id="presPreviewImportBtn" style="font-size:var(--text-caption);padding:2px 7px">+ Import</button>
-            <button class="btn-sm" id="presPreviewScheduleBtn" style="font-size:var(--text-caption);padding:2px 7px">+ Schedule</button>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:2px 7px" onclick="editCurrentPresentation()"><i data-icon="edit" data-size="12"></i> Edit</button>
-            <button class="btn-sm gold" style="font-size:var(--text-caption);padding:2px 9px" onclick="presentCurrentPresSlide()">▶ Live</button>
+            <button class="btn-sm" id="presPreviewImportBtn"><i data-icon="plus" data-size="13"></i> Import</button>
+            <button class="btn-sm" id="presPreviewScheduleBtn"><i data-icon="plus" data-size="13"></i> Schedule</button>
+            <button class="btn-sm" onclick="editCurrentPresentation()"><i data-icon="edit" data-size="12"></i> Edit</button>
+            <button class="btn-filled" onclick="presentCurrentPresSlide()"><i data-icon="play" data-size="13"></i> Live</button>
           </div>
           <!-- ALL slides as clickable grid — fills entire preview area -->
           <div id="presPreviewStrip" style="flex:1;overflow-y:auto;padding:8px;
@@ -524,9 +524,9 @@
           </div>
           <!-- Nav bar -->
           <div style="padding:4px 8px;background:var(--bar);border-top:1px solid var(--separator);display:flex;align-items:center;gap:6px;flex-shrink:0">
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:2px 7px" onclick="navigatePresSlide(-1)">‹ Prev</button>
+            <button class="btn-sm" onclick="navigatePresSlide(-1)"><i data-icon="chevron-left" data-size="13"></i> Previous</button>
             <span style="flex:1;text-align:center;font-size:var(--text-caption);color:var(--label-secondary-small)" id="presNavPos"></span>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:2px 7px" onclick="navigatePresSlide(1)">Next ›</button>
+            <button class="btn-sm" onclick="navigatePresSlide(1)">Next <i data-icon="chevron-right" data-size="13"></i></button>
           </div>
         </div>
       </div>
@@ -654,8 +654,8 @@
           <!-- Search bar -->
           <div class="search-bar" style="gap:6px;flex-shrink:0">
             <input class="search-input" id="presSearchInput" placeholder="Search presentations…" autocomplete="off" spellcheck="false">
-            <button class="btn-sm" id="presImportBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">+ Import</button>
-            <button class="btn-sm" id="presAddScheduleBtn" style="flex-shrink:0;padding:5px 10px;font-size:var(--text-caption)">+ Schedule</button>
+            <button class="btn-sm" id="presImportBtn" style="flex-shrink:0"><i data-icon="plus" data-size="13"></i> Import</button>
+            <button class="btn-sm" id="presAddScheduleBtn" style="flex-shrink:0"><i data-icon="plus" data-size="13"></i> Schedule</button>
           </div>
 
           <!-- Presentation list — full height, right-click anywhere for options -->
