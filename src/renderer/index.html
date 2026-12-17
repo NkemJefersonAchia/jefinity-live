@@ -976,9 +976,9 @@
       <div style="width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--separator);padding-right:14px">
         <div style="font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);">Saved Transcripts</div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small)">Pick a transcript to generate notes from, or use the current live transcript.</div>
-        <button class="btn-sm" id="useCurrentTranscriptBtn"
-          style="font-size:var(--text-caption);padding:4px 8px;background:var(--accent-tint);border-color:var(--accent-border);color:var(--accent-text);font-weight:700;text-align:left">
-          ● Use Current Transcript
+        <button class="btn-tinted" id="useCurrentTranscriptBtn"
+          style="text-align:left">
+          <i data-icon="record" data-size="13"></i> Use Current Transcript
         </button>
         <div id="savedTranscriptsList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;max-height:260px"></div>
         <div id="transcriptPreviewInfo" style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:4px 0;border-top:1px solid var(--separator);display:none"></div>
@@ -994,10 +994,10 @@
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" id="notesCancelBtn">Close</button>
-      <button class="btn-save" id="copyNotesBtn" style="background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)"><i data-icon="clipboard" data-size="14"></i> Copy</button>
-      <button class="btn-save" id="importNotesBtn" style="background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)">↑ Import</button>
-      <button class="btn-save" id="exportNotesBtn">↓ Export</button>
-      <button class="btn-save" id="generatePresBtn" style="background:var(--accent-tint);border-color:var(--accent-border);color:var(--accent-text)"><i data-icon="file-text" data-size="13"></i> Presentation</button>
+      <button class="btn" id="copyNotesBtn"><i data-icon="clipboard" data-size="14"></i> Copy</button>
+      <button class="btn" id="importNotesBtn"><i data-icon="upload" data-size="13"></i> Import</button>
+      <button class="btn-save" id="exportNotesBtn"><i data-icon="download" data-size="13"></i> Export</button>
+      <button class="btn-tinted" id="generatePresBtn"><i data-icon="file-text" data-size="13"></i> Presentation</button>
     </div>
   </div>
 </div>

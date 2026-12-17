@@ -10176,10 +10176,7 @@ async function _loadSavedTranscripts() {
         <div style="font-weight:600;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title || 'Sermon'}</div>
         <div style="color:var(--label-secondary-small);margin-top:1px">${date}${words ? ' · ' + words : ''}</div>
       </div>
-      <button data-del="${t.id}" style="
-        background:transparent;border:none;color:var(--label-secondary-small);
-        cursor:pointer;font-size:var(--text-subhead);padding:0 2px;flex-shrink:0;
-        line-height:1;opacity:.6" title="Delete"></button>
+      <button class="btn-plain" data-del="${t.id}" style="flex-shrink:0" title="Delete"><i data-icon="trash" data-size="13"></i></button>
     `;
     // Select transcript
     item.addEventListener('click', (e) => {
@@ -10202,7 +10199,7 @@ async function _loadSavedTranscripts() {
     // Delete transcript
     item.querySelector('[data-del]').addEventListener('click', async (e) => {
       e.stopPropagation();
-      if (!confirm(`Delete transcript "${t.title || 'Sermon'}"?`)) return;
+      if (!await UI.confirm(`Delete transcript "${t.title || 'Sermon'}"?`, { ok: 'Delete', danger: true })) return;
       await window.electronAPI?.deleteTranscript?.(t.id);
       if (State._selectedSavedTranscriptId === t.id) {
         State._selectedSavedTranscriptId = null;
@@ -10233,7 +10230,7 @@ async function generateSermonNotes() {
     return;
   }
 
-  output.textContent = '⏳ Generating notes with AI…';
+  output.innerHTML = '<i data-icon="clock" data-size="13"></i> Generating notes with AI…';
 
   try {
     // Pass key directly — ensures current key is used even if init() ran before settings loaded
@@ -10350,14 +10347,14 @@ async function exportNotes() {
         : content,
       defaultName: `${title}.json`,
     });
-    toast('↓ Notes exported (JSON — reimportable)');
+    toast('Notes exported (JSON — reimportable)');
   } else {
     const blob = new Blob([content], { type: 'text/plain' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'sermon-notes.txt';
     a.click();
-    toast('↓ Notes exported');
+    toast('Notes exported');
   }
 }
 
@@ -10535,7 +10532,7 @@ async function importNotesFromFile() {
           }
           if (parsed.closingThought) formatted += `\nCLOSING THOUGHT:\n${parsed.closingThought}\n`;
           output.textContent = formatted || content;
-          toast('↑ Notes imported — ready to generate presentation');
+          toast('Notes imported — ready to generate presentation');
           return;
         }
       } catch (_) { }
@@ -10543,7 +10540,7 @@ async function importNotesFromFile() {
 
     output.textContent = content;
     State.generatedNotes = _parseTextNotes(content);
-    toast('↑ Notes imported');
+    toast('Notes imported');
 
   } catch (e) {
     toast('Import failed:' + (e.message || 'unknown error'));
