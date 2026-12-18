@@ -11875,7 +11875,7 @@ function renderTranscriptReviewList() {
   list.innerHTML = '';
   if (count) count.textContent = `${items.length} lines`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"></span>No transcript lines to review.</div>`;
+    list.innerHTML = `<div class="empty-state" style="min-height:120px"><span class="empty-icon"><i data-icon="mic" data-size="22"></i></span>No transcript lines to review.</div>`;
     return;
   }
   items.forEach(line => {
@@ -11941,7 +11941,7 @@ async function rejectTranscriptReview() {
     bodyLine.title = '';
   }
   selectTranscriptReviewLine(line.id);
-  toast('↺ Correction rejected for this line');
+  toast('Correction rejected for this line');
 }
 
 async function applyTranscriptEditedText() {
