@@ -1658,21 +1658,21 @@
 
 
 <!-- ── SERVICE REPLAY TIMELINE ─────────────────────────────────────── -->
-<div id="serviceReplayModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1000;align-items:center;justify-content:center">
-  <div style="width:980px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
+<div id="serviceReplayModal" class="sheet-scrim" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center">
+  <div class="sheet" style="width:980px;max-width:96%;padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;margin-bottom:10px">
-      <div style="font-weight:800;color:var(--accent-text)">Service Replay Timeline</div>
-      <button onclick="closeServiceReplayTimeline()" style="margin-left:auto">Close</button>
+      <div class="sheet-title">Service Replay Timeline</div>
+      <button class="btn" onclick="closeServiceReplayTimeline()" style="margin-left:auto">Close</button>
     </div>
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
-      <button onclick="stepReplayTimeline(-1)">◀ Prev</button>
-      <button onclick="toggleReplayAutoPlay()" id="replayPlayBtn">▶ Play</button>
-      <button onclick="stepReplayTimeline(1)">Next ▶</button>
+      <button class="btn" onclick="stepReplayTimeline(-1)"><i data-icon="chevron-left" data-size="13"></i> Prev</button>
+      <button class="btn" onclick="toggleReplayAutoPlay()" id="replayPlayBtn"><i data-icon="play" data-size="13"></i> Play</button>
+      <button class="btn" onclick="stepReplayTimeline(1)">Next <i data-icon="chevron-right" data-size="13"></i></button>
       <input id="replayRange" type="range" min="0" max="0" value="0" style="flex:1" oninput="setReplayTimelineIndex(parseInt(this.value,10)||0)">
       <div id="replayIndexLabel" style="font-size:var(--text-caption);color:var(--label-secondary-small);min-width:120px;text-align:right">0 / 0</div>
     </div>
     <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:12px">
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+      <div class="group">
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Replay event</div>
         <div id="replayEventMeta" style="font-size:var(--text-caption);color:var(--label);margin-bottom:10px">No event</div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Transcript</div>
@@ -1680,7 +1680,7 @@
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin:14px 0 6px">Live / projected content</div>
         <div id="replayLiveText" style="min-height:100px;white-space:pre-wrap;font-size:var(--text-footnote);color:var(--label)"></div>
       </div>
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
+      <div class="group">
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:8px">Timeline</div>
         <div id="replayTimelineList" style="display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto"></div>
       </div>

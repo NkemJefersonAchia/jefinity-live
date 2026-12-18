@@ -12311,7 +12311,7 @@ function closeServiceReplayTimeline() {
     State.replayAutoPlayTimer = null;
   }
   const btn = document.getElementById('replayPlayBtn');
-  if (btn) btn.textContent = '▶ Play';
+  if (btn) btn.innerHTML = '<i data-icon="play" data-size="13"></i> Play';
 }
 
 function setReplayTimelineIndex(idx) {
@@ -12331,17 +12331,17 @@ function toggleReplayAutoPlay() {
   if (State.replayAutoPlayTimer) {
     clearInterval(State.replayAutoPlayTimer);
     State.replayAutoPlayTimer = null;
-    if (btn) btn.textContent = '▶ Play';
+    if (btn) btn.innerHTML = '<i data-icon="play" data-size="13"></i> Play';
     return;
   }
-  if (btn) btn.textContent = '⏸ Pause';
+  if (btn) btn.innerHTML = '<i data-icon="pause" data-size="13"></i> Pause';
   State.replayAutoPlayTimer = setInterval(() => {
     const len = (State.replayTimeline || []).length;
     if (!len) return;
     if ((State.replayIndex || 0) >= len - 1) {
       clearInterval(State.replayAutoPlayTimer);
       State.replayAutoPlayTimer = null;
-      if (btn) btn.textContent = '▶ Play';
+      if (btn) btn.innerHTML = '<i data-icon="play" data-size="13"></i> Play';
       return;
     }
     State.replayIndex += 1;
