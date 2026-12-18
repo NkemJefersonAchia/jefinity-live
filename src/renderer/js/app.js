@@ -12157,7 +12157,7 @@ function ccStopLive(){
     if (txt) txt.textContent = 'Go Live';
     if (tag) tag.style.display = 'none';
     clearLive();
-    toast('⬛ Projection stopped');
+    toast('Projection stopped');
     updateCommandCenter();
   }catch(_){}
 }
@@ -12178,7 +12178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn=document.getElementById('ccToggle');
     const collapsed = body.style.display==='none';
     body.style.display = collapsed ? 'block':'none';
-    btn.textContent = collapsed ? '—' : '□';
+    btn.innerHTML = acIcon(collapsed ? 'minus' : 'chevron-down', 14);
   });
 
   document.getElementById('ccClose')?.addEventListener('click',()=>{

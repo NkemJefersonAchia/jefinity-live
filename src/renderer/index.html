@@ -1624,33 +1624,33 @@
 
 
 <!-- ── OPERATOR COMMAND CENTER ───────────────────────────────────────── -->
-<div id="commandCenter" style="position:fixed;bottom:20px;right:20px;width:280px;max-width:calc(100vw - 40px);background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);z-index:900">
+<div id="commandCenter" class="popover" style="position:fixed;bottom:20px;right:20px;width:300px;max-width:calc(100vw - 40px);padding:0;z-index:150">
   <div style="padding:10px 12px;border-bottom:1px solid var(--separator);display:flex;align-items:center">
-    <div style="font-weight:700;color:var(--accent-text);font-size:var(--text-caption)">Operator Command Center</div>
-    <button id="ccToggle" title="Collapse / Expand" style="margin-left:auto;background:var(--fill);border:1px solid var(--separator);color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px 10px;border-radius:var(--radius-small);min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2">—</button>
-    <button id="ccClose" title="Close (restore from View menu)" style="background:var(--fill);border:1px solid var(--separator);color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px 10px;border-radius:var(--radius-small);margin-left:4px;min-width:28px;min-height:28px;line-height:1;position:relative;z-index:2"><i data-icon="x" data-size="13"></i></button>
+    <div class="panel-title">Operator Command Center</div>
+    <button class="icon-btn" id="ccToggle" title="Collapse / Expand" style="margin-left:auto"><i data-icon="minus" data-size="14"></i></button>
+    <button class="icon-btn" id="ccClose" title="Close (restore from View menu)" style="margin-left:6px"><i data-icon="x" data-size="13"></i></button>
   </div>
   <div id="ccBody" style="padding:12px;font-size:var(--text-caption);color:var(--label)">
-    <div>On Screen: <span id="ccLive">None</span></div>
-    <div>Up Next: <span id="ccNext">None</span></div>
-    <div>Transcript: <span id="ccTranscript">Idle</span></div>
-    <div>Detection: <span id="ccDetection">Idle</span></div>
-    <div>Remote Control: <span id="ccRemote">Disconnected</span></div>
+    <div class="cc-row"><span>On Screen</span><span id="ccLive">None</span></div>
+    <div class="cc-row"><span>Up Next</span><span id="ccNext">None</span></div>
+    <div class="cc-row"><span>Transcript</span><span id="ccTranscript">Idle</span></div>
+    <div class="cc-row"><span>Detection</span><span id="ccDetection">Idle</span></div>
+    <div class="cc-row"><span>Remote Control</span><span id="ccRemote">Disconnected</span></div>
     <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn-sm" onclick="ccGoLive()" style="flex:1;min-width:80px">Project Live</button>
-      <button class="btn-sm" onclick="ccStopLive()" style="flex:1;min-width:80px">Stop Projection</button>
-      <button class="btn-sm" onclick="ccClear()" style="flex:1;min-width:80px">Clear Screen</button>
+      <button class="btn-tinted" onclick="ccGoLive()" style="flex:1 0 100%">Project Live</button>
+      <button class="btn-sm" onclick="ccStopLive()" style="flex:1">Stop Projection</button>
+      <button class="btn-sm" onclick="ccClear()" style="flex:1">Clear Screen</button>
     </div>
   </div>
 </div>
 
 
 <!-- ── POST SERVICE REPORT ───────────────────────────────────────── -->
-<div id="postServiceReportModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:999;align-items:center;justify-content:center">
-  <div style="width:900px;max-width:95%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:90vh;overflow:auto">
+<div id="postServiceReportModal" class="sheet-scrim" style="display:none;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center">
+  <div class="sheet" style="width:900px;max-width:95%;padding:16px;max-height:90vh;overflow:auto">
     <div style="display:flex;align-items:center;margin-bottom:10px">
-      <div style="font-weight:800;color:var(--accent-text)">Post-Service Report</div>
-      <button onclick="closePostServiceReport()" style="margin-left:auto">Close</button>
+      <div class="sheet-title">Post-Service Report</div>
+      <button class="btn" onclick="closePostServiceReport()" style="margin-left:auto">Close</button>
     </div>
     <div id="psrContent" style="font-size:var(--text-caption);color:var(--label)"></div>
   </div>
