@@ -12405,44 +12405,7 @@ async function saveCurrentServiceToArchive() {
 
 // Reusable text-input modal (replaces blocked window.prompt() in Electron)
 function _inputModal(heading, label, defaultValue, onConfirm) {
-  document.getElementById('_acInputModal')?.remove();
-  const overlay = document.createElement('div');
-  overlay.id = '_acInputModal';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--scrim);z-index:1000;display:flex;align-items:center;justify-content:center';
-  const box = document.createElement('div');
-  box.style.cssText = 'background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-control);padding:22px;width:380px;box-shadow:var(--shadow-popover)';
-  const h = document.createElement('div');
-  h.style.cssText = 'font-size:var(--text-footnote);font-weight:700;color:var(--label);margin-bottom:14px';
-  h.textContent = heading;
-  const lbl = document.createElement('label');
-  lbl.style.cssText = 'display:block;font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px';
-  lbl.textContent = label;
-  const inp = document.createElement('input');
-  inp.type = 'text';
-  inp.value = defaultValue;
-  inp.style.cssText = 'width:100%;box-sizing:border-box;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);padding:8px 10px;font-family:inherit;outline:none';
-  inp.addEventListener('focus', () => inp.select());
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { overlay.remove(); onConfirm(inp.value.trim()); } if (e.key === 'Escape') overlay.remove(); });
-  const btns = document.createElement('div');
-  btns.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:16px';
-  const cancelBtn = document.createElement('button');
-  cancelBtn.textContent = 'Cancel';
-  cancelBtn.style.cssText = 'padding:7px 16px;background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit';
-  cancelBtn.onclick = () => overlay.remove();
-  const okBtn = document.createElement('button');
-  okBtn.textContent = 'Save';
-  okBtn.style.cssText = 'padding:7px 16px;background:var(--accent-fill);border:none;border-radius:var(--radius-small);color:var(--on-accent);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit';
-  okBtn.onclick = () => { overlay.remove(); onConfirm(inp.value.trim()); };
-  btns.appendChild(cancelBtn);
-  btns.appendChild(okBtn);
-  box.appendChild(h);
-  box.appendChild(lbl);
-  box.appendChild(inp);
-  box.appendChild(btns);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
-  setTimeout(() => inp.focus(), 50);
+  UI.prompt(heading, defaultValue, { label }).then(value => { if (value !== null) onConfirm(value); });
 }
 
 async function loadServiceArchiveIndex(query = '') {
