@@ -12593,7 +12593,7 @@ function _renderSuggestionList(items, type) {
     const value = escapeHtml(x.value || '');
     const score = Number(x.score || 0);
     if (type === 'scripture') {
-      return `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${value}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="font-size:var(--text-caption);color:var(--label-secondary-small)">score ${score}</span><button onclick="applyLiveSmartScripture('${String(x.value || '').replace(/'/g, '&#39;')}')" style="margin-left:auto">Use</button></div></div>`;
+      return `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${value}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="font-size:var(--text-caption);color:var(--label-secondary-small)">score ${score}</span><button class="btn" onclick="applyLiveSmartScripture('${String(x.value || '').replace(/'/g, '&#39;')}')" style="margin-left:auto">Use</button></div></div>`;
     }
     return `<div style="padding:8px;border:1px solid var(--separator);border-radius:var(--radius-control);background:var(--surface);margin-bottom:6px"><div style="font-size:var(--text-caption);color:var(--label)">${value}</div><div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px">score ${score}</div></div>`;
   }).join('');

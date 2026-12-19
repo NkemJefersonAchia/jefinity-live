@@ -1724,21 +1724,21 @@
 
 
 <!-- ── AUTO SERVICE BUILDER ─────────────────────────────────────────── -->
-<div id="autoServiceBuilderModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1002;align-items:center;justify-content:center">
-  <div style="width:1080px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
+<div id="autoServiceBuilderModal" class="sheet-scrim" style="display:none;position:fixed;inset:0;z-index:1002;align-items:center;justify-content:center">
+  <div class="sheet" style="width:1080px;max-width:96%;padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div style="font-weight:800;color:var(--accent-text)">Auto Service Builder</div>
-      <input id="autoServiceSpeakerInput" type="text" placeholder="Optional speaker name" style="flex:1;background:var(--surface-inset);border:1px solid var(--separator);color:var(--label);padding:8px 10px;border-radius:var(--radius-control)">
-      <button onclick="runAutoServiceBuilder()">Generate</button>
-      <button onclick="closeAutoServiceBuilder()" style="margin-left:auto">Close</button>
+      <div class="sheet-title">Auto Service Builder</div>
+      <input id="autoServiceSpeakerInput" type="text" placeholder="Optional speaker name" style="flex:1">
+      <button class="btn-filled" onclick="runAutoServiceBuilder()">Generate</button>
+      <button class="btn" onclick="closeAutoServiceBuilder()" style="margin-left:auto">Close</button>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Suggested Template</div>
+      <div class="group">
+        <div class="group-title">Suggested Template</div>
         <div id="autoServiceTemplate" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Smart Suggestions</div>
+      <div class="group">
+        <div class="group-title">Smart Suggestions</div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Opening songs</div>
         <div id="autoServiceSongs" style="margin-bottom:12px"></div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Suggested scriptures</div>
@@ -1746,7 +1746,7 @@
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Likely service moments</div>
         <div id="autoServiceMoments"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button onclick="buildAutoServiceSchedule()">Build Schedule</button>
+          <button class="btn-tinted" onclick="buildAutoServiceSchedule()">Build Schedule</button>
         </div>
       </div>
     </div>
@@ -1755,25 +1755,25 @@
 
 
 <!-- ── LIVE SMART SUGGESTIONS ──────────────────────────────────────── -->
-<div id="liveSmartSuggestionsModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1003;align-items:center;justify-content:center">
-  <div style="width:1020px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
+<div id="liveSmartSuggestionsModal" class="sheet-scrim" style="display:none;position:fixed;inset:0;z-index:1003;align-items:center;justify-content:center">
+  <div class="sheet" style="width:1020px;max-width:96%;padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div style="font-weight:800;color:var(--accent-text)">Live Smart Suggestions</div>
-      <button onclick="refreshLiveSmartSuggestions()">Refresh</button>
-      <button onclick="closeLiveSmartSuggestions()" style="margin-left:auto">Close</button>
+      <div class="sheet-title">Live Smart Suggestions</div>
+      <button class="btn" onclick="refreshLiveSmartSuggestions()">Refresh</button>
+      <button class="btn" onclick="closeLiveSmartSuggestions()" style="margin-left:auto">Close</button>
     </div>
     <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:10px">Suggestions are generated from the current transcript context plus archived service history.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Scripture Suggestions</div>
+      <div class="group">
+        <div class="group-title">Scripture Suggestions</div>
         <div id="liveSuggestionScriptures"></div>
       </div>
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Song Suggestions</div>
+      <div class="group">
+        <div class="group-title">Song Suggestions</div>
         <div id="liveSuggestionSongs"></div>
       </div>
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Service Moment Suggestions</div>
+      <div class="group">
+        <div class="group-title">Service Moment Suggestions</div>
         <div id="liveSuggestionMoments"></div>
       </div>
     </div>
