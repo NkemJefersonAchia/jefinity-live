@@ -23,7 +23,7 @@ button { cursor: pointer; }
 /* Plain grey is the default; .btn-tinted adds colour; .btn-filled is the one main action. */
 .btn, .btn-sm, .tb-btn, .btn-cancel, .secondary-btn, .icon-btn, .nav-btn, .hbtn, .tbtn, .tb, .bvm-btn, .act-btn,
 .det-btn, .quick-btn, .doc-btn, .rtb, .sab, .zoom-btn, .pbtn, .ibtn, .song-item-btn, .media-row-btn, .slide-action-btn, .sched-nav-btn,
-.btn-tinted, .btn-filled, .btn-save, .btn-record, .go-live-btn, .btn-start, .btn-stop, .btn-register, .btn-paypal, .btn-star, .genius-search-btn, .notes-btn {
+.btn-tinted, .btn-filled, .btn-danger, .btn-save, .btn-record, .go-live-btn, .btn-start, .btn-stop, .btn-register, .btn-paypal, .btn-star, .genius-search-btn, .notes-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: var(--control); padding: 4px 12px;
   border: 0; border-radius: var(--radius-control);
@@ -79,11 +79,11 @@ input:where([type="text"], [type="number"], [type="email"], [type="password"], [
 ::placeholder { color: var(--label-secondary-small); opacity: 1; }
 select, select:is(.form-select, .trans-select, .input, .select, .pselect, .is) {
   -webkit-appearance: none; appearance: none; cursor: pointer; padding: 4px 26px 4px 10px !important;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
-  background-size: 5px 5px; background-repeat: no-repeat;
-  background-position: right 14px center, right 9px center;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%) !important;
+  background-size: 5px 5px !important; background-repeat: no-repeat !important;
+  background-position: right 14px center, right 9px center !important;
 }
-select[multiple], select[size]:not([size="1"]) { background-image: none; }
+select[multiple], select[size]:not([size="1"]) { background-image: none !important; }
 select option, select optgroup { background: var(--surface-raised); color: var(--label); }
 input[type="range"] { accent-color: var(--accent); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-fill); }
@@ -166,7 +166,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-fill); 
 .large-title { font-size: var(--text-large-title); font-weight: 700; line-height: 1.15; color: var(--label); transform-origin: left bottom; }
 @supports (animation-timeline: scroll()) {
   .large-title.collapses { animation: title-collapse linear both; animation-timeline: scroll(nearest); animation-range: 0 72px; }
-  .win-title.reveals { animation: title-reveal linear both; animation-timeline: --page-scroll; animation-range: 28px 80px; }
+  body { timeline-scope: --page-scroll; }
+  .content-body { scroll-timeline: --page-scroll; }
+  .win-title.reveals, .win-sub.reveals { animation: title-reveal linear both; animation-timeline: --page-scroll; animation-range: 28px 80px; }
 }
 @keyframes title-collapse { to { opacity: 0; transform: translateY(-6px) scale(.72); } }
 @keyframes title-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -179,6 +181,37 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-fill); 
 .sidebar-item:hover, .nav-item:hover, .theme-cat-item:hover { background: var(--fill); color: var(--label); }
 .sidebar-item.active, .nav-item.active, .theme-cat-item.active { background: var(--accent-fill); color: var(--on-accent); }
 .sidebar-hdr { padding: 12px 18px 4px; font-size: var(--text-caption); font-weight: 600; color: var(--label-secondary-small); }
+
+/* ── Window with a sidebar ───────────────────────────────────────────── */
+.win-header > * { flex-shrink: 0; }
+.sb-item.active, .s-item.active { border-left: 0; }
+.win-header { height: 52px; padding: 0 16px; gap: 8px; }
+.layout > .sidebar { width: 210px; border-right-color: var(--separator-soft); }
+.sidebar-section { padding: 4px 0 8px; border: 0; }
+.sidebar-icon { display: inline-flex; justify-content: center; }
+.content-body { padding: 20px 24px 28px; }
+.content-body > .large-title { margin: 0 0 18px; }
+.mod-tabs { display: flex; align-items: center; gap: 2px; align-self: flex-start; height: auto; margin: 14px 24px 0; padding: 2px; border: 0; border-radius: var(--radius-control); background: var(--fill); }
+.mod-tabs:not(:has(> :nth-child(2))) { display: none; }
+.mod-tab { min-height: 26px; padding: 4px 14px; border: 0; border-radius: 8px; color: var(--label); font-size: var(--text-footnote); font-weight: 500; }
+.mod-tab:hover { background: var(--fill); color: var(--label); }
+.mod-tab.active { background: var(--surface-raised); color: var(--label); font-weight: 600; box-shadow: var(--shadow-knob); }
+@media (prefers-color-scheme: dark) { .mod-tab.active { background: var(--fill-strong); } }
+.bottom-bar { border-top-color: var(--separator-soft); }
+
+/* A pane can hold many actions, so none of them is the main one */
+.pane .btn-save { background: var(--accent-tint); color: var(--accent-text); }
+.pane .btn-save:hover { background: var(--accent-tint-hover); color: var(--accent-text); }
+.bvm-card, .bvm-card.installed { background: var(--surface); border: 0; border-radius: var(--radius-card); }
+.bvm-badge.no { background: var(--fill); border: 0; }
+.bvm-badge.has { border: 0; }
+.pane .form-group .toggle-row, .pane .form-group .check-group { padding-left: 0; padding-right: 0; }
+
+/* Form rows sit in inset cards; neighbours share one card */
+.pane > :is(.form-row, .form-row3, .form-group) { margin: 0; padding: 12px 16px; background: var(--surface); }
+.pane > :is(.form-row, .form-row3) > .form-group { margin: 0; }
+.pane > :not(.form-row, .form-row3, .form-group) + :is(.form-row, .form-row3, .form-group), .pane > :is(.form-row, .form-row3, .form-group):first-child { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
+.pane > :is(.form-row, .form-row3, .form-group):not(:has(+ :is(.form-row, .form-row3, .form-group))) { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); margin-bottom: 14px; }
 
 /* ── Cards ────────────────────────────────────────────────────────────── */
 .card, .kpi, .stat, .v-card, .info-card, .support-card, .settings-card { background: var(--surface); border: 0; border-radius: var(--radius-card); box-shadow: none; }
