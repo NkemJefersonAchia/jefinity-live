@@ -85,6 +85,16 @@
     'archive': '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
     'calendar': '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     'phone-link': '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/>',
+    'shape-rect': '<rect width="18" height="12" x="3" y="6" rx="1"/>',
+    'shape-ellipse': '<ellipse cx="12" cy="12" rx="9" ry="7"/>',
+    'shape-triangle': '<path d="M12 4 21 20H3Z"/>',
+    'shape-diamond': '<path d="m12 3 9 9-9 9-9-9Z"/>',
+    'shape-rhombus': '<path d="m12 6 10 6-10 6-10-6Z"/>',
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'shape-hexagon': '<path d="M7 4h10l5 8-5 8H7l-5-8Z"/>',
+    'shape-octagon': '<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8Z"/>',
+    'shape-banner': '<path d="M3 6h18l-3 6 3 6H3l3-6Z"/>',
+    'message': '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
     'cross': '<path d="M12 2v20"/><path d="M5 8h14"/>',
   };
 
