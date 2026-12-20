@@ -162,16 +162,16 @@
 <link rel="stylesheet" href="css/components.css">
 <script src="js/ui.js"></script>
 </head>
-<body style="background:var(--bg)" style="background:var(--bg)">
+<body>
 
 <!-- Window header -->
 <div class="win-header">
   <span style="font-size:var(--text-subhead);color:var(--accent-text)"><i data-icon="settings" data-size="13"></i></span>
-  <span class="win-title">Options</span>
-  <span class="win-sub" id="winSub">— General</span>
+  <span class="win-title">Settings</span>
+  <span class="win-sub reveals" id="winSub">Main Output</span>
   <div class="win-sp"></div>
-  <button class="btn-save" onclick="saveSettings()"><i data-icon="check" data-size="13"></i> Save</button>
-  <button class="btn-cancel" onclick="closeSettings()"><i data-icon="x" data-size="13"></i></button>
+  <button class="btn-tinted" onclick="saveSettings()"><i data-icon="check" data-size="13"></i> Save</button>
+  <button class="icon-btn" title="Close" onclick="closeSettings()"><i data-icon="x" data-size="13"></i></button>
 </div>
 
 <div class="layout">
@@ -208,7 +208,7 @@
         <span class="sidebar-icon"><i data-icon="book-open" data-size="13"></i></span> Bible Versions
       </div>
       <div class="sidebar-item" data-section="alerts" onclick="setSection(this,'alerts')">
-        <span class="sidebar-icon"></span> Alerts
+        <span class="sidebar-icon"><i data-icon="bell" data-size="13"></i></span> Alerts
       </div>
     </div>
     <!-- Preview thumbnail -->
@@ -230,6 +230,7 @@
     </div>
 
     <div class="content-body" id="contentBody">
+      <h1 class="large-title collapses" id="largeTitle"></h1>
 
       <!-- ════════════════════════════════════════════════
            MAIN OUTPUT — General
@@ -329,12 +330,12 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Export Library</label>
-            <button class="btn-save" type="button" id="btnExportJson" style="width:100%;padding:10px 14px" onclick="exportSongsLibrary('json')">Export Jefinity JSON</button>
+            <button class="btn-save" type="button" id="btnExportJson" style="width:100%" onclick="exportSongsLibrary('json')">Export Jefinity JSON</button>
             <div class="form-hint">Use this to move your full song library to another computer.</div>
           </div>
           <div class="form-group">
             <label class="form-label">Import Library</label>
-            <button class="btn-save" type="button" id="btnImportOther" style="width:100%;padding:10px 14px" onclick="importSmartSongs('merge')">Import From other app</button>
+            <button class="btn-save" type="button" id="btnImportOther" style="width:100%" onclick="importSmartSongs('merge')">Import From other app</button>
             <button class="btn-cancel" type="button" id="btnImportGeneric" style="width:100%;margin-top:8px" onclick="importSongsLibrary('merge')">Import Jefinity / Generic Files</button>
             <button class="btn-cancel" type="button" id="btnImportReplace" style="width:100%;margin-top:8px" onclick="importSongsLibrary('replace')">Replace Entire Library</button>
             <div class="form-hint" style="margin-top:10px">Click import, then choose a file or folder. Jefinity will auto-detect the source and import songs only.</div>
@@ -343,7 +344,7 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Song Library Backups</label>
-            <button class="btn-save" type="button" id="btnSongBackup" style="width:100%;padding:10px 14px" onclick="backupSongsLibrary()">Create Song Backup Now</button>
+            <button class="btn-save" type="button" id="btnSongBackup" style="width:100%" onclick="backupSongsLibrary()">Create Song Backup Now</button>
             <div class="form-hint">Creates a dated backup copy of your song library only.</div>
           </div>
           <div class="form-group">
@@ -360,12 +361,12 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Full Jefinity Backup</label>
-            <button class="btn-save" type="button" id="btnFullBackup" style="width:100%;padding:10px 14px" onclick="backupFullAppData()">Backup Entire AppData Package</button>
+            <button class="btn-save" type="button" id="btnFullBackup" style="width:100%" onclick="backupFullAppData()">Backup Entire AppData Package</button>
             <div class="form-hint">Backs up songs, settings, themes, schedules, Bible versions, presentations, transcripts, and related app data into one ZIP package.</div>
           </div>
           <div class="form-group">
             <label class="form-label">Restore Backup</label>
-            <button class="btn-cancel" type="button" id="btnFullRestore" style="width:100%;padding:10px 14px" onclick="restoreFullAppData()">Restore Entire AppData Package</button>
+            <button class="btn-cancel" type="button" id="btnFullRestore" style="width:100%" onclick="restoreFullAppData()">Restore Entire AppData Package</button>
             <div class="form-hint">Restores a full Jefinity backup ZIP. Restart Jefinity after restore so every module reloads cleanly.</div>
           </div>
         </div>
@@ -532,7 +533,7 @@
         </div>
 
         <div class="section-title" style="margin-top:24px">Shadow</div>
-        <label class="check-group" style="margin-bottom:12px">
+        <label class="check-group">
           <input type="checkbox" id="songShadowEnabled" checked>
           <div>
             <div class="check-label">Enable Text Shadow</div>
@@ -596,7 +597,7 @@
         <div class="section-title">Labels for Importing and Color Coding</div>
         <div class="form-hint" style="margin-bottom:14px">Configure section labels used for song importing, display colour coding, and keyboard shortcuts. These labels are matched when importing songs from other apps.</div>
 
-        <label class="check-group" style="margin-bottom:14px">
+        <label class="check-group">
           <input type="checkbox" id="showVerseChorusLabel" checked>
           <div>
             <div class="check-label">Show Verse / Chorus Label</div>
@@ -617,7 +618,7 @@
             <tbody id="sectionLabelsBody"></tbody>
           </table>
         </div>
-        <button class="btn-save" type="button" onclick="addSectionLabel()" style="padding:8px 20px">Add</button>
+        <button class="btn-save" type="button" onclick="addSectionLabel()">Add</button>
       </div>
 
       <!-- ════════════════════════════════════════════════
@@ -627,11 +628,11 @@
 
         <div class="section-title">Auto Sizing</div>
         <div style="margin-bottom:14px">
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songAutoSize" id="songAutoSizeNone" value="none">
             <div><div class="check-label">Do not auto size text</div></div>
           </label>
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songAutoSize" id="songAutoSizeResize" value="resize" checked>
             <div><div class="check-label">Resize text to fit element</div></div>
           </label>
@@ -642,26 +643,26 @@
         </div>
 
         <div class="section-title">Formatting</div>
-        <label class="check-group" style="margin-bottom:8px">
+        <label class="check-group">
           <input type="checkbox" id="songWordWrap" checked>
           <div><div class="check-label">Word Wrapping</div></div>
         </label>
 
         <div class="section-title" style="margin-top:16px">Lyrics Capitalisation</div>
         <div style="margin-bottom:14px">
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songTextTransform" id="songTextTransformNone" value="none" checked>
             <div><div class="check-label">Normal (as written)</div></div>
           </label>
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songTextTransform" id="songTextTransformUpper" value="uppercase">
             <div><div class="check-label">ALL CAPITALS</div></div>
           </label>
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songTextTransform" id="songTextTransformLower" value="lowercase">
             <div><div class="check-label">all lowercase</div></div>
           </label>
-          <label class="check-group" style="margin-bottom:6px">
+          <label class="check-group">
             <input type="radio" name="songTextTransform" id="songTextTransformTitle" value="capitalize">
             <div><div class="check-label">Title Case</div></div>
           </label>
@@ -669,14 +670,14 @@
         <div class="form-hint" style="margin-bottom:14px">Applies to song lyrics on preview, Live Display, and projection.</div>
 
         <div class="section-title">Auto-Capitalize Words</div>
-        <label class="check-group" style="margin-bottom:12px">
+        <label class="check-group">
           <input type="checkbox" id="songAutoCapitalizeWords">
           <div>
             <div class="check-label">Automatically capitalize first character of these words</div>
           </div>
         </label>
         <div class="form-group">
-          <textarea class="form-input" id="songCapitalizeWordList" rows="8" style="font-family:var(--font-mono);font-size:var(--text-caption);line-height:1.6;resize:vertical">CHRIST
+          <textarea class="form-input" id="songCapitalizeWordList" rows="8" style="resize:vertical">CHRIST
 FATHER
 GOD
 HE
@@ -3089,13 +3090,13 @@ function _hideImportProgress(success) { /* no-op — result shown by _songOpsRes
 
 async function importSmartSongs(mode = 'merge') {
   if (!window.electronAPI?.importSmartSongSource) {
-    alert('Feature not available');
+    UI.alert('Feature not available');
     return;
   }
   const message = mode === 'replace'
     ? 'This will replace the current song library with songs from the selected EasyWorship / ProPresenter source. Continue?'
     : 'Import and merge songs from an EasyWorship / ProPresenter source?';
-  if (!confirm(message)) return;
+  if (!await UI.confirm(message)) return;
   const res = await window.electronAPI.importSmartSongSource({ mode });
   if (res?.canceled) return;
   if (res?.success) {
@@ -3103,16 +3104,16 @@ async function importSmartSongs(mode = 'merge') {
     _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, detected.trim());
     await loadSongLibraryInfo();
     const source = res.source ? `\nSource: ${res.source}` : '';
-    alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}${detected}${source}`);
+    UI.alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}${detected}${source}`);
   } else {
     _songOpsResult(false, 'Import failed', res?.error || 'Unknown error');
-    alert('Import failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
 async function importEasyWorshipData() {
   if (!window.electronAPI?.importEasyworshipDataFolder) {
-    alert('Feature not available');
+    UI.alert('Feature not available');
     return;
   }
   const res = await window.electronAPI.importEasyworshipDataFolder({ mode: 'merge' });
@@ -3120,10 +3121,10 @@ async function importEasyWorshipData() {
   if (res?.success) {
     _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, 'EasyWorship');
     await loadSongLibraryInfo();
-    alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s) from EasyWorship.\n\nScanned: ${Number(res.scanned || 0).toLocaleString()}\nLibrary total: ${Number(res.total || 0).toLocaleString()}`);
+    UI.alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s) from EasyWorship.\n\nScanned: ${Number(res.scanned || 0).toLocaleString()}\nLibrary total: ${Number(res.total || 0).toLocaleString()}`);
   } else {
     _songOpsResult(false, 'Import failed', res?.error || 'Unknown error');
-    alert('Import failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
@@ -3132,16 +3133,16 @@ async function importSongsLibrary(mode) {
   const message = mode === 'replace'
     ? 'This will replace the entire current song library with the imported songs. Continue?'
     : 'Import and merge songs into the current library?';
-  if (!confirm(message)) return;
+  if (!await UI.confirm(message)) return;
   const res = await window.electronAPI.importSongsFile({ mode });
   if (res?.canceled) return;
   if (res?.success) {
     _songOpsResult(true, `${Number(res.imported||0).toLocaleString()} songs imported`, '');
-    alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}`);
+    UI.alert(`Imported ${Number(res.imported || 0).toLocaleString()} song(s).\nTotal library: ${Number(res.total || 0).toLocaleString()}`);
     await loadSongLibraryInfo();
   } else {
     _songOpsResult(false, 'Import failed', res?.error || '');
-    alert('Import failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
@@ -3155,22 +3156,22 @@ async function backupFullAppData() {
     await loadSongLibraryInfo();
   } else {
     _songOpsResult(false, 'Backup failed', res?.error || 'Unknown error');
-    alert('Backup failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Backup failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
 async function restoreFullAppData() {
   if (!window.electronAPI?.restoreFullAppData) return;
-  const ok = confirm('This will restore a full Jefinity backup package over the current app data. Continue?');
+  const ok = await UI.confirm('This will restore a full Jefinity backup package over the current app data. Continue?');
   if (!ok) return;
   const res = await window.electronAPI.restoreFullAppData();
   if (res?.canceled) return;
   if (res?.success) {
     _songOpsResult(true, 'Restore complete', 'Please restart Jefinity');
-    alert(`Backup restored successfully.\n\nSource: ${res.restoredFrom}\n\nPlease close and reopen Jefinity now.`);
+    UI.alert(`Backup restored successfully.\n\nSource: ${res.restoredFrom}\n\nPlease close and reopen Jefinity now.`);
   } else {
     _songOpsResult(false, 'Restore failed', res?.error || 'Unknown error');
-    alert('Restore failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Restore failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
@@ -3183,7 +3184,7 @@ async function backupSongsLibrary() {
     await loadSongLibraryInfo();
   } else {
     _songOpsResult(false, 'Backup failed', res?.error || 'Unknown error');
-    alert('Backup failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Backup failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
