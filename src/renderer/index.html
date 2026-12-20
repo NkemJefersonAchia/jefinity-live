@@ -1853,29 +1853,29 @@
 
 
 <!-- ── CLIP GENERATOR ─────────────────────────────────────────────── -->
-<div id="clipGeneratorModal" style="display:none;position:fixed;inset:0;background:var(--scrim);z-index:1006;align-items:center;justify-content:center">
-  <div style="width:1120px;max-width:96%;background:var(--surface);border:1px solid var(--separator);border-radius:var(--radius-card);padding:16px;max-height:92vh;overflow:auto">
+<div id="clipGeneratorModal" class="sheet-scrim" style="display:none;position:fixed;inset:0;z-index:1006;align-items:center;justify-content:center">
+  <div class="sheet" style="width:1120px;max-width:96%;padding:16px;max-height:92vh;overflow:auto">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-      <div style="font-weight:800;color:var(--accent-text)">Clip Generator</div>
-      <button onclick="refreshClipGenerator()">Generate</button>
-      <button onclick="closeClipGenerator()" style="margin-left:auto">Close</button>
+      <div class="sheet-title">Clip Generator</div>
+      <button class="btn-filled" onclick="refreshClipGenerator()">Generate</button>
+      <button class="btn" onclick="closeClipGenerator()" style="margin-left:auto">Close</button>
     </div>
     <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:10px">Generates sermon clip packages from transcript, detected verses, and replay events.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Clip Candidates</div>
+      <div class="group">
+        <div class="group-title">Clip Candidates</div>
         <div id="clipGeneratorList"></div>
       </div>
-      <div style="background:var(--surface-inset);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px">
-        <div style="font-size:var(--text-footnote);color:var(--label-secondary-small);margin-bottom:8px">Clip Preview</div>
-        <input id="clipTitleInput" type="text" placeholder="Clip title" style="width:100%;background:var(--surface);border:1px solid var(--separator);color:var(--label);padding:8px 10px;border-radius:var(--radius-control);margin-bottom:8px">
+      <div class="group">
+        <div class="group-title">Clip Preview</div>
+        <input id="clipTitleInput" type="text" placeholder="Clip title" style="width:100%;margin-bottom:8px">
         <div id="clipPreviewMeta" style="font-size:var(--text-caption);color:var(--label);margin-bottom:8px">No clip selected</div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Transcript snippet</div>
         <div id="clipPreviewTranscript" style="min-height:120px;white-space:pre-wrap;color:var(--label);margin-bottom:12px"></div>
         <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Verses</div>
         <div id="clipPreviewVerses" style="min-height:80px;white-space:pre-wrap;color:var(--label);margin-bottom:12px"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button onclick="saveSelectedClipPackage()">Save Clip Package</button>
+          <button class="btn" onclick="saveSelectedClipPackage()">Save Clip Package</button>
         </div>
       </div>
     </div>

@@ -12947,7 +12947,7 @@ function _updateLogoOverlayControls() {
   if (showBtn) showBtn.textContent = lo.visible !== false ? 'Showing' : 'Show';
   const posButtons = document.querySelectorAll('#logoOverlayPopup [data-pos]');
   posButtons.forEach(b => {
-    b.style.background = b.dataset.pos === lo.position ? 'var(--accent-text)' : '';
+    b.classList.toggle('active', b.dataset.pos === lo.position);
     b.style.color = b.dataset.pos === lo.position ? 'var(--on-accent)' : '';
   });
 }
@@ -12970,7 +12970,7 @@ function startAutoPlay() {
   if (realItems.length === 0) { toast('Schedule is empty'); return; }
   _autoPlayActive = true;
   _updateAutoPlayBtn();
-  toast('▶ Auto-play started');
+  toast('Auto-play started');
   const firstRealIdx = State.queue.findIndex(q => q.type !== 'section');
   if (firstRealIdx >= 0) {
     presentQueueItem(State.queue[firstRealIdx], firstRealIdx);
@@ -12983,22 +12983,16 @@ function stopAutoPlay(silent = false) {
   if (_autoPlayTimer) { clearTimeout(_autoPlayTimer); _autoPlayTimer = null; }
   _updateAutoPlayBtn();
   _cleanupAutoPlayMediaListeners();
-  if (!silent) toast('⏹ Auto-play stopped');
+  if (!silent) toast('Auto-play stopped');
 }
 
 function _updateAutoPlayBtn() {
   const btn = document.getElementById('autoPlayBtn');
   if (!btn) return;
   if (_autoPlayActive) {
-    btn.textContent = '⏹ Stop';
-    btn.style.color = 'var(--danger-text)';
-    btn.style.background = 'var(--danger-tint)';
-    btn.style.borderColor = 'var(--danger-border)';
+    btn.innerHTML = '<i data-icon="stop" data-size="13"></i> Stop';
   } else {
-    btn.textContent = '▶ Auto';
-    btn.style.color = '';
-    btn.style.background = '';
-    btn.style.borderColor = '';
+    btn.innerHTML = '<i data-icon="play" data-size="13"></i> Auto';
   }
 }
 
@@ -13079,7 +13073,7 @@ function _autoAdvance() {
     State.currentQueueIdx = null;
     renderQueue();
     if (typeof _syncRemoteLiveState === 'function') _syncRemoteLiveState();
-    toast('⏹ Auto-play finished — screen cleared');
+    toast('Auto-play finished — screen cleared');
     return;
   }
   presentQueueItem(State.queue[nextIdx], nextIdx);
