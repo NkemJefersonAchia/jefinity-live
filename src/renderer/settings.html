@@ -1369,7 +1369,7 @@ YOUR</textarea>
             <div class="toggle-knob" id="settRemoteKnob"></div>
           </div>
         </div>
-        <div class="registration-feature-note" data-registration-note="remote" hidden><i data-icon="lock" data-size="13"></i> Registration required. <button type="button" data-registration-prompt="remote">Register to use Remote Control</button>.</div>
+        <div class="registration-feature-note" data-registration-note="remote" hidden><i data-icon="lock" data-size="13"></i> Registration required. <button class="btn" type="button" data-registration-prompt="remote">Register to use Remote Control</button>.</div>
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Remote Control Port</label>
@@ -1453,10 +1453,9 @@ YOUR</textarea>
           <div class="code-title">Paste JSON Data</div>
           <textarea class="form-input" id="customJson" rows="5"
             placeholder='{"1": {"1": {"1": "In the beginning..."}}}'
-            style="font-family:var(--font-mono);font-size:var(--text-caption);resize:vertical"></textarea>
-          <button onclick="importCustom()"
-            style="margin-top:8px;padding:7px 16px;background:var(--accent-tint);border:1px solid var(--accent-border);
-              border-radius:var(--radius-control);color:var(--accent-text);font-family:inherit;font-size:var(--text-caption);font-weight:700;cursor:pointer">
+            style="resize:vertical"></textarea>
+          <button class="btn-tinted" onclick="importCustom()"
+            style="margin-top:8px">
             Import Translation
           </button>
         </div>
@@ -1490,8 +1489,8 @@ YOUR</textarea>
             Please obtain it from the copyright holder or an authorized source before importing into Jefinity.
           </div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button class="bvm-btn" style="padding:8px 14px" onclick="closeBibleLicenseModal()">Cancel</button>
-            <button class="bvm-btn bvm-up" style="padding:8px 14px" onclick="importLicensedBibleFromModal()">Import File…</button>
+            <button class="bvm-btn" onclick="closeBibleLicenseModal()">Cancel</button>
+            <button class="bvm-btn bvm-up" onclick="importLicensedBibleFromModal()">Import File…</button>
           </div>
         </div>
       </div>
@@ -1688,7 +1687,7 @@ function setSection(el, section) {
   activeTab = 'general';
   renderTabs();
   showPane();
-  document.getElementById('winSub').textContent = '— ' + (SECTION_LABELS[section] || section);
+  document.getElementById('winSub').textContent = (SECTION_LABELS[section] || section);
   if (section === 'bible') loadBvmGrid();
   if (section === 'network') loadRemoteStatus();
   if (section === 'audio') loadAdaptiveLearningPane();
@@ -1732,7 +1731,7 @@ function openBibleManagerStandalone() {
   });
   if (sidebar) sidebar.style.width = '180px';
   if (winTitle) winTitle.textContent = 'Bible Manager';
-  if (winSub) winSub.textContent = '— Manage Bible Versions';
+  if (winSub) winSub.textContent = 'Manage Bible Versions';
   if (bottomSave) bottomSave.textContent = 'Done';
 }
 
@@ -1880,7 +1879,7 @@ function importLicensedBibleFromModal() {
 async function processFile(file) {
   if (!file) return;
   const status = document.getElementById('uploadStatus');
-  status.innerHTML = '<div class="status-msg msg-info">⏳ Processing…</div>';
+  status.innerHTML = '<div class="status-msg msg-info">Processing…</div>';
   try {
     const text = await file.text();
     let data = JSON.parse(text);
@@ -1935,7 +1934,7 @@ async function importCustom() {
 }
 
 async function deleteTrans(id) {
-  if (!confirm(`Remove ${id} translation? This cannot be undone.`)) return;
+  if (!await UI.confirm(`Remove ${id} translation? This cannot be undone.`, { ok: 'Remove', danger: true })) return;
   if (window.electronAPI?.deleteTranslation) {
     await window.electronAPI.deleteTranslation(id);
     await loadBvmGrid();
@@ -2039,13 +2038,13 @@ function renderDlBibleList() {
       const safeSlug = t.slug.replace(/'/g,"\\'");
       const safeName = t.fullName.replace(/'/g,"\\'");
       if (licStatus === 'public_domain') {
-        rightSide = `<button class="bvm-btn" style="background:var(--success-tint);border:1px solid var(--success-border);color:var(--success-text)"
+        rightSide = `<button class="bvm-btn btn-tinted"
           onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Public Domain)</button>`;
       } else if (licStatus === 'free_license') {
-        rightSide = `<button class="bvm-btn" style="background:var(--accent-tint);border:1px solid var(--accent-border);color:var(--accent-text)"
+        rightSide = `<button class="bvm-btn btn-tinted"
           onclick="downloadDlBibleTranslation('${safeSlug}','${safeName}')">Download (Free License)</button>`;
       } else {
-        rightSide = `<button class="bvm-btn" style="background:var(--accent-tint);border:1px solid var(--accent-border);color:var(--accent-text)"
+        rightSide = `<button class="bvm-btn btn-tinted"
           onclick="showBibleLicenseModal('${safeSlug}','${safeName}')">LICENSE REQUIRED</button>`;
       }
     }
@@ -2125,7 +2124,7 @@ function makeRemoteRoleCard(role, item, exp) {
   return `<div class="settings-card" style="padding:12px">
     <div style="font-weight:700;text-transform:capitalize;margin-bottom:8px">${safeRole}</div>
     ${qrHtml}
-    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px;font-size:var(--text-caption)" onclick="this.select()">
+    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px" onclick="this.select()">
     <div class="form-hint">Expires: ${escapeHtml(exp)}</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button type="button" class="secondary-btn" onclick="copyRemoteUrl('${safeRole}')">Copy URL</button>
@@ -2166,7 +2165,7 @@ async function copyRemoteUrl(role) {
   } catch (e) {
     console.warn('copyRemoteUrl failed', e);
   }
-  try { window.prompt(copied ? 'URL copied. You can also copy from here:' : 'Copy this URL:', url); } catch(_) {}
+  await UI.prompt(copied ? 'Copied' : 'Copy this address', url, { ok: 'Done', cancel: null, readOnly: true, label: copied ? 'You can also copy from here' : 'Address' });
   if (typeof toast === 'function' && copied) toast('URL copied!');
 }
 async function copyAllRemoteUrls() {
@@ -2187,7 +2186,7 @@ async function copyAllRemoteUrls() {
   } catch (e) {
     console.warn('copyAllRemoteUrls failed', e);
   }
-  try { window.prompt(copied ? 'All remote URLs copied. You can also copy from here:' : 'Copy all remote URLs:', joined); } catch(_) {}
+  await UI.prompt(copied ? 'Copied' : 'Copy this address', joined, { ok: 'Done', cancel: null, readOnly: true, label: copied ? 'You can also copy from here' : 'Address' });
   if (typeof toast === 'function' && copied) toast('All remote URLs copied!');
 }
 
@@ -2272,7 +2271,7 @@ async function toggleRemoteServer() {
     if (window.RegistrationAccess.handleBlocked('remote',result)) return;
     if (result?.success !== true) throw new Error(result?.error || 'Could not change Remote Control.');
     await loadRemoteStatus();
-  } catch(error) { alert(error?.message || 'Could not change Remote Control.'); }
+  } catch(error) { UI.alert(error?.message || 'Could not change Remote Control.'); }
   finally { _remoteSettingsBusy=false; }
 }
 
@@ -2304,7 +2303,7 @@ async function toggleNdiSetting() {
     const result=await (active ? window.electronAPI.ndiStop() : window.electronAPI.ndiStart());
     if (!result || result.success===false || result.error) throw new Error(result?.error || 'Could not change External Output.');
     updateNdiSettUI(result.status==='running' || result.status==='fallback');
-  } catch(error) { alert(error?.message || 'Could not change External Output.'); }
+  } catch(error) { UI.alert(error?.message || 'Could not change External Output.'); }
   finally { _ndiSettingsBusy=false; }
 }
 
