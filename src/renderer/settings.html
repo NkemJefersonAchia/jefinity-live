@@ -1319,7 +1319,7 @@ YOUR</textarea>
             <label class="form-label">Description</label>
             <input class="form-input" id="profileDesc" placeholder="e.g. Senior Pastor, often quotes Romans">
           </div>
-          <label class="check-group" style="margin-bottom:8px">
+          <label class="check-group">
             <input type="checkbox" id="profileDefault">
             <div><div class="check-label">Set as default profile</div></div>
           </label>
@@ -1349,7 +1349,7 @@ YOUR</textarea>
 
         <div class="section-title">Learning Suggestions</div>
         <div class="form-hint" style="margin-bottom:8px">These patterns were detected in your correction history. Review and approve to activate them.</div>
-        <button type="button" class="secondary-btn" onclick="runLearningJob()" style="margin-bottom:10px">↺ Run Learning Job Now</button>
+        <button type="button" class="secondary-btn" onclick="runLearningJob()" style="margin-bottom:10px"><i data-icon="refresh" data-size="13"></i> Run Learning Job Now</button>
         <div id="learningQueue" style="display:flex;flex-direction:column;gap:6px"></div>
         <div id="learningEmpty" style="font-size:var(--text-caption);color:var(--label-secondary-small);padding:8px 0">No suggestions yet. Use the app more to build up correction history.</div>
 
@@ -2385,7 +2385,7 @@ function newProfile() {
 
 async function saveProfile() {
   const name = document.getElementById('profileName').value.trim();
-  if (!name) { alert('Profile name is required'); return; }
+  if (!name) { UI.alert('Profile name is required'); return; }
   const profile = {
     id: _editingProfileId || ('prof_' + Date.now()),
     name,
@@ -2409,7 +2409,7 @@ async function saveProfile() {
 async function deleteProfile() {
   if (!_editingProfileId || _editingProfileId === 'default') return;
   const p = _tmData.profiles.find(x => x.id === _editingProfileId);
-  if (!p || !confirm(`Delete "${p.name}"? All rules linked to this profile will remain but lose their profile link.`)) return;
+  if (!p || !await UI.confirm(`Delete "${p.name}"? All rules linked to this profile will remain but lose their profile link.`, { ok: 'Delete', danger: true })) return;
   _tmData.profiles = _tmData.profiles.filter(x => x.id !== _editingProfileId);
   await window.electronAPI.saveAdaptiveMemory({ type:'profiles', data: _tmData.profiles });
   _editingProfileId = null;
@@ -2441,7 +2441,7 @@ function renderVocabList() {
         ${v.aliases?.length ? `<span style="color:var(--label-secondary-small)"> ← ${escapeHtml(v.aliases.join(', '))}</span>` : ''}
       </div>
       <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">${v.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--danger-text);font-size:var(--text-caption);cursor:pointer" onclick="removeVocabTerm('${v.id}')"></button>`;
+      <button class="btn-danger" type="button" onclick="removeVocabTerm('${v.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2498,7 +2498,7 @@ function renderRulesList() {
         <span style="color:var(--accent-text)">${escapeHtml(r.targetText)}</span>${hits}
       </div>
       <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">${r.scope||'global'}</span>
-      <button type="button" style="padding:2px 6px;background:transparent;border:1px solid var(--separator);border-radius:var(--radius-small);color:var(--danger-text);font-size:var(--text-caption);cursor:pointer" onclick="removeCorrectionRule('${r.id}')"></button>`;
+      <button class="btn-danger" type="button" onclick="removeCorrectionRule('${r.id}')"></button>`;
     el.appendChild(row);
   });
 }
@@ -2557,14 +2557,12 @@ function renderLearningQueue() {
         <span style="margin-left:auto;font-size:var(--text-caption);color:var(--label-secondary-small)">${escapeHtml(s.evidence||'')}</span>
       </div>
       <div style="display:flex;gap:6px">
-        <button type="button" onclick="approveSuggestion('${s.id}')"
-          style="padding:4px 10px;background:var(--success-tint);border:1px solid var(--success-border);
-          border-radius:var(--radius-small);color:var(--success-text);font-size:var(--text-caption);font-weight:700;cursor:pointer;font-family:inherit">
+        <button class="btn-tinted" type="button" onclick="approveSuggestion('${s.id}')"
+         >
           Approve
         </button>
-        <button type="button" onclick="rejectSuggestion('${s.id}')"
-          style="padding:4px 10px;background:transparent;border:1px solid var(--separator);
-          border-radius:var(--radius-small);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer;font-family:inherit">
+        <button class="btn-plain" type="button" onclick="rejectSuggestion('${s.id}')"
+         >
           Reject
         </button>
       </div>`;
@@ -2601,7 +2599,7 @@ async function rejectSuggestion(id) {
 async function runLearningJob() {
   if (!window.electronAPI?.loadLearningData) return;
   const btn = document.querySelector('button[onclick="runLearningJob()"]');
-  if (btn) { btn.textContent = '⏳ Running…'; btn.disabled = true; }
+  if (btn) { btn.innerHTML = '<i data-icon="clock" data-size="13"></i> Running…'; btn.disabled = true; }
   try {
     const data  = await window.electronAPI.loadLearningData();
     const events = data?.correctionEvents || [];
@@ -2633,11 +2631,11 @@ async function runLearningJob() {
     }
     await window.electronAPI.saveAdaptiveMemory({ type:'learningQueue', data: _tmData.learningQueue });
     renderLearningQueue();
-    if (btn) btn.textContent = added ? `↺ Found ${added} suggestion${added>1?'s':''}` : '↺ No new suggestions';
+    if (btn) btn.textContent = added ? `Found ${added} suggestion${added>1?'s':''}` : 'No new suggestions';
   } catch(e) {
-    if (btn) btn.textContent = '↺ Run Learning Job Now';
+    if (btn) btn.innerHTML = '<i data-icon="refresh" data-size="13"></i> Run Learning Job Now';
   } finally {
-    if (btn) { btn.disabled = false; setTimeout(()=>{ if(btn) btn.textContent='↺ Run Learning Job Now'; }, 3000); }
+    if (btn) { btn.disabled = false; setTimeout(()=>{ if(btn) btn.innerHTML='<i data-icon="refresh" data-size="13"></i> Run Learning Job Now'; }, 3000); }
   }
 }
 
@@ -2648,17 +2646,17 @@ function openAdaptiveManagementWindow() {
 
 async function exportAdaptiveData() {
   const res = await window.electronAPI?.exportAdaptiveData?.();
-  if (res?.success) alert('Adaptive data exported:\n' + res.file);
-  else if (!res?.cancelled) alert('Export failed: ' + (res?.error || 'Unknown error'));
+  if (res?.success) UI.alert('Adaptive data exported:\n' + res.file);
+  else if (!res?.cancelled) UI.alert('Export failed: ' + (res?.error || 'Unknown error'));
 }
 
 async function importAdaptiveData(mode = 'merge') {
   const res = await window.electronAPI?.importAdaptiveData?.({ mode });
   if (res?.success) {
-    alert(`Adaptive data imported (${mode}).`);
+    UI.alert(`Adaptive data imported (${mode}).`);
     await loadAdaptiveLearningUI();
   } else if (!res?.cancelled) {
-    alert('Import failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Import failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
@@ -2668,7 +2666,7 @@ async function saveAdaptiveSpeakerUpgrade() {
     const profiles = Array.isArray(dashboard?.speakerProfiles) ? dashboard.speakerProfiles : [];
     const selectedId = document.getElementById('adaptiveSpeakerProfile')?.value || 'default';
     const idx = profiles.findIndex(p => String(p.id) === String(selectedId));
-    if (idx === -1) return alert('Select a speaker profile first.');
+    if (idx === -1) return UI.alert('Select a speaker profile first.');
     profiles[idx] = {
       ...profiles[idx],
       preferredBibleVersion: document.getElementById('speakerPreferredBibleVersion')?.value || 'KJV',
@@ -2679,9 +2677,9 @@ async function saveAdaptiveSpeakerUpgrade() {
     };
     await window.electronAPI?.saveAdaptiveMemory?.({ type:'profiles', data: profiles });
     await loadAdaptiveLearningUI();
-    alert('Speaker profile upgrades saved.');
+    UI.alert('Speaker profile upgrades saved.');
   } catch (e) {
-    alert('Could not save speaker upgrades.');
+    UI.alert('Could not save speaker upgrades.');
   }
 }
 
@@ -2810,11 +2808,8 @@ async function _loadWhisperModelManager() {
       </div>
       ${m.installed
         ? `<span style="font-size:var(--text-body);color:var(--success-text)"></span>`
-        : `<button id="wm-btn-${m.id}" style="
-            background:var(--accent-tint);border:1px solid var(--accent-border);
-            color:var(--accent-text);border-radius:var(--radius-control);padding:4px 10px;font-size:var(--text-caption);
-            font-weight:700;cursor:pointer;white-space:nowrap">
-            ↓ Download
+        : `<button class="btn-tinted" id="wm-btn-${m.id}">
+            <i data-icon="download" data-size="13"></i> Download
            </button>`
       }
     `;
@@ -2829,7 +2824,7 @@ async function _loadWhisperModelManager() {
         const r = await window.electronAPI?.downloadWhisperModel?.(m.id);
         if (r?.ok) _loadWhisperModelManager();
         else {
-          btn.textContent = '↓ Download';
+          btn.innerHTML = '<i data-icon="download" data-size="13"></i> Download';
           btn.disabled = false;
           if (prog) prog.textContent = 'Download failed. Check internet connection.';
         }
@@ -3028,7 +3023,7 @@ async function exportSongsLibrary(mode) {
     await loadSongLibraryInfo();
   } else {
     _songOpsResult(false, 'Export failed', res?.error || 'Unknown error');
-    alert('Export failed: ' + (res?.error || 'Unknown error'));
+    UI.alert('Export failed: ' + (res?.error || 'Unknown error'));
   }
 }
 
