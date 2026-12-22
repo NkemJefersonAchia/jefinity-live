@@ -152,7 +152,7 @@
       font-family:var(--font-mono);font-size:var(--text-caption);color:var(--success-text);
       line-height:1.7;overflow-x:auto;white-space:pre}
     .status-msg{font-size:var(--text-caption);padding:7px 11px;border-radius:var(--radius-control);margin-top:9px;line-height:1.5}
-    .dedicated-bible-manager .sidebar{width:100px}
+    .dedicated-bible-manager .layout > .sidebar{width:180px}
     .dedicated-bible-manager .sidebar-section.non-bible{display:none!important}
     .dedicated-bible-manager .sidebar-preview{display:none!important}
     .dedicated-bible-manager .mod-tabs{display:none!important}
@@ -166,16 +166,16 @@
 <link rel="stylesheet" href="css/components.css">
 <script src="js/ui.js"></script>
 </head>
-<body style="background:var(--bg)" style="background:var(--bg)">
+<body>
 
 <!-- Window header -->
 <div class="win-header">
-  <button class="btn-cancel" onclick="closeManager()" style="padding:4px 10px;margin-right:6px;font-size:var(--text-caption)" title="Back to app">← Back</button>
+  <button class="btn" title="Close" onclick="closeManager()" style="margin-right:6px" title="Back to app">← Back</button>
   <span style="font-size:var(--text-subhead);color:var(--accent-text)"><i data-icon="settings" data-size="13"></i></span>
   <span class="win-title" id="winTitle">Bible Manager</span>
-  <span class="win-sub" id="winSub">— Manage Bible Versions</span>
+  <span class="win-sub reveals" id="winSub">Manage Bible Versions</span>
   <div class="win-sp"></div>
-  <button class="btn-save" onclick="closeManager()">Done</button>
+  <button class="btn-tinted" onclick="closeManager()">Done</button>
   <button class="btn-cancel" onclick="closeManager()"><i data-icon="x" data-size="13"></i></button>
 </div>
 
@@ -232,6 +232,7 @@
     </div>
 
     <div class="content-body" id="contentBody">
+      <h1 class="large-title collapses" id="largeTitle"></h1>
 
       <!-- ════════════════════════════════════════════════
            MAIN OUTPUT — General
@@ -589,10 +590,9 @@
           <div class="code-title">Paste JSON Data</div>
           <textarea class="form-input" id="customJson" rows="5"
             placeholder='{"1": {"1": {"1": "In the beginning..."}}}'
-            style="font-family:var(--font-mono);font-size:var(--text-caption);resize:vertical"></textarea>
-          <button onclick="importCustom()"
-            style="margin-top:8px;padding:7px 16px;background:var(--accent-tint);border:1px solid var(--accent-border);
-              border-radius:var(--radius-control);color:var(--accent-text);font-family:inherit;font-size:var(--text-caption);font-weight:700;cursor:pointer">
+            style="resize:vertical"></textarea>
+          <button class="btn-tinted" onclick="importCustom()"
+            style="margin-top:8px">
             Import Translation
           </button>
         </div>
@@ -638,7 +638,7 @@ function setSection(el, section) {
   activeTab = 'general';
   renderTabs();
   showPane();
-  document.getElementById('winSub').textContent = '— ' + (SECTION_LABELS[section] || section);
+  document.getElementById('winSub').textContent = (SECTION_LABELS[section] || section);
   if (section === 'bible') loadBvmGrid();
   if (section === 'network') loadRemoteStatus();
 }
@@ -663,9 +663,9 @@ function openBibleManagerStandalone() {
     item.style.display = keep ? 'flex' : 'none';
     if (keep) setSection(item, 'bible');
   });
-  if (sidebar) sidebar.style.width = '100px';
+  if (sidebar) sidebar.style.width = '180px';
   if (winTitle) winTitle.textContent = 'Bible Manager';
-  if (winSub) winSub.textContent = '— Manage Bible Versions';
+  if (winSub) winSub.textContent = 'Manage Bible Versions';
   doneButtons.forEach(btn => btn.textContent = 'Done');
   const body = document.getElementById('contentBody');
   if (body) body.scrollTop = 0;
@@ -777,7 +777,7 @@ function promptUpload(id) {
 async function processFile(file) {
   if (!file) return;
   const status = document.getElementById('uploadStatus');
-  status.innerHTML = '<div class="status-msg msg-info">⏳ Processing…</div>';
+  status.innerHTML = '<div class="status-msg msg-info">Processing…</div>';
   try {
     const text = await file.text();
     const data = JSON.parse(text);
@@ -819,7 +819,7 @@ async function importCustom() {
 }
 
 async function deleteTrans(id) {
-  if (!confirm(`Remove ${id} translation? This cannot be undone.`)) return;
+  if (!await UI.confirm(`Remove ${id} translation? This cannot be undone.`, { ok: 'Remove', danger: true })) return;
   if (window.electronAPI?.deleteTranslation) {
     await window.electronAPI.deleteTranslation(id);
     await loadBvmGrid();
@@ -850,7 +850,7 @@ function makeRemoteRoleCard(role, item, exp) {
   return `<div class="settings-card" style="padding:12px">
     <div style="font-weight:700;text-transform:capitalize;margin-bottom:8px">${safeRole}</div>
     ${qrHtml}
-    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px;font-size:var(--text-caption)" onclick="this.select()">
+    <input class="form-input" readonly value="${safeUrl}" style="margin-top:8px" onclick="this.select()">
     <div class="form-hint">Expires: ${escapeHtml(exp)}</div>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button type="button" class="secondary-btn" onclick="copyRemoteUrl('${safeRole}')">Copy URL</button>
@@ -891,7 +891,7 @@ async function copyRemoteUrl(role) {
   } catch (e) {
     console.warn('copyRemoteUrl failed', e);
   }
-  try { window.prompt(copied ? 'URL copied. You can also copy from here:' : 'Copy this URL:', url); } catch(_) {}
+  await UI.prompt(copied ? 'Copied' : 'Copy this address', url, { ok: 'Done', cancel: null, readOnly: true, label: copied ? 'You can also copy from here' : 'Address' });
   if (typeof toast === 'function' && copied) toast('URL copied!');
 }
 async function copyAllRemoteUrls() {
@@ -912,7 +912,7 @@ async function copyAllRemoteUrls() {
   } catch (e) {
     console.warn('copyAllRemoteUrls failed', e);
   }
-  try { window.prompt(copied ? 'All remote URLs copied. You can also copy from here:' : 'Copy all remote URLs:', joined); } catch(_) {}
+  await UI.prompt(copied ? 'Copied' : 'Copy this address', joined, { ok: 'Done', cancel: null, readOnly: true, label: copied ? 'You can also copy from here' : 'Address' });
   if (typeof toast === 'function' && copied) toast('All remote URLs copied!');
 }
 
@@ -1185,5 +1185,15 @@ init();
 })();
 </script>
 <script src="js/icons.js"></script>
+<script>
+// The large title repeats the section name in the header, which shows once this one scrolls away.
+(() => {
+  const sub = document.getElementById('winSub'), large = document.getElementById('largeTitle');
+  if (!sub || !large) return;
+  const copy = () => { large.textContent = sub.textContent; };
+  new MutationObserver(copy).observe(sub, { childList: true, characterData: true, subtree: true });
+  copy();
+})();
+</script>
 </body>
 </html>
