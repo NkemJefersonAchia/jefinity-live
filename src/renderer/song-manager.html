@@ -120,18 +120,19 @@ body{background:var(--bg);font-family:var(--font);color:var(--label)}
 .genius-credit a{color:var(--accent-text);text-decoration:none}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>.slide-card,.slide-card:hover,.slide-card.active{border-color:var(--separator-soft)}.slide-card{border-radius:var(--radius-control);background:var(--surface)}.slide-card:hover{transform:none}.slide-card.active{box-shadow:0 0 0 2px var(--accent)}.slide-card-hdr{flex-wrap:wrap;row-gap:4px}.slide-card-hdr .slide-label-input{flex:1 1 70px;min-width:0}.slide-actions{margin-left:auto}#lyricsEditor{background:var(--surface)!important;border-radius:0;padding:14px!important}</style>
 <script src="js/ui.js"></script>
 </head>
 <body style="background:var(--bg)" style="background:var(--bg)">
 
 <div class="hdr">
-  <button class="btn-sm" onclick="if(window.electronAPI?.isWeb){if(window.opener)window.close();else window.location.href='/';}else window.close();" style="padding:5px 10px;margin-right:4px" title="Back to app">← Back</button>
+  <button class="btn-sm" onclick="if(window.electronAPI?.isWeb){if(window.opener)window.close();else window.location.href='/';}else window.close();" style="margin-right:4px" title="Back to app">← Back</button>
   <div class="hdr-title"><i data-icon="music" data-size="13"></i> Song Manager</div>
-  <button class="btn-sm" onclick="openGeniusSearch()" style="border-color:var(--accent-border);color:var(--accent-text)"><i data-icon="search" data-size="13"></i> Search Lyrics</button>
-  <button class="btn-sm" onclick="openImport()">↑ Paste / Import</button>
-  <button class="btn-sm" onclick="importSongsFile()">⇪ Import Files</button>
-  <button class="btn-sm" onclick="exportSongsJson()">⇩ Export JSON</button>
-  <button class="btn-save" onclick="saveSongs()" style="padding:5px 14px"><i data-icon="check" data-size="13"></i> Save All</button>
+  <button class="btn-sm" onclick="openGeniusSearch()"><i data-icon="search" data-size="13"></i> Search Lyrics</button>
+  <button class="btn-sm" onclick="openImport()"><i data-icon="upload" data-size="13"></i> Paste / Import</button>
+  <button class="btn-sm" onclick="importSongsFile()"><i data-icon="upload" data-size="13"></i> Import Files</button>
+  <button class="btn-sm" onclick="exportSongsJson()"><i data-icon="download" data-size="13"></i> Export JSON</button>
+  <button class="btn-save" onclick="saveSongs()"><i data-icon="check" data-size="13"></i> Save All</button>
 </div>
 
 <div class="shell">
@@ -143,7 +144,7 @@ body{background:var(--bg);font-family:var(--font);color:var(--label)}
     </div>
     <div class="sb-list" id="songList"></div>
     <div class="sb-footer">
-      <button class="btn-save" style="flex:1;padding:7px" onclick="newSong()">+ New Song</button>
+      <button class="btn-save" style="flex:1" onclick="newSong()">+ New Song</button>
     </div>
   </div>
 
@@ -154,7 +155,7 @@ body{background:var(--bg);font-family:var(--font);color:var(--label)}
     <div class="no-song" id="noSong">
       <div class="no-song-icon"><i data-icon="music" data-size="13"></i></div>
       <div style="font-size:var(--text-footnote);color:var(--label-secondary-small)">Select a song or create a new one</div>
-      <button class="btn-save" onclick="newSong()" style="padding:7px 18px;margin-top:4px">+ New Song</button>
+      <button class="btn-save" onclick="newSong()" style="margin-top:4px">+ New Song</button>
     </div>
 
     <!-- Song editor -->
@@ -184,8 +185,8 @@ body{background:var(--bg);font-family:var(--font);color:var(--label)}
           <input class="mi" id="songCopyright" placeholder="© Year Author" oninput="updateMeta()" style="min-width:160px"
             title="Copyright line shown on slides">
         </div>
-        <button class="btn-sm" onclick="deleteSong()"
-          style="margin-left:auto;color:var(--danger-text);border-color:var(--danger-border);padding:5px 10px">
+        <button class="btn-danger" onclick="deleteSong()"
+          class="btn-danger">
           <i data-icon="trash" data-size="13"></i> Delete
         </button>
       </div>
@@ -198,7 +199,7 @@ body{background:var(--bg);font-family:var(--font);color:var(--label)}
           <div class="lyrics-toolbar">
             <span class="lt-label">Lyrics</span>
             <span class="lt-info" id="lyricsInfo">Blank line between paragraphs = new slide</span>
-            <button class="btn-sm" onclick="addBlankSlide()" style="font-size:var(--text-caption);padding:3px 8px">+ Slide</button>
+            <button class="btn-sm" onclick="addBlankSlide()">+ Slide</button>
           </div>
           <textarea id="lyricsEditor"
             placeholder="Type or paste lyrics here.
@@ -236,7 +237,7 @@ You can paste directly from Notepad — spacing between paragraphs is detected a
         <div class="slides-pane">
           <div class="slides-hdr">
             <span id="slideCount">0 slides</span>
-            <button class="btn-sm" style="font-size:var(--text-caption);padding:2px 6px" onclick="resetLabels()">↺ Reset labels</button>
+            <button class="btn-sm" onclick="resetLabels()"><i data-icon="refresh" data-size="13"></i> Reset labels</button>
           </div>
           <div class="slides-list" id="slidesList"></div>
         </div>
@@ -251,7 +252,7 @@ You can paste directly from Notepad — spacing between paragraphs is detected a
   <div class="imp-box">
     <div class="imp-hdr">
       <span style="font-family:var(--font);font-size:var(--text-footnote);color:var(--accent-text)"><i data-icon="clipboard" data-size="13"></i> Paste Song Lyrics</span>
-      <button onclick="closeImport()" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-subhead);cursor:pointer"><i data-icon="x" data-size="13"></i></button>
+      <button class="btn-plain" onclick="closeImport()"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="imp-body">
       <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.7">
@@ -288,7 +289,7 @@ Oh my soul"></textarea>
     </div>
     <div class="imp-footer">
       <button class="btn-cancel" onclick="closeImport()">Cancel</button>
-      <button class="btn-save" onclick="doImport()">↑ Import Song</button>
+      <button class="btn-save" onclick="doImport()"><i data-icon="upload" data-size="13"></i> Import Song</button>
     </div>
   </div>
 </div>
@@ -298,7 +299,7 @@ Oh my soul"></textarea>
   <div class="genius-box">
     <div class="genius-hdr">
       <div class="genius-title"><i data-icon="search" data-size="13"></i> Search Song Lyrics <span style="font-size:var(--text-caption);color:var(--label-secondary-small);font-family:var(--font);font-weight:400;">Genius &amp; LRCLIB</span></div>
-      <button onclick="closeGeniusSearch()" style="background:none;border:none;color:var(--label-secondary-small);font-size:var(--text-body);cursor:pointer;line-height:1"><i data-icon="x" data-size="13"></i></button>
+      <button class="btn-plain" onclick="closeGeniusSearch()"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="genius-body">
       <!-- Left: search box + results list -->
@@ -320,14 +321,14 @@ Oh my soul"></textarea>
           </div>
         </div>
         <div class="genius-lyrics-wrap">
-          <div class="genius-lyrics-loading" id="geniusLyricsLoading" style="display:none">⏳ Fetching lyrics…</div>
+          <div class="genius-lyrics-loading" id="geniusLyricsLoading" style="display:none">Fetching lyrics…</div>
           <pre class="genius-lyrics" id="geniusLyricsText"></pre>
         </div>
         <div class="genius-footer">
           <div class="genius-credit">Lyrics sourced from <a href="https://genius.com" target="_blank">Genius.com</a></div>
           <button class="btn-cancel" onclick="closeGeniusSearch()">Cancel</button>
           <button class="btn-save" id="geniusAddBtn" onclick="geniusAddToLibrary()" disabled
-            style="padding:6px 18px;opacity:.4"><i data-icon="plus" data-size="13"></i> Add to Library</button>
+           ><i data-icon="plus" data-size="13"></i> Add to Library</button>
         </div>
       </div>
     </div>
@@ -576,10 +577,10 @@ function renderSlides() {
           <option value="capitalize" ${sec.textTransform==='capitalize'?'selected':''}>Title</option>
         </select>
         <div class="slide-actions">
-          <button class="sab present" onclick="event.stopPropagation();presentSlide(${i})" title="Present">▶</button>
-          <button class="sab" onclick="event.stopPropagation();moveSlide(${i},-1)" title="Move up" ${i===0?'disabled':''}>↑</button>
-          <button class="sab" onclick="event.stopPropagation();moveSlide(${i},1)" title="Move down" ${i===song.sections.length-1?'disabled':''}>↓</button>
-          <button class="sab del" onclick="event.stopPropagation();deleteSlide(${i})" title="Delete slide"></button>
+          <button class="sab present" onclick="event.stopPropagation();presentSlide(${i})" title="Present"><i data-icon="play" data-size="13"></i></button>
+          <button class="sab" onclick="event.stopPropagation();moveSlide(${i},-1)" title="Move up" ${i===0?'disabled':''}><i data-icon="arrow-up" data-size="13"></i></button>
+          <button class="sab" onclick="event.stopPropagation();moveSlide(${i},1)" title="Move down" ${i===song.sections.length-1?'disabled':''}><i data-icon="arrow-down" data-size="13"></i></button>
+          <button class="sab del" onclick="event.stopPropagation();deleteSlide(${i})" title="Delete slide"><i data-icon="trash" data-size="13"></i></button>
         </div>
       </div>
       <div class="slide-lines" style="text-transform:${sec.textTransform && sec.textTransform !== 'inherit' ? sec.textTransform : 'none'}">${escHtml(preview)}</div>
@@ -712,7 +713,7 @@ async function presentSlide(i) {
       sectionTextTransform: sec.textTransform || 'inherit',
     });
   }
-  showToast(`▶ ${sec.label}`);
+  showToast(`${sec.label}`);
 }
 
 // ── CRUD ────────────────────────────────────────────────────────────────────────
@@ -755,8 +756,8 @@ function _showDeleteConfirm(title, onConfirm) {
         Are you sure you want to delete "<strong style="color:var(--label)">${escHtml(title)}</strong>"?<br>This cannot be undone.
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button id="_delCancel" style="padding:7px 16px;border-radius:var(--radius-control);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label);font-size:var(--text-caption);cursor:pointer;font-family:inherit">Cancel</button>
-        <button id="_delConfirm" style="padding:7px 16px;border-radius:var(--radius-control);border:none;background:var(--danger-fill);color:var(--on-accent);font-size:var(--text-caption);font-weight:600;cursor:pointer;font-family:inherit">Delete</button>
+        <button class="btn" id="_delCancel">Cancel</button>
+        <button class="btn-filled danger" id="_delConfirm">Delete</button>
       </div>
     </div>`;
   document.body.appendChild(ov);
@@ -1211,7 +1212,7 @@ function _showSourceBadge(source, count) {
     'display:flex;align-items:center;gap:6px;';
   const dot = source === 'genius'
     ? '<span style="color:var(--accent-text);font-weight:700">Genius</span>'
-    : '<span style="color:var(--accent-text);font-weight:700">◈ LRCLIB</span>';
+    : '<span style="color:var(--accent-text);font-weight:700">LRCLIB</span>';
   badge.innerHTML = dot + ` — ${count} result${count === 1 ? '' : 's'}`;
   resultsEl.insertBefore(badge, resultsEl.firstChild);
 }
