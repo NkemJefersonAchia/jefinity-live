@@ -3428,7 +3428,7 @@ function renderSectionLabelsTable() {
   tbody.innerHTML = _sectionLabels.map((lb, i) => `
     <tr style="border-top:1px solid var(--separator)">
       <td style="padding:6px 10px">
-        <input class="form-input sl-name" value="${lb.name}" style="font-size:var(--text-caption);font-weight:700;padding:5px 8px;background:${lb.bgColor};color:${lb.textColor};border:none;border-radius:var(--radius-small);width:100%">
+        <input class="form-input sl-name" value="${lb.name}" style="width:100%">
       </td>
       <td style="padding:6px 10px;text-align:center">
         <div style="display:flex;gap:4px;justify-content:center">
@@ -3437,10 +3437,10 @@ function renderSectionLabelsTable() {
         </div>
       </td>
       <td style="padding:6px 10px">
-        <input class="form-input sl-shortcut" value="${lb.shortcut}" placeholder="Key" style="font-size:var(--text-caption);padding:5px 8px;width:100%">
+        <input class="form-input sl-shortcut" value="${lb.shortcut}" placeholder="Key" style="width:100%">
       </td>
       <td style="padding:6px 4px;text-align:center">
-        <button type="button" onclick="removeSectionLabel(${i})" style="background:none;border:none;color:var(--label-secondary-small);cursor:pointer;font-size:var(--text-subhead);padding:4px" title="Remove">—</button>
+        <button class="btn-plain" type="button" onclick="removeSectionLabel(${i})" title="Remove">—</button>
       </td>
     </tr>
   `).join('');
@@ -3539,5 +3539,15 @@ function resetSongFontDefaults() {
 init();
 </script>
 <script src="js/icons.js"></script>
+<script>
+// The large title repeats the section name in the header, which shows once this one scrolls away.
+(() => {
+  const sub = document.getElementById('winSub'), large = document.getElementById('largeTitle');
+  if (!sub || !large) return;
+  const copy = () => { large.textContent = sub.textContent; };
+  new MutationObserver(copy).observe(sub, { childList: true, characterData: true, subtree: true });
+  copy();
+})();
+</script>
 </body>
 </html>
