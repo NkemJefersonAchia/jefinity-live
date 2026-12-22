@@ -23,18 +23,18 @@
       <header>
         <div class="sermon-audio-heading"><h2 id="sermonAudioTitle">Sermon Audio Recorder</h2><p>Microphone recording · MP3 · Saved on this computer</p></div>
         <div class="sermon-audio-window-actions" role="group" aria-label="Recorder window controls">
-          <button type="button" id="sermonAudioMinimize" title="Minimize controls; keep recording" aria-label="Minimize recorder controls; keep recording"><span aria-hidden="true">−</span></button>
-          <button type="button" id="sermonAudioClose" title="Close recorder; active recording asks to stop and save" aria-label="Close recorder controls"><span aria-hidden="true">×</span></button>
+          <button class="btn" type="button" id="sermonAudioMinimize" title="Minimize controls; keep recording" aria-label="Minimize recorder controls; keep recording"><span aria-hidden="true">−</span></button>
+          <button class="btn" type="button" id="sermonAudioClose" title="Close recorder; active recording asks to stop and save" aria-label="Close recorder controls"><span aria-hidden="true">×</span></button>
         </div>
       </header>
       <div class="sermon-audio-body">
         <p class="sermon-audio-note">Uses the microphone selected in <strong>Settings → Audio &amp; AI</strong>. Recording is separate from Start Transcript.</p>
         <div class="sermon-audio-monitor"><span id="sermonAudioState">Ready</span><strong id="sermonAudioElapsed">00:00:00</strong><meter id="sermonAudioLevel" min="0" max="1" value="0" aria-label="Microphone input level"></meter><small id="sermonAudioLevelText">Input level appears when recording</small></div>
         <p id="sermonAudioStatus" role="status" aria-live="polite">Record only with the speaker’s knowledge and permission.</p>
-        <div class="sermon-audio-actions"><button type="button" id="sermonAudioStart">● Start Recording</button><button type="button" id="sermonAudioPause" disabled>Pause</button><button type="button" id="sermonAudioStop" disabled>Stop &amp; Save</button></div>
+        <div class="sermon-audio-actions"><button class="btn" type="button" id="sermonAudioStart"><i data-icon="record" data-size="13"></i> Start Recording</button><button class="btn" type="button" id="sermonAudioPause" disabled>Pause</button><button class="btn" type="button" id="sermonAudioStop" disabled>Stop &amp; Save</button></div>
         <p class="sermon-audio-note">128 kbps mono MP3. Pause affects this audio file only. <strong>Minimize (−)</strong> hides these controls without stopping or resuming recording. Use the <strong>Audio</strong> button in the main window to restore them. <strong>Close (×)</strong> asks to stop and save an active recording.</p>
         <hr><label for="sermonAudioFiles">Saved recordings</label><select id="sermonAudioFiles" aria-label="Saved recordings"><option value="">No saved recordings</option></select>
-        <div class="sermon-audio-actions"><button type="button" id="sermonAudioCopy" disabled>Save MP3 As…</button><button type="button" id="sermonAudioFolder">Open Recordings</button><button type="button" id="sermonAudioBrand" disabled>Trim / Add Intro / Closing…</button></div>
+        <div class="sermon-audio-actions"><button class="btn" type="button" id="sermonAudioCopy" disabled>Save MP3 As…</button><button class="btn" type="button" id="sermonAudioFolder">Open Recordings</button><button class="btn" type="button" id="sermonAudioBrand" disabled>Trim / Add Intro / Closing…</button></div>
         <p class="sermon-audio-note">Audio is saved continuously to the app’s Recordings folder. An interrupted recording may be incomplete; listen before sharing.</p>
       </div>`;
     document.body.appendChild(dialog);
@@ -49,7 +49,7 @@
     closeDialog.innerHTML = `<div class="sermon-audio-body">
       <h2 id="sermonAudioCloseTitle">Stop recording and close?</h2>
       <p id="sermonAudioCloseMessage"></p>
-      <div class="sermon-audio-actions"><button type="button" id="sermonAudioCloseCancel" autofocus>Cancel</button><button type="button" id="sermonAudioCloseSave">Stop &amp; Save, then Close</button></div>
+      <div class="sermon-audio-actions"><button class="btn" type="button" id="sermonAudioCloseCancel" autofocus>Cancel</button><button class="btn" type="button" id="sermonAudioCloseSave">Stop &amp; Save, then Close</button></div>
     </div>`;
     document.body.appendChild(closeDialog);
     const notice = document.createElement('span');

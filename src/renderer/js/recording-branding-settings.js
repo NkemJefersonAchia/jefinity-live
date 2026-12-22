@@ -87,29 +87,29 @@
       ${['intro','outro'].map(slot=>`<section class="rb-section rb-script"><div class="rb-section-top"><h3>${slot==='intro'?'Introduction':'Closing message'}</h3><span class="rb-tag" id="rb-${slot}-state">Not prepared</span></div>
         <label>${slot==='intro'?'Opening':'Closing'} text<textarea id="rb-${slot}Text" rows="6" maxlength="3500"></textarea></label>
         <p>Editable sample text — customize it for your message. Up to 3,500 characters / 3 minutes. You may also import your own narration. Clear the script first when it does not describe your imported audio.</p>
-        <div class="rb-actions"><button type="button" id="rb-${slot}-generate" class="rb-primary">Generate voice</button><button type="button" id="rb-${slot}-import">Import audio…</button><button type="button" id="rb-${slot}-mix">Rebuild mix</button><button type="button" id="rb-${slot}-preview">▶ Preview</button><button type="button" id="rb-${slot}-sample" disabled>Use sample text</button></div></section>`).join('')}
+        <div class="rb-actions"><button type="button" id="rb-${slot}-generate" class="rb-primary">Generate voice</button><button class="btn" type="button" id="rb-${slot}-import">Import audio…</button><button class="btn" type="button" id="rb-${slot}-mix">Rebuild mix</button><button class="btn" type="button" id="rb-${slot}-preview"><i data-icon="play" data-size="13"></i> Preview</button><button class="btn" type="button" id="rb-${slot}-sample" disabled>Use sample text</button></div></section>`).join('')}
       <div class="rb-section"><h3>Background sound</h3><p>Music is mixed under the introduction and closing only — never under the preacher’s recording.</p>
         <label>Track<select id="rb-music"><option value="warm">Warm Welcome — included instrumental</option><option value="none">None — voice only</option><option value="custom">My imported background music</option></select></label>
-        <p id="rbMusicName"></p><div class="rb-actions"><button type="button" id="rbImportMusic">Import music…</button><button type="button" id="rbPreviewMusic">▶ Preview track</button></div>
+        <p id="rbMusicName"></p><div class="rb-actions"><button class="btn" type="button" id="rbImportMusic">Import music…</button><button class="btn" type="button" id="rbPreviewMusic"><i data-icon="play" data-size="13"></i> Preview track</button></div>
         <label>Music level beneath voice <output id="rbMusicLevelLabel">18%</output><input id="rb-musicVolume" type="range" min="0" max="35" step="1"></label>
         <div class="rb-grid"><label>Music lead-in (seconds)<input id="rb-leadSeconds" type="number" min="0" max="4" step="0.1"></label><label>Music ending (seconds)<input id="rb-tailSeconds" type="number" min="0" max="5" step="0.1"></label><label>Gap between sections (seconds)<input id="rb-gapSeconds" type="number" min="0" max="2" step="0.1"></label></div>
         <p>Changing music, level or fades does not require another paid voice generation. Save settings, then Rebuild mix for each prepared clip. A gap change applies at the next export.</p>
         <label class="rb-check"><input id="rbImportPermission" type="checkbox"><span>I have permission to use imported narration/music in recordings I distribute.</span></label>
       </div>
       <audio controls id="rbPlayer" hidden preload="none" aria-label="Voiceover or background preview"></audio><p class="rb-note">Preview plays on this computer’s normal audio output. Use headphones during recording to avoid capturing the preview through a microphone.</p>
-      <div class="rb-save"><span id="rbDirty">Loading…</span><div class="rb-actions"><button type="button" id="rbSave" class="rb-primary">Save Recording settings</button><button type="button" id="rbReload">Reload saved</button><button type="button" id="rbCancel" hidden>Cancel operation</button></div></div>
+      <div class="rb-save"><span id="rbDirty">Loading…</span><div class="rb-actions"><button type="button" id="rbSave" class="rb-primary">Save Recording settings</button><button class="btn" type="button" id="rbReload">Reload saved</button><button class="btn" type="button" id="rbCancel" hidden>Cancel operation</button></div></div>
       <p id="rbStatus" role="status" aria-live="polite">Loading Recording settings…</p></div>`;
     for (const key of keys) el('rb-' + key).addEventListener('input', () => { dirty = true; stopPreview(); renderState(); });
     el('rbSave').onclick = () => void saveIfDirty().catch(e => message(e.message, true));
-    el('rbReload').onclick = () => { if (!dirty || window.confirm('Discard unsaved Recording settings?')) void load(true).then(() => message('Saved Recording settings loaded.')).catch(e => message(e.message, true)); };
+    el('rbReload').onclick = async () => { if (!dirty || await UI.confirm('Discard unsaved Recording settings?', { ok: 'Discard', danger: true })) void load(true).then(() => message('Saved Recording settings loaded.')).catch(e => message(e.message, true)); };
     el('rbCancel').onclick = () => void call('cancel').then(() => message('Cancelled. Original recording and previous audio retained.')).catch(e => message(e.message, true));
     el('rbImportMusic').onclick = () => void action('importMusic');
     el('rbPreviewMusic').onclick = async () => { try { await saveIfDirty(); await playResult(await call('previewMusic')); } catch (e) { message(e.message, true); } };
     for (const slot of ['intro', 'outro']) {
-      el('rb-' + slot + '-sample').onclick = () => {
+      el('rb-' + slot + '-sample').onclick = async () => {
         const sample = data?.samples?.[slot + 'Text'], field = el('rb-' + slot + 'Text');
         if (busy || !sample || field.value === sample) return;
-        if (field.value.trim() && !window.confirm('Replace this script with the generic sample text? Existing audio is kept, but you will need to prepare it again after saving.')) return;
+        if (field.value.trim() && !await UI.confirm('Replace this script with the generic sample text?\nExisting audio is kept, but you will need to prepare it again after saving.')) return;
         field.value = sample; dirty = true; stopPreview(); renderState();
         message('Sample text loaded. Edit it, then save and Generate voice when ready. No audio has been generated.');
       };

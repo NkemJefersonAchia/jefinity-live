@@ -77,7 +77,7 @@
   }
   function pauseSelection() {
     selectionPlaying = false; clearInterval(selectionTimer); selectionTimer = null;
-    byId('rbTrimPlayer')?.pause(); if (byId('rbTrimPlay')) byId('rbTrimPlay').textContent = '▶ Play kept section';
+    byId('rbTrimPlayer')?.pause(); if (byId('rbTrimPlay')) byId('rbTrimPlay').innerHTML = '<i data-icon="play" data-size="13"></i> Play kept section';
   }
   function stopPreview() {
     previewGeneration++; const p = byId('rbFinishPlayer');
@@ -179,26 +179,26 @@
         <fieldset id="rbTrimFields" disabled><legend class="rb-sr-only">Sermon start and end positions</legend><div class="rb-trim-grid">
           <div><label for="rbTrimStart">Start at</label><input id="rbTrimStart" type="text" inputmode="decimal" value="00:00:00.000" aria-describedby="rbTrimFormat rbTrimError" autocomplete="off" spellcheck="false">
             <input id="rbTrimStartSlider" type="range" min="0" max="1" step="0.001" value="0" aria-label="Trim start position">
-            <button type="button" id="rbTrimSetStart">Set start to playhead</button></div>
+            <button class="btn" type="button" id="rbTrimSetStart">Set start to playhead</button></div>
           <div><label for="rbTrimEnd">End at</label><input id="rbTrimEnd" type="text" inputmode="decimal" value="00:00:00.000" aria-describedby="rbTrimFormat rbTrimError" autocomplete="off" spellcheck="false">
             <input id="rbTrimEndSlider" type="range" min="0" max="1" step="0.001" value="1" aria-label="Trim end position">
-            <button type="button" id="rbTrimSetEnd">Set end to playhead</button></div>
+            <button class="btn" type="button" id="rbTrimSetEnd">Set end to playhead</button></div>
         </div></fieldset>
         <p id="rbTrimFormat" class="rb-note">Times: HH:MM:SS.mmm. You may also enter seconds or MM:SS.</p>
         <p id="rbTrimError" class="rb-error" role="alert"></p><p id="rbTrimSummary" class="rb-trim-summary" aria-live="polite"></p>
-        <div class="rb-actions"><button type="button" id="rbTrimPlay" disabled>▶ Play kept section</button><button type="button" id="rbTrimReset" disabled>Reset trim</button><button type="button" id="rbTrimRetry" hidden>Retry loading</button></div>
+        <div class="rb-actions"><button class="btn" type="button" id="rbTrimPlay" disabled><i data-icon="play" data-size="13"></i> Play kept section</button><button class="btn" type="button" id="rbTrimReset" disabled>Reset trim</button><button class="btn" type="button" id="rbTrimRetry" hidden>Retry loading</button></div>
       </section>
       <h3 class="rb-finish-step">2 · Add an introduction or closing <span>(optional)</span></h3>
       <label class="rb-choice"><input id="rbFinishIntro" type="checkbox" disabled><span><strong>Add introduction</strong><small id="rbFinishIntroInfo">Loading…</small></span></label>
       <label class="rb-choice"><input id="rbFinishOutro" type="checkbox" disabled><span><strong>Add closing message</strong><small id="rbFinishOutroInfo">Loading…</small></span></label>
       <div class="rb-flow" id="rbFinishFlow">Original sermon audio</div>
       <div id="rbFinishPublishingNote" class="rb-note" hidden><strong>Publishing note — not added to the audio</strong><p>Include this disclosure in the episode description or a visible player notice for listeners:</p><p id="rbFinishDisclosure"></p></div>
-      <div class="rb-actions"><button type="button" id="rbPreviewIntro" disabled>▶ Preview introduction</button><button type="button" id="rbPreviewOutro" disabled>▶ Preview closing</button></div>
+      <div class="rb-actions"><button class="btn" type="button" id="rbPreviewIntro" disabled><i data-icon="play" data-size="13"></i> Preview introduction</button><button class="btn" type="button" id="rbPreviewOutro" disabled><i data-icon="play" data-size="13"></i> Preview closing</button></div>
       <audio controls hidden id="rbFinishPlayer" preload="none" aria-label="Prepared voiceover preview"></audio>
       <p id="rbFinishStatus" role="status" aria-live="polite">Prepared clips are reused locally; trimming sends no audio online.</p>
-      <div class="rb-actions"><button type="button" id="rbFinishSettings">Recording settings</button><button type="button" id="rbFinishCopy" hidden>Save finished MP3 As…</button><button type="button" id="rbFinishFolder">Open finished messages</button></div>
+      <div class="rb-actions"><button class="btn" type="button" id="rbFinishSettings">Recording settings</button><button class="btn" type="button" id="rbFinishCopy" hidden>Save finished MP3 As…</button><button class="btn" type="button" id="rbFinishFolder">Open finished messages</button></div>
       <p class="rb-note">Music stays in the introduction and closing, not underneath the preacher. Cancel keeps the original and any finished copies already saved.</p>
-      </div><footer class="rb-finish-footer"><button type="button" id="rbFinishCreate" class="rb-primary" disabled>Create finished MP3</button><button type="button" id="rbFinishKeep">Keep original only</button><button type="button" id="rbFinishCancel">Cancel</button></footer>`;
+      </div><footer class="rb-finish-footer"><button type="button" id="rbFinishCreate" class="rb-primary" disabled>Create finished MP3</button><button class="btn" type="button" id="rbFinishKeep">Keep original only</button><button class="btn" type="button" id="rbFinishCancel">Cancel</button></footer>`;
     document.body.appendChild(dialog);
     for (const suffix of ['Intro', 'Outro']) {
       byId('rbFinish' + suffix).onchange = editSelection;
@@ -223,7 +223,7 @@
     const stopAtEnd = () => { const s = selection(); if (selectionPlaying && (!s.valid || player.currentTime >= s.end - .01)) { pauseSelection(); if (s.valid) player.currentTime = s.end; } };
     player.addEventListener('timeupdate', stopAtEnd);
     player.addEventListener('ended', pauseSelection);
-    player.addEventListener('pause', () => { clearInterval(selectionTimer); selectionTimer = null; selectionPlaying = false; byId('rbTrimPlay').textContent = '▶ Play kept section'; });
+    player.addEventListener('pause', () => { clearInterval(selectionTimer); selectionTimer = null; selectionPlaying = false; byId('rbTrimPlay').innerHTML = '<i data-icon="play" data-size="13"></i> Play kept section'; });
     player.addEventListener('play', () => {
       const s = selection(); if (!s.valid || working || loading || cancelling) { pauseSelection(); return; }
       stopPreview(); if (player.currentTime < s.start || player.currentTime >= s.end) player.currentTime = s.start;

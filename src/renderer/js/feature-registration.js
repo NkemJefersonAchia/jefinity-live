@@ -101,8 +101,8 @@
         <p id="featureRegistrationMessage"></p>
         <p>You can continue using the basic features and register later from <strong>Help → Registration</strong>.</p>
         <p id="featureRegistrationStatus" role="status" aria-live="polite"></p>
-        <div class="actions"><button type="button" id="featureRegistrationDismiss">Not now</button>
-        <button type="button" id="featureRegistrationOpen">Register now</button></div>`;
+        <div class="actions"><button class="btn" type="button" id="featureRegistrationDismiss">Not now</button>
+        <button class="btn" type="button" id="featureRegistrationOpen">Register now</button></div>`;
       document.body.appendChild(dialog);
       dialog.querySelector('#featureRegistrationDismiss').onclick=()=>dialog.close();
       dialog.addEventListener('close',()=>{ if(dialog._returnFocus?.isConnected) dialog._returnFocus.focus(); });
