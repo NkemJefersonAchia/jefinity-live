@@ -40,7 +40,7 @@ button{font-family:inherit;cursor:pointer}
 #slidesSideHdr{padding:5px 10px;font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);border-bottom:1px solid var(--separator);display:flex;align-items:center;justify-content:space-between}
 #slidesList{flex:1;overflow-y:auto;padding:6px}
 .slide-item{border-radius:var(--radius-small);overflow:hidden;cursor:pointer;border:2px solid var(--separator);margin-bottom:6px;transition:border-color var(--fast) var(--ease)}
-.slide-item:hover{border-color:var(--separator)}
+.slide-item:hover{border-color:var(--accent-border)}
 .slide-item.active{border-color:var(--accent)}
 .slide-canvas-mini{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:var(--text-caption)}
 .slide-label-mini{padding:2px 5px;font-size:var(--text-caption);color:var(--label);background:var(--bar);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -122,12 +122,12 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
 
 <!-- Title bar -->
 <div id="titleBar">
-  <button class="hbtn hbtn-ghost" onclick="closeManager()" style="padding:2px 8px;margin-right:4px;font-size:var(--text-caption)" title="Back to app">← Back</button>
+  <button class="hbtn hbtn-ghost" onclick="closeManager()" style="margin-right:4px" title="Back to app">← Back</button>
   <span style="font-size:var(--text-caption);color:var(--accent-text)"><i data-icon="palette" data-size="13"></i></span>
   <span style="font-size:var(--text-caption);font-weight:700;color:var(--accent-text)">Theme Editor</span>
   <span id="themeTitle" style="font-size:var(--text-caption);color:var(--label-secondary-small)">— Untitled</span>
   <div class="sp"></div>
-  <select id="categorySelect" class="ii" style="width:130px;padding:3px 6px;font-size:var(--text-caption)" onchange="setCategory(this.value)">
+  <select id="categorySelect" class="ii" style="width:130px" onchange="setCategory(this.value)">
     <option value="song"><i data-icon="music" data-size="13"></i> Song Theme</option>
     <option value="scripture"><i data-icon="book-open" data-size="13"></i> Scripture Theme</option>
     <option value="presentation"><i data-icon="file-text" data-size="13"></i> Presentation Theme</option>
@@ -145,20 +145,20 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
   <div class="tsep"></div>
   <span class="tlabel">BG:</span>
   <button class="tbtn" onclick="pickBgImage()"><i data-icon="image" data-size="13"></i> Image</button>
-  <button class="tbtn" onclick="pickBgVideo()">▶ Video</button>
+  <button class="tbtn" onclick="pickBgVideo()"><i data-icon="play" data-size="13"></i> Video</button>
   <button class="tbtn" onclick="clearBg()"><i data-icon="x" data-size="13"></i> Clear</button>
   <div class="tsep"></div>
   <button class="tbtn" onclick="deleteSelected()" id="btnDel" disabled><i data-icon="trash" data-size="13"></i> Delete</button>
-  <button class="tbtn" onclick="bringForward()" id="btnFwd" disabled>↑ Fwd</button>
-  <button class="tbtn" onclick="sendBackward()" id="btnBwd" disabled>↓ Back</button>
+  <button class="tbtn" onclick="bringForward()" id="btnFwd" disabled><i data-icon="arrow-up" data-size="13"></i> Fwd</button>
+  <button class="tbtn" onclick="sendBackward()" id="btnBwd" disabled><i data-icon="download" data-size="13"></i> Back</button>
   <div class="tsep"></div>
-  <button class="tbtn" onclick="undo()" id="btnUndo" disabled>↩ Undo</button>
-  <button class="tbtn" onclick="redo()" id="btnRedo" disabled>↪ Redo</button>
+  <button class="tbtn" onclick="undo()" id="btnUndo" disabled><i data-icon="undo" data-size="13"></i> Undo</button>
+  <button class="tbtn" onclick="redo()" id="btnRedo" disabled><i data-icon="redo" data-size="13"></i> Redo</button>
   <div class="tsep"></div>
-  <button class="tbtn" onclick="autoSplitSlide()" id="btnSplit" title="Split text box into multiple slides when text overflows">⊞ Auto-Split</button>
+  <button class="tbtn" onclick="autoSplitSlide()" id="btnSplit" title="Split text box into multiple slides when text overflows"><i data-icon="grid" data-size="13"></i> Auto-Split</button>
   <div class="sp"></div>
   <span class="tlabel">Theme:</span>
-  <select id="themeSelect" class="ii" style="width:150px;padding:3px 6px;font-size:var(--text-caption)" onchange="selectTheme(this.value)"></select>
+  <select id="themeSelect" class="ii" style="width:150px" onchange="selectTheme(this.value)"></select>
 </div>
 
 <!-- Hidden file inputs -->
@@ -225,12 +225,12 @@ input[type=color]{opacity:0;position:absolute;pointer-events:none;width:1px;heig
   <div class="ctx-i" onclick="addTextBox('main')">+ Add Text</div>
   <div class="ctx-sep"></div>
   <div class="ctx-i" onclick="pickBgImage()"><i data-icon="image" data-size="13"></i> Set Background Image…</div>
-  <div class="ctx-i" onclick="pickBgVideo()">▶ Set Background Video…</div>
+  <div class="ctx-i" onclick="pickBgVideo()"><i data-icon="play" data-size="13"></i> Set Background Video…</div>
   <div class="ctx-i" onclick="clearBg()"><i data-icon="x" data-size="13"></i> Clear Background</div>
   <div class="ctx-sep"></div>
   <div class="ctx-i" onclick="deleteSelected()" id="ctxDel" style="display:none" class="red"><i data-icon="trash" data-size="13"></i> Delete Selected Box</div>
   <div class="ctx-sep" id="ctxDelSep" style="display:none"></div>
-  <div class="ctx-i" onclick="autoSplitSlide()">⊞ Auto-Split Long Text</div>
+  <div class="ctx-i" onclick="autoSplitSlide()"><i data-icon="grid" data-size="13"></i> Auto-Split Long Text</div>
   <div class="ctx-sep"></div>
   <div class="ctx-i" onclick="newTheme()">+ New Theme</div>
   <div class="ctx-i" onclick="saveAll()"><i data-icon="check" data-size="13"></i> Save Themes</div>
@@ -490,12 +490,12 @@ function renderSlideList() {
     if (t.bgType === 'video') {
       // Video: show dark bg with video icon + filename hint
       mini.style.background = t.bgColor1
-        ? `linear-gradient(135deg,${t.bgColor1}cc,var(--scrim))`
+        ? `linear-gradient(135deg,${t.bgColor1}cc,#000c)`
         : 'var(--surface)';
       const badge = document.createElement('div');
       badge.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1';
       const fname = (t.bgVideo || '').split('/').pop().split('\\').pop();
-      badge.innerHTML = '<div style="font-size:var(--text-subhead)">▶</div>' +
+      badge.innerHTML = '<div><i data-icon="play" data-size="18"></i></div>' +
         '<div style="font-size:var(--text-caption);color:var(--accent-text);text-align:center;padding:0 3px;word-break:break-all;max-width:90%">' +
         (fname ? fname.slice(0,20) : 'Video BG') + '</div>';
       mini.appendChild(badge);
@@ -511,7 +511,7 @@ function renderSlideList() {
     if (t.boxes?.length) {
       const b = t.boxes[0];
       const d = document.createElement('div');
-      d.style.cssText = `font-size:${Math.max(5, Math.round(b.fontSize/22))}px;color:${b.color||'var(--label)'};
+      d.style.cssText = `font-size:${Math.max(5, Math.round(b.fontSize/22))}px;color:${b.color||'#fff'};
         font-family:'${b.fontFamily||'DM Sans'}',sans-serif;text-align:center;padding:3px;
         font-weight:${b.bold?'700':'400'};overflow:hidden;width:100%;line-height:1.2`;
       d.textContent = b.text?.split('\n').slice(0,3).join(' · ') || '';
@@ -552,14 +552,14 @@ function drawCanvas() {
   const bgOverlay = document.getElementById('bgOverlayDiv');
   const mediaLabel = document.getElementById('mediaLabel');
 
-  if (!t) { bgLayer.style.background='var(--bg)'; return; }
+  if (!t) { bgLayer.style.background='#111'; return; }
 
   const ov = (t.bgOverlay||0)/100;
   bgOverlay.style.cssText = `position:absolute;inset:0;pointer-events:none;background:rgba(0,0,0,${ov})`;
 
   if (t.bgType === 'video' && t.bgVideo) {
     // Video: set bgLayer to black, show the <video> element inside it
-    bgLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:var(--bg)';
+    bgLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:#000';
     bgVideo.style.display = 'block';
     const mediaSrc = _toMediaUrl(t.bgVideo);
     if (bgVideo.src !== mediaSrc) {
@@ -568,7 +568,7 @@ function drawCanvas() {
     bgVideo.play().catch(() => {
       console.warn('[ThemeDesigner] Video autoplay blocked — check media:// protocol');
     });
-    mediaLabel.textContent = '▶ Video BG';
+    mediaLabel.innerHTML = '<i data-icon="play" data-size="13"></i> Video BG';
   } else if (t.bgType === 'image' && t.bgImage) {
     // Image: apply directly as CSS background on bgLayer (convert file:// → media://)
     const imgSrc = _toMediaUrl(t.bgImage);
@@ -606,7 +606,7 @@ function drawCanvas() {
     }
     // Border
     if (box.borderW > 0) {
-      el.style.border = `${box.borderW * sc}px solid ${box.borderColor || 'var(--separator)'}`;
+      el.style.border = `${box.borderW * sc}px solid ${box.borderColor || '#fff'}`;
       if (box.borderRadius > 0) el.style.borderRadius = (box.borderRadius * sc) + 'px';
     }
 
@@ -635,7 +635,7 @@ function drawCanvas() {
       const refSpan = document.createElement('div');
       refSpan.style.fontFamily = `'${_refPrefs.scriptureRefFontFamily||'Cinzel'}',serif`;
       refSpan.style.fontSize = ((_refPrefs.scriptureRefFontSize||38) * sc) + 'px';
-      refSpan.style.color = _refPrefs.scriptureRefFontColor || 'var(--accent-text)';
+      refSpan.style.color = _refPrefs.scriptureRefFontColor || '#c9a84c';
       const _rfBold = _refPrefs.scriptureRefFontStyle === 'bold' || _refPrefs.scriptureRefFontStyle === 'bold-italic';
       refSpan.style.fontWeight = _rfBold ? '700' : '500';
       refSpan.style.lineHeight = '1.4';
@@ -649,7 +649,7 @@ function drawCanvas() {
       const bodySpan = document.createElement('div');
       bodySpan.style.fontFamily = `'${nb.fontFamily||'DM Sans'}',serif`;
       bodySpan.style.fontSize = ((nb.fontSize||52) * sc) + 'px';
-      bodySpan.style.color = nb.color || 'var(--label)';
+      bodySpan.style.color = nb.color || '#fff';
       bodySpan.style.fontWeight = String(nb.fontWeight || (nb.bold ? 700 : 400));
       bodySpan.style.fontStyle = nb.italic ? 'italic' : 'normal';
       bodySpan.style.lineHeight = String(nb.lineSpacing || 1.4);
@@ -664,7 +664,7 @@ function drawCanvas() {
       const span = document.createElement('div');
       span.style.fontFamily  = `'${nb.fontFamily||'DM Sans'}',serif`;
       span.style.fontSize    = ((nb.fontSize||52) * sc) + 'px';
-      span.style.color       = nb.color || 'var(--label)';
+      span.style.color       = nb.color || '#fff';
       span.style.fontWeight  = String(nb.fontWeight || (nb.bold ? 700 : 400));
       span.style.fontStyle   = nb.italic ? 'italic' : 'normal';
       span.style.lineHeight  = String(nb.lineSpacing || 1.4);
@@ -772,7 +772,7 @@ function startInlineEdit(e, idx) {
     d.contentEditable = 'true';
     d.style.cursor = 'text';
     d.style.outline = 'none';
-    d.style.caretColor = 'var(--label)';
+    d.style.caretColor = '#fff';
     d.addEventListener('blur', _onInlineEditBlur);
     d.addEventListener('keydown', _onInlineEditKey);
   });
@@ -969,7 +969,7 @@ async function pickBgVideo() {
     t.bgVideo = 'media:///' + (cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath);
     t.bgImage = null;
     refresh(); renderBgInspectorEl();
-    toast('▶ Video background set');
+    toast('Video background set');
   } else {
     document.getElementById('bgVidInput').click();
   }
@@ -1014,13 +1014,13 @@ async function loadBgVideo(input) {
   if (importedPath) {
     const vPath = importedPath.replace(/\\/g, '/'); t.bgType = 'video'; t.bgVideo = 'media:///' + (vPath.startsWith('/') ? vPath.slice(1) : vPath);
     t.bgImage = null; refresh(); renderBgInspectorEl();
-    toast('▶ Video background set');
+    toast('Video background set');
   } else {
     // Last-resort fallback: still a blob: URL, so only reliable within
     // this Theme Editor window itself, not once applied elsewhere.
     t.bgType = 'video'; t.bgVideo = URL.createObjectURL(file);
     t.bgImage = null; refresh(); renderBgInspectorEl();
-    toast('▶ Video background set (preview only — reopen with the Choose File dialog for a version that displays everywhere)');
+    toast('Video background set (preview only — reopen with the Choose File dialog for a version that displays everywhere)');
   }
   input.value = '';
 }
@@ -1130,15 +1130,15 @@ function renderBoxInspector(el, t, box) {
     </div></div>
     <div class="ig"><label class="il">Snap to</label>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
-        <button class="ibtn" onclick="snapBox('tl')" style="font-size:var(--text-caption)">↖ Top Left</button>
-        <button class="ibtn" onclick="snapBox('tc')" style="font-size:var(--text-caption)">↑ Top Ctr</button>
-        <button class="ibtn" onclick="snapBox('tr')" style="font-size:var(--text-caption)">↗ Top Right</button>
-        <button class="ibtn" onclick="snapBox('ml')" style="font-size:var(--text-caption)">← Mid Left</button>
-        <button class="ibtn" onclick="snapBox('mc')" style="font-size:var(--text-caption)">⊕ Center</button>
-        <button class="ibtn" onclick="snapBox('mr')" style="font-size:var(--text-caption)">→ Mid Right</button>
-        <button class="ibtn" onclick="snapBox('bl')" style="font-size:var(--text-caption)">↙ Bot Left</button>
-        <button class="ibtn" onclick="snapBox('bc')" style="font-size:var(--text-caption)">↓ Bot Ctr</button>
-        <button class="ibtn" onclick="snapBox('br')" style="font-size:var(--text-caption)">↘ Bot Right</button>
+        <button class="ibtn" onclick="snapBox('tl')">Top Left</button>
+        <button class="ibtn" onclick="snapBox('tc')"><i data-icon="arrow-up" data-size="13"></i> Top Ctr</button>
+        <button class="ibtn" onclick="snapBox('tr')">Top Right</button>
+        <button class="ibtn" onclick="snapBox('ml')">← Mid Left</button>
+        <button class="ibtn" onclick="snapBox('mc')">Center</button>
+        <button class="ibtn" onclick="snapBox('mr')">→ Mid Right</button>
+        <button class="ibtn" onclick="snapBox('bl')">Bottom Left</button>
+        <button class="ibtn" onclick="snapBox('bc')"><i data-icon="arrow-down" data-size="13"></i> Bot Ctr</button>
+        <button class="ibtn" onclick="snapBox('br')">Bottom Right</button>
       </div>
     </div>
     <div class="idivider"></div>
@@ -1148,8 +1148,8 @@ function renderBoxInspector(el, t, box) {
         oninput="updBox('borderW',+this.value);document.getElementById('vBW').textContent=this.value"></div>
     <div class="ig"><label class="il">Border Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.borderColor||'var(--surface)'}" onclick="openPicker('borderColor','${b.borderColor||'var(--surface)'}')"></div>
-        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.borderColor||'var(--label)'}</span>
+        <div class="cswatch" style="background:${b.borderColor||'#ffffff'}" onclick="openPicker('borderColor','${b.borderColor||'#ffffff'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.borderColor||'#ffffff'}</span>
       </div></div>
     <div class="ig"><label class="il">Border Radius — <span id="vBR">${b.borderRadius||0}</span>px</label>
       <input type="range" class="range" min="0" max="100" value="${b.borderRadius||0}"
@@ -1158,7 +1158,7 @@ function renderBoxInspector(el, t, box) {
     <div class="isec">Box Fill</div>
     <div class="ig"><label class="il">Fill Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.bgFill||'var(--bg)'}" onclick="openPicker('bgFill','${b.bgFill||'var(--bg)'}')"></div>
+        <div class="cswatch" style="background:${b.bgFill||'#000000'}" onclick="openPicker('bgFill','${b.bgFill||'#000000'}')"></div>
         <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.bgFill||'none'}</span>
       </div></div>
     <div class="ig"><label class="il">Fill Opacity — <span id="vBO">${b.bgOpacity||0}</span>%</label>
@@ -1173,7 +1173,7 @@ function renderTextInspector(el, t, box) {
   const fonts = ['DM Sans','Cinzel','Crimson Pro','Lora','Playfair Display','Georgia','Arial','Times New Roman','Impact'];
   el.innerHTML = `
     <div class="isec">Text Content</div>
-    <div class="ig"><textarea class="ii" rows="5" id="iText" style="resize:vertical;line-height:1.4"
+    <div class="ig"><textarea class="ii" rows="5" id="iText" style="resize:vertical"
       oninput="updBox('text',this.value)">${b.text||''}</textarea></div>
     <div class="ig"><label class="il">Font</label>
       <select class="is" onchange="updBox('fontFamily',this.value)">
@@ -1194,8 +1194,8 @@ function renderTextInspector(el, t, box) {
         oninput="updBox('fontWeight',+this.value);document.getElementById('vFW').textContent=this.value"></div>
     <div class="ig"><label class="il">Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.color||'var(--surface)'}" onclick="openPicker('color','${b.color||'var(--surface)'}')"></div>
-        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.color||'var(--label)'}</span>
+        <div class="cswatch" style="background:${b.color||'#ffffff'}" onclick="openPicker('color','${b.color||'#ffffff'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.color||'#ffffff'}</span>
       </div></div>
     <div class="ig"><label class="il">Align</label>
       <select class="is" onchange="updBox('align',this.value)">
@@ -1224,8 +1224,8 @@ function renderTextInspector(el, t, box) {
     <div class="isec">Shadow</div>
     <div class="ig"><label class="il">Shadow Color</label>
       <div class="color-row">
-        <div class="cswatch" style="background:${b.shadowColor||'var(--bg)'}" onclick="openPicker('shadowColor','${b.shadowColor||'var(--bg)'}')"></div>
-        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.shadowColor||'var(--on-accent)'}</span>
+        <div class="cswatch" style="background:${b.shadowColor||'#000000'}" onclick="openPicker('shadowColor','${b.shadowColor||'#000000'}')"></div>
+        <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${b.shadowColor||'#000000'}</span>
       </div></div>
     <div class="ig"><label class="il">Blur — <span id="vSBlur">${b.shadowBlur??8}</span>px</label>
       <input type="range" class="range" min="0" max="40" step="1" value="${b.shadowBlur??8}"
@@ -1261,10 +1261,10 @@ function renderBgInspectorEl() {
           style="width:100%;height:80px;border-radius:var(--radius-control);border:1px dashed var(--separator);cursor:pointer;
           display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);color:var(--label-secondary-small);
           ${t.bgImage?`background:url('${t.bgImage}') center/cover no-repeat`:'background:var(--surface-inset)'}">
-          ${t.bgImage?'':(t.bgType==='video'?'▶ Click to load video':'Click to load image')}
+          ${t.bgImage?'':(t.bgType==='video'?'Click to load video':'Click to load image')}
         </div>
         <button class="ibtn" style="margin-top:6px" onclick="${t.bgType==='image'?'pickBgImage()':'pickBgVideo()'}">
-          ${t.bgType==='video'?'▶ Set Video…':'Set Image…'}
+          ${t.bgType==='video'?'Set Video…':'Set Image…'}
         </button>
         <button class="ibtn ibtn-red" onclick="clearBg()" style="margin-top:4px">Remove</button>
       </div>
@@ -1275,20 +1275,20 @@ function renderBgInspectorEl() {
     el.innerHTML = `
       <div class="ig"><label class="il">Color 1</label>
         <div class="color-row">
-          <div class="cswatch" style="background:${t.bgColor1||'var(--bg)'}" onclick="openPickerTheme('bgColor1','${t.bgColor1||'var(--bg)'}')"></div>
-          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor1||'var(--on-accent)'}</span>
+          <div class="cswatch" style="background:${t.bgColor1||'#000000'}" onclick="openPickerTheme('bgColor1','${t.bgColor1||'#000000'}')"></div>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor1||'#000000'}</span>
         </div></div>
       ${t.bgType!=='solid'?`<div class="ig"><label class="il">Color 2</label>
         <div class="color-row">
-          <div class="cswatch" style="background:${t.bgColor2||'var(--bg)'}" onclick="openPickerTheme('bgColor2','${t.bgColor2||'var(--bg)'}')"></div>
-          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor2||'var(--on-accent)'}</span>
+          <div class="cswatch" style="background:${t.bgColor2||'#000000'}" onclick="openPickerTheme('bgColor2','${t.bgColor2||'#000000'}')"></div>
+          <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${t.bgColor2||'#000000'}</span>
         </div></div>`:''}
       <div class="isec" style="margin-top:10px">Quick Presets</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
         ${[['Black','#000000','#000000'],['Navy','#001040','#000010'],['Dark Blue','#060820','#000418'],
            ['Deep Purple','#130820','#050008'],['Crimson','#200408','#080000'],['Forest','#061208','#000800'],
            ['Gold Dark','#1a1408','#080600'],['Charcoal','#181820','#080808']]
-          .map(([n,c1,c2])=>`<button class="ibtn" style="background:linear-gradient(135deg,${c1},${c2});color:var(--label);border:none;font-size:var(--text-caption)"
+          .map(([n,c1,c2])=>`<button class="ibtn" style="background:linear-gradient(135deg,${c1},${c2});color:#fff;border:none;font-size:var(--text-caption)"
             onclick="updTheme('bgColor1','${c1}');updTheme('bgColor2','${c2}');updTheme('bgType','${t.bgType==='solid'?'solid':'radial'}')">${n}</button>`).join('')}
       </div>`;
   }
@@ -1309,8 +1309,8 @@ function renderInfoInspector(el, t) {
       </select></div>
     <div class="hint">${t.builtIn?'Built-in theme — editing will create a custom copy.':'Custom theme — saved in your profile.'}</div>
     <div class="idivider"></div>
-    <button class="ibtn" onclick="applyToLive()">⭐ Set as Default</button>
-    <button class="ibtn" onclick="cloneTheme()" style="margin-top:6px">⊕ Duplicate Theme</button>
+    <button class="ibtn" onclick="applyToLive()"><i data-icon="star" data-size="13"></i> Set as Default</button>
+    <button class="ibtn" onclick="cloneTheme()" style="margin-top:6px">Duplicate Theme</button>
     ${!t.builtIn?`<button class="ibtn ibtn-red" onclick="deleteTheme()" style="margin-top:6px">Delete Theme</button>`:''}
     <div class="idivider"></div>
     <div class="hint">${t.boxes?.length||0} text box(es) · Background: ${t.bgType}</div>`;
@@ -1429,12 +1429,12 @@ function cloneTheme() {
   activeId = id;
   selIdx = clone.boxes.length ? 0 : null;
   refresh();
-  toast('⊕ Theme duplicated');
+  toast('Theme duplicated');
 }
 
-function deleteTheme() {
+async function deleteTheme() {
   const t = getTheme(); if (!t || t.builtIn) { toast('Cannot delete built-in themes'); return; }
-  if (!confirm(`Delete "${t.name}"?`)) return;
+  if (!await UI.confirm(`Delete "${t.name}"?`, { ok: 'Delete', danger: true })) return;
   themes = themes.filter(x => x.id !== t.id);
   const list = themes.filter(x => x.category === activeCategory);
   activeId = list.length ? list[0].id : null;
@@ -1450,7 +1450,7 @@ async function applyToLive() {
     const s = await window.electronAPI.getSettings();
     await window.electronAPI.saveSettings({...s, [key]: t.id});
   }
-  toast(`⭐ "${t.name}" set as default ${activeCategory} theme`);
+  toast(`"${t.name}" set as default ${activeCategory} theme`);
 }
 
 async function saveAll() {
@@ -1537,7 +1537,7 @@ function autoSplitSlide() {
   }
 
   refresh();
-  toast(`⊞ Split into ${chunks.length} slides`);
+  toast(`Split into ${chunks.length} slides`);
 }
 
 // ─── CONTEXT MENU ─────────────────────────────────────────────────────────────
