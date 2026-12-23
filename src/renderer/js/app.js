@@ -13436,7 +13436,7 @@ async function _refreshManagePresetsList() {
       } else {
         delBtn.dataset.confirmPending = '1';
         delBtn.textContent = 'Confirm?';
-        delBtn.style.color = 'var(--label)';
+        delBtn.style.color = 'var(--on-accent)';
         delBtn.style.background = 'var(--danger-fill)';
         setTimeout(() => {
           delete delBtn.dataset.confirmPending;
