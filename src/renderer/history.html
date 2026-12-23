@@ -16,7 +16,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);display:fle
 .hbtn-ghost{background:transparent;border-color:var(--separator);color:var(--label-secondary-small)}
 .hbtn-ghost:hover{color:var(--label)}
 
-.layout{display:grid;grid-template-columns:310px 1fr;flex:1;min-height:0;gap:1px;background:var(--separator)}
+.layout{display:grid;grid-template-columns:auto 1fr;flex:1;min-height:0;gap:1px;background:var(--separator)}
 
 /* Sidebar */
 .sidebar{background:var(--surface);display:flex;flex-direction:column;overflow:hidden}
@@ -80,6 +80,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);display:fle
 .toast.show{opacity:1}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>.layout > .sidebar{width:300px}.stats{gap:12px}.stat{background:var(--fill)}.sec-title{font-size:var(--text-body);color:var(--label)}</style>
 <script src="js/ui.js"></script>
 </head>
 <body style="background:var(--bg)" style="background:var(--bg)">
@@ -209,8 +210,8 @@ function renderDetail(s){
       }
     </div>
     <div class="d-actions">
-      <button class="act-btn act-gold" onclick="exportS('${s.id}')">↓ Export</button>
-      <button class="act-btn act-ghost" onclick="copyS('${s.id}')">⎘ Copy</button>
+      <button class="act-btn act-gold" onclick="exportS('${s.id}')"><i data-icon="download" data-size="13"></i> Export</button>
+      <button class="act-btn act-ghost" onclick="copyS('${s.id}')"><i data-icon="copy" data-size="13"></i> Copy</button>
       <div style="flex:1"></div>
       <button class="act-btn act-red" onclick="delS('${s.id}')">Delete</button>
     </div>
@@ -221,7 +222,7 @@ async function exportS(id){
   const s=all.find(x=>x.id===id); if(!s||!window.electronAPI) return;
   const content=`SERMON TRANSCRIPT\n${'='.repeat(40)}\n${s.title||'Session'}\n${new Date(s.savedAt).toLocaleString()}\nDuration: ${fmtDur(s.duration||0)}\n\n${'='.repeat(40)}\nTRANSCRIPT\n${'='.repeat(40)}\n\n${s.text||''}\n\n${'='.repeat(40)}\nDETECTED VERSES\n${'='.repeat(40)}\n${(s.detectedVerses||[]).join('\n')}`;
   await window.electronAPI.exportFile({content,defaultName:`sermon-${new Date(s.savedAt).toISOString().slice(0,10)}.txt`,filters:[{name:'Text',extensions:['txt']},{name:'Markdown',extensions:['md']}]});
-  toast('↓ Exported');
+  toast('Exported');
 }
 
 async function copyS(id){
@@ -235,7 +236,7 @@ async function copyS(id){
   if (window.electronAPI?.copyToClipboard) {
     try {
       await window.electronAPI.copyToClipboard(content);
-      toast('⎘ Transcript copied to clipboard');
+      toast('Transcript copied to clipboard');
       return;
     } catch(e) { /* fall through */ }
   }
@@ -244,7 +245,7 @@ async function copyS(id){
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(content);
-      toast('⎘ Transcript copied to clipboard');
+      toast('Transcript copied to clipboard');
       return;
     } catch(e) { /* fall through to execCommand */ }
   }
@@ -259,14 +260,14 @@ async function copyS(id){
     ta.select();
     const ok = document.execCommand('copy');
     document.body.removeChild(ta);
-    if (ok) { toast('⎘ Transcript copied to clipboard'); return; }
+    if (ok) { toast('Transcript copied to clipboard'); return; }
   } catch(e) {}
 
   toast('Could not copy — try selecting the text manually');
 }
 
 async function delS(id){
-  if(!confirm('Delete this session permanently?')) return;
+  if(!await UI.confirm('Delete this session permanently?', { ok: 'Delete', danger: true })) return;
   if(window.electronAPI) await window.electronAPI.deleteTranscript(id);
   all=all.filter(x=>x.id!==id); filtered=filtered.filter(x=>x.id!==id);
   activeId=null; renderList();
