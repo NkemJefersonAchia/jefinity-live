@@ -50,3 +50,6 @@ test('no interface text below 12 px in style sheets', () => {
   const all = [...fs.readdirSync(path.join(R, 'css')).map(f => read('css/' + f)), ...fs.readdirSync(R).filter(f => f.endsWith('.html') && !f.startsWith('projection')).map(f => styleOf(read(f)))].join('\n');
   assert.deepEqual([...all.matchAll(/font-size:\s*([\d.]+)px/g)].filter(m => +m[1] < 12).map(m => m[0]), []);
 });
+test('slides keep their own colours: a saved or default slide colour is never an interface token', () => {
+  for (const f of ['theme-designer.html', 'presentation-editor.html']) assert.deepEqual(read(f).match(/\b\w+\.(?:color|\w*Color\d?|bg|bgFill|textBg|shapeFill|shapeBorder)\s*\|\|\s*'var\([^']*'/g) || [], [], f);
+});
