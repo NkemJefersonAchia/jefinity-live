@@ -70,6 +70,7 @@
   .inline-link:hover{opacity:.88}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<script src="js/icons.js"></script>
 <script src="js/ui.js"></script>
 </head><body>
 <div class="header">
@@ -203,7 +204,7 @@
         }
         if (res?.canceled) return;
         const msg = res?.error || 'Could not import registration file.';
-        alert(msg);
+        UI.alert(msg);
       });
     }
   }

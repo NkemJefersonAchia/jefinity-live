@@ -70,6 +70,7 @@
   .continue-panel #status{margin:0 0 10px}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<script src="js/icons.js"></script>
 <script src="js/ui.js"></script>
 </head><body>
 
@@ -109,7 +110,7 @@
   </div>
   <div>
     <button class="btn btn-primary" id="sendBtn" onclick="sendEmail()">
-      📧 Send Registration Email
+      <i data-icon="mail" data-size="13"></i> Send Registration Email
     </button>
   </div>
   <div class="hwid" id="hwIdDisplay">Hardware ID: loading…</div>
@@ -184,12 +185,12 @@
     document.getElementById('successView').classList.remove('show');
     document.getElementById('status').textContent = '';
     document.getElementById('sendBtn').disabled = false;
-    document.getElementById('sendBtn').textContent = '📧 Send Registration Email';
+    document.getElementById('sendBtn').innerHTML = '<i data-icon="mail" data-size="13"></i> Send Registration Email';
   }
 
   function showSuccess(email) {
     document.getElementById('status').textContent = '';
-    document.getElementById('sentToBox').textContent = '✉ Email sent to: ' + email;
+    document.getElementById('sentToBox').innerHTML = '<i data-icon="mail" data-size="13"></i> Email sent to: ' + email;
     document.getElementById('formView').style.display = 'none';
     document.getElementById('successView').classList.add('show');
   }
@@ -227,7 +228,7 @@
     }
 
     btn.disabled = true;
-    btn.textContent = '⏳ Sending…';
+    btn.innerHTML = '<i data-icon="clock" data-size="13"></i> Sending…';
     status.style.color='var(--label-secondary-small)';
     status.textContent='Contacting the registration email service… You can continue without registering at any time.';
 
@@ -239,13 +240,13 @@
         status.style.color='var(--danger-text)';
         status.textContent='❌ ' + (r?.error || 'Failed to send. Retry or choose Continue without registering.');
         btn.disabled = false;
-        btn.textContent = '📧 Send Registration Email';
+        btn.innerHTML = '<i data-icon="mail" data-size="13"></i> Send Registration Email';
       }
     } catch(e) {
       status.style.color='var(--danger-text)';
       status.textContent='❌ ' + (e.message || 'Could not send email. Check internet connection.');
       btn.disabled = false;
-      btn.textContent = '📧 Send Registration Email';
+      btn.innerHTML = '<i data-icon="mail" data-size="13"></i> Send Registration Email';
     }
   }
 </script>
