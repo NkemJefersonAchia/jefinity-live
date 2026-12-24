@@ -236,7 +236,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
   }
 .preview-card{
   flex:1;border-radius:var(--radius-card);border:1px solid var(--separator);
-  background:var(--surface);
+  background:var(--stage-bg);
   display:flex;align-items:center;justify-content:center;
   flex-direction:column;position:relative;overflow:hidden;
   min-height:0;width:100%
@@ -247,16 +247,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   padding:16px;gap:6px
-}
-.preview-card::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 60%,var(--accent-tint),transparent 65%);
-  pointer-events:none
-}
-.preview-card::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 80% 20%,var(--accent-tint),transparent 50%);
-  pointer-events:none
 }
 .p-title{
   font-size:var(--text-caption);
@@ -305,13 +295,28 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
 .meta-card-lbl{font-size:var(--text-caption);color:var(--label-secondary-small);}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>
+.nbox, .font-btn, .font-reset, .fc-select { background-color: var(--fill); border: 0; }
+.font-btn, .font-reset { min-height: var(--control); color: var(--label); }
+.font-track { background: var(--fill); border: 0; }
+.font-fill { background: var(--accent-fill); }
+.fc-color { border: 0; background: var(--fill); }
+.clock-section, .fc-card { background: var(--surface); border: 0; border-radius: var(--radius-card); }
+.clock-switch { width: 42px; height: 26px; }
+.clock-switch-slider:before { left: 2px; bottom: 2px; width: 22px; height: 22px; background: var(--knob); box-shadow: var(--shadow-knob); }
+.clock-switch input:checked + .clock-switch-slider:before { transform: translateX(16px); }
+.topbar-icon { color: var(--on-accent); }
+.btn-start, .btn-stop { min-height: var(--control-key); }
+.btn-start:hover { transform: none; }
+.p-mode, .p-pos { color: var(--stage-text-soft) !important; }
+</style>
 <script src="js/ui.js"></script>
 </head>
 <body>
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <div class="topbar-icon">⏱</div>
+  <div class="topbar-icon"><i data-icon="timer" data-size="20"></i></div>
   <div>
     <div class="topbar-title">Timer</div>
     <div class="topbar-sub">Countdown &amp; Count-up Display</div>
@@ -338,10 +343,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
       <div class="section-label">Timer Mode</div>
       <div class="mode-row">
         <button class="mode-btn active" id="modeCountdownBtn">
-          <span>⏳</span> Countdown
+          <i data-icon="timer" data-size="13"></i> Countdown
         </button>
         <button class="mode-btn" id="modeCountupBtn">
-          <span>◎</span> Count Up
+          <i data-icon="clock" data-size="13"></i> Count Up
         </button>
       </div>
     </div>
@@ -374,9 +379,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
     <div class="section">
       <div class="section-label">Screen Location</div>
       <div class="loc-row">
-        <button class="loc-btn" id="posCenterBtn">⊕ Center</button>
-        <button class="loc-btn" id="posTopBtn">↑ Top</button>
-        <button class="loc-btn active" id="posEdgeBtn">⌒ Edge</button>
+        <button class="loc-btn" id="posCenterBtn">Center</button>
+        <button class="loc-btn" id="posTopBtn"><i data-icon="arrow-up" data-size="13"></i> Top</button>
+        <button class="loc-btn active" id="posEdgeBtn">Edge</button>
       </div>
     </div>
 
@@ -397,8 +402,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 
         <!-- Title Style -->
-        <div style="background:var(--surface-inset);border:1px solid var(--separator);
-          border-radius:var(--radius-control);padding:8px 10px">
+        <div class="fc-card" style="padding:12px 14px">
           <div style="font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);
             margin-bottom:6px">Title</div>
           <select class="fc-select" id="labelFontSelect" style="width:100%;margin-bottom:6px">
@@ -415,13 +419,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
           </select>
           <div style="display:flex;align-items:center;gap:6px">
             <input type="color" class="fc-color" id="labelColorPicker" value="#ffffff"/>
-            <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="labelColorVal">var(--label)</span>
+            <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="labelColorVal">#ffffff</span>
           </div>
         </div>
 
         <!-- Timer Number Style -->
-        <div style="background:var(--surface-inset);border:1px solid var(--separator);
-          border-radius:var(--radius-control);padding:8px 10px">
+        <div class="fc-card" style="padding:12px 14px">
           <div style="font-size:var(--text-caption);font-weight:700;color:var(--label-secondary-small);
             margin-bottom:6px">Number</div>
           <select class="fc-select" id="timerFontSelect" style="width:100%;margin-bottom:6px">
@@ -438,7 +441,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
           </select>
           <div style="display:flex;align-items:center;gap:6px">
             <input type="color" class="fc-color" id="timerColorPicker" value="#ffffff"/>
-            <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="timerColorVal">var(--label)</span>
+            <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="timerColorVal">#ffffff</span>
           </div>
         </div>
 
@@ -468,11 +471,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
           </div>
           <div class="clock-row">
             <span class="clock-row-label">Position</span>
-            <button class="clock-pill active" data-clock-pos="top-left">↖ Top Left</button>
-            <button class="clock-pill" data-clock-pos="top-right">↗ Top Right</button>
-            <button class="clock-pill" data-clock-pos="bot-left">↙ Bot Left</button>
-            <button class="clock-pill" data-clock-pos="bot-right">↘ Bot Right</button>
-            <button class="clock-pill" data-clock-pos="center">⊙ Center</button>
+            <button class="clock-pill active" data-clock-pos="top-left">Top Left</button>
+            <button class="clock-pill" data-clock-pos="top-right">Top Right</button>
+            <button class="clock-pill" data-clock-pos="bot-left">Bottom Left</button>
+            <button class="clock-pill" data-clock-pos="bot-right">Bottom Right</button>
+            <button class="clock-pill" data-clock-pos="center">Center</button>
           </div>
           <div class="clock-row">
             <span class="clock-row-label">Color</span>
@@ -487,8 +490,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
 
     <div class="section">
       <div class="action-row">
-        <button class="btn-start" id="startBtn">▶ &nbsp;Start</button>
-        <button class="btn-stop" id="stopBtn">■ &nbsp;Stop</button>
+        <button class="btn-start" id="startBtn"><i data-icon="play" data-size="13"></i> &nbsp;Start</button>
+        <button class="btn-stop" id="stopBtn"><i data-icon="stop" data-size="13"></i> &nbsp;Stop</button>
         <button class="btn-flash" id="flashBtn" title="Hold to flash faster"><i data-icon="zap" data-size="13"></i> Flash Faster</button>
       </div>
       <div class="hint" style="margin-top:10px">
@@ -536,25 +539,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
         Projection Background
       </div>
       <!-- Type tabs -->
-      <div style="display:flex;gap:6px;margin-bottom:10px">
-        <button class="bg-type-btn active" data-type="default"
-          style="flex:1;padding:5px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;
-          border:1px solid var(--separator);background:var(--surface-inset);color:var(--label);cursor:pointer">
+      <div class="segmented" role="group" aria-label="Projection background" style="margin-bottom:10px">
+        <button class="bg-type-btn active" aria-pressed="true" data-type="default">
           Default
         </button>
-        <button class="bg-type-btn" data-type="solid"
-          style="flex:1;padding:5px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;
-          border:1px solid var(--separator);background:var(--surface-inset);color:var(--label-secondary-small);cursor:pointer">
+        <button class="bg-type-btn" aria-pressed="false" data-type="solid">
           Solid
         </button>
-        <button class="bg-type-btn" data-type="image"
-          style="flex:1;padding:5px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;
-          border:1px solid var(--separator);background:var(--surface-inset);color:var(--label-secondary-small);cursor:pointer">
+        <button class="bg-type-btn" aria-pressed="false" data-type="image">
           Image
         </button>
-        <button class="bg-type-btn" data-type="video"
-          style="flex:1;padding:5px;border-radius:var(--radius-control);font-size:var(--text-caption);font-weight:600;
-          border:1px solid var(--separator);background:var(--surface-inset);color:var(--label-secondary-small);cursor:pointer">
+        <button class="bg-type-btn" aria-pressed="false" data-type="video">
           Video
         </button>
       </div>
@@ -564,38 +559,28 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
           style="width:40px;height:32px;border:none;border-radius:var(--radius-control);cursor:pointer;
           background:none;padding:0">
         <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">Pick a color</span>
-        <button id="bgApplyColor" style="margin-left:auto;padding:5px 12px;border-radius:var(--radius-control);
-          font-size:var(--text-caption);font-weight:700;border:1px solid var(--accent-border);
-          background:var(--accent-tint);color:var(--accent-text);cursor:pointer">Apply</button>
+        <button class="btn-tinted" id="bgApplyColor" style="margin-left:auto">Apply</button>
       </div>
       <!-- Image picker -->
       <div id="bgImagePanel" style="display:none;gap:8px;align-items:center">
         <div id="bgImageName" style="font-size:var(--text-caption);color:var(--label-secondary-small);flex:1;
           overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No image selected</div>
-        <button id="bgPickImage" style="padding:5px 12px;border-radius:var(--radius-control);
-          font-size:var(--text-caption);font-weight:700;border:1px solid var(--separator);
-          background:var(--surface-inset);color:var(--label);cursor:pointer">Browse…</button>
-        <button id="bgApplyImage" style="padding:5px 12px;border-radius:var(--radius-control);
-          font-size:var(--text-caption);font-weight:700;border:1px solid var(--accent-border);
-          background:var(--accent-tint);color:var(--accent-text);cursor:pointer">Apply</button>
+        <button class="btn" id="bgPickImage">Browse…</button>
+        <button class="btn-tinted" id="bgApplyImage">Apply</button>
       </div>
       <!-- Video picker -->
       <div id="bgVideoPanel" style="display:none;gap:8px;align-items:center">
         <div id="bgVideoName" style="font-size:var(--text-caption);color:var(--label-secondary-small);flex:1;
           overflow:hidden;text-overflow:ellipsis;white-space:nowrap">No video selected</div>
-        <button id="bgPickVideo" style="padding:5px 12px;border-radius:var(--radius-control);
-          font-size:var(--text-caption);font-weight:700;border:1px solid var(--separator);
-          background:var(--surface-inset);color:var(--label);cursor:pointer">Browse…</button>
-        <button id="bgApplyVideo" style="padding:5px 12px;border-radius:var(--radius-control);
-          font-size:var(--text-caption);font-weight:700;border:1px solid var(--accent-border);
-          background:var(--accent-tint);color:var(--accent-text);cursor:pointer">Apply</button>
+        <button class="btn" id="bgPickVideo">Browse…</button>
+        <button class="btn-tinted" id="bgApplyVideo">Apply</button>
       </div>
       <!-- Disabled overlay for main app mode -->
       <div id="bgDisabledOverlay" style="display:none;position:absolute;inset:0;
-        background:var(--scrim);border-radius:var(--radius-control);align-items:center;
+        background:var(--surface);gap:8px;border-radius:var(--radius-control);align-items:center;
         justify-content:center;font-size:var(--text-caption);color:var(--label-secondary-small);text-align:center;
         padding:8px;pointer-events:all;z-index:10">
-        <i data-icon="lock" data-size="13"></i> Background control available<br>in Standalone Timer only
+        <i data-icon="lock" data-size="13"></i><span>Background control is available<br>in the Standalone Timer only</span>
       </div>
     </div>
 
@@ -619,11 +604,11 @@ function updateLiveVisuals() {
   if (badge)    badge.classList.toggle('on', timerLive);
   if (startBtn) {
     startBtn.classList.toggle('running', timerLive);
-    startBtn.textContent = timerLive ? '⏸  Running…' : '▶  Start';
+    startBtn.innerHTML = timerLive ? '<i data-icon="pause" data-size="13"></i> Running…' : '<i data-icon="play" data-size="13"></i> Start';
     // Visual indicator: blue when running
     if (timerLive) {
       startBtn.style.background = 'var(--accent-fill)';
-      startBtn.style.color      = 'var(--label)';
+      startBtn.style.color      = 'var(--on-accent)';
     } else {
       startBtn.style.background = '';
       startBtn.style.color      = '';
@@ -768,12 +753,12 @@ function tickPreview() {
     pt.style.color = (isWarn || isOver) ? 'var(--danger-text)' : userColor;
     if (wb) {
       wb.classList.toggle('show', isWarn || isOver);
-      wb.textContent = isOver ? '⏰ Time Up!' : 'Warning';
+      wb.textContent = isOver ? 'Time’s up' : 'Warning';
     }
     if (isOver && !_previewEnded) {
       _previewEnded = true;
       const wb = document.getElementById('warnBadge');
-      if (wb) { wb.classList.add('show'); wb.textContent = '⏰ Time Up!'; }
+      if (wb) { wb.classList.add('show'); wb.innerHTML = '<i data-icon="clock" data-size="13"></i> Time Up!'; }
       // Show end message in the title input area
       const titleInp = document.getElementById('titleInput');
       if (titleInp && titleInp.dataset.origValue === undefined) {
@@ -847,7 +832,7 @@ function _showCountdownToast(msg, type) {
     document.body.appendChild(t);
   }
   t.style.background = type === 'error' ? 'var(--danger-fill)' : 'var(--accent-fill)';
-  t.style.color = type === 'error' ? 'var(--label)' : 'var(--on-accent)';
+  t.style.color = 'var(--on-accent)';
   t.textContent = msg;
   t.style.opacity = '1';
   clearTimeout(t._tid);
@@ -961,9 +946,8 @@ document.getElementById('stopBtn').addEventListener('click', stopTimer);
       _bgType = btn.dataset.type;
       document.querySelectorAll('.bg-type-btn').forEach(b => {
         const active = b.dataset.type === _bgType;
-        b.style.color    = active ? 'var(--accent-text)' : 'var(--label-secondary-small)';
-        b.style.borderColor = active ? 'var(--accent-border)' : 'var(--separator)';
-        b.style.background  = active ? 'var(--accent-tint)' : 'var(--surface-inset)';
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
       document.getElementById('bgSolidPanel').style.display = _bgType === 'solid' ? 'flex' : 'none';
       document.getElementById('bgImagePanel').style.display = _bgType === 'image' ? 'flex' : 'none';
