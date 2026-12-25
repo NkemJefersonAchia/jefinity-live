@@ -53,3 +53,10 @@ test('no interface text below 12 px in style sheets', () => {
 test('slides keep their own colours: a saved or default slide colour is never an interface token', () => {
   for (const f of ['theme-designer.html', 'presentation-editor.html']) assert.deepEqual(read(f).match(/\b\w+\.(?:color|\w*Color\d?|bg|bgFill|textBg|shapeFill|shapeBorder)\s*\|\|\s*'var\([^']*'/g) || [], [], f);
 });
+test('phone remote: shared theme, own colours nowhere, zoom allowed, same commands', () => {
+  const src = fs.readFileSync(path.join(R, '../remote/remote.html'), 'utf8'), page = require('../src/remote/page').buildRemotePage({ authRequired: true });
+  assert.deepEqual(src.match(COLOR) || [], []);
+  assert.doesNotMatch(page, /\{\{\w+\}\}|user-scalable=no|maximum-scale/);
+  for (const m of src.matchAll(/var\(--([\w-]+)/g)) assert.ok(m[1] in light, m[1]);
+  for (const c of ['present', 'present-song', 'present-media', 'present-current', 'presentation-prev', 'presentation-next', 'clear']) assert.ok(src.includes(`cmd('${c}'`), c);
+});
