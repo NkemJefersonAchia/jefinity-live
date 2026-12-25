@@ -57,12 +57,7 @@
   .unreg-card{width:min(100%,500px);background:var(--surface);border:1px solid var(--separator);
     border-radius:var(--radius-card);padding:22px 20px;box-shadow:var(--shadow-popover)}
   .action-stack{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-  .btn-reg,.btn-import,.btn-copy{padding:13px 24px;border:none;border-radius:var(--radius-control);cursor:pointer;font-size:var(--text-footnote);
-    font-weight:700;font-family:inherit;transition:opacity .15s ease, transform .15s ease}
   .btn-reg{background:var(--accent-fill);color:var(--on-accent)}
-  .btn-import{background:var(--surface-inset);color:var(--label);border:1px solid var(--separator)}
-  .btn-copy{background:var(--accent-tint);color:var(--accent-text);border:1px solid var(--accent-border)}
-  .btn-reg:hover,.btn-import:hover,.btn-copy:hover{opacity:.9;transform:translateY(-1px)}
   .hw-box{margin-top:4px;padding:11px 12px;border-radius:var(--radius-control);background:var(--bg);border:1px solid var(--separator);
     color:var(--label);font-family:var(--font-mono);font-size:var(--text-caption);word-break:break-all}
   .muted{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.7}
@@ -70,12 +65,19 @@
   .inline-link:hover{opacity:.88}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>
+.support-card{border:0;border-radius:var(--radius-card)}.support-title{font-size:var(--text-body)}.support-sub{font-size:var(--text-footnote)}
+.info-card{border:0;border-radius:var(--radius-card)}.info-row{border-color:var(--separator-soft)}.info-lbl,.info-val{font-size:var(--text-footnote)}.oss a{color:var(--accent-text)}
+.body{overflow-y:auto}.unreg-card{border:0;box-shadow:none}.unreg-icon{color:var(--accent-text);margin-bottom:10px}.reg-banner{border:0;border-radius:var(--radius-card)}.hw-box{border:0;background:var(--fill)}
+.action-stack .btn,.action-stack .btn-filled{min-height:var(--control-key);font-size:var(--text-subhead)}
+</style>
 <script src="js/icons.js"></script>
 <script src="js/ui.js"></script>
 </head><body>
-<div class="header">
-  <div class="logo">⚓ ANCHORCAST</div>
-  <div style="color:var(--label-secondary-small);font-size:var(--text-caption);margin-top:2px">LIVE SERMON DISPLAY</div>
+<div class="app-head">
+  <img class="app-icon" src="../../assets/icon.png" alt="" width="64" height="64">
+  <h1 class="app-name">Registration</h1>
+  <p class="app-tag">Jefinity live sermon display</p>
 </div>
 
 <div class="body" id="mainBody">
@@ -108,7 +110,7 @@
         : 'Unknown';
       body.innerHTML = `
         <div class="reg-banner">
-          <div class="reg-check">✓</div>
+          <div class="reg-check"><i data-icon="check" data-size="26"></i></div>
           <div class="reg-title">This product is registered to</div>
           <div class="reg-name">${reg.fullName || ''}</div>
           <div class="reg-email">${reg.email || ''}</div>
@@ -125,21 +127,21 @@
           </div>
           <div class="info-row">
             <span class="info-lbl">Status</span>
-            <span class="info-val" style="color:var(--success-text)">● Active — All features unlocked</span>
+            <span class="info-val" style="color:var(--success-text)">Active. All features unlocked</span>
           </div>
         </div>
         <div class="support-card">
-          <div class="support-title">❤ Support this Project</div>
+          <div class="support-title">Support this project</div>
           <div class="support-sub">
             Jefinity is built with love for churches everywhere.<br>
             Donations help keep development going — thank you!
           </div>
           <div class="btn-row">
             <button class="btn-paypal" onclick="openExternal('https://paypal.me/nkofodile')">
-              <span>💳</span> Donate via PayPal
+              <i data-icon="heart" data-size="14"></i> Donate via PayPal
             </button>
             <button class="btn-github" onclick="openExternal('https://github.com/anchorcastapp-team/anchorcastapp')">
-              <span>⭐</span> Star on GitHub
+              <i data-icon="star" data-size="14"></i> Star on GitHub
             </button>
           </div>
         </div>
@@ -154,18 +156,18 @@
       body.innerHTML = `
         <div class="unreg">
           <div class="unreg-card">
-            <div style="font-size:var(--text-large-title);margin-bottom:10px">🔑</div>
-            <div style="font-size:var(--text-body);font-weight:700;color:var(--label)">Registration Required</div>
+            <div class="unreg-icon"><i data-icon="key" data-size="32"></i></div>
+            <div style="font-size:var(--text-body);font-weight:700;color:var(--label)">Not registered yet</div>
             <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.7;max-width:420px;margin:10px auto 0">
               Jefinity is free &amp; open source. You can register from the main app or import an existing registration file to unlock this device immediately.
             </div>
             <div class="hw-box" id="hwidBox">${hwId}</div>
             <div class="muted">Hardware ID for manual activation or support requests.</div>
             <div class="action-stack">
-              <button class="btn-reg" id="registerNowBtn">Open registration form</button>
+              <button class="btn-filled" id="registerNowBtn">Open registration form</button>
               <div id="regStatus" role="status" aria-live="polite"></div>
-              <button class="btn-import" id="importLicenseBtn">Import registration file</button>
-              <button class="btn-copy" id="copyHwBtn">Copy hardware ID</button>
+              <button class="btn" id="importLicenseBtn">Import registration file</button>
+              <button class="btn" id="copyHwBtn">Copy hardware ID</button>
             </div>
             <div class="muted" style="margin-top:12px">
               Already registered on another system? Import the file you received, or go back to the app and complete the email activation flow.
