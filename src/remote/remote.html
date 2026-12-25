@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{BAR_LIGHT}}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{BAR_DARK}}" media="(prefers-color-scheme: dark)">
+<title>Jefinity Remote</title>
+<!-- src/remote/page.js fills in the shared theme and icons, so the phone needs only this one page -->
+<style>{{THEME}}</style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-padding:64px 0 200px}
+body{font:400 var(--text-body)/1.35 var(--font);background:var(--bg);color:var(--label);max-width:480px;margin:0 auto;padding:0 16px calc(168px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;transition:transform var(--fast) var(--ease),background-color var(--fast) var(--ease),opacity var(--fast) var(--ease)}
+button:not(:disabled):active{transform:scale(.97);opacity:.75}
+button:disabled{cursor:not-allowed;color:var(--label-disabled)}
+:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.hidden,.proj-dot{display:none!important}
+.ac-icon{flex-shrink:0}
+
+/* Navigation bar */
+.hdr{position:sticky;top:0;z-index:100;margin:0 -16px;padding:env(safe-area-inset-top) 8px 0 16px;min-height:52px;display:flex;align-items:center;gap:8px;background:var(--bg);border-bottom:var(--hairline) solid transparent;transition:border-color var(--fast) var(--ease)}
+.scrolled .hdr{background:var(--bar-blur);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-color:var(--separator)}
+.hdr-title{flex:1;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.scrolled .hdr-title{opacity:1;transform:none}
+.icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:var(--radius-control);color:var(--accent-text)}
+h1{font-size:var(--text-large-title);line-height:1.2;font-weight:700;margin:0 0 12px}
+h2{font-size:var(--text-footnote);font-weight:600;color:var(--label-secondary-small);margin:20px 16px 8px}
+.onair{display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-pill);background:var(--danger-fill);color:var(--on-accent);font-size:var(--text-caption);font-weight:600}
+.onair.show{display:inline-flex}
+.onair-dot,.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.role-badge{display:none;padding:4px 10px;border-radius:var(--radius-pill);background:var(--fill);color:var(--label-secondary-small);font-size:var(--text-caption);font-weight:600}
+.role-badge.show{display:inline-block}
+
+/* Cards */
+.card,.proj-card,.auth-card{background:var(--surface);border-radius:var(--radius-card);overflow:hidden}
+.proj-card,.auth-card{margin-bottom:16px}
+.auth-card{padding:16px}
+.auth-title{display:flex;align-items:center;gap:8px;font-weight:600}
+.auth-card label{display:block;margin-top:2px;font-size:var(--text-subhead);color:var(--label-secondary-small)}
+#authMsg{font-size:var(--text-footnote);color:var(--danger-text)}
+#authMsg:not(:empty){margin-top:8px}
+.status-bar{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 16px}
+.status-icon{color:var(--accent-text);display:flex}
+.status-text{flex:1;min-width:0}
+.status-what{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-type{font-size:var(--text-footnote);color:var(--label-secondary-small)}
+.plain{min-height:44px;padding:0 12px;border-radius:var(--radius-control);color:var(--accent-text)}
+
+/* A small copy of the congregation's screen: always dark */
+.proj-screen{min-height:150px;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--stage-bg);color:var(--stage-text);overflow:hidden}
+.proj-empty{font-size:var(--text-subhead);color:var(--stage-text-soft)}
+.proj-content{width:100%;text-align:center;animation:appear var(--slow) var(--ease)}
+@keyframes appear{from{opacity:0;transform:scale(.98)}}
+.proj-ref,.proj-song-title{font-size:var(--text-footnote);font-weight:600;color:var(--stage-ref-soft);margin-bottom:6px}
+.proj-song-label{font-size:var(--text-caption);color:var(--stage-text-soft);margin-bottom:6px}
+.proj-text,.proj-song-lines{font-size:var(--text-subhead);line-height:1.5;max-height:9em;overflow:hidden}
+.proj-media-name{font-size:var(--text-subhead);font-weight:600}
+.proj-media-icon{margin-bottom:6px}
+
+/* Fields and buttons */
+.row{display:flex;gap:8px}
+.auth-card .row{margin-top:12px}
+.field{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid transparent;border-radius:var(--radius-control);background:var(--surface);outline:0;-webkit-appearance:none;appearance:none;transition:border-color var(--fast) var(--ease)}
+.auth-card .field{background:var(--fill)}
+.field:focus{border-color:var(--accent);box-shadow:var(--focus-ring)}
+.field::placeholder{color:var(--label-secondary-small)}
+.tinted,.filled{min-height:44px;padding:0 18px;border-radius:var(--radius-control);font-weight:600;white-space:nowrap}
+.tinted{background:var(--accent-tint);color:var(--accent-text)}
+.filled{background:var(--accent-fill);color:var(--on-accent)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qbtn{min-height:48px;padding:6px 4px;border-radius:var(--radius-control);background:var(--surface);color:var(--accent-text);font-size:var(--text-subhead);font-weight:600}
+.scripture-live,.active-bar{display:none;align-items:center;gap:10px;min-height:44px;margin-bottom:12px;padding:8px 16px;border-radius:var(--radius-control);background:var(--danger-tint);color:var(--danger-text)}
+.scripture-live.show,.active-bar.show{display:flex}
+.live-name{flex:1;min-width:0;color:var(--label);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-note{font-size:var(--text-footnote)}
+
+/* Songs and media */
+.songs-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.song-card{background:var(--surface);border-radius:var(--radius-card);padding:14px 16px}
+.song-title{font-weight:600}
+.song-meta,.media-type,.pres-note{font-size:var(--text-footnote);color:var(--label-secondary-small)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:0 16px;border-radius:var(--radius-pill);background:var(--fill);font-size:var(--text-subhead)}
+.chip.active{background:var(--accent-fill);color:var(--on-accent);font-weight:600}
+.chip.more{display:inline-flex;align-items:center;background:none;color:var(--label-secondary-small)}
+.media-list{background:var(--surface);border-radius:var(--radius-card);overflow:hidden}
+.media-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 16px;text-align:left}
+.media-card+.media-card::before{content:"";position:absolute;top:0;left:68px;right:0;border-top:var(--hairline) solid var(--separator)}
+.media-card:not(:disabled):active{transform:none;background:var(--fill)}
+.media-thumb{width:40px;height:40px;border-radius:var(--radius-control);background:var(--fill);color:var(--label-secondary-small);display:flex;align-items:center;justify-content:center}
+.media-info{flex:1;min-width:0}
+.media-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-play{display:flex;color:var(--accent-text)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:36px 24px;text-align:center;font-size:var(--text-subhead);color:var(--label-secondary-small)}
+.empty-title{margin-top:6px;font-size:var(--text-body);font-weight:600;color:var(--label)}
+.skeleton{height:60px;border-radius:var(--radius-card);background:var(--fill);animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.5}}
+.pres-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.pres-btn{min-height:56px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--radius-control);background:var(--surface);font-weight:600;color:var(--accent-text)}
+.pres-present{width:100%}
+.pres-note{margin:12px 16px 0}
+
+/* Bottom: live controls above the tab bar */
+.dock{position:fixed;z-index:90;bottom:0;left:0;right:0;background:var(--bar-blur);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-top:var(--hairline) solid var(--separator);padding-bottom:env(safe-area-inset-bottom)}
+.dock-in{max-width:480px;margin:0 auto;padding:10px 16px 0}
+.broadcast{display:flex;gap:8px}
+.ctrl-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-width:52px;height:50px;padding:0 10px;border-radius:var(--radius-control);background:var(--fill);font-size:var(--text-subhead);font-weight:600}
+.go-btn{flex:1;min-width:0;height:50px;border-radius:var(--radius-control);background:var(--accent-fill);color:var(--on-accent);font-weight:600}
+.go-btn.on{background:var(--danger-fill)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:54px;border-radius:var(--radius-control);color:var(--label-secondary-small);font-size:var(--text-caption);font-weight:500}
+.tab.active{color:var(--accent-text);font-weight:600}
+.tab:disabled{opacity:.45}
+
+.toast-wrap{position:fixed;z-index:999;bottom:calc(136px + env(safe-area-inset-bottom));left:16px;right:16px;display:flex;justify-content:center;pointer-events:none}
+#toast{padding:11px 18px;border-radius:var(--radius-pill);background:var(--label);color:var(--bg);font-size:var(--text-subhead);font-weight:500;text-align:center;opacity:0;transform:translateY(8px);transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease)}
+#toast.err{background:var(--danger-fill);color:var(--on-accent);border-radius:var(--radius-card)}
+#toast.show{opacity:1;transform:none}
+
+/* Phone on its side, tablet and computer: screen on the left, controls on the right */
+@media (min-width:700px){
+  body,.dock-in{max-width:1000px}
+  .wrap{display:grid;grid-template-columns:5fr 6fr;gap:20px;align-items:start}
+  .wrap>:first-child{position:sticky;top:64px}
+  .dock-in{display:grid;grid-template-columns:5fr 6fr;gap:20px;padding-bottom:4px}
+  .dock .tabs{order:-1;margin:0}
+  .toast-wrap{bottom:84px}
+  body{padding-bottom:96px}
+}
+@media (max-height:500px){h1{display:none}.wrap{padding-top:12px}.hdr-title{opacity:1;transform:none}.proj-screen{min-height:110px}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:1ms!important}}
+</style>
+</head>
+<body data-auth="{{AUTH}}">
+
+<header class="hdr">
+  <div class="hdr-title" aria-hidden="true">Remote</div>
+  <div class="role-badge" id="roleBadge">Admin</div>
+  <div class="onair" id="onairBadge"><span class="onair-dot"></span>On Air</div>
+  <button class="icon" id="homeBtn" onclick="window.location.href='/'" aria-label="Reload the remote" title="Reload the remote"><i data-icon="refresh" data-size="20"></i></button>
+</header>
+<h1 id="pageTitle">Remote</h1>
+
+<div class="wrap">
+<div>
+  <section class="proj-card" id="projCard" aria-label="Congregation’s screen">
+    <div class="status-bar">
+      <span class="status-icon" id="statusIcon"><i data-icon="radio" data-size="20"></i></span>
+      <div class="status-text" role="status"><div class="status-what" id="statusWhat">Connecting…</div><div class="status-type" id="statusType">Please wait</div></div>
+      <span class="proj-dot hidden" id="projDot"></span>
+      <button class="plain" id="projClearBtn" aria-label="Clear the screen">Clear</button>
+    </div>
+    <div class="proj-screen" id="projScreen">
+      <div class="proj-empty" id="projEmpty">Nothing on screen</div>
+      <div class="proj-content" id="projContent" style="display:none"></div>
+    </div>
+  </section>
+</div>
+<main>
+  <section class="auth-card{{AUTH_HIDDEN}}" id="authBox">
+    <div class="auth-title"><i data-icon="lock" data-size="18"></i> Unlock the remote</div>
+    <label for="pinInput">Enter the PIN shown in Jefinity’s network settings.</label>
+    <div class="row">
+      <input class="field" id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="authMsg">
+      <button class="tinted" id="unlockBtn">Unlock</button>
+    </div>
+    <div id="authMsg" role="alert"></div>
+  </section>
+
+  <section class="hidden" id="scriptureSec" aria-label="Scripture">
+    <div class="scripture-live" id="scriptureNowLive">
+      <span class="dot"></span><div class="live-name" id="scriptureNowLiveRef">—</div><div class="live-note" id="scriptureNowLiveType">Live</div>
+    </div>
+    <div class="row">
+      <input class="field" id="refInput" type="text" aria-label="Bible reference" placeholder="John 3:16" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="send">
+      <button class="tinted" id="sendBtn">Send</button>
+    </div>
+    <h2>Quick verses</h2>
+    <div class="quick-grid">
+      <button class="qbtn" id="smpJohn316">John 3:16</button>
+      <button class="qbtn" id="smpPsalm23">Psalm 23:1</button>
+      <button class="qbtn" id="smpPhil413">Phil 4:13</button>
+      <button class="qbtn" id="smpRom828">Rom 8:28</button>
+      <button class="qbtn" id="smpIsa4031">Isa 40:31</button>
+      <button class="qbtn" id="smpJer2911">Jer 29:11</button>
+    </div>
+  </section>
+
+  <section class="hidden" id="songsSec" aria-label="Songs">
+    <div class="active-bar" id="activeSongBar">
+      <span class="dot"></span><div class="live-name" id="activeSongLabel">No song live</div><div class="live-note" id="activeSongSlide"></div>
+    </div>
+    <div class="row">
+      <input class="field" id="songSearch" type="text" aria-label="Search songs" placeholder="Search songs" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="icon" id="songSearchClear" aria-label="Clear search"><i data-icon="x" data-size="20"></i></button>
+    </div>
+    <div class="songs-list" id="songsList"><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section class="hidden" id="mediaSec" aria-label="Media">
+    <div class="media-list" id="mediaList"><div class="skeleton"></div></div>
+  </section>
+
+  <section class="hidden" id="presentationSec" aria-label="Slides">
+    <div class="pres-nav">
+      <button class="pres-btn" id="presPrevBtn"><i data-icon="chevron-left" data-size="20"></i> Previous</button>
+      <button class="pres-btn" id="presNextBtn">Next <i data-icon="chevron-right" data-size="20"></i></button>
+    </div>
+    <button class="tinted pres-present" id="presCurrentBtn">Present Current Slide</button>
+    <p class="pres-note">Step through the slides, then present the one you want on the screen.</p>
+  </section>
+</main>
+</div>
+
+<div class="dock"><div class="dock-in">
+  <div class="broadcast">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous"><i data-icon="chevron-left" data-size="22"></i></button>
+    <button class="ctrl-btn" id="clearBtn">Clear</button>
+    <button class="go-btn" id="liveBtn"><span id="liveBtnText">Go Live</span></button>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next"><i data-icon="chevron-right" data-size="22"></i></button>
+  </div>
+  <nav class="tabs" aria-label="Content">
+    <button class="tab active" id="modeScripture"><i data-icon="book-open" data-size="22"></i>Scripture</button>
+    <button class="tab" id="modeSongs"><i data-icon="music" data-size="22"></i>Songs</button>
+    <button class="tab" id="modeMedia"><i data-icon="image" data-size="22"></i>Media</button>
+    <button class="tab" id="modePresentation"><i data-icon="file-text" data-size="22"></i>Slides</button>
+  </nav>
+</div></div>
+
+<div class="toast-wrap"><div id="toast" role="status" aria-live="polite"></div></div>
+
+<script>{{ICONS}}</script>
+<script>
+(function(){
+'use strict';
+var AUTH_REQUIRED=document.body.dataset.auth==='true';
+var role='admin', token='', pin='', caps=[], activeMode='scripture';
+var lastRef='John 3:16', songSel=null, mediaSel=null;
+var liveState={live:false,liveType:'',songTitle:'',songSlide:null};
+var toastTimer=null;
+
+function $(id){return document.getElementById(id);}
+function show(el,on){
+  if(!el)return;
+  el.classList.toggle('hidden',!on);
+  if(on)el.style.display='';
+}
+function ic(name,size){return window.acIcon(name,size||20);}
+function toast(msg,isErr){
+  var el=$('toast');if(!el)return;
+  el.textContent=msg;el.className='show'+(isErr?' err':'');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.className=el.className.replace('show','').trim();},2500);
+}
+function setStatus(what,type,icon){
+  var wi=$('statusWhat'),ti=$('statusType'),si=$('statusIcon');
+  if(wi)wi.textContent=what||'—';if(ti)ti.textContent=type||'';if(si&&si.dataset.name!==(icon||'radio')){si.dataset.name=icon||'radio';si.innerHTML=ic(icon||'radio');}
+  var b=$('onairBadge');if(b)b.className='onair'+(liveState.live?' show':'');
+}
+function capsFor(r){
+  var m={admin:['status','go-live','clear','next','prev','scripture','songs','media','queue-add','set-translation','library'],
+    scripture:['status','go-live','clear','next','prev','scripture'],
+    songs:['status','go-live','clear','next','prev','songs','library'],
+    media:['status','go-live','clear','media','library'],monitor:['status']};
+  return m[r]||m.admin;
+}
+function can(cap){return caps.indexOf(cap)>=0;}
+function canMode(m){
+  if(m==='scripture')return can('scripture')||role==='admin';
+  if(m==='songs')return can('songs')||role==='admin';
+  if(m==='media')return can('media')||role==='admin';
+  if(m==='presentation')return role==='admin';
+  return false;
+}
+
+function hdrs(){
+  var h={'Content-Type':'application/json'};
+  if(pin)h['X-Remote-Pin']=pin;
+  if(token)h['X-Remote-Token']=token;
+  h['X-Remote-Role']=role||'admin';
+  return h;
+}
+function xhr(method,url,body,cb){
+  var x=new XMLHttpRequest();x.open(method,url,true);
+  var hh=hdrs();Object.keys(hh).forEach(function(k){x.setRequestHeader(k,hh[k]);});
+  x.onreadystatechange=function(){if(x.readyState!==4)return;var d={};try{d=JSON.parse(x.responseText||'{}');}catch(e){}cb(x.status,d);};
+  x.onerror=function(){cb(0,{});};
+  x.send(body?JSON.stringify(body):null);
+}
+function cmd(action,data,okMsg){
+  xhr('POST','/api/control',{action:action,data:data||null},function(status,resp){
+    if(status>=200&&status<300){if(okMsg)toast(okMsg);setTimeout(poll,300);}
+    else if(status===401||resp.authRequired){
+      token='';try{sessionStorage.removeItem('acToken');}catch(e){}
+      setStatus('PIN required','Enter your PIN to continue','lock');
+      show($('authBox'),true);
+    }
+    else if(status===429){
+      toast('Too many attempts \u2014 please wait a moment',true);
+      setStatus('Locked out','Too many failed attempts','alert');
+    }
+    else if(status===403)toast('Your role does not have permission for this action',true);
+    else if(status===0)toast('Connection error \u2014 check your Wi-Fi',true);
+    else toast('Something went wrong. Please try again.',true);
+  });
+}
+
+/* ── Navigation ── BUG-3 FIX: PREV/NEXT only controls the SAME content type
+   that is currently live. If songs are projected and remote is in scripture mode,
+   pressing PREV/NEXT does nothing (with a clear warning toast). Each mode button
+   sends its own mode tag so the server routes correctly. */
+function doNav(dir){
+  var dirStr=dir>0?'next':'prev';
+  // Guard: if something is live and it doesn't match our mode, block navigation
+  if(liveState.live&&liveState.liveType&&liveState.liveType!=='clear'){
+    var liveMode=liveState.liveType; // 'scripture','song','media','presentation'
+    // Normalise song->songs
+    if(liveMode==='song')liveMode='songs';
+    if(liveMode!==activeMode){
+      toast(liveMode.charAt(0).toUpperCase()+liveMode.slice(1)+' is live \u2014 switch mode first',true);
+      return;
+    }
+  }
+  cmd(dirStr,{mode:activeMode},dirStr.charAt(0).toUpperCase()+dirStr.slice(1));
+}
+
+function goLive(){
+  cmd('present-current',{mode:activeMode},'Sent to projection');
+}
+
+function sendRef(){
+  var v=($('refInput')||{}).value||'';v=v.trim();
+  if(!v){toast('Enter a reference',true);return;}
+  lastRef=v;
+  cmd('present',{ref:v,rawRef:v},v);
+}
+
+function setMode(m){
+  if(!canMode(m))return;
+  activeMode=m;
+  // Clear song search when leaving songs mode
+  if(m!=='songs'){var ss=$('songSearch');if(ss)ss.value='';allSongs.length&&renderSongsFiltered(allSongs);}
+  refreshUI();
+  if(m==='songs')loadLib('songs');
+  if(m==='media')loadLib('media');
+  var sec=$(m==='scripture'?'scriptureSec':m==='songs'?'songsSec':m==='media'?'mediaSec':'presentationSec');
+  if(sec)setTimeout(function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},80);
+}
+
+function refreshUI(){
+  ['scripture','songs','media','presentation'].forEach(function(m){
+    var t=$('mode'+m.charAt(0).toUpperCase()+m.slice(1));
+    if(t){t.className='tab'+(activeMode===m?' active':'');t.disabled=!canMode(m);if(activeMode===m)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');}
+  });
+  // Use direct style.display — avoids hidden-class race with poll() calling refreshUI every 2.5s
+  var secMap={scripture:'scriptureSec',songs:'songsSec',media:'mediaSec',presentation:'presentationSec'};
+  ['scripture','songs','media','presentation'].forEach(function(m){
+    var el=$(secMap[m]);
+    if(!el)return;
+    // Remove hidden class (in case it was set by initial HTML)
+    el.className=el.className.replace(/\bhidden\b/g,'').trim();
+    el.style.display=(activeMode===m)?'block':'none';
+  });
+  // Live button label
+  var lb=$('liveBtn'),lt=$('liveBtnText');
+  if(!lb)return;
+  lb.className='go-btn'+(liveState.live?' on':'');
+  var lbl=activeMode==='songs'?'Present Song':activeMode==='media'?'Present Media':activeMode==='presentation'?'Present Slide':'Go Live';
+  if(liveState.live&&activeMode==='scripture')lbl='Send Again';
+  if(lt)lt.textContent=lbl;
+}
+
+function poll(){
+  xhr('GET','/api/status',null,function(status,data){
+    if(status!==200){
+      if(status===401||data.authRequired){
+        setStatus('PIN required','Enter your PIN to continue','lock');
+        if(token){token='';try{sessionStorage.removeItem('acToken');}catch(e){}}
+        show($('authBox'),true);
+      }
+      else if(status===429){
+        setStatus('Locked out','Too many failed attempts \u2014 wait a moment','alert');
+      }
+      else setStatus('No connection','Check WiFi','alert');
+      return;
+    }
+    liveState.live=!!data.live;
+    liveState.liveType=data.liveType||'';
+    liveState.songTitle=data.songTitle||'';
+    liveState.songSlide=data.songSlide!=null?data.songSlide:null;
+    var what='',type='',icon='radio';
+    if(data.verse&&data.verse.ref){what=data.verse.ref;type='Scripture';icon='book-open';}
+    else if(data.songTitle){what=data.songTitle;type='Song'+(data.songSlide!=null?' \u00B7 Slide '+(data.songSlide+1):'');icon='music';}
+    else if(data.liveType==='media'){what='Media playing';type='Media';icon='film';}
+    else if(data.liveType==='presentation'){what='Presentation';type='Slides';icon='file-text';}
+    else{what='Nothing on screen';type='Clear';icon='tv';}
+    setStatus(what,type+(data.live?' \u00B7 On air':''),icon);
+    refreshUI();
+    // Scripture live indicator
+    var snl=$('scriptureNowLive'),snlRef=$('scriptureNowLiveRef'),snlType=$('scriptureNowLiveType');
+    if(snl&&snlRef){
+      if(data.verse&&data.verse.ref){
+        snl.className='scripture-live show';snlRef.textContent=data.verse.ref;
+        snlType.textContent=data.live?'Live':'Preview';
+      }else{snl.className='scripture-live';}
+    }
+    // Song active bar
+    var bar=$('activeSongBar'),lbl=$('activeSongLabel'),sl=$('activeSongSlide');
+    if(bar){
+      if(liveState.liveType==='song'&&liveState.songTitle){
+        bar.className='active-bar show';
+        if(lbl)lbl.textContent=liveState.songTitle;
+        if(sl)sl.textContent=liveState.songSlide!=null?'Slide '+(liveState.songSlide+1):'';
+      }else{bar.className='active-bar';}
+    }
+    updateProjectionPreview(data.preview);
+  });
+}
+
+var _lastPreviewKey='';
+function updateProjectionPreview(pv){
+  var dot=$('projDot'),empty=$('projEmpty'),content=$('projContent');
+  if(!dot||!content)return;
+  var isLive=liveState.live;
+  dot.className='proj-dot'+(isLive?' on':'');
+  if(!pv||pv.type==='clear'){
+    _lastPreviewKey='clear';
+    empty.style.display='';content.style.display='none';content.innerHTML='';
+    return;
+  }
+  var key=JSON.stringify(pv);
+  if(key===_lastPreviewKey)return;
+  _lastPreviewKey=key;
+  empty.style.display='none';content.style.display='';
+  var html='';
+  if(pv.type==='scripture'){
+    html='<div class="proj-ref">'+esc(pv.ref||'')+'</div>'
+        +'<div class="proj-text">'+esc(pv.text||'')+'</div>';
+  }else if(pv.type==='song'){
+    html='<div class="proj-song-title">'+esc(pv.title||'')+'</div>';
+    if(pv.label)html+='<div class="proj-song-label">'+esc(pv.label)+'</div>';
+    var lines=pv.lines||[];
+    html+='<div class="proj-song-lines">'+lines.map(function(l){return esc(l);}).join('<br>')+'</div>';
+  }else if(pv.type==='media'){
+    var ic=ic(pv.mediaType==='video'?'film':pv.mediaType==='audio'?'volume-2':'image',28);
+    html='<div class="proj-media-icon">'+ic+'</div><div class="proj-media-name">'+esc(pv.name||'Media')+'</div>';
+  }else if(pv.type==='presentation'){
+    var sn=pv.slide!=null?String(Math.trunc(+pv.slide)||''):'';
+    html='<div class="proj-media-icon">'+ic('file-text',28)+'</div><div class="proj-media-name">Slide '+esc(sn)+'</div>';
+  }else{
+    html='<div class="proj-media-name">'+esc(pv.type||'Content')+'</div>';
+  }
+  content.innerHTML=html;
+}
+function empty(icon,title,text){return '<div class="empty">'+ic(icon,28)+'<div class="empty-title">'+title+'</div><div>'+text+'</div></div>';}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+function loadLib(kind){
+  xhr('GET','/api/library?type='+kind,null,function(status,data){
+    if(status!==200)return;
+    if(kind==='songs')renderSongs(data.items||[]);
+    if(kind==='media')renderMedia(data.items||[]);
+  });
+}
+
+var allSongs=[];
+
+function clearSongSearch(){
+  var inp=$('songSearch');
+  if(inp) inp.value='';
+  if(allSongs.length){ renderSongsFiltered(allSongs); }
+  else { loadLib('songs'); }
+}
+
+function filterSongs(q){
+  q=(q||'').toLowerCase().trim();
+  if(!q){ renderSongsFiltered(allSongs.length?allSongs:[]); return; }
+  var filtered=allSongs.filter(function(s){
+    return (s.title||'').toLowerCase().indexOf(q)>=0||(s.author||'').toLowerCase().indexOf(q)>=0;
+  });
+  renderSongsFiltered(filtered);
+}
+
+function renderSongs(items){
+  allSongs=items||[];
+  renderSongsFiltered(allSongs);
+}
+
+function renderSongsFiltered(items){
+  var el=$('songsList');if(!el)return;
+  if(!items.length){el.innerHTML=empty('music',allSongs.length?'No songs match':'No songs yet',allSongs.length?'Try another title or author.':'Add songs in Jefinity on the computer.');return;}
+  el.innerHTML='';
+  items.forEach(function(s){
+    var card=document.createElement('div');card.className='song-card';
+    var title=document.createElement('div');title.className='song-title';title.textContent=s.title||'Untitled';card.appendChild(title);
+    if(s.author){var meta=document.createElement('div');meta.className='song-meta';meta.textContent=s.author;card.appendChild(meta);}
+    var chips=document.createElement('div');chips.className='chips';
+    (s.sections||[]).slice(0,24).forEach(function(sec,idx){
+      (function(sid,si,sec){
+        var label=(sec.label&&sec.label.trim())?sec.label.trim():('Slide '+(si+1));
+        var c=document.createElement('button');c.className='chip';c.textContent=label;c.type='button';
+        c.onclick=function(){
+          songSel={songId:sid,slideIdx:si};
+          // Clear all chip selections across ALL song cards, then mark this one
+          document.querySelectorAll('#songsList .chip').forEach(function(x){x.classList.remove('active');});
+          c.classList.add('active');
+          // Send to server to set state (currentSongId/SlideIdx) without projecting
+          cmd('present-song',{songId:sid,slideIdx:si},label+' \u2014 Sent to projection');
+        };
+        chips.appendChild(c);
+      })(s.id,idx,sec);
+    });
+    if((s.sections||[]).length>24){var more=document.createElement('span');more.className='chip more';more.textContent='+'+(s.sections.length-24)+' more';chips.appendChild(more);}
+    card.appendChild(chips);el.appendChild(card);
+  });
+}
+
+function renderMedia(items){
+  var el=$('mediaList');if(!el)return;
+  if(!items.length){el.innerHTML=empty('image','No media yet','Add pictures and videos in Jefinity on the computer.');return;}
+  el.innerHTML='';
+  var icons={video:'film',image:'image',audio:'volume-2'};
+  items.forEach(function(item){
+    var card=document.createElement('button');card.type='button';card.className='media-card';
+    var thumb=document.createElement('div');thumb.className='media-thumb';thumb.innerHTML=ic(icons[item.type]||'film');
+    var info=document.createElement('div');info.className='media-info';
+    var name=document.createElement('div');name.className='media-name';name.textContent=item.title||'Untitled';
+    var mtype=document.createElement('div');mtype.className='media-type';mtype.textContent=(item.type||'').charAt(0).toUpperCase()+(item.type||'').slice(1);
+    info.appendChild(name);info.appendChild(mtype);
+    var play=document.createElement('div');play.className='media-play';play.innerHTML=ic('play',16);
+    card.appendChild(thumb);card.appendChild(info);card.appendChild(play);
+    card.onclick=function(){
+      mediaSel={mediaId:item.id};
+      cmd('present-media',{mediaId:item.id},item.title);
+    };
+    el.appendChild(card);
+  });
+}
+
+function bootstrap(){
+  xhr('GET','/api/bootstrap',null,function(status,data){
+    if(status===429){
+      setStatus('Locked out','Too many failed attempts \u2014 please wait a moment','alert');
+      token='';try{sessionStorage.removeItem('acToken');}catch(e){}
+      return;
+    }
+    if(status===401||status===0){
+      if(AUTH_REQUIRED||status===401)show($('authBox'),true);
+      setStatus(status===0?'Cannot reach Jefinity':'PIN required',
+                status===0?'Check your Wi-Fi connection':'Enter your PIN to continue',
+                status===0?'alert':'lock');
+      if(status===401){
+        token='';try{sessionStorage.removeItem('acToken');}catch(e){}
+      }
+      return;
+    }
+    role=String(data.role||'admin').toLowerCase();
+    caps=data.capabilities||capsFor(role);
+    if(!AUTH_REQUIRED||!data.authRequired)show($('authBox'),false);
+    var rb=$('roleBadge');if(rb){rb.className='role-badge show';rb.textContent=role.charAt(0).toUpperCase()+role.slice(1);}
+    refreshUI();loadLib('songs');loadLib('media');poll();
+  });
+}
+
+window.addEventListener('load',function(){
+  try{token=sessionStorage.getItem('acToken')||'';}catch(e){}
+  try{pin=sessionStorage.getItem('acPin')||'';}catch(e){}
+  try{var r=sessionStorage.getItem('acRole');if(r){role=r;caps=capsFor(role);}}catch(e){}
+
+  $('modeScripture').onclick=function(){setMode('scripture');};
+  $('modeSongs').onclick=function(){setMode('songs');};
+  $('modeMedia').onclick=function(){setMode('media');};
+  $('modePresentation').onclick=function(){setMode('presentation');};
+
+  $('liveBtn').onclick=goLive;
+  $('prevBtn').onclick=function(){doNav(-1);};
+  $('nextBtn').onclick=function(){doNav(1);};
+  $('clearBtn').onclick=function(){cmd('clear',null,'Display cleared');};
+  $('projClearBtn').onclick=function(){cmd('clear',null,'Display cleared');};
+
+  $('sendBtn').onclick=sendRef;
+  $('refInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendRef();}});
+
+  $('smpJohn316').onclick=function(){lastRef='John 3:16';cmd('present',{ref:'John 3:16',rawRef:'John 3:16'},'John 3:16');};
+  $('smpPsalm23').onclick=function(){lastRef='Psalms 23:1';cmd('present',{ref:'Psalms 23:1',rawRef:'Psalms 23:1'},'Psalm 23:1');};
+  $('smpPhil413').onclick=function(){lastRef='Philippians 4:13';cmd('present',{ref:'Philippians 4:13',rawRef:'Philippians 4:13'},'Phil 4:13');};
+  $('smpRom828').onclick=function(){lastRef='Romans 8:28';cmd('present',{ref:'Romans 8:28',rawRef:'Romans 8:28'},'Romans 8:28');};
+  $('smpIsa4031').onclick=function(){lastRef='Isaiah 40:31';cmd('present',{ref:'Isaiah 40:31',rawRef:'Isaiah 40:31'},'Isaiah 40:31');};
+  $('smpJer2911').onclick=function(){lastRef='Jeremiah 29:11';cmd('present',{ref:'Jeremiah 29:11',rawRef:'Jeremiah 29:11'},'Jeremiah 29:11');};
+
+  $('pinInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('unlockBtn').click();}});
+
+  $('unlockBtn').onclick=function(){
+    var p=($('pinInput')||{}).value||'';
+    xhr('POST','/api/auth',{pin:p},function(status,data){
+      if(status===200){
+        token=data.token||'';pin=p;role=String(data.role||'admin').toLowerCase();caps=data.capabilities||capsFor(role);
+        try{sessionStorage.setItem('acToken',token);sessionStorage.setItem('acPin',pin);sessionStorage.setItem('acRole',role);}catch(e){}
+        show($('authBox'),false);bootstrap();
+      }else{var m=$('authMsg');if(m)m.textContent='That PIN is not right. Try again.';}
+    });
+  };
+
+  // Song search wiring — must be done here (inside IIFE) since filterSongs is not global
+  var songSearchEl=$('songSearch');
+  var songSearchClearEl=$('songSearchClear');
+  if(songSearchEl){
+    songSearchEl.addEventListener('input',function(){ filterSongs(this.value); });
+    songSearchEl.addEventListener('keydown',function(e){ if(e.key==='Escape'){ this.value=''; clearSongSearch(); } });
+  }
+  if(songSearchClearEl){
+    songSearchClearEl.addEventListener('click',function(){ clearSongSearch(); });
+  }
+
+  $('presPrevBtn').onclick=function(){cmd('presentation-prev',null,'Prev slide');};
+  $('presNextBtn').onclick=function(){cmd('presentation-next',null,'Next slide');};
+  $('presCurrentBtn').onclick=function(){cmd('present-current',{mode:'presentation'},'Slide presented');};
+
+  // The small title in the bar appears once the large one has scrolled away
+  new IntersectionObserver(function(e){document.body.classList.toggle('scrolled',!e[0].isIntersecting);},{rootMargin:'-52px 0px 0px'}).observe($('pageTitle'));
+
+  refreshUI();bootstrap();
+  setInterval(poll,2500);
+  setInterval(bootstrap,15000);
+});
+})();
+</script>
+</body></html>
