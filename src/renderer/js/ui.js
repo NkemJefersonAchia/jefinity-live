@@ -65,6 +65,21 @@
     alert: text => dialog(split(text)),
     confirm: (text, options = {}) => dialog({ ...split(text), ok: 'Continue', cancel: 'Cancel', ...options }),
     prompt: (title, value = '', options = {}) => dialog({ title, ok: 'Save', cancel: 'Cancel', ...options, input: { label: options.label || title, value, readOnly: options.readOnly } }),
+    /** Message under one field; an empty text clears it, and so does typing. */
+    fieldError(field, text) {
+      const id = `${field.id}Error`;
+      document.getElementById(id)?.remove();
+      field.classList.toggle('is-invalid', !!text);
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      if (!text) return;
+      const note = Object.assign(document.createElement('div'), { id, className: 'field-error', textContent: text });
+      note.setAttribute('role', 'alert');
+      field.after(note);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+      field.addEventListener('input', () => window.UI.fieldError(field, ''), { once: true });
+    },
     /** Placeholder rows while content loads. */
     skeleton: (rows = 4) => Array.from({ length: rows }, (_, i) => `<div class="skeleton" style="width:${[92, 74, 86, 60][i % 4]}%"></div>`).join(''),
   };

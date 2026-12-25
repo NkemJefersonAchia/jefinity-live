@@ -83,13 +83,18 @@
   .dot{color:var(--accent-text);font-size:var(--text-caption);vertical-align:middle;margin:0 4px}
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>
+.support-card{border:0;border-radius:var(--radius-card)}.support-title{font-size:var(--text-body)}.support-sub{font-size:var(--text-footnote)}
+.info-card{border:0;border-radius:var(--radius-card)}.info-row{border-color:var(--separator-soft)}.info-lbl,.info-val{font-size:var(--text-footnote)}.oss a{color:var(--accent-text)}
+.reg-card.registered,.reg-card.unregistered{border:0;border-radius:var(--radius-card)}.btn-register{min-height:var(--control-key)}
+</style>
 <script src="js/ui.js"></script>
 </head><body>
 
-<div class="header">
-  <div class="anchor"><i data-icon="anchor" data-size="13"></i></div>
-  <div class="logo">ANCHORCAST</div>
-  <div class="logo-sub">LIVE SERMON DISPLAY</div>
+<div class="app-head">
+  <img class="app-icon" src="../../assets/icon.png" alt="" width="64" height="64">
+  <h1 class="app-name">Jefinity</h1>
+  <p class="app-tag">Live sermon display</p>
 </div>
 
 <div class="body">
@@ -109,19 +114,9 @@
         Free &amp; Open Source, AI-Powered Worship Presentation, Live Sermon
         Transcription, and Bible Verse Display for churches everywhere.
       </div>
-      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:2.1">
-        <span style="color:var(--accent-text);font-weight:700">Features: </span>
-        Live Transcription
-        <span class="dot">●</span> AI Verse Detection
-        <span class="dot">●</span> Song Manager
-        <span class="dot">●</span> Genius Lyrics Search
-        <span class="dot">●</span> Timer Display
-        <span class="dot">●</span> Presentation Editor
-        <span class="dot">●</span> NDI Output
-        <span class="dot">●</span> Remote Control
-        <span class="dot">●</span> Theme Manager
-        <span class="dot">●</span> Sermon Intelligence
-        <span class="dot">●</span> Analytics
+      <div style="font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.6">
+        <span style="color:var(--accent-text);font-weight:700">Features</span><br>
+        Live Transcription, AI Verse Detection, Song Manager, Genius Lyrics Search, Timer Display, Presentation Editor, NDI Output, Remote Control, Theme Manager, Sermon Intelligence, Analytics
       </div>
     </div>
 
@@ -172,7 +167,7 @@
 
   <!-- Support section -->
   <div class="support-card">
-    <div class="support-title"> Support this Project</div>
+    <div class="support-title">Support this project</div>
     <div class="support-sub">
       Jefinity is built with love for churches everywhere.<br>
       Donations help keep development going — thank you!
@@ -180,11 +175,11 @@
     <div class="btn-row">
       <button class="btn-paypal"
         onclick="openUrl('https://paypal.me/nkofodile')">
-        <span><i data-icon="tag" data-size="13"></i></span> Donate via PayPal
+        <i data-icon="heart" data-size="14"></i> Donate via PayPal
       </button>
       <button class="btn-star"
         onclick="openUrl('https://github.com/anchorcastapp-team/anchorcastapp')">
-        <span>⭐</span> Star on GitHub
+        <i data-icon="star" data-size="14"></i> Star on GitHub
       </button>
     </div>
   </div>
@@ -239,7 +234,7 @@
           '<div class="reg-badge" style="color:var(--accent-text)">Not Registered</div>' +
           '<div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin:6px 0 12px;line-height:1.6">' +
             'Register for free to unlock all features and support development.</div>' +
-          '<button class="btn-register" onclick="window.close()">Register Now →</button>';
+          '<button class="btn-register" onclick="window.close()">Register Now</button>';
       }
     } catch(e) {
       card.innerHTML = '<div class="reg-badge" style="color:var(--label-secondary-small)">Registration status unavailable</div>';
