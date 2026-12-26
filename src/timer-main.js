@@ -4,7 +4,7 @@
 
 'use strict';
 
-const { app, BrowserWindow, ipcMain, screen, Menu, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Menu, shell, nativeTheme } = require('electron');
 const path = require('path');
 const fs   = require('fs');
 const os   = require('os');
@@ -39,7 +39,7 @@ function createTimerWindow() {
     width: 1060, height: 820,
     minWidth: 860, minHeight: 680,
     title: 'AnchorCast — Timer',
-    backgroundColor: '#07080f',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#000000' : '#F2F2F7',
     autoHideMenuBar: true,
     show: false,
     webPreferences: {

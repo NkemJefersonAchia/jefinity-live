@@ -355,12 +355,12 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
       <div class="section-label">Duration</div>
       <div class="time-row">
         <div class="num-group">
-          <input id="minutesInput" class="nbox" type="number" min="0" value="30"/>
+          <input id="minutesInput" aria-label="Minutes" class="nbox" type="number" min="0" value="30"/>
           <div class="num-label">Minutes</div>
         </div>
         <div class="time-sep">:</div>
         <div class="num-group">
-          <input id="secondsInput" class="nbox" type="number" min="0" max="59" value="0"/>
+          <input id="secondsInput" aria-label="Seconds" class="nbox" type="number" min="0" max="59" value="0"/>
           <div class="num-label">Seconds</div>
         </div>
       </div>
@@ -418,7 +418,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
             <option value="Impact">Impact</option>
           </select>
           <div style="display:flex;align-items:center;gap:6px">
-            <input type="color" class="fc-color" id="labelColorPicker" value="#ffffff"/>
+            <input type="color" class="fc-color" id="labelColorPicker" aria-label="Title colour" value="#ffffff"/>
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="labelColorVal">#ffffff</span>
           </div>
         </div>
@@ -440,7 +440,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
             <option value="Trebuchet MS">Trebuchet MS</option>
           </select>
           <div style="display:flex;align-items:center;gap:6px">
-            <input type="color" class="fc-color" id="timerColorPicker" value="#ffffff"/>
+            <input type="color" class="fc-color" id="timerColorPicker" aria-label="Number colour" value="#ffffff"/>
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small)" id="timerColorVal">#ffffff</span>
           </div>
         </div>
@@ -555,7 +555,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--label);
       </div>
       <!-- Solid color picker -->
       <div id="bgSolidPanel" style="display:none;align-items:center;gap:8px">
-        <input type="color" id="bgColorPicker" value="#000000"
+        <input type="color" id="bgColorPicker" aria-label="Background colour" value="#000000"
           style="width:40px;height:32px;border:none;border-radius:var(--radius-control);cursor:pointer;
           background:none;padding:0">
         <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">Pick a color</span>

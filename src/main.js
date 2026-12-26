@@ -1,6 +1,6 @@
 // Jefinity — Main Process v2
 // HTTP remote control · NDI hooks · sermon history · theme designer window
-const {app,BrowserWindow,ipcMain,screen,dialog,Menu,shell,protocol,net,clipboard,powerSaveBlocker}=require('electron');
+const {app,BrowserWindow,ipcMain,screen,dialog,Menu,shell,protocol,net,clipboard,powerSaveBlocker,nativeTheme}=require('electron');
 const path=require('path');
 const os=require('os');
 
@@ -22,6 +22,8 @@ if (!app.isPackaged || process.platform === 'win32') {
 if (process.argv.includes('--timer')) {
   module.exports = require('./timer-main.js');
 } else {
+// First paint of a window, before its page loads: --bg from theme.css
+const windowBg = () => nativeTheme.shouldUseDarkColors ? '#000000' : '#F2F2F7';
 const crypto=require('crypto');
 const TimerUtils = require('./renderer/js/timer-utils');
 // BUG-A FIX: fs/http/https/spawn required here — BEFORE loadRegistration() at line 49 which uses fs
@@ -1236,7 +1238,7 @@ function showRegistrationWindow() {
     icon: APP_ICON,
     width: 520, height: 780,
     title: 'Register Jefinity',
-    backgroundColor: '#0a0a1a',
+    backgroundColor: windowBg(),
     resizable: false,
     show: false,
     center: true,
@@ -1612,7 +1614,7 @@ function createMainWindow(){
     icon: APP_ICON,
     width:Math.min(1680,width), height:Math.min(960,height),
     minWidth:1280, minHeight:720,
-    title:'Jefinity', backgroundColor:'#08101d',
+    title:'Jefinity', backgroundColor: windowBg(),
     show: false,
     opacity: 0,  // start invisible — prevents any white flash at OS level
     webPreferences:{
@@ -1938,7 +1940,7 @@ function createHistoryWindow(){
   historyWindow=new BrowserWindow({
     icon: APP_ICON,
     width:960,height:680,parent:mainWindow,
-    title:'Jefinity — History',backgroundColor:'#0a0a0f',
+    title:'Jefinity — History',backgroundColor: windowBg(),
     show: false,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
   });
@@ -1965,7 +1967,7 @@ function createSettingsWindow(startSection=''){
     width:680, height:600,
     parent:mainWindow, modal:false,
     title:'Jefinity — Settings',
-    backgroundColor:'#0a0a0f',
+    backgroundColor: windowBg(),
     show: false,
     resizable:true, minWidth:600, minHeight:520,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -1991,7 +1993,7 @@ function createBibleManagerWindow(){
     icon: APP_ICON,
     width: 980, height: 760,
     title: 'Jefinity — Bible Manager',
-    backgroundColor: '#0a0a0f',
+    backgroundColor: windowBg(),
     show: false,
     resizable: true, minWidth: 760, minHeight: 600,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -2018,7 +2020,7 @@ function createAdaptiveManagementWindow(){
     width: 1180,
     height: 820,
     title: 'Jefinity — Adaptive Management',
-    backgroundColor: '#0a0a0f',
+    backgroundColor: windowBg(),
     resizable: true,
     minWidth: 980,
     minHeight: 680,
@@ -2039,7 +2041,7 @@ function createHelpWindow(){
     icon: APP_ICON,
     width:960, height:700,
     title:'Jefinity — Help & Documentation',
-    backgroundColor:'#08080f',
+    backgroundColor: windowBg(),
     show: false,
     resizable:true, minWidth:700, minHeight:500,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -2066,7 +2068,7 @@ function createSongManagerWindow(){
     icon: APP_ICON,
     width:1100, height:720,
     title:'Jefinity — Song Manager',
-    backgroundColor:'#08080f',
+    backgroundColor: windowBg(),
     show: false,
     resizable:true, minWidth:800, minHeight:550,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -2092,7 +2094,7 @@ function createThemeWindow(data){
   themeWindow=new BrowserWindow({
     icon: APP_ICON,
     width:1200,height:780,parent:mainWindow,
-    title:'Theme Designer — Jefinity',backgroundColor:'#08080f',
+    title:'Theme Designer — Jefinity',backgroundColor: windowBg(),
     show: false,
     minWidth:960,minHeight:640,
     webPreferences:{nodeIntegration:false,contextIsolation:true,preload:path.join(__dirname,'preload.js')},
@@ -2113,7 +2115,7 @@ function createPresentationEditorWindow(data){
     icon: APP_ICON,
     width: 1280, height: 800, parent: mainWindow,
     title: 'Presentation Editor — Jefinity',
-    backgroundColor: '#0d0d1a', minWidth: 960, minHeight: 600,
+    backgroundColor: windowBg(), minWidth: 960, minHeight: 600,
     show: false,
     webPreferences: { nodeIntegration:false, contextIsolation:true, preload:path.join(__dirname,'preload.js') },
   });
@@ -3289,7 +3291,7 @@ function createCountdownWindow() {
     width: 1060,
     height: 820,
     title: 'Jefinity — Timer',
-    backgroundColor: '#0a0a0f',
+    backgroundColor: windowBg(),
     autoHideMenuBar: true,
     resizable: true,
     minWidth: 860,
@@ -3321,7 +3323,7 @@ function createRegistrationStatusWindow() {
     minWidth: 620,
     minHeight: reg.registered ? 680 : 780,
     title: 'Jefinity — Registration',
-    backgroundColor: '#0a0a1a',
+    backgroundColor: windowBg(),
     resizable: true, show: false, center: true,
     webPreferences: { nodeIntegration:false, contextIsolation:true, preload:path.join(__dirname,'preload.js') },
   });
@@ -3469,7 +3471,7 @@ function showAbout(){
     icon: APP_ICON,
     width: 560, height: 980,
     title: 'About Jefinity',
-    backgroundColor: '#0a0a1a',
+    backgroundColor: windowBg(),
     resizable: false, show: false, center: true,
     parent: mainWindow, modal: false,
     webPreferences: { nodeIntegration:false, contextIsolation:true, preload:path.join(__dirname,'preload.js') },
