@@ -84,8 +84,8 @@ strong{color:var(--label);font-weight:600}
 .help-chip{padding:6px 10px;border-radius:var(--radius-pill);border:1px solid var(--separator);background:var(--surface-inset);color:var(--label-secondary-small);font-size:var(--text-caption);cursor:pointer}
 .help-chip.active,.help-chip:hover{border-color:var(--accent);color:var(--accent-text)}
 .quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.quick-btn{background:var(--accent-tint);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px 14px;cursor:pointer}
-.quick-btn:hover{border-color:var(--accent)}
+.help-tile{background:var(--accent-tint);border:1px solid var(--separator);border-radius:var(--radius-control);padding:12px 14px;cursor:pointer}
+.help-tile:hover{border-color:var(--accent)}
 .quick-btn-title{font-size:var(--text-caption);font-weight:700;color:var(--label);margin-bottom:4px}
 .quick-btn-desc{font-size:var(--text-caption);color:var(--label-secondary-small);line-height:1.55}
 .section.hidden-by-search{display:none !important}
@@ -111,6 +111,18 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
 }
 </style>
 <link rel="stylesheet" href="css/components.css">
+<style>
+.content{padding:28px 40px 48px}h1{font-size:var(--text-large-title);font-weight:700;color:var(--label);line-height:1.2;margin-bottom:10px}
+h2{font-size:var(--text-section);font-weight:700;color:var(--label);border:0;padding:0}h3{font-size:var(--text-subhead)}
+.sidebar-brand,.sidebar{border-color:var(--separator-soft)}.sidebar-brand-title{font-size:var(--text-body);color:var(--label)}.sidebar-nav .nav-item{border:0}
+.nav-icon,.tip-icon,.warn-icon,.card-icon{display:inline-flex}.card-icon,.tip-icon{color:var(--accent-text)}.warn-icon{color:var(--danger-text)}
+.card,.acc,.tip,.warn,.tip-box{border:0;border-radius:var(--radius-card)}.card,.acc{background:var(--surface)}.card-title{font-size:var(--text-subhead)}.card-desc{font-size:var(--text-footnote)}
+.help-tile{border:0;border-radius:var(--radius-card);background:var(--accent-tint);padding:14px 16px;text-align:left;font-family:inherit;transition:background-color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.help-tile:hover{background:var(--accent-tint-hover)}.help-tile:active{transform:scale(.98)}.quick-btn-title{font-size:var(--text-footnote);color:var(--accent-text)}
+.kbd{border:0;background:var(--fill)}.acc-caret{display:inline-flex;transition:transform var(--fast) var(--ease)}.acc.open .acc-caret{transform:rotate(90deg)}
+strong .ac-icon,li .ac-icon{vertical-align:-2px}
+</style>
+<script src="js/icons.js"></script>
 <script src="js/ui.js"></script>
 </head>
 <body style="background:var(--bg)">
@@ -120,54 +132,54 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
   <!-- Sidebar -->
   <div class="sidebar">
     <div class="sidebar-brand">
-      <div class="sidebar-brand-title">✝ Jefinity</div>
+      <div class="sidebar-brand-title">Jefinity</div>
       <div class="sidebar-brand-sub">Help & Documentation</div>
     </div>
     <nav class="sidebar-nav">
       <div class="nav-section">Getting Started</div>
-      <div class="nav-item active" data-section="overview"><span class="nav-icon">🏠</span> Overview</div>
-      <div class="nav-item" data-section="quickstart"><span class="nav-icon">🚀</span> Quick Start</div>
-      <div class="nav-item" data-section="bible-setup"><span class="nav-icon">📖</span> Bible Setup</div>
+      <div class="nav-item active" data-section="overview"><span class="nav-icon"><i data-icon="home" data-size="15"></i></span> Overview</div>
+      <div class="nav-item" data-section="quickstart"><span class="nav-icon"><i data-icon="play" data-size="15"></i></span> Quick Start</div>
+      <div class="nav-item" data-section="bible-setup"><span class="nav-icon"><i data-icon="book-open" data-size="15"></i></span> Bible Setup</div>
 
       <div class="nav-section">Features</div>
-      <div class="nav-item" data-section="transcript"><span class="nav-icon">🎙</span> Live Transcript</div>
-      <div class="nav-item" data-section="ai-detection"><span class="nav-icon">🤖</span> AI Verse Detection</div>
-      <div class="nav-item" data-section="bible-search"><span class="nav-icon">🔍</span> Bible Search</div>
-      <div class="nav-item" data-section="display"><span class="nav-icon">📺</span> Display & Projection</div>
-      <div class="nav-item" data-section="overlay"><span class="nav-icon">🖼</span> Text Overlay on Media</div>
-      <div class="nav-item" data-section="queue"><span class="nav-icon">📋</span> Queue & Schedule</div>
-      <div class="nav-item" data-section="songs"><span class="nav-icon">🎵</span> Song Manager</div>
-      <div class="nav-item" data-section="presentations"><span class="nav-icon">🖼</span> Presentation Editor</div>
-      <div class="nav-item" data-section="themes"><span class="nav-icon">🎨</span> Themes</div>
-      <div class="nav-item" data-section="background"><span class="nav-icon">🌄</span> Background</div>
-      <div class="nav-item" data-section="logo-overlay"><span class="nav-icon">🏷</span> Logo Overlay</div>
-      <div class="nav-item" data-section="presets"><span class="nav-icon">☆</span> Presets</div>
-      <div class="nav-item" data-section="sermon-notes"><span class="nav-icon">📝</span> Sermon Notes</div>
-      <div class="nav-item" data-section="sermon-history"><span class="nav-icon">📜</span> Sermon History</div>
-      <div class="nav-item" data-section="countdown-timer"><span class="nav-icon">⏱</span> Countdown Timer</div>
-      <div class="nav-item" data-section="alerts-panel"><span class="nav-icon">🔔</span> Alerts</div>
-      <div class="nav-item" data-section="remote"><span class="nav-icon">📱</span> Remote Control</div>
-      <div class="nav-item" data-section="ndi"><span class="nav-icon">📡</span> NDI & External Output</div>
+      <div class="nav-item" data-section="transcript"><span class="nav-icon"><i data-icon="mic" data-size="15"></i></span> Live Transcript</div>
+      <div class="nav-item" data-section="ai-detection"><span class="nav-icon"><i data-icon="sparkles" data-size="15"></i></span> AI Verse Detection</div>
+      <div class="nav-item" data-section="bible-search"><span class="nav-icon"><i data-icon="search" data-size="15"></i></span> Bible Search</div>
+      <div class="nav-item" data-section="display"><span class="nav-icon"><i data-icon="tv" data-size="15"></i></span> Display & Projection</div>
+      <div class="nav-item" data-section="overlay"><span class="nav-icon"><i data-icon="layers" data-size="15"></i></span> Text Overlay on Media</div>
+      <div class="nav-item" data-section="queue"><span class="nav-icon"><i data-icon="clipboard" data-size="15"></i></span> Queue & Schedule</div>
+      <div class="nav-item" data-section="songs"><span class="nav-icon"><i data-icon="music" data-size="15"></i></span> Song Manager</div>
+      <div class="nav-item" data-section="presentations"><span class="nav-icon"><i data-icon="file-text" data-size="15"></i></span> Presentation Editor</div>
+      <div class="nav-item" data-section="themes"><span class="nav-icon"><i data-icon="palette" data-size="15"></i></span> Themes</div>
+      <div class="nav-item" data-section="background"><span class="nav-icon"><i data-icon="image" data-size="15"></i></span> Background</div>
+      <div class="nav-item" data-section="logo-overlay"><span class="nav-icon"><i data-icon="tag" data-size="15"></i></span> Logo Overlay</div>
+      <div class="nav-item" data-section="presets"><span class="nav-icon"><i data-icon="star" data-size="15"></i></span> Presets</div>
+      <div class="nav-item" data-section="sermon-notes"><span class="nav-icon"><i data-icon="edit" data-size="15"></i></span> Sermon Notes</div>
+      <div class="nav-item" data-section="sermon-history"><span class="nav-icon"><i data-icon="history" data-size="15"></i></span> Sermon History</div>
+      <div class="nav-item" data-section="countdown-timer"><span class="nav-icon"><i data-icon="timer" data-size="15"></i></span> Countdown Timer</div>
+      <div class="nav-item" data-section="alerts-panel"><span class="nav-icon"><i data-icon="bell" data-size="15"></i></span> Alerts</div>
+      <div class="nav-item" data-section="remote"><span class="nav-icon"><i data-icon="smartphone" data-size="15"></i></span> Remote Control</div>
+      <div class="nav-item" data-section="ndi"><span class="nav-icon"><i data-icon="radio" data-size="15"></i></span> NDI & External Output</div>
 
       <div class="nav-section">Intelligence</div>
-      <div class="nav-item" data-section="adaptive"><span class="nav-icon">🧠</span> Adaptive Memory</div>
-      <div class="nav-item" data-section="detection-review"><span class="nav-icon">✅</span> Detection Review</div>
-      <div class="nav-item" data-section="sermon-intel"><span class="nav-icon">📊</span> Sermon Intelligence</div>
-      <div class="nav-item" data-section="smart-suggestions"><span class="nav-icon">💡</span> Smart Suggestions</div>
+      <div class="nav-item" data-section="adaptive"><span class="nav-icon"><i data-icon="cpu" data-size="15"></i></span> Adaptive Memory</div>
+      <div class="nav-item" data-section="detection-review"><span class="nav-icon"><i data-icon="check" data-size="15"></i></span> Detection Review</div>
+      <div class="nav-item" data-section="sermon-intel"><span class="nav-icon"><i data-icon="chart" data-size="15"></i></span> Sermon Intelligence</div>
+      <div class="nav-item" data-section="smart-suggestions"><span class="nav-icon"><i data-icon="lightbulb" data-size="15"></i></span> Smart Suggestions</div>
 
       <div class="nav-section">Service Tools</div>
-      <div class="nav-item" data-section="command-center"><span class="nav-icon">🎛</span> Command Center</div>
-      <div class="nav-item" data-section="post-service"><span class="nav-icon">📝</span> Post-Service Report</div>
-      <div class="nav-item" data-section="replay"><span class="nav-icon">⏱</span> Service Replay</div>
-      <div class="nav-item" data-section="archive"><span class="nav-icon">📚</span> Service Archive</div>
-      <div class="nav-item" data-section="auto-builder"><span class="nav-icon">🗓</span> Auto Service Builder</div>
-      <div class="nav-item" data-section="analytics"><span class="nav-icon">📈</span> Analytics Dashboard</div>
-      <div class="nav-item" data-section="clips"><span class="nav-icon">🎬</span> Clip Generator</div>
+      <div class="nav-item" data-section="command-center"><span class="nav-icon"><i data-icon="sliders" data-size="15"></i></span> Command Center</div>
+      <div class="nav-item" data-section="post-service"><span class="nav-icon"><i data-icon="file-text" data-size="15"></i></span> Post-Service Report</div>
+      <div class="nav-item" data-section="replay"><span class="nav-icon"><i data-icon="history" data-size="15"></i></span> Service Replay</div>
+      <div class="nav-item" data-section="archive"><span class="nav-icon"><i data-icon="archive" data-size="15"></i></span> Service Archive</div>
+      <div class="nav-item" data-section="auto-builder"><span class="nav-icon"><i data-icon="calendar" data-size="15"></i></span> Auto Service Builder</div>
+      <div class="nav-item" data-section="analytics"><span class="nav-icon"><i data-icon="chart" data-size="15"></i></span> Analytics Dashboard</div>
+      <div class="nav-item" data-section="clips"><span class="nav-icon"><i data-icon="film" data-size="15"></i></span> Clip Generator</div>
 
       <div class="nav-section">Reference</div>
-      <div class="nav-item" data-section="shortcuts"><span class="nav-icon">⌨</span> Keyboard Shortcuts</div>
-      <div class="nav-item" data-section="settings"><span class="nav-icon">⚙</span> Settings</div>
-      <div class="nav-item" data-section="troubleshoot"><span class="nav-icon">🔧</span> Troubleshooting</div>
+      <div class="nav-item" data-section="shortcuts"><span class="nav-icon"><i data-icon="keyboard" data-size="15"></i></span> Keyboard Shortcuts</div>
+      <div class="nav-item" data-section="settings"><span class="nav-icon"><i data-icon="settings" data-size="15"></i></span> Settings</div>
+      <div class="nav-item" data-section="troubleshoot"><span class="nav-icon"><i data-icon="wrench" data-size="15"></i></span> Troubleshooting</div>
     </nav>
   </div>
 
@@ -190,15 +202,15 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <button class="help-chip" data-filter="troubleshoot" type="button">Troubleshooting</button>
     </div>
     <div class="quick-actions">
-      <button class="quick-btn" type="button" onclick="showSection('quickstart')">
+      <button class="help-tile" type="button" onclick="showSection('quickstart')">
         <div class="quick-btn-title">Get started in 2 minutes</div>
         <div class="quick-btn-desc">Open the fastest setup path for Bible, live display, and transcription.</div>
       </button>
-      <button class="quick-btn" type="button" onclick="showSection('shortcuts')">
+      <button class="help-tile" type="button" onclick="showSection('shortcuts')">
         <div class="quick-btn-title">View keyboard shortcuts</div>
         <div class="quick-btn-desc">Jump straight to the control keys used during service.</div>
       </button>
-      <button class="quick-btn" type="button" onclick="showSection('troubleshoot')">
+      <button class="help-tile" type="button" onclick="showSection('troubleshoot')">
         <div class="quick-btn-title">Fix a problem fast</div>
         <div class="quick-btn-desc">Open the troubleshooting guide for common setup and live-display issues.</div>
       </button>
@@ -215,82 +227,82 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
 
       <div class="card-grid">
         <div class="card">
-          <div class="card-icon">🎙</div>
+          <div class="card-icon"><i data-icon="mic" data-size="22"></i></div>
           <div class="card-title">Live Transcription</div>
           <div class="card-desc">Real-time speech-to-text from your microphone or audio interface. Works online (cloud) and offline (local Whisper).</div>
         </div>
         <div class="card">
-          <div class="card-icon">🤖</div>
+          <div class="card-icon"><i data-icon="sparkles" data-size="22"></i></div>
           <div class="card-title">AI Verse Detection</div>
           <div class="card-desc">Claude AI identifies Bible references as the preacher speaks — including paraphrases, partial quotes, and indirect references. Falls back to keyword matching offline.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📺</div>
+          <div class="card-icon"><i data-icon="tv" data-size="22"></i></div>
           <div class="card-title">Live Projection</div>
           <div class="card-desc">Push verses, songs, media, and presentations to a second screen or projector instantly.</div>
         </div>
         <div class="card">
-          <div class="card-icon">🎵</div>
+          <div class="card-icon"><i data-icon="music" data-size="22"></i></div>
           <div class="card-title">Song Manager</div>
           <div class="card-desc">Full song library with lyrics editor, auto-slide formatting, Genius lyrics search, and import/export.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📡</div>
+          <div class="card-icon"><i data-icon="radio" data-size="22"></i></div>
           <div class="card-title">NDI & External Output</div>
           <div class="card-desc">Broadcast to OBS, vMix, or Wirecast via NDI. MJPEG stream fallback when NDI is not available.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📱</div>
+          <div class="card-icon"><i data-icon="smartphone" data-size="22"></i></div>
           <div class="card-title">Phone Remote</div>
           <div class="card-desc">Control the entire service from any phone or tablet on the same WiFi network — no app needed.</div>
         </div>
         <div class="card">
-          <div class="card-icon">🎨</div>
+          <div class="card-icon"><i data-icon="palette" data-size="22"></i></div>
           <div class="card-title">Theme Designer</div>
           <div class="card-desc">Custom visual themes with backgrounds, fonts, colours, and image/video backgrounds. Separate themes for Scripture, Songs, and Presentations.</div>
         </div>
         <div class="card">
-          <div class="card-icon">🧠</div>
+          <div class="card-icon"><i data-icon="cpu" data-size="22"></i></div>
           <div class="card-title">Adaptive Intelligence</div>
           <div class="card-desc">Learns speaker vocabulary, accents, and correction patterns over time. Improves transcription and detection with every service.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📖</div>
+          <div class="card-icon"><i data-icon="book-open" data-size="22"></i></div>
           <div class="card-title">Full Bible Database</div>
           <div class="card-desc">KJV bundled. Supports NKJV, NIV, NLT, ESV, NASB, ASV, and any custom translation you upload.</div>
         </div>
         <div class="card">
-          <div class="card-icon">🖼</div>
+          <div class="card-icon"><i data-icon="file-text" data-size="22"></i></div>
           <div class="card-title">Presentation Editor</div>
           <div class="card-desc">Canvas-based slide designer for announcements, worship slides, and custom content with text, images, and shapes.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📚</div>
+          <div class="card-icon"><i data-icon="archive" data-size="22"></i></div>
           <div class="card-title">Service Archive</div>
           <div class="card-desc">Save, search, and browse past services. Replay timelines, view transcripts, and analyse sermon history.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📈</div>
+          <div class="card-icon"><i data-icon="chart" data-size="22"></i></div>
           <div class="card-title">Analytics Dashboard</div>
           <div class="card-desc">Historical stats across services: most-used books, quoted verses, speaker patterns, and keyword trends.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📝</div>
+          <div class="card-icon"><i data-icon="edit" data-size="22"></i></div>
           <div class="card-title">Sermon Notes</div>
           <div class="card-desc">AI-generated sermon notes from live transcripts. Export, import, and create slide presentations from notes with one click.</div>
         </div>
         <div class="card">
-          <div class="card-icon">⏱</div>
+          <div class="card-icon"><i data-icon="timer" data-size="22"></i></div>
           <div class="card-title">Countdown Timer</div>
           <div class="card-desc">Display countdown or count-up timers on the projection screen. Configurable position, label, and automatic warning indicator.</div>
         </div>
         <div class="card">
-          <div class="card-icon">🔔</div>
+          <div class="card-icon"><i data-icon="bell" data-size="22"></i></div>
           <div class="card-title">Alerts</div>
           <div class="card-desc">Send nursery notifications and scrolling message alerts to the projection screen. Accessible from the control bar, menu, or phone remote.</div>
         </div>
         <div class="card">
-          <div class="card-icon">📋</div>
+          <div class="card-icon"><i data-icon="clipboard" data-size="22"></i></div>
           <div class="card-title">Queue & Schedule</div>
           <div class="card-desc">Build a full service order in advance with verses, songs, media, and presentations. Save and reload schedules for recurring services.</div>
         </div>
@@ -344,7 +356,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Manual mode tip:</strong> In Manual mode, clicking a verse in Bible Search shows it in Program Preview first. Double-click (or press Enter) to push it live. This lets you verify the verse before the congregation sees it.</div>
       </div>
     </div>
@@ -365,8 +377,8 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ol>
       <p>Each translation is labeled by license status:</p>
       <ul>
-        <li>🟢 <strong>Public Domain</strong> and 🔵 <strong>Free License</strong> translations download and import automatically with one click.</li>
-        <li>🟡 <strong>License Required</strong> translations (most modern translations, e.g. NIV, ESV, NASB) are copyrighted — Jefinity will not download these automatically. Click the button to see where to obtain the translation from an authorized source, then use <strong>Import File…</strong> to bring in the file you've legally obtained.</li>
+        <li><strong>Public Domain</strong> and <strong>Free License</strong> translations download and import automatically with one click.</li>
+        <li><strong>License Required</strong> translations (most modern translations, e.g. NIV, ESV, NASB) are copyrighted — Jefinity will not download these automatically. Click the button to see where to obtain the translation from an authorized source, then use <strong>Import File…</strong> to bring in the file you've legally obtained.</li>
       </ul>
       <p>You can also install a translation manually at any time if you already have a JSON file:</p>
       <ol>
@@ -429,12 +441,12 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>When you stop transcription, the session is automatically saved to <strong>History</strong>. You can browse, export, and search past sermons there.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Export:</strong> Click the export button in the transcript footer to save the current transcript as a text file.</div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Sermon Notes:</strong> Once transcription is running, use <a href="#" onclick="showSection('sermon-notes');return false" style="color:var(--accent-text)">Sermon Notes</a> (<span class="kbd">Ctrl+Shift+N</span>) to generate AI-powered structured notes from the live transcript.</div>
       </div>
     </div>
@@ -488,7 +500,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Switch to <strong>Auto mode</strong> (click the <strong>Manual</strong> badge) to automatically present high-confidence verses (85%+) without any clicks.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Confidence threshold:</strong> Adjust in <strong>Settings → Audio & AI → General → Confidence Threshold</strong>. Higher = fewer results but more accurate. Lower = more results but some may be wrong.</div>
       </div>
     </div>
@@ -569,7 +581,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Translation change:</strong> Changing the translation dropdown while ON AIR immediately re-renders the current verse in the new translation on the projection screen.</div>
       </div>
     </div>
@@ -587,10 +599,10 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Setting Up a Media Overlay</h2>
       <div class="steps">
         <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Add a background video or image</div><div class="step-desc">Go to the <strong>Media</strong> tab in the bottom panel. Click a video or image to load it into Program Preview, then present it live. This becomes your background.</div></div></div>
-        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Enable text overlay</div><div class="step-desc">Click the <strong>🖼+T</strong> button in the Program Preview toolbar. When active, it shows <strong>🖼+T On</strong>. This is the master toggle for all text overlays on media.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Enable text overlay</div><div class="step-desc">Click the <strong><i data-icon="image" data-size="13"></i> Text over media</strong> button in the Program Preview toolbar. When it is on, the button is highlighted. This is the master toggle for all text overlays on media.</div></div></div>
         <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Choose what to overlay</div><div class="step-desc">Use the individual toggle buttons next to the master toggle:<br>
-          &bull; <strong>🎵+</strong> — Enable <strong>song lyrics</strong> overlay on media<br>
-          &bull; <strong>✝+</strong> — Enable <strong>scripture</strong> overlay on media<br>
+          &bull; <strong><i data-icon="music" data-size="13"></i> Songs over media</strong> — Enable <strong>song lyrics</strong> overlay on media<br>
+          &bull; <strong><i data-icon="book-open" data-size="13"></i> Scripture over media</strong> — Enable <strong>scripture</strong> overlay on media<br>
           You can enable one or both at the same time.</div></div></div>
         <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Present your song or verse</div><div class="step-desc">Now select a song from the <strong>Songs</strong> tab or a Bible verse from <strong>Bible</strong> search and present it. The text appears overlaid on the media background instead of a plain background.</div></div></div>
       </div>
@@ -598,10 +610,10 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Toolbar Quick-Toggle Buttons</h2>
       <p>The Program Preview toolbar provides four overlay buttons for quick access during a live service:</p>
       <ul>
-        <li><strong>🖼+T (Master toggle)</strong> — Turns text-on-media overlay on or off. When off, songs and verses display on their own themed background as usual.</li>
-        <li><strong>🎵+ (Song toggle)</strong> — Controls whether song lyrics appear over the background media. Must be enabled along with the master toggle.</li>
-        <li><strong>✝+ (Scripture toggle)</strong> — Controls whether Bible verses appear over the background media. Must be enabled along with the master toggle.</li>
-        <li><strong>▁T (Lower-third mode)</strong> — When enabled, text appears as a lower-third bar at the bottom of the screen instead of centered. Great for keeping the background media visible while showing smaller text at the bottom.</li>
+        <li><strong><i data-icon="image" data-size="13"></i> Text over media (master toggle)</strong> — Turns text-on-media overlay on or off. When off, songs and verses display on their own themed background as usual.</li>
+        <li><strong><i data-icon="music" data-size="13"></i> Songs over media</strong> — Controls whether song lyrics appear over the background media. Must be enabled along with the master toggle.</li>
+        <li><strong><i data-icon="book-open" data-size="13"></i> Scripture over media</strong> — Controls whether Bible verses appear over the background media. Must be enabled along with the master toggle.</li>
+        <li><strong><i data-icon="lower-third" data-size="13"></i> Lower third</strong> — When enabled, text appears as a lower-third bar at the bottom of the screen instead of centered. Great for keeping the background media visible while showing smaller text at the bottom.</li>
       </ul>
 
       <h2>Settings Panel (Settings → Main Output)</h2>
@@ -619,19 +631,19 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Example: Worship Song Over a Video</h2>
       <div class="steps">
         <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Present a worship background video</div><div class="step-desc">From the <strong>Media</strong> tab, click a looping worship video (e.g. clouds, water, abstract visuals) and present it live.</div></div></div>
-        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Turn on overlay</div><div class="step-desc">Click <strong>🖼+T</strong> to enable overlay, then click <strong>🎵+</strong> to enable song overlays.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Turn on overlay</div><div class="step-desc">Click <strong><i data-icon="image" data-size="13"></i> Text over media</strong> to enable overlay, then click <strong><i data-icon="music" data-size="13"></i> Songs over media</strong> to enable song overlays.</div></div></div>
         <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Present a song</div><div class="step-desc">Switch to the <strong>Songs</strong> tab, select your worship song, and present it. The lyrics appear on top of the video background.</div></div></div>
         <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Navigate slides</div><div class="step-desc">Use <span class="kbd">→</span> / <span class="kbd">←</span> arrow keys to move through song slides. Each slide overlays on the same background video.</div></div></div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Mix and match:</strong> You can overlay scripture on media during the sermon (enable ✝+), then switch to song overlays (enable 🎵+) during worship — all on the same background video. The toggles are independent so you can switch without interrupting the media.</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
+        <div class="tip-text"><strong>Mix and match:</strong> You can overlay scripture on media during the sermon (enable <i data-icon="book-open" data-size="13"></i> Scripture over media), then switch to song overlays (enable <i data-icon="music" data-size="13"></i> Songs over media) during worship — all on the same background video. The toggles are independent so you can switch without interrupting the media.</div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Lower-third for sermons:</strong> During scripture reading, enable <strong>▁T lower-third</strong> mode so the verse appears in a bar at the bottom of the screen, keeping the main visual area unobstructed. This works well when showing a speaker camera feed or scenic background.</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
+        <div class="tip-text"><strong>Lower-third for sermons:</strong> During scripture reading, enable <strong><i data-icon="lower-third" data-size="13"></i> Lower third</strong> mode so the verse appears in a bar at the bottom of the screen, keeping the main visual area unobstructed. This works well when showing a speaker camera feed or scenic background.</div>
       </div>
     </div>
 
@@ -646,7 +658,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>There are several ways to add items to the schedule:</p>
       <ul>
         <li>Click the <strong>+</strong> button on any verse in Bible Search or AI Detections</li>
-        <li>Click <strong>+📋</strong> on any song in the Songs tab to add it to the schedule</li>
+        <li>Click <strong>Add to schedule</strong> on any song in the Songs tab to add it to the schedule</li>
         <li>Click <strong>+</strong> on any media item in the Media tab</li>
         <li>Click <strong>+ Schedule</strong> on any presentation in the Presentations tab</li>
       </ul>
@@ -680,8 +692,8 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
 
       <h2>Deleting Items</h2>
       <ul>
-        <li>Click the <strong>✕</strong> button on any schedule item to remove it</li>
-        <li>Songs and media can also be deleted from their library tabs using the <strong>🗑</strong> button — a confirmation dialog will appear before deletion</li>
+        <li>Click the <strong><i data-icon="x" data-size="13"></i></strong> button on any schedule item to remove it</li>
+        <li>Songs and media can also be deleted from their library tabs using the <strong><i data-icon="trash" data-size="13"></i></strong> button — a confirmation dialog will appear before deletion</li>
       </ul>
 
       <h2>Schedule Item Types</h2>
@@ -696,7 +708,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Auto-Play</h2>
       <p>The <strong>Auto</strong> button in the Schedule panel header lets you auto-play through all schedule items hands-free:</p>
       <ul>
-        <li>Click <strong>▶ Auto</strong> to start — the button turns red and shows <strong>⏹ Stop</strong></li>
+        <li>Click <strong><i data-icon="play" data-size="13"></i> Auto</strong> to start — the button turns red and shows <strong><i data-icon="stop" data-size="13"></i> Stop</strong></li>
         <li>Each item type has a different hold time:
           <ul>
             <li><strong>Images</strong> — 5 seconds</li>
@@ -705,7 +717,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
             <li><strong>Videos / Audio</strong> — Waits for the media to finish playing</li>
           </ul>
         </li>
-        <li>Click <strong>⏹ Stop</strong> at any time to halt auto-play</li>
+        <li>Click <strong><i data-icon="stop" data-size="13"></i> Stop</strong> at any time to halt auto-play</li>
         <li>A toast notification appears when auto-play finishes the last item</li>
       </ul>
 
@@ -728,12 +740,12 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Schedule files are saved as <code>.json</code> files and can be shared between Jefinity installations.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Keyboard flow:</strong> Arrow keys first navigate within Bible Search results. If no search results are active, they navigate the Schedule instead — allowing completely hands-free operation.</div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Auto Service Builder:</strong> Use <a href="#" onclick="showSection('auto-builder');return false" style="color:var(--accent-text)">Auto Service Builder</a> to automatically generate a schedule based on your church's service history and patterns.</div>
       </div>
     </div>
@@ -775,7 +787,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ol>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Genius API key:</strong> Lyrics search requires a Genius API key. Get one free at <strong>genius.com/api-clients</strong> and add it in your environment variables or settings.</div>
       </div>
 
@@ -906,7 +918,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Save with Presets:</strong> Your background setting is saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--accent-text)">Presets</a>, so you can quickly switch between different service looks including their backgrounds.</div>
       </div>
     </div>
@@ -942,12 +954,12 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Save with Presets:</strong> Logo settings (image, position, size, opacity, visibility) are all saved as part of <a href="#" onclick="showSection('presets');return false" style="color:var(--accent-text)">Presets</a>. Switch between different logo configurations for different services or events.</div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Best format:</strong> Use a <strong>transparent PNG</strong> for your logo so it blends seamlessly over any background or content.</div>
       </div>
     </div>
@@ -972,14 +984,14 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Saving a Preset</h2>
       <div class="steps">
         <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Set up your service look</div><div class="step-desc">Configure your background, logo, themes, and schedule the way you want them.</div></div></div>
-        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Click the star button</div><div class="step-desc">Click the <strong>☆</strong> button in the Live Display panel header. A preset popup appears.</div></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Click the star button</div><div class="step-desc">Click the <strong><i data-icon="star" data-size="13"></i></strong> button in the Live Display panel header. A preset popup appears.</div></div></div>
         <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Click Save Current</div><div class="step-desc">Click <strong>Save Current</strong> in the preset popup. Enter a name for your preset (e.g. "Sunday Morning", "Youth Night", "Christmas Service").</div></div></div>
         <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Confirm the save</div><div class="step-desc">Click <strong>Save</strong> to store the preset. It will now appear in your preset list.</div></div></div>
       </div>
 
       <h2>Loading a Preset</h2>
       <ul>
-        <li>Click the <strong>☆</strong> button to open the preset popup</li>
+        <li>Click the <strong><i data-icon="star" data-size="13"></i></strong> button to open the preset popup</li>
         <li>Click any preset name to load it immediately</li>
         <li>All saved settings — background, logo, themes, schedule, and preferences — are restored</li>
       </ul>
@@ -1000,12 +1012,12 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Ideal for recurring services:</strong> Save a preset for each type of service your church runs — Sunday morning, evening service, youth night, holiday events. Before each service, load the appropriate preset and everything is configured instantly.</div>
       </div>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Security note:</strong> API keys are never stored in presets. When you load a preset, your current API key and sensitive credentials are preserved.</div>
       </div>
     </div>
@@ -1055,7 +1067,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Click <strong>Remote</strong> in the titlebar to open the remote popover. Use the toggle switch to enable or disable the server. You can also toggle it in <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Network</a>.</p>
 
       <div class="warn">
-        <div class="warn-icon">⚠️</div>
+        <div class="warn-icon"><i data-icon="alert" data-size="16"></i></div>
         <div class="warn-text">The remote control server is accessible to anyone on your WiFi network. Disable it when not in use if you're on a public or shared network.</div>
       </div>
 
@@ -1118,7 +1130,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Automated build:</strong> When running <code>npm run build:win</code> or <code>npm run build:mac</code>, the pre-build script automatically attempts to compile the NDI addon. Set <code>SKIP_NDI_BUILD=1</code> to skip.</div>
       </div>
     </div>
@@ -1142,7 +1154,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ol>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Requires Claude API key:</strong> Note generation uses AI and requires a Claude API key configured in <strong>Settings → Audio & AI</strong>.</div>
       </div>
 
@@ -1208,7 +1220,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Auto-save:</strong> Transcription sessions are saved automatically when you stop the transcript. You can also manually save during a session.</div>
       </div>
     </div>
@@ -1252,7 +1264,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>When the countdown reaches the final 10% of the original duration (minimum 1 minute for timers 5 minutes or shorter), the timer text turns red to warn that time is almost up.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Overlay mode:</strong> The timer overlays on top of whatever content is currently on the projection screen — verses, songs, media, or presentations. It does not interrupt your current display.</div>
       </div>
     </div>
@@ -1267,7 +1279,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h2>Opening Alerts</h2>
       <p>There are two ways to access alerts:</p>
       <ul>
-        <li><strong>Control bar</strong> — Click the bell icon (🔔) in the live display control bar for the quick inline panel</li>
+        <li><strong>Control bar</strong> — Click the bell icon (<i data-icon="bell" data-size="13"></i>) in the live display control bar for the quick inline panel</li>
         <li><strong>Tools menu</strong> — Go to <strong>Tools → Alerts</strong> to open the full alerts modal window</li>
       </ul>
 
@@ -1294,7 +1306,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Alerts can also be sent from the phone/tablet remote control. This allows someone in the nursery or another room to send alerts without being at the main computer.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Non-interrupting:</strong> Alerts overlay on top of the current projection content. They do not replace what's on screen — they appear alongside it.</div>
       </div>
     </div>
@@ -1335,7 +1347,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Inline suggestions:</strong> During transcription, Jefinity can show inline correction suggestions in the transcript panel. These help you spot and fix recognition errors in real time.</div>
       </div>
     </div>
@@ -1370,7 +1382,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Review regularly:</strong> Spending a few minutes reviewing detections after each service significantly improves accuracy. The system learns fastest from consistent feedback.</div>
       </div>
     </div>
@@ -1458,7 +1470,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Compact view:</strong> The Command Center is designed to be kept open alongside other work. It gives you a full overview of the service state without needing to look at the main window.</div>
       </div>
     </div>
@@ -1525,7 +1537,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Each event shows a snapshot of the transcript and live content at that moment — useful for reviewing how the service flowed and identifying areas for improvement.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Training tool:</strong> Service Replay is ideal for training new operators. They can see exactly how an experienced operator managed a live service.</div>
       </div>
     </div>
@@ -1567,7 +1579,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Backup:</strong> Archive data is included in a full Jefinity backup. You can create one from <a href="#" onclick="showSection('settings');return false" style="color:var(--accent-text)">Settings → Songs → General → Song Library Management → Full Jefinity Backup</a>.</div>
       </div>
     </div>
@@ -1624,7 +1636,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Analytics are built from <a href="#" onclick="showSection('archive');return false" style="color:var(--accent-text)">archived services</a> — transcripts, detection records, and replay timeline summaries. The more services you archive, the more useful the analytics become.</p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Archive consistently:</strong> Make a habit of saving every service to the archive after the <a href="#" onclick="showSection('post-service');return false" style="color:var(--accent-text)">Post-Service Report</a>. This ensures your analytics data is comprehensive and trends are accurate.</div>
       </div>
     </div>
@@ -1660,7 +1672,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <p>Clip packages are saved to <code>Data/clip_exports/&lt;clip_title&gt;.json</code></p>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Social media:</strong> Clip packages include structured metadata (title, quote text, verse reference, timestamp) ready for use in social media templates, graphic design tools, or church website CMS.</div>
       </div>
     </div>
@@ -1724,7 +1736,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </table>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text">Arrow key navigation is <strong>smart</strong> — if the search panel has results, arrows move through them. Once you reach the end or there are no results, arrows fall back to navigating the Queue/Schedule.</div>
       </div>
     </div>
@@ -1879,7 +1891,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>Copyright:</strong> Bible translations are owned by their respective copyright holders. Jefinity only provides access to publicly available resources and does not claim ownership of any translation. You're responsible for complying with the applicable license terms for any translation you download or import.</div>
       </div>
 
@@ -1892,8 +1904,8 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Sending alerts:</strong> You can send alerts from the bell icon (🔔) in the control bar, from <strong>Tools → Alerts</strong> in the menu, or from the phone remote control.</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
+        <div class="tip-text"><strong>Sending alerts:</strong> You can send alerts from the bell icon (<i data-icon="bell" data-size="13"></i>) in the control bar, from <strong>Tools → Alerts</strong> in the menu, or from the phone remote control.</div>
       </div>
 
       <!-- ── IMPORTING FROM OTHER SOFTWARE ────────────────────────────── -->
@@ -1925,11 +1937,11 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       </ul>
 
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>ProPresenter tip:</strong> Song files are typically in <code>~/Documents/ProPresenter/Libraries/</code> (macOS) or <code>C:\Users\[username]\Documents\ProPresenter\Libraries\</code> (Windows). You can select multiple files at once.</div>
       </div>
       <div class="tip">
-        <div class="tip-icon">💡</div>
+        <div class="tip-icon"><i data-icon="lightbulb" data-size="16"></i></div>
         <div class="tip-text"><strong>EasyWorship tip:</strong> Select the <strong>DATA folder</strong> itself, not individual files. The importer needs both <code>Songs.DB</code> and <code>Songs.MB</code> to extract full lyrics.</div>
       </div>
     </div>
@@ -1941,7 +1953,7 @@ mark.help-mark{background:var(--accent-tint);color:var(--accent-text);padding:0 
       <h1>Troubleshooting</h1>
 
       <div class="acc open">
-        <button class="acc-btn" type="button">Most common live-service problems <span class="acc-caret">▾</span></button>
+        <button class="acc-btn" type="button">Most common live-service problems <span class="acc-caret"><i data-icon="chevron-right" data-size="14"></i></span></button>
         <div class="acc-panel">
           <ul>
             <li>No Bible text on screen — check Bible Versions and confirm KJV or your chosen translation is loaded.</li>
@@ -2185,7 +2197,6 @@ document.querySelectorAll('.acc').forEach(acc => {
   btn?.addEventListener('click', () => {
     acc.classList.toggle('open');
     const caret = acc.querySelector('.acc-caret');
-    if (caret) caret.textContent = acc.classList.contains('open') ? '▾' : '▸';
   });
 });
 
