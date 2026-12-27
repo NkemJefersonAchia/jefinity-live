@@ -558,9 +558,9 @@
             </select>
           </div>
           <div class="chapter-nav" id="chapterNav" style="flex-shrink:0">
-            <button class="nav-btn" id="prevChapterBtn"><i data-icon="chevron-left" data-size="13"></i></button>
+            <button class="nav-btn" id="prevChapterBtn" aria-label="Previous chapter"><i data-icon="chevron-left" data-size="13"></i></button>
             <div class="chapter-nav-title" id="chapterNavTitle">Genesis 1</div>
-            <button class="nav-btn" id="nextChapterBtn"><i data-icon="chevron-right" data-size="13"></i></button>
+            <button class="nav-btn" id="nextChapterBtn" aria-label="Next chapter"><i data-icon="chevron-right" data-size="13"></i></button>
           </div>
           <div class="panel-body" id="searchResults" style="flex:1;height:0;overflow-y:scroll"></div>
         </div>
@@ -742,7 +742,7 @@
             <button class="icon-btn" id="presetBtn" title="Presets" onclick="togglePresetPopup()"><i data-icon="star" data-size="13"></i></button>
             <button class="icon-btn has-text" id="logoOverlayBtn" title="Logo overlay" onclick="toggleLogoOverlayPopup()">Logo</button>
             <button class="icon-btn has-text" id="bgLogoBtn" title="Show background" onclick="toggleBgLogo()">BG</button>
-            <button class="icon-btn remove" id="clearLiveBtn" title="Blank screen (stays live — next content pushes instantly)"><i data-icon="x" data-size="13"></i></button>
+            <button aria-label="Close" class="icon-btn remove" id="clearLiveBtn" title="Blank screen (stays live — next content pushes instantly)"><i data-icon="x" data-size="13"></i></button>
             <button class="icon-btn" id="openLiveFullBtn" title="Fullscreen projection"><i data-icon="maximize" data-size="14"></i></button>
           </div>
         </div>
@@ -757,7 +757,7 @@
               <option value="countup">Count Up</option>
             </select>
             <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease size" style="flex-shrink:0">−</button>
-            <input id="timerInlineMinutes" type="number" min="0" max="120" value="5"
+            <input id="timerInlineMinutes" aria-label="Minutes" type="number" min="0" max="120" value="5"
               style="width:38px;text-align:center;flex-shrink:0">
             <span style="font-size:var(--text-caption);color:var(--label-secondary-small);flex-shrink:0">min</span>
             <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase size" style="flex-shrink:0">+</button>
@@ -923,7 +923,7 @@
   <div class="modal" style="max-width:480px">
     <div class="modal-header">
       <div class="modal-title"><i data-icon="timer" data-size="14"></i> Countdown Timer</div>
-      <button class="icon-btn remove" id="timerModalClose" onclick="closeModal('timerOverlay')"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" id="timerModalClose" onclick="closeModal('timerOverlay')"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:18px 22px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
@@ -936,7 +936,7 @@
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
         <label style="font-size:var(--text-caption);color:var(--label-secondary-small);white-space:nowrap">Duration</label>
         <button class="btn-sm" onclick="adjustTimerSize(-1)" title="Decrease">−</button>
-        <input id="timerMinutes" type="number" min="0" max="120" value="5"
+        <input id="timerMinutes" aria-label="Minutes" type="number" min="0" max="120" value="5"
           style="width:56px;text-align:center">
         <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">min</span>
         <button class="btn-sm" onclick="adjustTimerSize(1)" title="Increase">+</button>
@@ -969,7 +969,7 @@
   <div class="modal" style="max-width:780px;width:95vw">
     <div class="modal-header">
       <div class="modal-title"><i data-icon="sparkles" data-size="14"></i> Sermon Notes</div>
-      <button class="icon-btn remove" id="notesClose"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" id="notesClose"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="display:flex;gap:14px;padding:14px;min-height:360px">
       <!-- Left: transcript picker -->
@@ -1196,7 +1196,7 @@
   <div class="modal" style="width:480px">
     <div class="modal-header">
       <div class="modal-title"><i data-icon="radio" data-size="14"></i> External Output</div>
-      <button class="icon-btn remove" id="ndiClose"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" id="ndiClose"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body">
 
@@ -1290,7 +1290,7 @@
           </div>
           <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-top:4px" id="mediaPropsSubtitle">Configure playback, layout, and audio output</div>
         </div>
-        <button class="icon-btn remove" onclick="closeMediaPropertiesDialog()"><i data-icon="x" data-size="13"></i></button>
+        <button aria-label="Close" class="icon-btn remove" onclick="closeMediaPropertiesDialog()"><i data-icon="x" data-size="13"></i></button>
       </div>
     </div>
     <div class="modal-body" style="padding:0;overflow:hidden">
@@ -1400,7 +1400,7 @@
   <div class="modal" style="width:480px">
     <div class="modal-header">
       <div class="modal-title"><i data-icon="bell" data-size="14"></i> Alerts</div>
-      <button class="icon-btn remove" onclick="closeModal('alertsOverlay')"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" onclick="closeModal('alertsOverlay')"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:16px 20px;display:flex;flex-direction:column;gap:16px">
       <div>
@@ -1511,11 +1511,11 @@
       <div style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px">
         <div>
           <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Original transcript</div>
-          <textarea id="transcriptReviewOriginal" class="form-input" style="resize:vertical;min-height:92px" readonly></textarea>
+          <textarea id="transcriptReviewOriginal" aria-label="Heard" class="form-input" style="resize:vertical;min-height:92px" readonly></textarea>
         </div>
         <div>
           <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:6px">Corrected / reviewed transcript</div>
-          <textarea id="transcriptReviewEdited" class="form-input" style="resize:vertical;min-height:110px"></textarea>
+          <textarea id="transcriptReviewEdited" aria-label="Corrected" class="form-input" style="resize:vertical;min-height:110px"></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-save" type="button" onclick="approveTranscriptReview()"><i data-icon="check" data-size="13"></i> Approve</button>
@@ -1590,11 +1590,11 @@
         </div>
         <div>
           <label class="form-label">Source transcript text / trigger phrase</label>
-          <textarea id="detectionReviewSource" class="form-input" style="resize:vertical;min-height:96px"></textarea>
+          <textarea id="detectionReviewSource" aria-label="Heard" class="form-input" style="resize:vertical;min-height:96px"></textarea>
         </div>
         <div>
           <label class="form-label">Verse preview</label>
-          <textarea id="detectionReviewVerseText" class="form-input" style="resize:vertical;min-height:110px" readonly></textarea>
+          <textarea id="detectionReviewVerseText" aria-label="Verse text" class="form-input" style="resize:vertical;min-height:110px" readonly></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-save" type="button" onclick="approveDetectionReview()"><i data-icon="check" data-size="13"></i> Approve</button>
@@ -1628,7 +1628,7 @@
   <div style="padding:10px 12px;border-bottom:1px solid var(--separator);display:flex;align-items:center">
     <div class="panel-title">Operator Command Center</div>
     <button class="icon-btn" id="ccToggle" title="Collapse / Expand" style="margin-left:auto"><i data-icon="minus" data-size="14"></i></button>
-    <button class="icon-btn" id="ccClose" title="Close (restore from View menu)" style="margin-left:6px"><i data-icon="x" data-size="13"></i></button>
+    <button aria-label="Close" class="icon-btn" id="ccClose" title="Close (restore from View menu)" style="margin-left:6px"><i data-icon="x" data-size="13"></i></button>
   </div>
   <div id="ccBody" style="padding:12px;font-size:var(--text-caption);color:var(--label)">
     <div class="cc-row"><span>On Screen</span><span id="ccLive">None</span></div>
@@ -1887,7 +1887,7 @@
   <div class="modal" style="width:420px">
     <div class="modal-header">
       <div class="modal-title">Save Preset</div>
-      <button class="icon-btn remove" onclick="closeSavePresetDialog()"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" onclick="closeSavePresetDialog()"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:16px">
       <div style="font-size:var(--text-caption);color:var(--label-secondary-small);margin-bottom:12px">Save your complete setup — schedule, preferences, theme, background, and logo overlay — as a named preset you can load anytime.</div>
@@ -1918,7 +1918,7 @@
   <div class="modal" style="width:520px">
     <div class="modal-header">
       <div class="modal-title">Manage Presets</div>
-      <button class="icon-btn remove" onclick="closeManagePresets()"><i data-icon="x" data-size="13"></i></button>
+      <button aria-label="Close" class="icon-btn remove" onclick="closeManagePresets()"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="modal-body" style="padding:16px;max-height:400px;overflow-y:auto">
       <div id="managePresetsList" style="display:flex;flex-direction:column;gap:6px">

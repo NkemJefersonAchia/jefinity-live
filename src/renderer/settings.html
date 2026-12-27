@@ -2782,7 +2782,7 @@ async function _loadWhisperModelManager() {
 
   // Build model cards
   container.innerHTML = '';
-  const tagColors = { Fastest: '#22c55e', Balanced: '#3b82f6', Accurate: '#a855f7' };
+  const tagColors = { Fastest: 'var(--success-text)', Balanced: 'var(--accent-text)', Accurate: 'var(--purple-text)' };
 
   models.forEach(m => {
     const card = document.createElement('div');
@@ -2793,13 +2793,13 @@ async function _loadWhisperModelManager() {
                   : 'border-color:var(--separator);background:var(--surface-inset)',
     ].join(';');
 
-    const tagCol = tagColors[m.tag] || '#888';
+    const tagCol = tagColors[m.tag] || 'var(--label-secondary-small)';
     card.innerHTML = `
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:6px">
           <span style="font-size:var(--text-caption);font-weight:600;color:var(--label)">${m.name}</span>
           <span style="font-size:var(--text-caption);font-weight:700;padding:1px 6px;border-radius:var(--radius-small);
-            background:${tagCol}22;color:${tagCol};border:1px solid ${tagCol}44">${m.tag}</span>
+            background:var(--fill);color:${tagCol}">${m.tag}</span>
           <span style="font-size:var(--text-caption);color:var(--label-secondary-small)">${m.size}</span>
           ${m.installed ? '<span style="font-size:var(--text-caption);color:var(--success-text);font-weight:700">Installed</span>' : ''}
         </div>

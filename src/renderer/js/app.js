@@ -5284,7 +5284,7 @@ function renderQueue() {
       sec.dataset.idx = i;
       sec.innerHTML = `
         <input type="text" value="${escapeHtml(item.label || 'Section')}"
-          class="queue-section-input"
+          class="queue-section-input" aria-label="Section name"
           onclick="event.stopPropagation()"
           onchange="updateSectionLabel(${i}, this.value)">
         <button class="queue-section-remove" onclick="removeFromQueue(${i})" title="Remove section"><i data-icon="x" data-size="13"></i></button>`;
