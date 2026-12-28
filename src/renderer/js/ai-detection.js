@@ -465,7 +465,7 @@ window.AIDetection = (() => {
     if(/\b(?:back to (?:our|the|that)|let'?s (?:continue|go forward)|return to|in (?:that|this) scripture again)\b/i.test(current.text))returnIntentAt=now;
     const explicit=grammar()?.scan(snapshot.text)||[];
     const chapters=window.ScriptureReferences.orphanChapters(snapshot.text).filter(c=>!explicit.some(e=>c.start<e.end&&c.end>e.start));
-    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!/\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end)&&!chapters.some(c=>o.start>=c.start&&o.start<c.end));
+    const orphans=window.ScriptureReferences.orphanVerses(snapshot.text).filter(o=>!/\b(?:next|following|previous)\s+$/i.test(snapshot.text.slice(0,o.start))).filter(o=>!/\b(?:go\s+back|back|go\s+forward|forward|jump|move|go|skip)\s+(?:to\s+)?$/i.test(snapshot.text.slice(0,o.start))||explicit.some(e=>e.end<=o.start&&e.end>current.start)).filter(o=>!explicit.some(e=>o.start>=e.start&&o.end<=e.end)&&!chapters.some(c=>o.start>=c.start&&o.start<c.end));
     const spokenBooks=(grammar()?.books(snapshot.text)||[]).filter(b=>!explicit.some(e=>b.start<e.end&&b.end>e.start));
     const events=[...chapters.map(e=>({...e,kind:'chapter',explicitChapter:true})),...explicit.map(e=>({...e,kind:'explicit'})),...orphans.map(e=>({...e,kind:'orphan'}))].sort((a,b)=>a.start-b.start);
     const counts=new Map();for(const ev of events)ev.anchor=stableAnchor(snapshot,ev,counts);

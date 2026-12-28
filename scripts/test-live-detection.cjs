@@ -136,3 +136,12 @@ test('Saving or clearing mid-sentence leaves detection usable',async()=>{
   a.window.AIDetection.clearCache();await a.say('Romans 8 verse 1');assert.equal(a.shown().at(-1),'Romans 8:1');
 });
 module.exports={start};
+test('Auto mode ends on the corrected passage, not the mistaken one',async()=>{
+  for(const [said,want] of [
+    ['open First Thessalonians chapter 2 no chapter 3','1 Thessalonians 3:1'],
+    ['open First Thessalonians chapter 2 verse 4 sorry verse 6','1 Thessalonians 2:6'],
+    ['open First Thessalonians no Second Thessalonians chapter 2 verse 2','2 Thessalonians 2:2']]){
+    const a=start({auto:true});await a.say(said);await a.wait(2500);
+    assert.equal(a.screen.at(-1)?.ref,want,said);
+  }
+});

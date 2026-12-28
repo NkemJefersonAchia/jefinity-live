@@ -53,7 +53,7 @@
   }
   // Spoken changes of mind: "no, maybe chapter 6", "wait, verse 4". These words are
   // common in preaching, so they only count when "chapter"/"verse" follows.
-  const CHANGE_LEAD='(?:no|nope|wait|hold on|actually|sorry|pardon me|excuse me|maybe|perhaps|rather|or|i mean|make (?:it|that))';
+  const CHANGE_LEAD='(?:no|nope|my bad|my mistake|correction|wait|hold on|actually|sorry|pardon me|excuse me|maybe|perhaps|rather|or|i mean|make (?:it|that))';
   const CHANGE_MORE="(?:no|wait|sorry|actually|maybe|perhaps|rather|probably|i mean|i think|i meant|it'?s|it is|that'?s|should be|go to|turn to|open|read|make (?:it|that)|let'?s(?: (?:do|try|use|go to|turn to|read|open|take))?)";
   const changeRE=new RegExp(`^[\\s,.;:!?–—-]*(?:(?:oh|um|uh|ah|er)[\\s,.]+)*${CHANGE_LEAD}\\b(?:[\\s,.;!?–—-]+${CHANGE_MORE}\\b)*[\\s,.;–—-]+()(chapter|chap|ch|verses|verse)\\b\\.?\\s*(?:number\\s+)?`,'i');
   function correctionAt(text,end,hasVerse=true){
@@ -64,7 +64,8 @@
     // "verse 18, no, 28": a bare number counts only when nothing else follows it.
     const bare=/^[\s,.;:!?–—-]*(?:(?:oh|um|uh|ah|no|nope|wait|sorry|actually)[\s,.;!?–—-]+)+()()/i.exec(text.slice(end));
     if(bare){const n=readMarkedNumber(text,end+bare[0].length,true);
-      if(n&&n.value&&/^\s*(?:$|[,.;:!?]|verses?\b)/i.test(text.slice(n.end)))return bare;}
+      const pair=n&&hasVerse?readNumber(text,n.end):null,after=pair?.end??n?.end;   // "8:1, no, 8 28"
+      if(n&&n.value&&/^\s*(?:$|[,.;:!?]|verses?\b)/i.test(text.slice(after)))return bare;}
     return /^[\s,.;]*(?:i mean|sorry(?:\s+i mean)?|rather|or(?:\s+or)?)\s*[,;:]?\s*(?:(from\s+)?(chapter|chap|ch|verse|verses)\.?\s*)?/i.exec(text.slice(end));}
   function correctedList(text,verse,end,marked=true){
     let list=listAfter(text,verse,end,marked),corrected=false;
@@ -85,10 +86,22 @@
     const notBook=`(?:it'?s |it is |i(?:'m| am) )?not (?:the book of )?(?:${pattern})`;
     const changeWords=new RegExp(`^(?:[\\s,.;:!?–—-]+|(?:${notBook}|oh|um|uh|ah|no|nope|wait|hold on|actually|sorry|i mean|i meant|i said|rather|make it|make that|it'?s|it is|that'?s|should be|in|the book of|but)\\b)*$`,'i');
     const bookChange=between=>changeWords.test(between)&&/\b(?:no|nope|wait|actually|sorry|mean|meant|rather|make|not)\b/i.test(between)&&!/\bnot[\s,]*$/i.test(between);
+    // "Thessalonians chapter 3" without first/second: the letter named last, else the first.
+    const plainRE=/\b(corinthians|thessalonians|timothy|peter|samuel|kings|chronicles)(?=[\s,]+chapter\b)/gi;
+    function withPlainNames(text,found){
+      const plain=[...text.matchAll(plainRE)].filter(m=>!found.some(b=>m.index>=b.index&&m.index<b.index+b[0].length));
+      const all=[...found,...plain].sort((a,b)=>a.index-b.index);let named={};
+      for(const m of all){
+        const known=aliases.get(m[1].toLowerCase().replace(/\s+/g,' ')),n=/^([123]) (.+)$/.exec(known||'');
+        if(n)named[n[2].toLowerCase()]=known;
+        else if(plain.includes(m))m.book=named[m[1].toLowerCase()]||aliases.get('first '+m[1].toLowerCase());
+      }
+      return all.filter(m=>m.book||aliases.has(m[1].toLowerCase().replace(/\s+/g,' ')));
+    }
     function scan(text){
-      text=String(text||'');const books=[...text.matchAll(new RegExp(bookRE.source,'gi'))],out=[];
+      text=String(text||'');const books=withPlainNames(text,[...text.matchAll(new RegExp(bookRE.source,'gi'))]),out=[];
       for(let i=0;i<books.length;i++){
-        const m=books[i],book=aliases.get(m[1].toLowerCase().replace(/\s+/g,' ')),limit=books[i+1]?.index??text.length;
+        const m=books[i];let book=m.book||aliases.get(m[1].toLowerCase().replace(/\s+/g,' '));const limit=books[i+1]?.index??text.length;
         const base=m.index+m[0].length,segment=text.slice(base,limit);
         const reverse=new RegExp(`\\bchapter\\s+(${NUMBER})[\\s.,]*(?:of|in)\\s+(?:the\\s+)?(?:book\\s+of\\s+)?$`,'i').exec(text.slice(0,m.index));
         const prefix=/^[\s.,;:–—-]*(?:(?:um|uh|er)[\s,.]+)*(?:(chapters|chapter|chap|ch)\b\.?\s*(?:number\s+)?(?:[\s,.;–—-]*\b(?:um|uh|er|ah|chapter)\b[\s,.;–—-]*)*)?/i.exec(segment);
@@ -96,7 +109,7 @@
         const start=reverse?reverse.index:m.index;
         // "John 3:16... no, I mean Luke": same chapter and verse, another book.
         const last=out.at(-1);
-        if(!first&&!prefix[1]&&last?.verses.length&&bookChange(text.slice(last.end,m.index))){
+        if(!first&&!prefix[1]&&(last?.verses.length||last?.chapterOnly)&&bookChange(text.slice(last.end,m.index))){
           out.push({...last,book,start,end:base,corrected:true,source:text.slice(start,base)});continue;}
         if(!first){if(prefix[1])out.push({book,chapter:null,verses:[],start,end:base+prefix[0].length,incomplete:true,pendingReason:'chapter-number'});continue;}
         // Join digit spelling ONLY when chapter/verse grammar disambiguates it.
@@ -122,7 +135,15 @@
         for(let n=0;n<3;n++){
           const c=correctionAt(segment,end,!!verse);if(!c)break;
           const one=readMarkedNumber(segment,end+c[0].length);if(!one||one.invalid)break;
-          const pair=/^\s*(?::|verse\s+)\s*/i.exec(segment.slice(one.end));
+          // "2 Corinthians 5:17, no, first": the other letter, same chapter and verse.
+          const sibling=!c[2]&&/^(?:first|second|third)$/i.test(one.raw)&&/^[123] /.test(book)&&aliases.get(one.raw.toLowerCase()+book.slice(1).toLowerCase());
+          if(sibling){book=sibling;end=one.end;corrected=true;continue;}
+          // "no, verse 2 of chapter 12"
+          const of=c[2]?.startsWith('verse')&&/^\s*(?:of|in|from)\s+chapter\s+/i.exec(segment.slice(one.end));
+          const ofChapter=of&&readMarkedNumber(segment,one.end+of[0].length);
+          if(ofChapter?.value&&!ofChapter.invalid){ch=ofChapter.value;verse=one.value;end=ofChapter.end;restoreContext=false;corrected=true;list={verses:[verse],end};continue;}
+          const spaced=!c[2]&&verse&&readNumber(segment,one.end);
+          const pair=/^\s*(?::|verse\s+)\s*/i.exec(segment.slice(one.end))||(spaced?['']:null);
           const two=pair?readMarkedNumber(segment,one.end+pair[0].length):null;
           if(two){ch=one.value;verse=two.value;end=two.end;restoreContext=false;}
           else if(c[2]?.startsWith('verse')){if(!verse)restoreContext=true;verse=one.value;end=one.end;}
@@ -165,8 +186,27 @@
     const fillerChapter=new RegExp(`\\b(${pattern})\\s+(?:a|the|uh|um|and|in)\\s+chapter\\b`,'gi');
     const ohNo=new RegExp(`\\b((?:chapter|${pattern})\\s+[1-9])0(?=\\s+(?:no|sorry|wait)\\b)`,'gi');
     const verseEnd=new RegExp(`\\b(chapter\\s+(?:${NUMBER})[\\s,.]+verse\\s+)(${HEARD_WORDS})(?=\\s*(?:$|[.,;!?]))`,'gi');
+    // Heard with several voices: "no" comes out as know/new/now/Nahum, "sorry" as
+    // story/Zari, "two" as to/do you/a Jude. The words around them must be a reference.
+    const TWO='(?:do you|to you|a jude|jude|due|dew|do|to|too)',FOUR='(?:for|fore|four)';
+    const CHANGED='(?:no|know|new|now|nahum|sorry|story|zari|sari|wait|oh|actually|i mean)';
+    const possessive=new RegExp(`\\b(${pattern})['’]s?(?=\\s+(?:a\\s+)?chapter\\b)`,'gi');
+    const NEXT=`(?=[\\s,.]+(?:verses?\\b|${CHANGED}\\b)|[\\s,.]*(?::|$))`;
+    const chapterTwo=new RegExp(`\\b(chapter\\s+)${TWO}${NEXT}`,'gi'),chapterFour=new RegExp(`\\b(chapter\\s+)${FOUR}${NEXT}`,'gi');
+    const VERSE_NEXT=`(?=[\\s,.]+${CHANGED}\\b|\\s*(?:$|[.,;!?]))`;
+    const LEAD=`(?:chapter\\s+(?:${NUMBER})|${CHANGED})[\\s,.]+verse\\s+`;
+    const verseTwo=new RegExp(`\\b(${LEAD})${TWO}${VERSE_NEXT}`,'gi'),verseFour=new RegExp(`\\b(${LEAD})${FOUR}${VERSE_NEXT}`,'gi');
+    const PLACE=`(?:chapter|verses?)\\s+(?:${NUMBER})`,GOES_ON=`(?=(?:chapter|verses?)\\s+(?:${NUMBER}|to\\b|for\\b)|(?:${pattern})(?![a-z]))`;
+    const heardNo=new RegExp(`\\b(${PLACE}|${pattern})([\\s,.]+)(?:(?:know|new|now|nor|nahum)[\\s,.]+)+(?:(?:no|the|a)[\\s,.]+)*${GOES_ON}`,'gi');
+    const heardSorry=new RegExp(`\\b(${PLACE})([\\s,.]+(?:(?:oh|no)[\\s,.]+)*)(?:story|stories|zari|sari|sorrow|sorely|surrey)[\\s,.]+${GOES_ON}`,'gi');
+    const sorryVerse=new RegExp(`\\b(verses?\\s+(?:${NUMBER})[\\s,.]+(?:sorry|no)[\\s,.]+)(?:for|first|vers|vase)\\s+(?=(?:${NUMBER})\\s*(?:$|[.,;!?]))`,'gi');
+    const verseOh=/\b(verses?\s+[1-9])0(?=\s+(?:no|sorry|wait|story|zari|sari)\b)/gi;
     function repair(text){
       return String(text||'')
+        .replace(/\b(first|second|1st|2nd|1|2)\s+(?:the\s+)?(?:t?h?ess?[ae]l+[oa]n\w*|saloni(?:a|an|ans|ca)?)\b/gi,'$1 Thessalonians')
+        .replace(/\b(?:david|tight|tie|type) us(?=\s+chapter\b)/gi,'Titus')
+        .replace(possessive,'$1')
+        .replace(verseOh,'$1, oh')
         // Filler sounds come out as "a": "Exodus a chapter 3".
         .replace(fillerChapter,'$1 chapter')
         // "chapter 3, oh no, it's not..." comes out as "chapter 30 no it's not...".
@@ -175,7 +215,10 @@
         .replace(chapterNumber,(w,a,n)=>a+HEARD[n.toLowerCase()])
         .replace(verseEnd,(w,a,n)=>a+HEARD[n.toLowerCase()])
         .replace(chapterThree,'$1three').replace(verseThree,'$1three').replace(looseThree,'three')
-        .replace(badVerse,'$1verse');
+        .replace(badVerse,'$1verse')
+        .replace(chapterTwo,'$1two').replace(chapterFour,'$1four')
+        .replace(verseTwo,'$1two').replace(verseFour,'$1four')
+        .replace(heardSorry,'$1$2sorry ').replace(heardNo,'$1$2no ').replace(sorryVerse,'$1verse ');
     }
     return {scan,books,repair};
   }
